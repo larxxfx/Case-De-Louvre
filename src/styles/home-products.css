@@ -1,0 +1,7 @@
+/* Ana sayfa: tüm ürünler bölümü (katalog kartlarını ve filtre çubuğunu kullanır). */
+.home-products{position:relative;padding:clamp(40px,3.6vw,60px) 0 clamp(40px,3.6vw,56px);background:linear-gradient(180deg,var(--wine-deep),#1d0409 50%,var(--wine-deep))}
+.home-products__sub{margin:14px auto 0;max-width:34em;text-align:center;font-style:italic;font-size:clamp(17px,1.4vw,20px);color:var(--cream-muted)}
+.home-products .catalog{padding-bottom:0;margin-top:clamp(18px,2vw,28px)}
+.home-products .toolbar{top:0}
+.home-products__all{margin-top:clamp(28px,3vw,40px);text-align:center}
+.home-products__all .btn{gap:10px}

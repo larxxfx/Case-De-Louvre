@@ -9,7 +9,7 @@
 .page-hero__sub::after{content:"";display:block;width:64px;height:1px;margin:22px auto 0;background:var(--gold-soft)}
 
 .catalog{padding-bottom:clamp(48px,5vw,80px);background:transparent}
-main:has(.catalog),main:has(.pdp){background:linear-gradient(180deg,var(--wine-deep),#1d0409 40%,var(--wine-deep))}
+main:has(>.catalog),main:has(>.pdp){background:linear-gradient(180deg,var(--wine-deep),#1d0409 40%,var(--wine-deep))}
 
 /* Araç çubuğu */
 .toolbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 20px;padding:14px 0;margin-bottom:8px;background:linear-gradient(180deg,rgba(25,3,7,.96),rgba(25,3,7,.9));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold-line)}

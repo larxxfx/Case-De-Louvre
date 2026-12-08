@@ -5,9 +5,11 @@ import { featuresSection } from "../components/features.mjs";
 import { collectionsSection } from "../components/collections.mjs";
 import { orderStepsSection } from "../components/order-steps.mjs";
 import { shopierBannerSection } from "../components/shopier-banner.mjs";
+import { catalogBlock } from "../components/catalog.mjs";
+import { icon } from "../components/icons.mjs";
 
 // Ana sayfa (onaylı tasarım; yapısı değiştirilmez).
-export function homePage({ css, js }) {
+export function homePage({ css, js, products, media }) {
   return layout({
     path: "",
     title: site.title,
@@ -36,6 +38,16 @@ ${heroSection()}
 ${featuresSection()}
 </div>
 ${collectionsSection()}
+<section class="home-products" id="tum-urunler" aria-labelledby="home-products-title">
+  <div class="container">
+    <h2 class="section-rule" id="home-products-title"><span>ÜRÜNLER</span></h2>
+    <p class="home-products__sub">Koleksiyonun tamamı: ${products.length} kılıf. Ürüne dokunun, detayları ve Shopier bağlantısını görün.</p>
+    <div class="catalog">
+    ${catalogBlock(products, media, { base: "urunler/", headingLevel: 3 })}
+    </div>
+    <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyon sayfası ${icon("arrowRight")}</a></p>
+  </div>
+</section>
 ${orderStepsSection()}
 ${shopierBannerSection()}`,
   });

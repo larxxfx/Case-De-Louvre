@@ -1,19 +1,8 @@
-import { collections } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
-import { esc } from "../components/util.mjs";
-import { catalogToolbar, productCard } from "../components/catalog.mjs";
+import { catalogBlock } from "../components/catalog.mjs";
 
 // /urunler/ — tüm koleksiyon. JS yokken bütün kartlar koleksiyonlara göre gruplu görünür.
 export function catalogPage({ css, js, products, media }) {
-  const groups = collections
-    .map((c) => {
-      const items = products.filter((p) => p.collection === c.id);
-      return `<section class="cgroup" data-group="${c.id}" aria-labelledby="g-${c.id}">
-  <h2 class="section-rule cgroup__title" id="g-${c.id}"><span>${esc(c.label)}</span></h2>
-  <ul class="pgrid">${items.map((p) => productCard(p, media[p.slug])).join("")}</ul>
-</section>`;
-    })
-    .join("\n");
   return layout({
     root: "../",
     path: "urunler/",
@@ -38,11 +27,7 @@ export function catalogPage({ css, js, products, media }) {
   <p class="page-hero__sub">Her detayda zarafet.</p>
 </section>
 <div class="catalog container">
-  ${catalogToolbar(products)}
-  <div class="catalog__groups" data-groups>
-${groups}
-  </div>
-  <p class="catalog__empty" data-empty hidden>Aramanızla eşleşen ürün bulunamadı.</p>
+  ${catalogBlock(products, media)}
 </div>`,
   });
 }

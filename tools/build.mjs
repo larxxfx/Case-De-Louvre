@@ -34,7 +34,7 @@ const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(
 const js = async (names) => (await Promise.all(names.map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
 const BASE = ["tokens", "base", "header", "footer"];
-const HOME_CSS = await css([...BASE, "hero", "features", "collections", "order-steps", "shopier-banner"]);
+const HOME_CSS = await css([...BASE, "hero", "features", "collections", "catalog", "home-products", "order-steps", "shopier-banner"]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product"]);
 
@@ -58,7 +58,7 @@ const out = async (path, html) => {
   pages.push({ path, kb: Buffer.byteLength(html) / 1024 });
 };
 
-await out("", homePage({ css: HOME_CSS, js: await js(["menu"]) }));
+await out("", homePage({ css: HOME_CSS, js: await js(["menu", "catalog"]), products, media }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog"]), products, media }));
 const productJs = await js(["menu", "gallery", "viewer360"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));

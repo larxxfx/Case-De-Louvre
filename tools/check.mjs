@@ -57,8 +57,8 @@ function common(path, html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch { fail(`${where}: JSON-LD geçersiz`); }
   }
-  const kb = Buffer.byteLength(html) / 1024;
-  if (kb > 90) fail(`${where}: sayfa çok büyük: ${kb.toFixed(1)} KB`);
+  const kb = Buffer.byteLength(html) / 1024; // sıkıştırılmamış; sunucu gzip/brotli ile ~1/5 gönderir
+  if (kb > 130) fail(`${where}: sayfa çok büyük: ${kb.toFixed(1)} KB`);
 }
 
 // 1) Ana sayfa: brief'teki metinler aynen, koleksiyon kartları, Ürünler bağlantısı

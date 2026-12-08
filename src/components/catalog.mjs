@@ -126,3 +126,22 @@ export function spinSection(p, media) {
   </div>
 </section>`;
 }
+
+/** Filtre çubuğu + koleksiyon grupları (katalog sayfası ve ana sayfa). base: ürün bağlantılarının öneki. */
+export function catalogBlock(products, media, { base = "", headingLevel = 2 } = {}) {
+  const h = `h${headingLevel}`;
+  const groups = collections
+    .map((c) => {
+      const items = products.filter((p) => p.collection === c.id);
+      return `<section class="cgroup" data-group="${c.id}" aria-labelledby="g-${c.id}">
+  <${h} class="section-rule cgroup__title" id="g-${c.id}"><span>${esc(c.label)}</span></${h}>
+  <ul class="pgrid">${items.map((p) => productCard(p, media[p.slug], { headingLevel: headingLevel + 1, base })).join("")}</ul>
+</section>`;
+    })
+    .join("\n");
+  return `${catalogToolbar(products)}
+  <div class="catalog__groups" data-groups>
+${groups}
+  </div>
+  <p class="catalog__empty" data-empty hidden>Aramanızla eşleşen ürün bulunamadı.</p>`;
+}
