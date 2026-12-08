@@ -1,0 +1,23 @@
+.order{position:relative;isolation:isolate;padding:clamp(30px,2.6vw,40px) 0 clamp(30px,2.6vw,38px);text-align:center;
+  background:var(--wine-deep) url(assets/img/velvet-b-1150.jpg) center/cover no-repeat;
+  background-image:image-set(url(assets/img/velvet-b-1150.avif) type("image/avif"),url(assets/img/velvet-b-1150.webp) type("image/webp"),url(assets/img/velvet-b-1150.jpg) type("image/jpeg"))}
+.order::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(25,3,7,.88) 0%,rgba(25,3,7,.55) 25%,rgba(25,3,7,.68) 65%,var(--wine-deep) 100%)}
+.order__title{font-size:clamp(14px,1.15vw,17px);letter-spacing:.42em;padding-left:.42em}
+.order__text{margin-top:12px;font-style:italic;font-weight:350;font-size:clamp(18px,1.6vw,23px);color:#EADCC6}
+.order__steps{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;column-gap:clamp(20px,3.4vw,46px);margin-top:clamp(28px,2.8vw,42px)}
+.step{position:relative;display:flex;flex-direction:column;align-items:center}
+.step__icon{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;border:1px solid var(--gold-soft);color:#E8D6B8;font-size:28px;background:rgba(25,3,7,.35)}
+.step+.step::before{content:"";position:absolute;top:36px;right:calc(50% + 36px + 26px);width:calc(100% - 72px - 52px + clamp(20px,3.4vw,46px));height:1px;background:var(--gold-line)}
+.step__no{margin-top:14px;font-size:16px;letter-spacing:.06em;color:#EADCC6}
+.step__text{margin-top:4px;max-width:250px;font-size:16.5px;line-height:1.4;color:var(--cream-muted)}
+
+@media (max-width:700px){
+  .order{text-align:left}
+  .order__title,.order__text{text-align:center}
+  .order__steps{grid-template-columns:1fr;row-gap:26px;max-width:420px;margin-inline:auto}
+  .step{display:grid;grid-template-columns:60px 1fr;column-gap:18px;align-items:center;text-align:left}
+  .step__icon{grid-row:1/3;width:60px;height:60px;font-size:24px}
+  .step__no{margin-top:0;align-self:end}
+  .step__text{max-width:none;align-self:start}
+  .step+.step::before{top:-26px;right:auto;left:30px;width:1px;height:26px}
+}
