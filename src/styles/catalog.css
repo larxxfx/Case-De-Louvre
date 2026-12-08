@@ -44,7 +44,7 @@ main:has(.catalog),main:has(.pdp){background:linear-gradient(180deg,var(--wine-d
 /* Ürün kartı */
 .pcard[hidden]{display:none}
 .pcard__link{display:flex;flex-direction:column;height:100%;border:1px solid var(--gold-line);border-radius:var(--radius-card);overflow:hidden;background:linear-gradient(180deg,rgba(55,5,13,.55),rgba(16,13,13,.6));box-shadow:0 16px 36px rgba(0,0,0,.3);transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
-.pcard__media{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#1b0408}
+.pcard__media{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#1b0408}
 .pcard__media picture,.pcard__media img{width:100%;height:100%}
 .pcard__media img{object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .pcard__media .stock{position:absolute;left:12px;top:12px}

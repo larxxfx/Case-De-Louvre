@@ -18,6 +18,7 @@ const VERIFIED = {
   "cognac-brown-leather-pouch": { price: 1450, stock: "in", shopierUrl: "https://www.shopier.com/test-urun-1", materials: "Test malzemesi" },
   "soft-purple-case": { price: 990, stock: "out", shopierUrl: "https://www.shopier.com/test-urun-2" },
   "midnight-black-case": { price: 2100, oldPrice: 2400, stock: "in" },
+  "urban-texture-case": { shopierUrl: null },
 };
 const env = { ...process.env, CDL_DIST: DIST, CDL_PRODUCTS_DIR: path.join(TMP, "products"), CDL_VERIFIED_FILE: path.join(TMP, "verified.json") };
 fs.writeFileSync(env.CDL_VERIFIED_FILE, JSON.stringify(VERIFIED));

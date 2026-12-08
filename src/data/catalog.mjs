@@ -47,7 +47,33 @@ const list = {
 
 // Doğrulanan bilgiler buraya, ürün adresine (slug) göre yazılır. Örnek:
 // "cognac-brown-leather-pouch": { price: 1450, stock: "in", shopierUrl: "https://www.shopier.com/...", description: "..." },
-export const verified = {};
+//
+// Shopier ürün bağlantıları marka sahibinin verdiği listeden (8 Aralık 2026).
+// Fiyat ve stok henüz verilmedi; Shopier'de görüldükçe eklenecek.
+export const verified = {
+  "cognac-brown-leather-pouch": { shopierUrl: "https://www.shopier.com/casedelouvre/53208449" },
+  "soft-purple-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208432" },
+  "dusty-rose-tweed-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208430" },
+  "pink-python-print-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208417" },
+  "safari-elegance-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208412" },
+  "silver-quilted-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208407" },
+  "wild-zebra-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208400" },
+  "taupe-leather-case-iluma-i-one": { shopierUrl: "https://www.shopier.com/casedelouvre/53208392" },
+  "tan-leather-case-iluma-i-one": { shopierUrl: "https://www.shopier.com/casedelouvre/53208390" },
+  "merdin-elegance-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208389" },
+  "black-signature-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208365" },
+  "urban-texture-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208342" },
+  "silver-glitter-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208238" },
+  "orange-tiger-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208090" },
+  "diamond-glitter-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208061" },
+  "midnight-black-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208050" },
+  "tan-leather-case-iluma-i-prime": { shopierUrl: "https://www.shopier.com/casedelouvre/53208040" },
+  "taupe-leather-case-iluma-i-prime": { shopierUrl: "https://www.shopier.com/casedelouvre/53208023" },
+  "baby-blue-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208018" },
+  "black-white-python-leather-pouch": { shopierUrl: "https://www.shopier.com/casedelouvre/53208453" },
+  "wild-elegance-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208439" },
+  "pink-crystal-case": { shopierUrl: "https://www.shopier.com/casedelouvre/53208152" },
+};
 
 // Yalnızca testler: CDL_VERIFIED_FILE ile örnek veriler (stok yok, fiyat vb.) denenir.
 if (process.env.CDL_VERIFIED_FILE) {
