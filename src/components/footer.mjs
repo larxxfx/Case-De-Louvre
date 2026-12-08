@@ -4,10 +4,10 @@ import { icon } from "./icons.mjs";
 import { monogram } from "./monogram.mjs";
 
 // Sade alt bilgi: logo, slogan etiketi, Instagram ve Shopier.
-export function footer() {
+export function footer({ root = "" } = {}) {
   return `<footer class="site-footer">
   <div class="container site-footer__inner">
-    <a class="site-footer__brand" href="#anasayfa" aria-label="${esc(site.brand)} başa dön">
+    <a class="site-footer__brand" href="${root}#anasayfa" aria-label="${esc(site.brand)} başa dön">
       ${monogram("site-footer__mono")}<span>${esc(site.brand)}</span>
     </a>
     <p class="eyebrow site-footer__tag">${esc(site.tagline)}</p>

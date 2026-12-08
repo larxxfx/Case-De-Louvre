@@ -4,8 +4,10 @@ import { icon } from "./icons.mjs";
 import { monogram } from "./monogram.mjs";
 
 // Üst bölüm: solda menü, ortada CL logo + marka, sağda Shopier bağlantısı.
-export function header() {
-  const links = nav.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join("");
+export function header({ root = "", current = "" } = {}) {
+  const links = nav
+    .map((l) => `<li><a href="${root}${l.href}"${l.id && l.id === current ? ' aria-current="page"' : ""}>${esc(l.label)}</a></li>`)
+    .join("");
   return `<header class="site-header" id="anasayfa">
   <div class="site-header__inner">
     <button class="site-header__menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -13,7 +15,7 @@ export function header() {
       <span class="sr-only">Menü</span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Ana menü"><ul>${links}</ul></nav>
-    <a class="brand" href="#anasayfa" aria-label="${esc(site.brand)} ana sayfa">
+    <a class="brand" href="${root}#anasayfa" aria-label="${esc(site.brand)} ana sayfa">
       ${monogram("brand__mono")}
       <span class="brand__name">${esc(site.brand)}</span>
       <span class="brand__est"><span>${esc(site.established)}</span></span>

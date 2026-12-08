@@ -1,3 +1,4 @@
+// Menü bağlantıları site köküne göredir; derleme her sayfanın derinliğine göre önek ekler.
 // Sitenin tüm içeriği tek yerde. Metinler tasarım brief'indeki gibidir.
 
 export const SHOPIER_STORE = "https://www.shopier.com/casedelouvre";
@@ -20,7 +21,7 @@ export const site = {
 
 export const nav = [
   { label: "Ana Sayfa", href: "#anasayfa" },
-  { label: "Ürünler", href: "#urunler" },
+  { label: "Ürünler", href: "urunler/", id: "urunler" },
   { label: "Koleksiyonlar", href: "#koleksiyonlar" },
   { label: "Hakkımızda", href: "#hakkimizda" },
 ];

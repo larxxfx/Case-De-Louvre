@@ -1,0 +1,59 @@
+import { collectionOf } from "../data/catalog.mjs";
+import { layout } from "../layout.mjs";
+import { esc } from "../components/util.mjs";
+import { icon } from "../components/icons.mjs";
+import { gallery, orderButton, priceHtml, productCard, spinSection, stockBadge } from "../components/catalog.mjs";
+
+// /urunler/<slug>/ — ürün detayı. Yalnızca doğrulanmış bilgi gösterilir.
+export function productPage({ css, js, product: p, products, media }) {
+  const c = collectionOf(p);
+  const m = media[p.slug];
+  const related = products.filter((x) => x.collection === p.collection && x.slug !== p.slug).slice(0, 4);
+  const facts = [
+    ["Koleksiyon", c.label],
+    ["Uyumlu cihaz", c.device],
+    p.materials ? ["Malzeme", p.materials] : null,
+    ["Stok", p.stock === "in" ? "Stokta" : p.stock === "out" ? "Tükendi" : "Güncel stok Shopier’de"],
+  ].filter(Boolean);
+  const desc = p.description || `${p.name}, ${c.device} için Case De Louvre ${c.label} koleksiyonundan bir kılıf.`;
+  const ogPhoto = m.photos[0];
+  return layout({
+    root: "../../",
+    path: `urunler/${p.slug}/`,
+    current: "urunler",
+    title: `${p.name} | ${c.label} | Case De Louvre`,
+    description: desc.slice(0, 160),
+    css,
+    js,
+    ...(ogPhoto ? { ogImage: `assets/products/${p.slug}/photos/${ogPhoto.name}-${ogPhoto.widths.at(-1)}.jpg`, ogSize: ogPhoto.size } : {}),
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: p.name,
+      brand: { "@type": "Brand", name: "Case De Louvre" },
+      category: `${c.device} kılıfı`,
+      ...(p.description ? { description: p.description } : {}),
+      ...(p.price != null && p.shopierUrl
+        ? { offers: { "@type": "Offer", price: p.price, priceCurrency: "TRY", url: p.shopierUrl, ...(p.stock ? { availability: p.stock === "in" ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" } : {}) } }
+        : {}),
+    },
+    main: `<div class="pdp container">
+  <nav class="crumbs" aria-label="Sayfa yolu"><ol><li><a href="../../">Ana Sayfa</a></li><li><a href="../">Ürünler</a></li><li><a href="../#${c.id}">${esc(c.label)}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
+  <div class="pdp__grid">
+    <div class="pdp__media">${gallery(p, m)}</div>
+    <div class="pdp__info">
+      <p class="eyebrow pdp__collection">${esc(c.label)}</p>
+      <h1 class="pdp__name">${esc(p.name)}</h1>
+      <div class="pdp__price-row">${priceHtml(p, "pdp__price")}${stockBadge(p)}</div>
+      <p class="pdp__desc">${esc(desc)}</p>
+      <dl class="pdp__facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <div class="pdp__order">${orderButton(p)}</div>
+      <a class="pdp__back" href="../">${icon("arrowRight", "flip")} Tüm koleksiyon</a>
+    </div>
+  </div>
+  ${spinSection(p, m)}
+  ${related.length ? `<section class="related" aria-labelledby="related-title"><h2 class="section-rule" id="related-title"><span>AYNI KOLEKSİYONDAN</span></h2><ul class="pgrid pgrid--related">${related.map((r) => productCard(r, media[r.slug], { base: "../" })).join("")}</ul></section>` : ""}
+</div>
+<dialog class="lightbox" data-lightbox aria-label="Büyük fotoğraf"><button class="lightbox__close" type="button" data-close aria-label="Kapat">${icon("close")}</button><div class="lightbox__frame" data-pan><img alt=""></div></dialog>`,
+  });
+}

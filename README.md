@@ -8,20 +8,30 @@ Tasarım kaynağı: `design/reference/` içindeki iki referans görsel. Site bu 
 
 ```
 src/
-  data/site.mjs          Tüm metinler, ürünler ve Shopier bağlantıları (tek yer)
+  data/site.mjs          Ana sayfa metinleri ve Shopier bağlantıları
+  data/catalog.mjs       22 ürün, koleksiyonlar, doğrulanmış fiyat/stok/bağlantı (verified)
+  pages/                 home (/), catalog (/urunler/), product (/urunler/<adres>/)
+  layout.mjs             Ortak sayfa iskeleti, SEO meta, JSON-LD
+  lib/media.mjs          Ürün fotoğraflarını ve 360° karelerini klasörden okur
   components/            header, hero, features, collections, order-steps,
-                         shopier-banner, footer (+ icons, monogram, util)
+                         shopier-banner, footer, catalog (+ icons, monogram, util)
   styles/                Bileşen başına bir CSS dosyası, tokens.css = renk/yazı
   assets/fonts/          Newsreader + Cormorant Garamond (SIL OFL, yerel)
   assets/img/            AVIF / WebP / JPEG, birden çok genişlikte
-  page.mjs               Sayfa iskeleti, SEO meta, JSON-LD
-  menu.js                Mobil menü (küçük, bağımsız)
+  assets/products/<adres>/photos/  Ürün fotoğrafları (prepare_products.py üretir)
+  assets/products/<adres>/360/     360° kareler: frame-001.webp … (36 veya 72)
+  scripts/               menu.js, catalog.js (filtre/arama/sıralama),
+                         gallery.js (galeri + büyütme), viewer360.js (360° görüntüleyici)
   static/                robots.txt, _headers (Cloudflare güvenlik/önbellek başlıkları)
 tools/
   build.mjs              src -> dist (bağımlılık yok, Node 20+)
   check.mjs              Metin, dosya, alt metin, bağlantı, SEO ve "ödeme yok" denetimi
   shots.cjs              Masaüstü / iPad / iPhone ekran görüntüleri (Playwright)
-  prepare_assets.py      Referans görsellerden ürün fotoğraflarını kırpar, yazıları temizler
+  prepare_assets.py      Referans görsellerden ana sayfa görsellerini kırpar, yazıları temizler
+  prepare_products.py    Ürün fotoğrafları ve 360° kareleri -> AVIF/WebP/JPEG
+tests/
+  catalog.e2e.cjs        Katalog, filtre, detay, galeri, 360° tarayıcı testi
+  make_fixtures.py       Yalnızca test için sentetik görseller (siteye girmez)
 ```
 
 ## Komutlar
@@ -30,13 +40,31 @@ tools/
 node tools/build.mjs          # dist/ üretir
 node tools/check.mjs          # derlenmiş siteyi denetler
 node tools/shots.cjs shots    # ekran görüntüleri (Chromium emülasyonu)
+node tests/catalog.e2e.cjs    # katalog + 360° testi (Playwright, Pillow)
 python3 tools/prepare_assets.py   # görselleri yeniden üretir (Pillow, numpy, opencv)
 SITE_URL=https://alan-adi/ node tools/build.mjs   # canonical ve og:url ile
 ```
 
-## Ürün eklemek / Shopier bağlantısı
+## Ürün bilgisi (fiyat, stok, Shopier bağlantısı)
 
-`src/data/site.mjs` içindeki `products` listesine ürün ekleyin; `shopierUrl` alanına o ürünün Shopier sayfa adresini yazın. Şu an ürün sayfası adresleri bilinmediği için üç ürün de mağaza ana sayfasına gidiyor; `tools/check.mjs` bunu uyarı olarak gösterir.
+Ürün adları ve koleksiyonları `src/data/catalog.mjs` içinde. Fiyat, stok, açıklama, malzeme ve ürünün Shopier adresi **yalnızca Shopier'de doğrulandıktan sonra** `verified` nesnesine ürün adresine göre yazılır:
+
+```js
+export const verified = {
+  "cognac-brown-leather-pouch": { price: 1450, stock: "in", shopierUrl: "https://www.shopier.com/...", description: "..." },
+  "soft-purple-case": { stock: "out" },
+};
+```
+
+Bilinmeyen alan boş kalır ve sitede dürüstçe gösterilir: "Fiyat Shopier’de", "Güncel stok Shopier’de", sipariş düğmesi mağaza ana sayfasına gider. `stock: "out"` olan ürün katalogda görünür, sipariş düğmesi devre dışıdır. Sitede sepet veya ödeme yoktur. `tools/check.mjs` eksik bilgileri uyarı olarak listeler.
+
+## Ürün fotoğrafları ve 360°
+
+1. Fotoğrafları `incoming/products/<adres>/` içine koyun (ad sırasıyla gösterilir; ilk fotoğraf kapaktır).
+2. 360° çekim varsa kareleri `incoming/products/<adres>/360/` içine koyun: **36 veya 72 kare**, aynı boyutta, dönüş yönünde ad sırasıyla.
+3. `python3 tools/prepare_products.py` (veya yalnızca bir ürün: `python3 tools/prepare_products.py <adres>`), ardından `node tools/build.mjs`.
+
+Fotoğraflar 1600/1000/600 px AVIF, WebP ve JPEG olarak; 360° kareleri 1200 px ve telefon için 640 px WebP olarak üretilir. Görseller yalnızca küçültülür ve sıkıştırılır. 360° alanı kareler eksiksizse kendiliğinden açılır; gerçek çekim yoksa "Yakında" gösterilir, tek fotoğraf döndürülerek 360° gibi gösterilmez. `incoming/` depoya girmez.
 
 ## Yayın
 

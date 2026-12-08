@@ -1,0 +1,128 @@
+// Katalog ve ürün detay sayfası bileşenleri.
+import { SHOPIER_STORE } from "../data/site.mjs";
+import { collections, collectionOf } from "../data/catalog.mjs";
+import { esc, ext } from "./util.mjs";
+import { icon } from "./icons.mjs";
+import { monogram } from "./monogram.mjs";
+
+const PRODUCTS = "assets/products";
+export const tl = (n) => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)} TL`;
+
+export function stockBadge(p) {
+  if (p.stock === "in") return `<span class="stock stock--in">Stokta</span>`;
+  if (p.stock === "out") return `<span class="stock stock--out">Tükendi</span>`;
+  return "";
+}
+
+export function priceHtml(p, cls = "") {
+  if (p.price == null) return `<p class="price price--unknown ${cls}">Fiyat Shopier’de</p>`;
+  const old = p.oldPrice != null ? `<s class="price__old"><span class="sr-only">Eski fiyat: </span>${tl(p.oldPrice)}</s> ` : "";
+  return `<p class="price ${cls}">${old}<span class="price__now">${tl(p.price)}</span></p>`;
+}
+
+/** Ürün fotoğrafı (AVIF/WebP/JPEG) ya da fotoğraf yoksa marka yer tutucusu. */
+export function productImage(p, photo, { sizes, eager = false, cls = "" } = {}) {
+  if (!photo) {
+    return `<div class="ph ${cls}" role="img" aria-label="${esc(p.name)}: ürün fotoğrafı yakında">${monogram("ph__mono")}<span class="ph__text">Fotoğraf yakında</span></div>`;
+  }
+  const base = `${PRODUCTS}/${p.slug}/photos/${photo.name}`;
+  const set = (e) => photo.widths.map((w) => `${base}-${w}.${e} ${w}w`).join(", ");
+  const fallback = photo.widths[Math.floor(photo.widths.length / 2)];
+  return `<picture class="${cls}">${photo.noAvif ? "" : `<source type="image/avif" srcset="${set("avif")}" sizes="${sizes}">`}<source type="image/webp" srcset="${set("webp")}" sizes="${sizes}"><img src="${base}-${fallback}.jpg" srcset="${set("jpg")}" sizes="${sizes}" width="${photo.size[0]}" height="${photo.size[1]}" alt="${esc(p.name)}${photo.alt ? `, ${esc(photo.alt)}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+}
+
+export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
+  const c = collectionOf(p);
+  const h = `h${headingLevel}`;
+  return `<li class="pcard${p.stock === "out" ? " pcard--out" : ""}" data-collection="${c.id}" data-name="${esc(p.name.toLocaleLowerCase("tr"))}" data-price="${p.price ?? ""}">
+  <a class="pcard__link" href="${base}${p.slug}/">
+    <span class="pcard__media">${productImage(p, media.photos[0], { sizes: "(max-width: 340px) calc(100vw - 40px), (max-width: 560px) calc(50vw - 26px), (max-width: 1000px) 45vw, 300px" })}${stockBadge(p)}${media.spin ? `<span class="pcard__360">360°</span>` : ""}</span>
+    <span class="pcard__body">
+      <span class="pcard__collection">${esc(c.label)}</span>
+      <${h} class="pcard__name">${esc(p.name)}</${h}>
+      <span class="pcard__device">Uyumlu: ${esc(c.device)}</span>
+      ${priceHtml(p, "pcard__price").replace(/<p /, "<span ").replace(/<\/p>$/, "</span>")}
+      <span class="pcard__cta">Detayları incele ${icon("arrowRight")}</span>
+    </span>
+  </a>
+</li>`;
+}
+
+export function catalogToolbar(products) {
+  const count = (id) => products.filter((p) => p.collection === id).length;
+  const anyPrice = products.some((p) => p.price != null);
+  const chips = [{ id: "all", label: "Tümü", n: products.length }, ...collections.map((c) => ({ id: c.id, label: c.label, n: count(c.id) }))]
+    .map((c, i) => `<button type="button" class="chip" data-filter="${c.id}" aria-pressed="${i === 0}">${esc(c.label)} <span class="chip__n">${c.n}</span></button>`)
+    .join("");
+  return `<div class="toolbar" data-toolbar hidden>
+  <div class="toolbar__chips" role="group" aria-label="Koleksiyon filtresi">${chips}</div>
+  <div class="toolbar__tools">
+    <label class="field field--search"><span class="sr-only">Ürün ara</span>${icon("search")}<input type="search" name="q" placeholder="Ürün ara" autocomplete="off" enterkeyhint="search"></label>
+    <label class="field field--sort"><span class="sr-only">Sırala</span>
+      <select name="sort"${anyPrice ? "" : ' disabled title="Fiyatlar doğrulandığında açılır"'}>
+        <option value="default">Önerilen sıralama</option>
+        <option value="price-asc">Fiyat: artan</option>
+        <option value="price-desc">Fiyat: azalan</option>
+      </select>${icon("chevronDown")}
+    </label>
+  </div>
+  <p class="toolbar__status" role="status" aria-live="polite"></p>
+</div>`;
+}
+
+/** Sipariş düğmesi: ürün sayfası → doğrudan; tükendi → devre dışı; bağlantı yok → mağaza. */
+export function orderButton(p) {
+  if (p.stock === "out")
+    return `<button class="btn btn--cream order-btn" type="button" disabled>${icon("bag")}<span>Tükendi</span></button><p class="order-note">Bu ürün şu anda stokta yok.</p>`;
+  if (p.shopierUrl)
+    return `<a class="btn btn--cream order-btn" ${ext(p.shopierUrl)}>${icon("bag")}<span>Shopier’de Sipariş Ver</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Ödeme ve teslimat Shopier üzerinden güvenle yapılır.</p>`;
+  return `<a class="btn btn--outline order-btn" ${ext(SHOPIER_STORE)}>${icon("bag")}<span>Shopier Mağazasında İncele</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Bu ürünün Shopier bağlantısı yakında eklenecek; şimdilik mağaza sayfasında bulabilirsiniz.</p>`;
+}
+
+export function gallery(p, media) {
+  const photos = media.photos;
+  if (!photos.length) return `<div class="gallery gallery--empty">${productImage(p, null, { cls: "gallery__ph" })}</div>`;
+  const slides = photos
+    .map((ph, i) => `<li class="gallery__slide" id="foto-${i + 1}"><button class="gallery__zoom" type="button" data-zoom="${i}" aria-label="Fotoğraf ${i + 1}: büyüt">${productImage(p, ph, { sizes: "(max-width: 900px) 100vw, 640px", eager: i === 0 })}</button></li>`)
+    .join("");
+  const thumbs =
+    photos.length > 1
+      ? `<ol class="gallery__thumbs">${photos
+          .map((ph, i) => `<li><button type="button" data-go="${i}" aria-label="Fotoğraf ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}>${productImage(p, { ...ph, alt: "" }, { sizes: "88px" })}</button></li>`)
+          .join("")}</ol>`
+      : "";
+  return `<div class="gallery" data-gallery>
+  <ol class="gallery__track" tabindex="0" aria-label="${esc(p.name)} fotoğrafları">${slides}</ol>
+  ${photos.length > 1 ? `<div class="gallery__nav"><button type="button" data-step="-1" aria-label="Önceki fotoğraf">${icon("arrowRight", "flip")}</button><span class="gallery__count" aria-hidden="true"><span data-index>1</span> / ${photos.length}</span><button type="button" data-step="1" aria-label="Sonraki fotoğraf">${icon("arrowRight")}</button></div>` : ""}
+  ${thumbs}
+</div>`;
+}
+
+/** 360° alanı: kareler varsa görüntüleyici, yoksa "yakında". Tek fotoğrafı döndürüp 360° gibi göstermez. */
+export function spinSection(p, media) {
+  const s = media.spin;
+  if (!s) {
+    return `<section class="spin-section" aria-labelledby="spin-title">
+  <h2 class="eyebrow spin-section__title" id="spin-title">360° ÜRÜN İNCELEME</h2>
+  <div class="spin-soon">${monogram("spin-soon__mono")}<p class="spin-soon__head">Yakında</p><p class="spin-soon__text">Bu ürünün 360 derece çekimi hazırlanıyor. O zamana kadar gerçek ürün fotoğraflarını inceleyebilirsiniz.</p></div>
+</section>`;
+  }
+  const base = `${PRODUCTS}/${p.slug}/360/`;
+  return `<section class="spin-section" aria-labelledby="spin-title">
+  <h2 class="eyebrow spin-section__title" id="spin-title">360° ÜRÜN İNCELEME</h2>
+  <div class="spin" data-spin data-base="${base}" data-frames="${s.frames}"${s.small ? ' data-small="sm/"' : ""} style="aspect-ratio:${s.size[0]}/${s.size[1]}">
+    <div class="spin__stage" tabindex="0" role="img" aria-roledescription="360 derece görüntüleyici" aria-label="${esc(p.name)}, 360 derece. Döndürmek için sürükleyin ya da ok tuşlarını kullanın.">
+      <img class="spin__poster" src="${base}${s.small ? "sm/" : ""}frame-001.webp" width="${s.size[0]}" height="${s.size[1]}" alt="" loading="lazy" decoding="async">
+      <canvas class="spin__canvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="spin__progress" aria-hidden="true"><span></span></div>
+    <div class="spin__controls">
+      <button type="button" data-act="prev" aria-label="Sola döndür">${icon("rotateLeft")}</button>
+      <button type="button" data-act="zoom-out" aria-label="Uzaklaştır">${icon("minus")}</button>
+      <span class="spin__hint">${icon("drag")} Sürükleyerek döndürün</span>
+      <button type="button" data-act="zoom-in" aria-label="Yakınlaştır">${icon("plus")}</button>
+      <button type="button" data-act="next" aria-label="Sağa döndür">${icon("rotateRight")}</button>
+    </div>
+  </div>
+</section>`;
+}

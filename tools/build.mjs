@@ -1,40 +1,74 @@
 #!/usr/bin/env node
 // Siteyi derler: src/ -> dist/. Bağımlılık yok (Node 20+).
+// Sayfalar: / (ana sayfa), /urunler/ (katalog), /urunler/<slug>/ (ürün detayı)
 // Kullanım: node tools/build.mjs   (yayın adresi için: SITE_URL=https://... node tools/build.mjs)
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { page } from "../src/page.mjs";
+import { homePage } from "../src/pages/home.mjs";
+import { catalogPage } from "../src/pages/catalog.mjs";
+import { productPage } from "../src/pages/product.mjs";
+import { products } from "../src/data/catalog.mjs";
+import { site } from "../src/data/site.mjs";
+import { productMedia } from "../src/lib/media.mjs";
 import { monogramFavicon } from "../src/components/monogram.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
-const DIST = join(ROOT, "dist");
+// Testler farklı klasör kullanabilir: CDL_DIST, CDL_PRODUCTS_DIR (bkz. tests/catalog.e2e.cjs).
+const DIST = process.env.CDL_DIST || join(ROOT, "dist");
+const PRODUCTS_DIR = process.env.CDL_PRODUCTS_DIR || join(SRC, "assets", "products");
 
-// Bileşen sırasıyla CSS dosyaları.
-const STYLES = ["tokens", "base", "header", "hero", "features", "collections", "order-steps", "shopier-banner", "footer"];
-
+const read = (p) => readFile(join(SRC, p), "utf8");
 const minifyCss = (s) =>
   s
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/\s+/g, " ")
     .replace(/\s*([{}:;,>])\s*/g, "$1")
     .replace(/;}/g, "}")
-    // "and (" gibi medya sorgularındaki boşluklar korunur
     .replace(/\band\(/g, "and (")
     .trim();
+const minifyJs = (s) => s.replace(/^\s*\/\/.*$/gm, "").replace(/\n\s*/g, "\n").trim();
+const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(`styles/${n}.css`)))).join("\n"));
+const js = async (names) => (await Promise.all(names.map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
-const css = minifyCss((await Promise.all(STYLES.map((n) => readFile(join(SRC, "styles", `${n}.css`), "utf8")))).join("\n"));
-const js = (await readFile(join(SRC, "menu.js"), "utf8")).replace(/^\s*\/\/.*$/gm, "").replace(/\n\s*/g, "\n").trim();
+const BASE = ["tokens", "base", "header", "footer"];
+const HOME_CSS = await css([...BASE, "hero", "features", "collections", "order-steps", "shopier-banner"]);
+const CATALOG_CSS = await css([...BASE, "collections", "catalog"]);
+const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product"]);
+
+// Ürün medyası (fotoğraflar, 360° kareler) klasörlerden okunur.
+const media = Object.fromEntries(products.map((p) => [p.slug, productMedia(PRODUCTS_DIR, p.slug)]));
+const problems = Object.values(media).flatMap((m) => m.problems);
 
 await rm(DIST, { recursive: true, force: true });
 await mkdir(join(DIST, "assets"), { recursive: true });
 await cp(join(SRC, "assets", "fonts"), join(DIST, "assets", "fonts"), { recursive: true });
 await cp(join(SRC, "assets", "img"), join(DIST, "assets", "img"), { recursive: true });
+if (existsSync(PRODUCTS_DIR)) await cp(PRODUCTS_DIR, join(DIST, "assets", "products"), { recursive: true });
 await cp(join(SRC, "assets", "apple-touch-icon.png"), join(DIST, "assets", "apple-touch-icon.png"));
 await writeFile(join(DIST, "assets", "favicon.svg"), monogramFavicon());
 await cp(join(SRC, "static"), DIST, { recursive: true });
 
-const html = page({ css, js });
-await writeFile(join(DIST, "index.html"), html);
-console.log(`dist/index.html  ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB (CSS ${(css.length / 1024).toFixed(1)} KB satır içi)`);
+const pages = [];
+const out = async (path, html) => {
+  await mkdir(join(DIST, path), { recursive: true });
+  await writeFile(join(DIST, path, "index.html"), html);
+  pages.push({ path, kb: Buffer.byteLength(html) / 1024 });
+};
+
+await out("", homePage({ css: HOME_CSS, js: await js(["menu"]) }));
+await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog"]), products, media }));
+const productJs = await js(["menu", "gallery", "viewer360"]);
+for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
+
+if (site.url) {
+  const urls = ["", "urunler/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
+}
+
+const withPhotos = Object.values(media).filter((m) => m.photos.length).length;
+const withSpin = Object.values(media).filter((m) => m.spin).length;
+console.log(`${pages.length} sayfa üretildi (en büyük ${Math.max(...pages.map((p) => p.kb)).toFixed(1)} KB). Fotoğraflı ürün: ${withPhotos}/${products.length}, 360°: ${withSpin}.`);
+for (const p of problems) console.warn(`UYARI: ${p}`);
