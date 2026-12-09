@@ -11,7 +11,7 @@ import { catalogPage } from "../src/pages/catalog.mjs";
 import { productPage } from "../src/pages/product.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
 import { products } from "../src/data/catalog.mjs";
-import { site } from "../src/data/site.mjs";
+import { site, hero } from "../src/data/site.mjs";
 import { productMedia } from "../src/lib/media.mjs";
 import { monogramFavicon } from "../src/components/monogram.mjs";
 
@@ -59,7 +59,9 @@ const out = async (path, html) => {
   pages.push({ path, kb: Buffer.byteLength(html) / 1024 });
 };
 
-await out("", homePage({ css: HOME_CSS, js: await js(["menu", "catalog", "angles"]), products, media }));
+// Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
+const showcase = hero.showcase ? productMedia(PRODUCTS_DIR, hero.showcase.slug) : null;
+await out("", homePage({ css: HOME_CSS, js: await js(["menu", "catalog", "showcase", "viewer360"]), products, media, showcase }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog"]), products, media }));
 const productJs = await js(["menu", "gallery", "viewer360"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));

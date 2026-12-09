@@ -18,7 +18,11 @@
     // Açılmış kare n × w × h × 4 bayt yer tutar; iPhone/iPad Safari sekmeyi bellek aşımında kapatır.
     var bytes = n * (+el.dataset.w || 1200) * (+el.dataset.h || 1200) * 4;
     var coarse = window.matchMedia("(pointer: coarse)").matches;
-    var useSmall = el.dataset.small && (el.clientWidth <= 560 || (coarse && bytes > 256e6));
+    var dpr0 = Math.min(window.devicePixelRatio || 1, 2);
+    var fits = el.dataset.smallW ? el.clientWidth * dpr0 <= +el.dataset.smallW * 1.15 : el.clientWidth <= 560;
+    var useSmall = el.dataset.small && (fits || (coarse && bytes > 256e6));
+    var labels = el.dataset.labels ? el.dataset.labels.split("|") : null; // gerçek açı adları (360° değil)
+    var few = n < 12; // birkaç gerçek açı: süzülme yok, her adım bir açı
     var status = el.querySelector("[data-spin-status]"), say = 0;
     var base = el.dataset.base + (useSmall ? el.dataset.small : "");
     var imgs = new Array(n), ready = new Array(n), loaded = 0, started = false;
@@ -101,7 +105,7 @@
       if (!status) return;
       clearTimeout(say);
       say = setTimeout(function () {
-        status.textContent = Math.round((frame / n) * 360) + " derece" + (zoom > 1 ? ", yakınlaştırma " + zoom.toFixed(1) + " kat" : "");
+        status.textContent = (labels ? labels[frame] || frame + 1 + ". açı" : Math.round((frame / n) * 360) + " derece") + (zoom > 1 ? ", yakınlaştırma " + zoom.toFixed(1) + " kat" : "");
       }, 400);
     }
     function setFrame(p) {
@@ -180,7 +184,8 @@
         if (now - lastTap < 300) { setZoom(zoom > 1 ? 1 : 2, e.clientX, e.clientY); lastTap = 0; return; }
         lastTap = now;
       }
-      if (zoom === 1 && !reduce && Math.abs(vel) > 0.004 && now - lastT < 80) {
+      if (few) setFrame(Math.round(pos));
+      if (zoom === 1 && !reduce && !few && Math.abs(vel) > 0.004 && now - lastT < 80) {
         var t0 = now;
         (function step(t) {
           var dt = t - t0; t0 = t;
@@ -202,7 +207,7 @@
     ["gesturestart", "gesturechange"].forEach(function (t) { stage.addEventListener(t, function (e) { e.preventDefault(); }); });
 
     stage.addEventListener("keydown", function (e) {
-      var step = n / 36;
+      var step = few ? 1 : n / 36;
       if (e.key === "ArrowRight") { start(); setFrame(pos + step); }
       else if (e.key === "ArrowLeft") { start(); setFrame(pos - step); }
       else if (e.key === "+" || e.key === "=") setZoom(zoom + 0.5);
@@ -216,8 +221,8 @@
       b.addEventListener("click", function () {
         start(); stopGlide();
         var a = b.dataset.act;
-        if (a === "prev") setFrame(pos - n / 12);
-        if (a === "next") setFrame(pos + n / 12);
+        if (a === "prev") setFrame(pos - (few ? 1 : n / 12));
+        if (a === "next") setFrame(pos + (few ? 1 : n / 12));
         if (a === "zoom-in") setZoom(zoom + 0.5);
         if (a === "zoom-out") setZoom(zoom - 0.5);
         announce();

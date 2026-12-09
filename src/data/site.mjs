@@ -34,7 +34,16 @@ export const hero = {
   cta: { label: "Shopier’de Sipariş Ver", href: SHOPIER_STORE },
   note: "Tüm siparişler Shopier üzerinden güvenle alınmaktadır.",
   image: {
-    alt: "Bordo kadife önünde, krem mermer kaide üzerinde ekose desenli IQOS ILUMA kılıfı",
+    alt: "Bordo kadife önünde boş krem mermer kaide",
+  },
+  // Vitrindeki ürün. Kareler src/assets/products/<slug>/ altında:
+  //   360/frame-001…036|072.webp  → gerçek 360° (varsa bu kullanılır)
+  //   aci/frame-001….webp         → elde çekilmiş gerçek açılar (geçici; ara açı üretilmez)
+  // Ürün değişince slug değişir; başka ürünün kareleri asla gösterilmez.
+  showcase: {
+    slug: "teshir-ekose",
+    name: "Ekose desenli IQOS ILUMA kılıfı",
+    angleLabels: ["Ön", "Yan"],
   },
 };
 

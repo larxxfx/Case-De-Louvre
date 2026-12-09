@@ -41,6 +41,7 @@ node tools/build.mjs          # dist/ üretir
 node tools/check.mjs          # derlenmiş siteyi denetler
 node tools/shots.cjs shots    # ekran görüntüleri (Chromium emülasyonu)
 node tests/catalog.e2e.cjs    # katalog + 360° testi (Playwright, Pillow)
+node tests/showcase.e2e.cjs   # ana sayfa vitrini (önce node tools/build.mjs)
 python3 tools/prepare_assets.py   # görselleri yeniden üretir (Pillow, numpy, opencv)
 python3 tools/prepare_art.py      # ChatGPT arka plan görselleri: incoming/art/ → src/assets/img/art-* (yalnızca kırpma/sıkıştırma)
 node tools/build.mjs                       # canonical/og:url: https://casedelouvre.com/ (SITE_URL ile değişir, SITE_URL="" kapatır)
@@ -73,6 +74,15 @@ Fotoğraflar 1600/1000/600 px AVIF, WebP ve JPEG olarak; 360° kareleri 1200 px 
 - Tam tur: her karede aynı yöne **10° → 36 kare** ya da **5° → 72 kare**. Kareler çekiliş sırasıyla adlandırılır.
 - Işık ve arka plan sabit, flaş yok. Mat yüzeyler daha temiz döner; simli/parlak modellerde yansıma oynar.
 - Kareler `incoming/products/<adres>/360/` içine konur; eksik ya da fazla karede derleme uyarı verir ve 360° açılmaz. Ara açı üretilmez.
+
+### Ana sayfa vitrini
+
+Vitrin iki katmandır: arka planda boş mermer kaide (`art-kaide*`), üstünde kaideden hafifçe yukarıda duran gerçek ürün (`src/components/hero.mjs`, `src/scripts/showcase.js`). Ürün `site.mjs` → `hero.showcase.slug` ile seçilir; kareleri `src/assets/products/<slug>/` altındadır:
+
+- `360/frame-001…036|072.webp` varsa vitrin gerçek 360° görüntüleyicidir.
+- Yoksa `aci/frame-00N.webp` (elde çekilmiş gerçek açılar; şu an ön + yan) arasında sürükleyerek geçilir. Arayüz bunu "2 gerçek açı · 360° çekim yakında" diye açıkça yazar.
+- `python3 tools/prepare_showcase.py`: `incoming/angles/` fotoğraflarından ürünü ölçülen kenarlarından ayırır (arka plan saydam); ürünün pikselleri değişmez.
+- Vitrin için 360° kareleri düz, tek renk bir zeminde çekilmeli; ürün kaideye ayrı katman olarak oturtulacağı için zeminin ayrılabilmesi gerekir.
 
 ## Yayın
 

@@ -3,16 +3,46 @@ import { site } from "../data/site.mjs";
 import { esc, ext, picture } from "./util.mjs";
 import { icon } from "./icons.mjs";
 
-// Hero: sol metin, sağda bordo kumaş önünde mermer kaide üzerinde ürün vitrini (sahnenin arka planı).
-// 360° düğmesi: teşhir ürününün GERÇEK açı fotoğraflarını (şimdilik ön + yan) açar.
-// Tam 360° dönüş değildir; ara açı üretilmez. 36/72 karelik çekim gelince gerçek 360°'a geçilir.
-const ANGLES = [
-  { name: "teshir-on", label: "Ön", alt: "Ekose desenli IQOS ILUMA kılıfı, önden; elde çekilmiş gerçek fotoğraf" },
-  { name: "teshir-yan", label: "Yan", alt: "Ekose desenli IQOS ILUMA kılıfı, yandan düğme tarafı; elde çekilmiş gerçek fotoğraf" },
-];
-export function heroSection() {
+// Hero: sol metin; sağda bordo kumaş önünde boş mermer kaide (arka plan katmanı) ve üstünde,
+// ayrı katman olarak, kaideden hafifçe yukarıda duran GERÇEK ürün (showcase).
+// Ürün katmanı yalnızca gerçek fotoğraflardan oluşur:
+//   - 36/72 karelik gerçek çekim varsa 360° görüntüleyici,
+//   - yoksa elde çekilmiş gerçek açılar (ör. ön + yan) arasında geçiş; ara açı üretilmez.
+// Konum, kaide görselindeki noktaya göre (showcase.js) hesaplanır: kaynak 1920×819 / telefon 1016×819.
+export const SHOWCASE_ANCHOR = { desktop: { w: 1920, h: 819, x: 1260, y: 562 }, mobile: { w: 1016, h: 819, x: 510, y: 562 }, height: 430 };
+
+function showcase(media) {
+  const sc = hero.showcase;
+  if (!sc || !media) return "";
+  const spin = media.spin;
+  const set = spin || media.angles;
+  if (!set) return "";
+  const mode = spin ? "360" : "angles";
+  const base = `assets/products/${sc.slug}/${spin ? "360" : "aci"}/`;
+  const smallW = spin ? (spin.small ? 640 : 0) : media.angles.small ? media.angles.smallSize?.[0] || 0 : 0;
+  const label = spin
+    ? `${sc.name}, 360 derece. Döndürmek için sürükleyin ya da ok tuşlarını kullanın.`
+    : `${sc.name}, ${set.frames} gerçek açı: ${sc.angleLabels.slice(0, set.frames).join(", ")}. Açı değiştirmek için sürükleyin ya da ok tuşlarını kullanın.`;
+  const hint = spin
+    ? `<span class="showcase__hint-main">360° · Sürükleyerek inceleyin</span>`
+    : `<span class="showcase__hint-main">${icon("drag")} Sürükleyerek inceleyin</span><span class="showcase__hint-sub">${set.frames} gerçek açı · 360° çekim yakında</span>`;
+  return `<div class="showcase" data-showcase data-anchor='${JSON.stringify(SHOWCASE_ANCHOR)}' data-ratio="${set.size[0] / set.size[1]}" hidden>
+  <span class="showcase__shadow" aria-hidden="true"></span>
+  <div class="spin spin--hero" data-spin data-mode="${mode}" data-base="${base}" data-frames="${set.frames}" data-w="${set.size[0]}" data-h="${set.size[1]}"${set.small ? ` data-small="sm/" data-small-w="${smallW}"` : ""}${spin ? "" : ` data-labels="${esc(sc.angleLabels.join("|"))}"`}>
+    <div class="spin__stage" tabindex="0" role="img" aria-roledescription="${spin ? "360 derece görüntüleyici" : "açı görüntüleyici"}" aria-label="${esc(label)}">
+      <img class="spin__poster" src="${base}${set.small ? "sm/" : ""}frame-001.webp" width="${set.size[0]}" height="${set.size[1]}" alt="" decoding="async">
+      <canvas class="spin__canvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="spin__progress" aria-hidden="true"><span></span></div>
+    <p class="sr-only" aria-live="polite" data-spin-status></p>
+  </div>
+  <p class="showcase__hint" aria-hidden="true">${hint}</p>
+</div>`;
+}
+
+export function heroSection({ showcase: media } = {}) {
   const img = picture({
-    name: "art-vitrin",
+    name: "art-kaide",
     widths: [1920, 1600, 1200],
     size: [1920, 819],
     sizes: "100vw",
@@ -20,26 +50,11 @@ export function heroSection() {
     cls: "stage__photo",
     eager: true,
     media: [
-      { media: "(max-width: 900px)", name: "art-vitrin-mobil", widths: [1016, 800, 560], size: [1016, 819], sizes: "100vw" },
+      { media: "(max-width: 900px)", name: "art-kaide-mobil", widths: [1016, 800, 560], size: [1016, 819], sizes: "100vw" },
     ],
   });
   return `${img}
-<button type="button" class="stage__spin" data-angles-open aria-haspopup="dialog"><span class="stage__spin-deg" aria-hidden="true">360°</span><span class="stage__spin-txt">Açıları gör</span></button>
-<dialog class="angles" aria-labelledby="angles-title">
-  <div class="angles__box">
-    <p class="eyebrow angles__title" id="angles-title">TEŞHİR ÜRÜNÜ · GERÇEK AÇILAR</p>
-    <div class="angles__stage" tabindex="0" aria-roledescription="açı görüntüleyici" aria-label="Sürükleyin ya da ok tuşlarıyla açı değiştirin">
-      ${ANGLES.map((a, i) => picture({ name: a.name, widths: [900, 600], size: [900, 1350], sizes: "(max-width: 600px) 80vw, 420px", alt: a.alt, cls: `angles__img${i ? "" : " is-on"}` })).join("")}
-    </div>
-    <div class="angles__nav">
-      <button type="button" data-angle="-1" aria-label="Önceki açı">${icon("rotateLeft")}</button>
-      <p class="angles__label" aria-live="polite">${ANGLES.map((a, i) => `<span${i ? "" : ' class="is-on"'}>${a.label}</span>`).join(" · ")}</p>
-      <button type="button" data-angle="1" aria-label="Sonraki açı">${icon("rotateRight")}</button>
-    </div>
-    <p class="angles__note">${ANGLES.length} gerçek açı. Tam 360° çekim hazırlanıyor.</p>
-    <button type="button" class="angles__close" data-angles-close aria-label="Kapat">×</button>
-  </div>
-</dialog>
+${showcase(media)}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__content">
     <p class="eyebrow hero__eyebrow">${esc(hero.eyebrow)}</p>

@@ -23,7 +23,8 @@ JOBS = {
     "serit": ("saten-cerceve.png", (0, 620, 1853, 840), (1853, 1000)), # koleksiyonlar arası şerit
     "vitrin": ("vitrin-ekose.png", None, (1920, 1600, 1200)),         # ana sayfa hero sağı: kaide üstünde ekose ürün
     "vitrin-mobil": ("vitrin-ekose.png", (760, 0, 1776, 819), (1016, 800, 560)),  # aynı görselin ürüne odaklı kesiti
-    "kaide": ("kaide-bos.png", None, (1920, 1200, 760)),              # ürün sayfası 360° alanı: boş kaide
+    "kaide": ("kaide-bos.png", None, (1920, 1600, 1200, 760)),              # ürün sayfası 360° alanı: boş kaide
+    "kaide-mobil": ("kaide-bos.png", (750, 0, 1766, 819), (1016, 800, 560)),  # ana sayfa vitrini, telefon
     "mermer": ("mermer.png", (0, 40, 2360, 1600), (1200, 760)),       # 360° "Yakında" kutusu (kenardaki siyah bantlar kesildi)
 }
 

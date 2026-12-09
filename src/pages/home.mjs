@@ -9,7 +9,7 @@ import { catalogBlock } from "../components/catalog.mjs";
 import { icon } from "../components/icons.mjs";
 
 // Ana sayfa (onaylı tasarım; yapısı değiştirilmez).
-export function homePage({ css, js, products, media }) {
+export function homePage({ css, js, products, media, showcase }) {
   return layout({
     path: "",
     title: site.title,
@@ -34,7 +34,7 @@ export function homePage({ css, js, products, media }) {
       ],
     },
     main: `<div class="stage">
-${heroSection()}
+${heroSection({ showcase })}
 ${featuresSection()}
 </div>
 ${collectionsSection()}

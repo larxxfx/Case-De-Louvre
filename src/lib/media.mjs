@@ -47,5 +47,14 @@ export function productMedia(productsDir, slug) {
       }
     }
   }
+  // Geçici gerçek açılar (ör. ön + yan). 360° değildir; yalnızca vitrin için.
+  const aciDir = join(dir, "aci");
+  if (existsSync(aciDir)) {
+    const frames = readdirSync(aciDir).filter((f) => /^frame-\d{3}\.webp$/.test(f)).sort();
+    if (frames.length >= 2 && frames.every((f, i) => f === frameName(i + 1))) {
+      const small = existsSync(join(aciDir, "sm")) && readdirSync(join(aciDir, "sm")).filter((f) => /^frame-\d{3}\.webp$/.test(f)).length === frames.length;
+      out.angles = { frames: frames.length, size: webpSize(join(aciDir, frames[0])) || [900, 1300], small, smallSize: small ? webpSize(join(aciDir, "sm", frames[0])) : null };
+    }
+  }
   return out;
 }
