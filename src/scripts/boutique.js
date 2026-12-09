@@ -45,7 +45,7 @@
       var c = cards[j], cz = +c.dataset.bqZ;
       if (!c._warm && cz < cam.z + 2600 && cz > cam.z - 800) warm(c);
     }
-    if (intro) intro.style.opacity = clamp((250 - cam.z - 120) / 420, 0, 1);
+    if (intro) intro.style.opacity = clamp((250 - cam.z - 480) / 380, 0, 1);
     var cur = 0;
     for (var k = 0; k < stops.length; k++) if (cam.z >= +stops[k].dataset.z - 300) cur = k;
     for (var m = 0; m < stops.length; m++) stops[m].setAttribute("aria-current", m === cur ? "true" : "false");
