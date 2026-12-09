@@ -42,6 +42,15 @@ const ok = (c, m) => (console.log(`  ${c ? "✓" : "✗"} ${m}`), c || fail++);
     ok(!g.box.width || (g.box.left >= g.photo.left - 1 && g.box.right <= g.photo.right + 1 && g.box.top >= g.photo.top - 1), "ürün katmanı kaide görselinin içinde");
     ok(g.mode === "angles" ? g.frames >= 2 && /gerçek açı/.test(g.hint) && /360° çekim yakında/.test(g.hint) : g.frames === 36 || g.frames === 72, `kip: ${g.mode}, ${g.frames} gerçek kare; 360° gibi tanıtılmıyor`);
     ok(g.posterHidden, "çizim sonrası ilk kare (poster) gizli, katmanlar üst üste binmiyor");
+    const vis = await p.$eval(".spin--hero", (e) => {
+      const cv = e.querySelector("canvas"), d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+      let px = 0; for (let i = 3; i < d.length; i += 40) if (d[i] > 0) px++;
+      return { h: e.querySelector(".spin__stage").clientHeight, px };
+    });
+    ok(vis.h > 50 && vis.px > 500, `ürün gerçekten çizildi (yükseklik ${vis.h}px, ${vis.px} dolu nokta)`);
+    // Ürün sayfasının .spin kuralları aynı sayfaya gelirse (önizleme) vitrin çökmemeli
+    await p.addStyleTag({ content: ".spin{position:relative;max-width:760px;margin:22px auto 0;overflow:hidden}" });
+    ok((await p.$eval(".spin--hero .spin__stage", (e) => e.clientHeight)) > 50, "ürün sayfası stilleriyle de vitrin yüksekliği korunuyor");
     const st = await p.$(".spin--hero .spin__stage");
     await st.focus();
     await p.keyboard.press("ArrowRight");
