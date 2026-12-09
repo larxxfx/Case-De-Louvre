@@ -69,4 +69,18 @@ Fotoğraflar 1600/1000/600 px AVIF, WebP ve JPEG olarak; 360° kareleri 1200 px 
 
 ## Yayın
 
-`dist/` klasörü düz statik sitedir. Cloudflare Pages için: derleme komutu `node tools/build.mjs`, çıktı klasörü `dist`.
+`dist/` klasörü düz statik sitedir; sunucu kodu, sepet, ödeme ve gizli anahtar yoktur.
+
+Cloudflare Pages (Workers & Pages → Create → Pages → GitHub deposunu bağla):
+
+| Ayar | Değer |
+|---|---|
+| Üretim dalı | `main` |
+| Derleme komutu | `node tools/build.mjs` |
+| Çıktı klasörü | `dist` |
+| Ortam değişkeni `NODE_VERSION` | `22` |
+| Ortam değişkeni `SITE_URL` | gerekmez (varsayılan `https://casedelouvre.com/`); başka adreste yayınlanacaksa o adres |
+
+- Derleme `dist/404.html`, `robots.txt` (Sitemap satırıyla), `sitemap.xml` ve `_headers` (CSP, X-Frame-Options, nosniff, varlık önbelleği) üretir. 404.html sayesinde bilinmeyen adresler ana sayfayı değil 404 kodunu döndürür.
+- Önizleme dalları da aynı ayarla derlenir; canonical adresleri yine casedelouvre.com'u gösterir, bu yüzden arama motorları önizlemeyi kopya saymaz.
+- Alan adı (`casedelouvre.com`) Pages projesinin Custom domains bölümünden bağlanır; bu DNS değişikliğidir ve marka sahibinin onayıyla yapılır.
