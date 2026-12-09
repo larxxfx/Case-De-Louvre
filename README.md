@@ -42,6 +42,7 @@ node tools/check.mjs          # derlenmiş siteyi denetler
 node tools/shots.cjs shots    # ekran görüntüleri (Chromium emülasyonu)
 node tests/catalog.e2e.cjs    # katalog + 360° testi (Playwright, Pillow)
 node tests/showcase.e2e.cjs   # ana sayfa vitrini (önce node tools/build.mjs)
+node tests/viewer360.perf.cjs  # 360° motoru: 36/72 kare akıcılık, yavaş ağ, bozuk kare (sentetik test kareleri)
 python3 tools/prepare_assets.py   # görselleri yeniden üretir (Pillow, numpy, opencv)
 python3 tools/prepare_art.py      # ChatGPT arka plan görselleri: incoming/art/ → src/assets/img/art-* (yalnızca kırpma/sıkıştırma)
 node tools/build.mjs                       # canonical/og:url: https://casedelouvre.com/ (SITE_URL ile değişir, SITE_URL="" kapatır)

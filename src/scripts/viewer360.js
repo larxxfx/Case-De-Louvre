@@ -14,55 +14,93 @@
     var poster = el.querySelector(".spin__poster");
     var bar = el.querySelector(".spin__progress span");
     var ctx = canvas.getContext("2d");
-    // Küçük kareler: telefonda (veri tasarrufu) ya da dokunmatik cihazda kareler belleğe sığmayacaksa.
-    // Açılmış kare n × w × h × 4 bayt yer tutar; iPhone/iPad Safari sekmeyi bellek aşımında kapatır.
-    var bytes = n * (+el.dataset.w || 1200) * (+el.dataset.h || 1200) * 4;
+    // Kare boyutu: görüntülenen genişliğin ~2 katını karşılayan en küçük varyant (sm/ yoksa ana kareler).
+    // Açılmış kare w × h × 4 bayt bellek tutar; iPhone/iPad Safari sekmeyi bellek aşımında kapatır.
     var coarse = window.matchMedia("(pointer: coarse)").matches;
     var dpr0 = Math.min(window.devicePixelRatio || 1, 2);
-    var fits = el.dataset.smallW ? el.clientWidth * dpr0 <= +el.dataset.smallW * 1.15 : el.clientWidth <= 560;
-    var useSmall = el.dataset.small && (fits || (coarse && bytes > 256e6));
-    var labels = el.dataset.labels ? el.dataset.labels.split("|") : null; // gerçek açı adları (360° değil)
+    var bigW = +el.dataset.w || 1200, bigH = +el.dataset.h || 1200;
+    var smW = +el.dataset.smallW || 640, smH = Math.round((smW * bigH) / bigW);
+    var fits = el.dataset.smallW ? el.clientWidth * dpr0 <= smW * 1.15 : el.clientWidth <= 560;
+    var pxEach = bigW * bigH * 4;
+    var budget = coarse ? 160e6 : 600e6;
+    var useSmall = !!el.dataset.small && (fits || n * pxEach > budget);
+    if (useSmall) pxEach = smW * smH * 4;
+    // Bellek yine sığmazsa (ör. telefonda 72 kare) gerçek karelerin yalnızca her ikincisi kullanılır:
+    // ara kare uydurulmaz, dönüş biraz daha kaba olur.
     var few = n < 12; // birkaç gerçek açı: süzülme yok, her adım bir açı
+    var stride = !few && n * pxEach > budget ? 2 : 1;
+    var labels = el.dataset.labels ? el.dataset.labels.split("|") : null; // gerçek açı adları (360° değil)
     var status = el.querySelector("[data-spin-status]"), say = 0;
     var base = el.dataset.base + (useSmall ? el.dataset.small : "");
-    var imgs = new Array(n), ready = new Array(n), loaded = 0, started = false;
-    var frame = 0, pos = 0, zoom = 1, panX = 0, panY = 0;
+    var imgs = new Array(n), ready = new Array(n), failed = 0, loaded = 0, need = Math.ceil(n / stride), started = false;
+    var frame = 0, pos = 0, zoom = 1, panX = 0, panY = 0, shown = -1, dir = 1;
     var W = 0, H = 0, dpr = 1;
     var vel = 0, glide = 0;
+    var t0 = performance.now(), asked = {}; // ölçüm: kare istendiği an → çizildiği an
+    var metrics = (el.spinMetrics = { interactiveMs: 0, completeMs: 0, latencies: [], held: 0, stride: stride, small: useSmall, failed: 0 });
+    el.dataset.stride = stride;
 
     // ---- Yükleme ----
+    // Sıra kuyruğu: önce ilk kare ve komşuları (sürükleme başlayınca hemen hazır olsun),
+    // sonra seyrek kareler, sonra aradakiler. Sürüklerken gidilen yöndeki kareler öne alınır.
+    var queue = [], inQ = {}, active = 0, tries = {};
+    function real(i) { return (((Math.round(i / stride) * stride) % n) + n) % n; }
     function order() {
-      var seen = {}, out = [];
-      [8, 4, 2, 1].forEach(function (step) {
-        for (var i = 0; i < n; i += step) if (!seen[i]) { seen[i] = 1; out.push(i); }
-      });
+      var seen = {}, out = [], k = Math.min(3, Math.floor(n / stride / 2));
+      function add(i) { i = real(((i % n) + n) % n); if (!seen[i]) { seen[i] = 1; out.push(i); } }
+      add(0);
+      for (var d = 1; d <= k; d++) { add(d * stride); add(-d * stride); }
+      [8, 4, 2, 1].forEach(function (step) { for (var i = 0; i < n; i += step * stride) add(i); });
       return out;
+    }
+    function bump(center, ahead) {
+      // Hedef kare ve hareket yönündeki birkaç kare kuyruğun başına
+      for (var d = ahead; d >= 0; d--) {
+        var i = real(center + d * dir * stride);
+        if (ready[i] || imgs[i]) continue;
+        var at = queue.indexOf(i);
+        if (at > 0) { queue.splice(at, 1); queue.unshift(i); }
+      }
+    }
+    function load(i) {
+      active++;
+      var im = new Image();
+      im.decoding = "async";
+      im.onload = function () {
+        var done = function () {
+          ready[i] = true; loaded++; active--; progress();
+          if (i === frame || shown < 0) draw();
+          next();
+        };
+        // decode(): kare çizilmeden önce çözülsün; sürükleme sırasında çözme takılması olmasın
+        if (im.decode) im.decode().then(done, done); else done();
+      };
+      im.onerror = function () {
+        active--; imgs[i] = null;
+        tries[i] = (tries[i] || 0) + 1;
+        if (tries[i] < 2) { setTimeout(function () { queue.unshift(i); next(); }, 800); }
+        else { failed++; metrics.failed = failed; el.classList.add("is-incomplete"); el.dataset.failed = failed; progress(); }
+        next();
+      };
+      im.src = base + "frame-" + pad(i + 1) + ".webp";
+      imgs[i] = im;
+    }
+    function next() {
+      while (active < 6 && queue.length) {
+        var i = queue.shift();
+        if (!ready[i] && !imgs[i]) load(i);
+      }
     }
     function start() {
       if (started) return;
       started = true;
-      var queue = order(), active = 0;
-      function next() {
-        while (active < 6 && queue.length) {
-          (function (i) {
-            active++;
-            var im = new Image();
-            im.decoding = "async";
-            im.onload = function () {
-              var done = function () { ready[i] = true; loaded++; active--; progress(); if (i === frame || !ready[frame]) draw(); next(); };
-              if (im.decode) im.decode().then(done, done); else done();
-            };
-            im.onerror = function () { active--; loaded++; progress(); next(); };
-            im.src = base + "frame-" + pad(i + 1) + ".webp";
-            imgs[i] = im;
-          })(queue.shift());
-        }
-      }
+      queue = order();
       next();
     }
     function progress() {
-      bar.style.width = (loaded / n) * 100 + "%";
-      if (loaded >= n) el.classList.add("is-loaded");
+      bar.style.width = (loaded / need) * 100 + "%";
+      if (!metrics.interactiveMs && ready[0] && ready[real(stride)] && ready[real(-stride)]) metrics.interactiveMs = Math.round(performance.now() - t0);
+      if (loaded >= need) { el.classList.add("is-loaded"); metrics.completeMs = Math.round(performance.now() - t0); }
     }
 
     // ---- Çizim ----
@@ -81,14 +119,19 @@
     }
     var raf = 0;
     function draw() {
+      if (!ready[frame]) bump(frame, 2);
       el.dataset.frame = frame + 1;
       el.dataset.zoom = zoom.toFixed(2);
       if (raf) return;
       raf = requestAnimationFrame(function () { raf = 0; paint(); });
     }
     function paint() {
-      var k = nearestReady(frame);
-      if (k < 0 || !W) return;
+      if (!W) return;
+      var k = ready[frame] ? frame : shown >= 0 ? shown : nearestReady(frame);
+      if (k < 0) return;
+      if (k !== frame) metrics.held++;
+      else if (asked[frame]) { metrics.latencies.push(performance.now() - asked[frame]); delete asked[frame]; }
+      shown = k; el.dataset.shown = k + 1;
       var im = imgs[k];
       var s = Math.min(W / im.naturalWidth, H / im.naturalHeight);
       var w = im.naturalWidth * s, h = im.naturalHeight * s;
@@ -109,9 +152,10 @@
       }, 400);
     }
     function setFrame(p) {
+      if (p !== pos) dir = p > pos ? 1 : -1;
       pos = ((p % n) + n) % n;
-      var f = Math.round(pos) % n;
-      if (f !== frame) { frame = f; draw(); }
+      var f = real(Math.round(pos) % n);
+      if (f !== frame) { frame = f; if (!asked[f]) asked[f] = performance.now(); draw(); }
     }
     function clampPan() {
       var mx = (W * (zoom - 1)) / 2, my = (H * (zoom - 1)) / 2;
