@@ -99,3 +99,11 @@ export const banner = {
   cta: { label: "SHOPIER MAĞAZAMIZA GİT", href: SHOPIER_STORE },
   alt: "Mermer ve bordo kadife üzerinde leopar desenli ve kahverengi deri kılıflar",
 };
+
+// Dijital butik (/butik/). Marka adı hukuki inceleme bitene kadar geçicidir: yalnızca buradan değişir.
+export const boutique = {
+  brandName: site.brand,
+  headline: "Discover Your Signature.",
+  intro: "Kaydırarak butiğe girin. Sağa ve sola bakarak vitrinleri gezin, bir ürüne dokunarak yaklaşın.",
+  entranceLabel: "Giriş",
+};

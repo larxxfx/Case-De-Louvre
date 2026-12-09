@@ -24,7 +24,7 @@ function card(p, photo, c, base) {
 }
 
 /** first: başta açık model (ör. "iluma-i-one"). base: ürün bağlantılarının öneki. */
-export function modelCarousel(products, media, { first = "iluma-i-one", base = "" } = {}) {
+export function modelCarousel(products, media, { first = "iluma-i-one", base = "", boutiqueHref = "" } = {}) {
   const order = [first, ...collections.map((c) => c.id).filter((id) => id !== first)];
   const cols = order.map((id) => collections.find((c) => c.id === id));
   const tabs = cols
@@ -52,5 +52,6 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
   <h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>
   <div class="c3d__tabs" role="tablist" aria-label="Cihaz modeli">${tabs}</div>
   ${panels}
+  ${boutiqueHref ? `<p class="c3d__boutique"><a class="btn btn--gold" href="${boutiqueHref}">Dijital butiği gez ${icon("arrowRight")}</a></p>` : ""}
 </section>`;
 }

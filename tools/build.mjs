@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import { homePage } from "../src/pages/home.mjs";
 import { catalogPage } from "../src/pages/catalog.mjs";
 import { productPage } from "../src/pages/product.mjs";
+import { boutiquePage } from "../src/pages/boutique.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
 import { products } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
@@ -35,8 +36,9 @@ const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(
 const js = async (names) => (await Promise.all(names.map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
 const BASE = ["tokens", "base", "header", "footer"];
-const HOME_CSS = await css([...BASE, "hero", "features", "collections", "catalog", "home-products", "order-steps", "shopier-banner"]);
+const HOME_CSS = await css([...BASE, "hero", "features", "collections", "catalog", "carousel", "home-products", "order-steps", "shopier-banner"]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel"]);
+const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product"]);
 
 // Ürün medyası (fotoğraflar, 360° kareler) klasörlerden okunur.
@@ -61,8 +63,9 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 const showcase = hero.showcase ? productMedia(PRODUCTS_DIR, hero.showcase.slug) : null;
-await out("", homePage({ css: HOME_CSS, js: await js(["menu", "catalog", "showcase", "viewer360"]), products, media, showcase }));
+await out("", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase", "viewer360"]), products, media, showcase }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media }));
+await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products, media }));
 const productJs = await js(["menu", "gallery", "viewer360"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
@@ -71,7 +74,7 @@ await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: awa
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", "urunler/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", "butik/", "urunler/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 

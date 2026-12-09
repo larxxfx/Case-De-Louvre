@@ -5,10 +5,10 @@ import { featuresSection } from "../components/features.mjs";
 import { collectionsSection } from "../components/collections.mjs";
 import { orderStepsSection } from "../components/order-steps.mjs";
 import { shopierBannerSection } from "../components/shopier-banner.mjs";
-import { catalogBlock } from "../components/catalog.mjs";
+import { modelCarousel } from "../components/carousel.mjs";
 import { icon } from "../components/icons.mjs";
 
-// Ana sayfa (onaylı tasarım; yapısı değiştirilmez).
+// Ana sayfa (onaylı tasarım; yapısı değiştirilmez). Ürünler bölümü: model bazlı 3D vitrin (9 Aralık 2026 talimatı).
 export function homePage({ css, js, products, media, showcase }) {
   return layout({
     path: "",
@@ -41,10 +41,8 @@ ${collectionsSection()}
 <section class="home-products" id="tum-urunler" aria-labelledby="home-products-title">
   <div class="container">
     <h2 class="section-rule" id="home-products-title"><span>ÜRÜNLER</span></h2>
-    <p class="home-products__sub">Koleksiyonun tamamı: ${products.length} kılıf. Ürüne dokunun, detayları ve Shopier bağlantısını görün.</p>
-    <div class="catalog">
-    ${catalogBlock(products, media, { base: "urunler/", headingLevel: 3 })}
-    </div>
+    <p class="home-products__sub">Koleksiyonun tamamı: ${products.length} kılıf. Modelinizi seçin, ürünleri çevirerek gezin, öndeki ürüne dokunup detayları ve Shopier bağlantısını görün.</p>
+    ${modelCarousel(products, media, { base: "urunler/", boutiqueHref: "butik/" }).replace('<h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>', "").replace('aria-labelledby="c3d-title"', 'aria-labelledby="home-products-title"')}
     <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyon sayfası ${icon("arrowRight")}</a></p>
   </div>
 </section>

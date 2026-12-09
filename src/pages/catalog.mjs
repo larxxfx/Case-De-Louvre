@@ -28,7 +28,7 @@ export function catalogPage({ css, js, products, media }) {
   <p class="page-hero__sub">Her detayda zarafet.</p>
 </section>
 <div class="catalog container">
-  ${modelCarousel(products, media)}
+  ${modelCarousel(products, media, { boutiqueHref: "../butik/" })}
   ${catalogBlock(products, media)}
 </div>`,
   });

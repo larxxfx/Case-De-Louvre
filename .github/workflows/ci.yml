@@ -36,5 +36,5 @@ jobs:
       - run: pip install "pillow>=11.3"
       - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node tests/catalog.e2e.cjs
-      - run: node tools/build.mjs && node tests/showcase.e2e.cjs && node tests/carousel.e2e.cjs
+      - run: node tools/build.mjs && node tests/showcase.e2e.cjs && node tests/carousel.e2e.cjs && node tests/boutique.e2e.cjs
       - run: node tests/viewer360.perf.cjs
