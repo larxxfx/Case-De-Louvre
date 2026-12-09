@@ -15,8 +15,8 @@ export const site = {
   established: "EST. 2026",
   slogan: "Elegance is not just a style, it’s a statement.",
   tagline: "PREMIUM IQOS ACCESSORIES",
-  // Instagram hesabı marka sahibince doğrulanmadı; doğrulanınca { handle, url } olarak girilir.
-  instagram: null,
+  // Marka sahibi 9 Aralık 2026'da doğruladı (paylaşım bağlantısındaki izleme parametresi atıldı).
+  instagram: { handle: "casedelouvre", url: "https://www.instagram.com/casedelouvre/" },
   shopier: { label: "shopier.com", url: SHOPIER_STORE },
   themeColor: "#190307",
 };
