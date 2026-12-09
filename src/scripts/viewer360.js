@@ -14,7 +14,12 @@
     var poster = el.querySelector(".spin__poster");
     var bar = el.querySelector(".spin__progress span");
     var ctx = canvas.getContext("2d");
-    var useSmall = el.dataset.small && el.clientWidth <= 560; // telefon: küçük kareler (veri tasarrufu)
+    // Küçük kareler: telefonda (veri tasarrufu) ya da dokunmatik cihazda kareler belleğe sığmayacaksa.
+    // Açılmış kare n × w × h × 4 bayt yer tutar; iPhone/iPad Safari sekmeyi bellek aşımında kapatır.
+    var bytes = n * (+el.dataset.w || 1200) * (+el.dataset.h || 1200) * 4;
+    var coarse = window.matchMedia("(pointer: coarse)").matches;
+    var useSmall = el.dataset.small && (el.clientWidth <= 560 || (coarse && bytes > 256e6));
+    var status = el.querySelector("[data-spin-status]"), say = 0;
     var base = el.dataset.base + (useSmall ? el.dataset.small : "");
     var imgs = new Array(n), ready = new Array(n), loaded = 0, started = false;
     var frame = 0, pos = 0, zoom = 1, panX = 0, panY = 0;
@@ -68,9 +73,16 @@
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = stage.clientWidth; H = stage.clientHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      clampPan(); draw();
+      clampPan(); paint();
     }
+    var raf = 0;
     function draw() {
+      el.dataset.frame = frame + 1;
+      el.dataset.zoom = zoom.toFixed(2);
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; paint(); });
+    }
+    function paint() {
       var k = nearestReady(frame);
       if (k < 0 || !W) return;
       var im = imgs[k];
@@ -83,8 +95,14 @@
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(im, -w / 2, -h / 2, w, h);
       if (!el.classList.contains("is-ready")) { el.classList.add("is-ready"); poster.hidden = true; }
-      el.dataset.frame = frame + 1;
-      el.dataset.zoom = zoom.toFixed(2);
+    }
+    // Ekran okuyucuya klavye/düğme ile yapılan değişikliği kısa gecikmeyle bildir (sürüklemede değil).
+    function announce() {
+      if (!status) return;
+      clearTimeout(say);
+      say = setTimeout(function () {
+        status.textContent = Math.round((frame / n) * 360) + " derece" + (zoom > 1 ? ", yakınlaştırma " + zoom.toFixed(1) + " kat" : "");
+      }, 400);
     }
     function setFrame(p) {
       pos = ((p % n) + n) % n;
@@ -192,6 +210,7 @@
       else if (e.key === "0") setZoom(1);
       else return;
       e.preventDefault();
+      announce();
     });
     el.querySelectorAll("[data-act]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -201,6 +220,7 @@
         if (a === "next") setFrame(pos + n / 12);
         if (a === "zoom-in") setZoom(zoom + 0.5);
         if (a === "zoom-out") setZoom(zoom - 0.5);
+        announce();
       });
     });
 

@@ -8,9 +8,9 @@ import { footer } from "./components/footer.mjs";
 // Alt sayfalarda "assets/..." yollarına kök öneki ekler ("../", "../../").
 export const withRoot = (html, root) => (root ? html.replace(/(["(,]\s*)assets\//g, `$1${root}assets/`) : html);
 
-export function layout({ root = "", path = "", current = "", title, description, css, js = "", main, jsonLd, ogImage = "assets/img/art-vitrin-1200.jpg", ogSize = [1200, 512], preloadItalic = true }) {
+export function layout({ root = "", path = "", current = "", title, description, css, js = "", main, jsonLd, ogImage = "assets/img/art-vitrin-1200.jpg", ogSize = [1200, 512], preloadItalic = true, noindex = false }) {
   const abs = (p) => (site.url ? new URL(p, site.url).href : `${root}${p}`);
-  const canonical = site.url ? new URL(path, site.url).href : "";
+  const canonical = site.url && path != null ? new URL(path, site.url).href : "";
   const html = `<!DOCTYPE html>
 <html lang="${site.lang}">
 <head>
@@ -18,7 +18,7 @@ export function layout({ root = "", path = "", current = "", title, description,
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="${site.themeColor}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="theme-color" content="${site.themeColor}">
 <meta name="color-scheme" content="dark">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="og:url" content="${esc(canonical)}">` : ""}
 <meta property="og:type" content="website">

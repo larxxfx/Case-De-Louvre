@@ -110,12 +110,13 @@ export function spinSection(p, media) {
   const base = `${PRODUCTS}/${p.slug}/360/`;
   return `<section class="spin-section" aria-labelledby="spin-title">
   <h2 class="eyebrow spin-section__title" id="spin-title">360° ÜRÜN İNCELEME</h2>
-  <div class="spin" data-spin data-base="${base}" data-frames="${s.frames}"${s.small ? ' data-small="sm/"' : ""} style="aspect-ratio:${s.size[0]}/${s.size[1]}">
+  <div class="spin" data-spin data-base="${base}" data-frames="${s.frames}" data-w="${s.size[0]}" data-h="${s.size[1]}"${s.small ? ' data-small="sm/"' : ""} style="aspect-ratio:${s.size[0]}/${s.size[1]}">
     <div class="spin__stage" tabindex="0" role="img" aria-roledescription="360 derece görüntüleyici" aria-label="${esc(p.name)}, 360 derece. Döndürmek için sürükleyin ya da ok tuşlarını kullanın.">
       <img class="spin__poster" src="${base}${s.small ? "sm/" : ""}frame-001.webp" width="${s.size[0]}" height="${s.size[1]}" alt="" loading="lazy" decoding="async">
       <canvas class="spin__canvas" aria-hidden="true"></canvas>
     </div>
     <div class="spin__progress" aria-hidden="true"><span></span></div>
+    <p class="sr-only" aria-live="polite" data-spin-status></p>
     <div class="spin__controls">
       <button type="button" data-act="prev" aria-label="Sola döndür">${icon("rotateLeft")}</button>
       <button type="button" data-act="zoom-out" aria-label="Uzaklaştır">${icon("minus")}</button>
