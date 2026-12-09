@@ -34,7 +34,7 @@ export const hero = {
   cta: { label: "Shopier’de Sipariş Ver", href: SHOPIER_STORE },
   note: "Tüm siparişler Shopier üzerinden güvenle alınmaktadır.",
   image: {
-    alt: "Bordo kadife üzerinde taşlı, koyu süet ve parlak yüzeyli IQOS kılıfları",
+    alt: "Bordo kadife önünde, krem mermer kaide üzerinde ekose desenli IQOS ILUMA kılıfı",
   },
 };
 

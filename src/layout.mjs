@@ -8,7 +8,7 @@ import { footer } from "./components/footer.mjs";
 // Alt sayfalarda "assets/..." yollarına kök öneki ekler ("../", "../../").
 export const withRoot = (html, root) => (root ? html.replace(/(["(,]\s*)assets\//g, `$1${root}assets/`) : html);
 
-export function layout({ root = "", path = "", current = "", title, description, css, js = "", main, jsonLd, ogImage = "assets/img/hero-1200.jpg", ogSize = [1200, 514], preloadItalic = true }) {
+export function layout({ root = "", path = "", current = "", title, description, css, js = "", main, jsonLd, ogImage = "assets/img/art-vitrin-1200.jpg", ogSize = [1200, 512], preloadItalic = true }) {
   const abs = (p) => (site.url ? new URL(p, site.url).href : `${root}${p}`);
   const canonical = site.url ? new URL(path, site.url).href : "";
   const html = `<!DOCTYPE html>

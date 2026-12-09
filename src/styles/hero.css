@@ -1,7 +1,11 @@
 /* Sahne: hero + özellik satırı, kadife ürün fotoğrafının üzerinde */
 .stage{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:max(600px,42.8vw);overflow:hidden;background:var(--wine-deep)}
 .stage__photo{position:absolute;inset:0;z-index:-2}
-.stage__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 0}
+.stage__photo img{width:100%;height:100%;object-fit:cover;object-position:66% 0}
+/* Pasif 360° rozeti (gerçek kareler gelene kadar yalnızca bilgi) */
+.stage__spin{position:absolute;z-index:1;left:73.5%;top:clamp(300px,24vw,460px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 18px 10px;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);pointer-events:none}
+.stage__spin-deg{font-family:var(--caps);font-weight:500;font-size:clamp(26px,2.2vw,38px);letter-spacing:.04em;line-height:1;color:#E9D2A8}
+.stage__spin-txt{font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.32em;padding-left:.32em;color:var(--cream-muted);text-transform:uppercase}
 .stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
     linear-gradient(90deg,rgba(25,3,7,.5) 0%,rgba(25,3,7,.22) 34%,rgba(25,3,7,0) 52%),
@@ -21,8 +25,9 @@
   .stage{min-height:0;background:var(--wine-deep) url(assets/img/velvet-b-700.jpg) center top/cover no-repeat;background-image:image-set(url(assets/img/velvet-b-700.avif) type("image/avif"),url(assets/img/velvet-b-700.webp) type("image/webp"),url(assets/img/velvet-b-700.jpg) type("image/jpeg"))}
   .stage::before{background:linear-gradient(180deg,rgba(25,3,7,.45) 0%,rgba(25,3,7,.2) 30%,rgba(25,3,7,.55) 60%,rgba(25,3,7,.85) 100%)}
   .stage__photo{position:relative;inset:auto;z-index:0;margin-top:118px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 70%,transparent 100%)}
-  .stage__photo img{height:auto;aspect-ratio:1180/950;object-position:center}
-  .hero{position:relative;z-index:1;margin-top:-17vw;padding:0 var(--pad) 8px;justify-content:center;text-align:center}
+  .stage__photo img{height:auto;aspect-ratio:1016/819;object-position:center}
+  .stage__spin{display:none}
+  .hero{position:relative;z-index:1;margin-top:-9vw;padding:0 var(--pad) 8px;justify-content:center;text-align:center}
   .hero__content{max-width:520px;display:flex;flex-direction:column;align-items:center}
   .hero__eyebrow{padding-left:.34em;font-size:12.5px}
   .hero__title{font-size:clamp(42px,11.4vw,64px)}
@@ -30,5 +35,5 @@
   .hero__cta{margin-top:24px;width:100%;max-width:360px}
   .hero__note{padding-left:0;font-size:13.5px;max-width:26em}
 }
-@media (min-width:701px) and (max-width:900px){.stage__photo img{aspect-ratio:1180/780;object-position:center 70%}.hero{margin-top:-8vw}}
+@media (min-width:701px) and (max-width:900px){.stage__photo img{aspect-ratio:1016/700;object-position:center 30%}.hero{margin-top:-8vw}}
 @media (max-width:360px){.hero__cta{font-size:16px;gap:10px;padding:0 18px}.hero__cta .icon{font-size:20px}}

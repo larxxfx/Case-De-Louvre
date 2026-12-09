@@ -3,21 +3,23 @@ import { site } from "../data/site.mjs";
 import { esc, ext, picture } from "./util.mjs";
 import { icon } from "./icons.mjs";
 
-// Hero: sol metin, sağda kadife üzerindeki ürün fotoğrafı (sahnenin arka planı).
+// Hero: sol metin, sağda bordo kumaş önünde mermer kaide üzerinde ürün vitrini (sahnenin arka planı).
+// 360° rozeti pasiftir: ürünün gerçek 36/72 kare çekimi gelene kadar yalnızca "yakında" bilgisidir.
 export function heroSection() {
   const img = picture({
-    name: "hero",
-    widths: [2360, 1600, 1200],
-    size: [2360, 1010],
+    name: "art-vitrin",
+    widths: [1920, 1600, 1200],
+    size: [1920, 819],
     sizes: "100vw",
     alt: hero.image.alt,
     cls: "stage__photo",
     eager: true,
     media: [
-      { media: "(max-width: 900px)", name: "hero-mobile", widths: [1180, 800, 560], size: [1180, 950], sizes: "100vw" },
+      { media: "(max-width: 900px)", name: "art-vitrin-mobil", widths: [1016, 800, 560], size: [1016, 819], sizes: "100vw" },
     ],
   });
   return `${img}
+<p class="stage__spin" aria-label="360 derece görünüm yakında"><span class="stage__spin-deg" aria-hidden="true">360°</span><span class="stage__spin-txt" aria-hidden="true">Yakında</span></p>
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__content">
     <p class="eyebrow hero__eyebrow">${esc(hero.eyebrow)}</p>
