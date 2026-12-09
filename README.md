@@ -67,6 +67,13 @@ Bilinmeyen alan boş kalır ve sitede dürüstçe gösterilir: "Fiyat Shopier’
 
 Fotoğraflar 1600/1000/600 px AVIF, WebP ve JPEG olarak; 360° kareleri 1200 px ve telefon için 640 px WebP olarak üretilir. Görseller yalnızca küçültülür ve sıkıştırılır. 360° alanı kareler eksiksizse kendiliğinden açılır; gerçek çekim yoksa "Yakında" gösterilir, tek fotoğraf döndürülerek 360° gibi gösterilmez. `incoming/` depoya girmez.
 
+### 360° çekim rehberi
+
+- Ürün dönen tablanın (ya da açı işaretli düz zeminin) ortasında; **kamera sabit** (tripod veya sabitlenmiş telefon). Açı, uzaklık, odak ve yakınlaştırma çekim boyunca değişmez.
+- Tam tur: her karede aynı yöne **10° → 36 kare** ya da **5° → 72 kare**. Kareler çekiliş sırasıyla adlandırılır.
+- Işık ve arka plan sabit, flaş yok. Mat yüzeyler daha temiz döner; simli/parlak modellerde yansıma oynar.
+- Kareler `incoming/products/<adres>/360/` içine konur; eksik ya da fazla karede derleme uyarı verir ve 360° açılmaz. Ara açı üretilmez.
+
 ## Yayın
 
 `dist/` klasörü düz statik sitedir; sunucu kodu, sepet, ödeme ve gizli anahtar yoktur.
