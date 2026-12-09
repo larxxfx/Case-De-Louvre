@@ -92,7 +92,7 @@ export function gallery(p, media) {
           .join("")}</ol>`
       : "";
   return `<div class="gallery" data-gallery>
-  <ol class="gallery__track" tabindex="0" aria-label="${esc(p.name)} fotoğrafları">${slides}</ol>
+  <div class="gallery__frame"><ol class="gallery__track" tabindex="0" aria-label="${esc(p.name)} fotoğrafları">${slides}</ol></div>
   ${photos.length > 1 ? `<div class="gallery__nav"><button type="button" data-step="-1" aria-label="Önceki fotoğraf">${icon("arrowRight", "flip")}</button><span class="gallery__count" aria-hidden="true"><span data-index>1</span> / ${photos.length}</span><button type="button" data-step="1" aria-label="Sonraki fotoğraf">${icon("arrowRight")}</button></div>` : ""}
   ${thumbs}
 </div>`;
