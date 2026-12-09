@@ -23,7 +23,7 @@ export function homePage({ css, js, products, media }) {
           "@type": "Organization",
           name: "Case De Louvre",
           slogan: site.slogan,
-          sameAs: [site.instagram.url, site.shopier.url],
+          sameAs: [site.instagram?.url, site.shopier.url].filter(Boolean),
           ...(site.url ? { url: site.url, logo: new URL("assets/favicon.svg", site.url).href } : {}),
         },
         {

@@ -12,7 +12,7 @@ export function footer({ root = "" } = {}) {
     </a>
     <p class="eyebrow site-footer__tag">${esc(site.tagline)}</p>
     <ul class="site-footer__links">
-      <li><a ${ext(site.instagram.url)}>${icon("instagram")}<span>${esc(site.instagram.handle)}</span><span class="sr-only">Instagram (yeni sekmede açılır)</span></a></li>
+      ${site.instagram ? `<li><a ${ext(site.instagram.url)}>${icon("instagram")}<span>${esc(site.instagram.handle)}</span><span class="sr-only">Instagram (yeni sekmede açılır)</span></a></li>` : ""}
       <li><a ${ext(site.shopier.url)}>${icon("bag")}<span>${esc(site.shopier.label)}</span><span class="sr-only">(yeni sekmede açılır)</span></a></li>
     </ul>
   </div>

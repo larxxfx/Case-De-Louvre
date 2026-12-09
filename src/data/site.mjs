@@ -5,8 +5,9 @@ export const SHOPIER_STORE = "https://www.shopier.com/casedelouvre";
 
 export const site = {
   lang: "tr",
-  // Yayın adresi kesinleşince SITE_URL ortam değişkeniyle verilir (canonical, og:url).
-  url: process.env.SITE_URL || "",
+  // Yayın adresi: casedelouvre.com (canonical, og:url, sitemap). SITE_URL ile değiştirilebilir;
+  // SITE_URL="" verilirse mutlak adresler üretilmez (önizleme).
+  url: process.env.SITE_URL ?? "https://casedelouvre.com/",
   title: "Case De Louvre | Premium IQOS İluma Kılıfları",
   description:
     "Case De Louvre: IQOS İluma i Prime, İluma i One ve İluma i için premium kılıf koleksiyonları. Tüm siparişler Shopier üzerinden güvenle alınır.",
@@ -14,7 +15,8 @@ export const site = {
   established: "EST. 2026",
   slogan: "Elegance is not just a style, it’s a statement.",
   tagline: "PREMIUM IQOS ACCESSORIES",
-  instagram: { handle: "casedelouvre", url: "https://www.instagram.com/casedelouvre/" },
+  // Instagram hesabı marka sahibince doğrulanmadı; doğrulanınca { handle, url } olarak girilir.
+  instagram: null,
   shopier: { label: "shopier.com", url: SHOPIER_STORE },
   themeColor: "#190307",
 };

@@ -42,7 +42,7 @@ node tools/check.mjs          # derlenmiş siteyi denetler
 node tools/shots.cjs shots    # ekran görüntüleri (Chromium emülasyonu)
 node tests/catalog.e2e.cjs    # katalog + 360° testi (Playwright, Pillow)
 python3 tools/prepare_assets.py   # görselleri yeniden üretir (Pillow, numpy, opencv)
-SITE_URL=https://alan-adi/ node tools/build.mjs   # canonical ve og:url ile
+node tools/build.mjs                       # canonical/og:url: https://casedelouvre.com/ (SITE_URL ile değişir, SITE_URL="" kapatır)
 ```
 
 ## Ürün bilgisi (fiyat, stok, Shopier bağlantısı)
