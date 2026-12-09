@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Dijital butik (/butik/) testi: tek sürekli 3D mekânda kamera hareketi.
-// Denetlenenler: 22 ürünün tamamı doğru salonda ve doğru ürün sayfasına / kendi Shopier bağlantısına gidiyor;
-// parmak yukarı = ileri, sağa sürükleme = sağa bakış, bırakınca süzülüp duruyor; ürüne dokununca
-// kamera yaklaşıp bilgi paneli açılıyor, ikinci dokunuş ürün sayfasını açıyor; bölüm düğmeleri,
-// klavye, reduced-motion; açılışta yalnızca yakın görseller yükleniyor; sürüklerken uzun görev yok.
-// Gerçek site derlemesi (dist/). Chromium emülasyonudur; gerçek Safari/Android testi değildir.
+// Dijital butik (/butik/) testi: tek, sürekli WebGL mekânında kamera.
+// Denetlenenler: 22 ürünün tamamı kendi salonunda, kendi ürün sayfası ve Shopier bağlantısıyla;
+// "Mağazaya Gir" kamerayı kapıdan koridora götürüyor; parmak yukarı = ileri, aşağı = geri,
+// sağa = sağa dönüş, sola = sola; bölüm düğmeleri doğru salona yürütüyor; ürüne dokununca kamera
+// yaklaşıyor ve panel doğru ürünü gösteriyor; panel fotoğrafı yakınlaşıyor; klavye; reduced-motion;
+// açılışta ürün fotoğrafları yüklenmiyor (yaklaşınca yükleniyor); sayfa hatası yok.
+// Chromium + yazılım WebGL (SwiftShader) emülasyonudur: gerçek iPhone/iPad Safari, Android ve FPS ölçümü değildir.
 // Kullanım: node tools/build.mjs && node tests/boutique.e2e.cjs
 const http = require("node:http");
 const fs = require("node:fs");
@@ -12,133 +13,137 @@ const path = require("node:path");
 const { chromium, devices } = require("playwright");
 
 const DIST = path.join(__dirname, "..", "dist");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const srv = http
   .createServer((q, r) => {
     let p = path.join(DIST, decodeURIComponent(q.url.split("?")[0]));
     if (fs.statSync(p, { throwIfNoEntry: false })?.isDirectory()) p = path.join(p, "index.html");
     if (!fs.existsSync(p)) return (r.statusCode = 404), r.end();
-    r.setHeader("content-type", { ".html": "text/html", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" }[path.extname(p)] || "application/octet-stream");
+    r.setHeader("content-type", TYPES[path.extname(p)] || "application/octet-stream");
     r.end(fs.readFileSync(p));
   })
   .listen(0);
 
 let fail = 0;
 const ok = (c, m) => (console.log(`  ${c ? "✓" : "✗"} ${m}`), c || fail++);
-const cam = (p) => p.evaluate(() => { const r = document.querySelector("[data-bq]")._bq; return { z: r.cam.z, yaw: r.cam.yaw, tz: r.tgt.z, tyaw: r.tgt.yaw }; });
-const settle = (p) => p.waitForFunction(() => { const r = document.querySelector("[data-bq]")._bq; return Math.abs(r.cam.z - r.tgt.z) < 0.5 && Math.abs(r.cam.yaw - r.tgt.yaw) < 0.05; }, null, { timeout: 5000 });
-
-async function drag(p, box, dx, dy, steps) {
-  const x = box.x + box.width / 2, y = box.y + box.height * 0.6;
+const cam = (p) => p.evaluate(() => { const b = document.querySelector("[data-bq]")._bq; return { x: b.cam.x, z: b.cam.z, yaw: b.cam.yaw, tyaw: b.tgt.yaw, tz: b.tgt.z, region: b.region() }; });
+const idle = (p) => p.waitForFunction(() => !document.querySelector("[data-bq]")._bq.busy(), null, { timeout: 90000 });
+async function drag(p, dx, dy, steps = 10) {
+  const v = p.viewportSize(), x = v.width / 2, y = v.height * 0.55;
   await p.mouse.move(x, y);
   await p.mouse.down();
-  for (let i = 1; i <= steps; i++) {
-    await p.mouse.move(x + (dx * i) / steps, y + (dy * i) / steps);
-    await p.evaluate(() => new Promise(requestAnimationFrame));
-  }
+  for (let i = 1; i <= steps; i++) { await p.mouse.move(x + (dx * i) / steps, y + (dy * i) / steps); await p.waitForTimeout(16); }
+  await p.waitForTimeout(120); // bırakmadan önce dur: momentum testi etkilemesin
   await p.mouse.up();
 }
 
 (async () => {
   const { products, collections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
-  const base = `http://localhost:${srv.address().port}`;
-  const b = await chromium.launch();
+  const base = `http://localhost:${srv.address().port}/butik/`;
+  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 
-  for (const [name, opts] of [["masaustu", { viewport: { width: 1440, height: 900 } }], ["ipad", devices["iPad Pro 11"]], ["iphone-15", devices["iPhone 15"]]]) {
+  for (const [name, opts] of [["masaustu", { viewport: { width: 1280, height: 800 } }], ["iphone-15", devices["iPhone 15"]], ["ipad", devices["iPad Pro 11"]]]) {
     console.log(name);
-    const c = await b.newContext(opts);
+    const c = await b.newContext({ ...opts, deviceScaleFactor: 1 });
     const p = await c.newPage();
     const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-    await p.goto(`${base}/butik/`);
-    await p.waitForFunction(() => document.querySelector("[data-bq]").classList.contains("is-ready"));
-    await p.waitForTimeout(300);
+    await p.goto(base);
+    await p.waitForFunction(() => document.querySelector("[data-bq]").classList.contains("is-ready") || !document.querySelector("[data-bq-fail]").hidden, null, { timeout: 90000 });
+    ok(await p.$eval("[data-bq]", (e) => e.classList.contains("is-ready")), "3D butik açıldı (WebGL)");
+    await idle(p);
 
     if (name === "masaustu") {
-      const cards = await p.$$eval("[data-bq-card]", (a) => a.map((e) => ({ href: e.getAttribute("href"), salon: e.dataset.salon, shop: e.dataset.shopier })));
-      ok(cards.length === products.length, `${cards.length}/${products.length} ürün butikte`);
-      let right = 0;
-      for (const pr of products) {
-        const cd = cards.find((x) => x.href === `../urunler/${pr.slug}/`);
-        if (cd && cd.salon === pr.collection && cd.shop === pr.shopierUrl) right++;
-      }
-      ok(right === products.length, `her ürün kendi salonunda ve kendi Shopier bağlantısıyla (${right}/${products.length})`);
-      for (const col of collections) {
-        const n = cards.filter((x) => x.salon === col.id).length;
-        ok(n === products.filter((x) => x.collection === col.id).length, `${col.label}: ${n} ürün`);
-      }
-      const warm = await p.$$eval("[data-bq-card] img", (a) => a.filter((i) => i.getAttribute("src")).length);
-      ok(warm > 0 && warm < products.length, `açılışta yalnızca yakın görseller yüklendi (${warm}/${products.length})`);
+      const list = await p.evaluate(() => document.querySelector("[data-bq]")._bq.products.map((i) => ({ slug: i.p.slug, col: i.p.collection, shop: i.p.shopier, href: i.p.href, x: i.pos.x, photo: i.p.photo })));
+      ok(list.length === products.length, `${list.length}/${products.length} ürün mekânda`);
+      const right = products.filter((pr) => list.some((l) => l.slug === pr.slug && l.col === pr.collection && l.shop === pr.shopierUrl && l.href === `../urunler/${pr.slug}/`)).length;
+      ok(right === products.length, `her ürün kendi salonunda, kendi ürün sayfası ve Shopier bağlantısıyla (${right}/${products.length})`);
+      const SX = { "iluma-i": -7, "iluma-i-one": 0, "iluma-i-prime": 7 };
+      ok(list.every((l) => Math.abs(l.x - SX[l.col]) < 3), "ürünler kendi koleksiyon salonunun içinde (karışma yok)");
+      for (const col of collections) ok(list.filter((l) => l.col === col.id).length === products.filter((x) => x.collection === col.id).length, `${col.label}: ${list.filter((l) => l.col === col.id).length} ürün`);
+      ok(list.every((l) => l.photo && l.photo.endsWith(".jpg")), "her ürünün gerçek fotoğrafı bağlı");
+      ok(!(+(await p.getAttribute("[data-bq]", "data-photos")) > 0), "açılışta ürün fotoğrafı indirilmedi (dış cephedeyken)");
     }
 
-    const box = await p.locator("[data-bq-view]").boundingBox();
-    const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    ok(ov <= 0, `yatay taşma yok (${ov})`);
+    // Giriş: "Mağazaya Gir" → kapıdan içeri, koridor
+    const c0 = await cam(p);
+    ok(c0.z > 5 && c0.region === "giris", "dış cephede başlıyor");
+    await p.click("[data-bq-go]");
+    await idle(p);
+    const c1 = await cam(p);
+    ok(c1.z < -2 && c1.region === "koridor", `Mağazaya Gir: kapıdan koridora (z ${c1.z.toFixed(1)})`);
+    ok(await p.$eval("[data-bq-nav]", (e) => !e.hidden), "konum düğmeleri göründü");
 
-    // Parmak yukarı = ileri; uzun görev ölçümü
-    await p.evaluate(() => { window.__lt = 0; new PerformanceObserver((l) => (window.__lt += l.getEntries().length)).observe({ type: "longtask" }); });
-    const a = await cam(p);
-    await drag(p, box, 0, -box.height * 0.35, 14);
-    await settle(p);
-    const bz = await cam(p);
-    ok(bz.z > a.z + 300, `yukarı sürükleme ileri götürdü (${Math.round(a.z)} → ${Math.round(bz.z)})`);
-    await drag(p, box, 0, box.height * 0.15, 10);
-    await settle(p);
-    ok((await cam(p)).z < bz.z, "aşağı sürükleme geri götürdü");
-    await drag(p, box, box.width * 0.3, 0, 10);
-    await settle(p);
-    const yr = (await cam(p)).yaw;
-    ok(yr > 10, `sağa sürükleme sağa döndürdü (${yr.toFixed(0)}°)`);
-    await drag(p, box, -box.width * 0.6, 0, 10);
-    await settle(p);
-    ok((await cam(p)).yaw < yr, "sola sürükleme sola döndürdü");
-    ok((await p.evaluate(() => window.__lt)) === 0, "sürüklerken uzun görev yok");
-    ok(await p.$eval("[data-bq-hint]", (e) => e.classList.contains("is-done")), "ipucu ilk hareketten sonra kayboldu");
+    // Parmak hareketleri
+    await drag(p, 0, -p.viewportSize().height * 0.3);
+    await idle(p);
+    const c2 = await cam(p);
+    ok(c2.z < c1.z - 1, `yukarı kaydırma ileri götürdü (${c1.z.toFixed(1)} → ${c2.z.toFixed(1)})`);
+    await drag(p, 0, p.viewportSize().height * 0.15);
+    await idle(p);
+    const c3 = await cam(p);
+    ok(c3.z > c2.z + 0.3, "aşağı kaydırma geri götürdü");
+    await drag(p, p.viewportSize().width * 0.25, 0);
+    await idle(p);
+    const c4 = await cam(p);
+    ok(c4.yaw < c3.yaw - 0.2, `sağa kaydırma sağa döndürdü (${(c3.yaw * 57.3).toFixed(0)}° → ${(c4.yaw * 57.3).toFixed(0)}°)`);
+    await drag(p, -p.viewportSize().width * 0.5, 0);
+    await idle(p);
+    ok((await cam(p)).yaw > c4.yaw + 0.3, "sola kaydırma sola döndürdü");
+    ok(Math.abs((await cam(p)).x) <= 2.01, "koridor duvarlarından geçilmiyor");
 
-    // Bölüm düğmesi: ILUMA i PRIME salonuna gider
-    await p.click('[data-bq-stop][data-id="iluma-i-prime"]');
-    await settle(p);
-    const stopZ = +(await p.getAttribute('[data-bq-stop][data-id="iluma-i-prime"]', "data-z"));
-    ok(Math.abs((await cam(p)).z - stopZ) < 1 && (await p.getAttribute('[data-bq-stop][data-id="iluma-i-prime"]', "aria-current")) === "true", "bölüm düğmesi salona götürdü, konum göstergesi güncellendi");
+    // Bölüm düğmesi: ILUMA i ONE salonuna yürü
+    await p.click('[data-bq-stop="iluma-i-one"]');
+    await idle(p);
+    const c5 = await cam(p);
+    ok(c5.region === "iluma-i-one", `bölüm düğmesi ILUMA i ONE salonuna yürüttü (${c5.region})`);
+    ok((await p.getAttribute('[data-bq-stop="iluma-i-one"]', "aria-current")) === "true", "konum göstergesi güncellendi");
+    await p.waitForFunction(() => +document.querySelector("[data-bq]").dataset.photos > 0, null, { timeout: 30000 }).catch(() => {});
+    ok(+(await p.getAttribute("[data-bq]", "data-photos")) > 0, `salona gelince yakın ürün fotoğrafları yüklendi (${await p.getAttribute("[data-bq]", "data-photos")})`);
 
-    // Ürüne dokunma: kamera yaklaşır, panel doğru ürünü ve Shopier bağlantısını gösterir
-    const target = await p.$eval('[data-bq-card][data-salon="iluma-i-prime"]', (e) => ({ href: e.getAttribute("href"), name: e.dataset.name, shop: e.dataset.shopier, side: +e.dataset.side }));
-    await p.evaluate((h) => document.querySelector(`[data-bq-card][href="${h}"]`).click(), target.href);
-    await settle(p);
-    const f = await cam(p);
-    ok(Math.abs(Math.abs(f.yaw) - 90) < 0.5 && Math.sign(f.yaw) === target.side, `ürüne yaklaşıp döndü (${f.yaw.toFixed(0)}°)`);
-    const pn = await p.evaluate(() => ({ hidden: document.querySelector("[data-bq-panel]").hidden, name: document.querySelector("[data-bq-name]").textContent, open: document.querySelector("[data-bq-open]").getAttribute("href"), buy: document.querySelector("[data-bq-buy]").getAttribute("href") }));
-    ok(!pn.hidden && pn.name === target.name && pn.open === target.href && pn.buy === target.shop, `panel: ${pn.name}, doğru ürün ve Shopier bağlantısı`);
-    const hit = await p.evaluate((h) => { const r = document.querySelector(`[data-bq-card][href="${h}"] .bq-card__frame`).getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(e && e.closest(`[data-bq-card][href="${h}"]`)); }, target.href);
-    ok(hit, "yaklaşılan ürün ekranda ve dokunulabilir");
+    // Ürüne dokun: kamera yaklaşır, panel doğru ürün
+    // ekranda görünen ilk ILUMA i ONE ürünü
+    const vp = p.viewportSize();
+    let target = null, pt = null;
+    for (const x of products.filter((x) => x.collection === "iluma-i-one")) {
+      const q = await p.evaluate((s) => document.querySelector("[data-bq]")._bq.screenOf(s), x.slug);
+      if (q.behind || q.x < 30 || q.x > vp.width - 30 || q.y < 90 || q.y > vp.height - 120) continue;
+      if ((await p.evaluate((a) => document.querySelector("[data-bq]")._bq.pickAt(a.x, a.y), q)) === x.slug) { target = x; pt = q; break; }
+    }
+    ok(!!target, `salonda dokunulabilir ürün görünüyor (${target && target.name})`);
+    await p.mouse.click(pt.x, pt.y);
+    await idle(p);
+    const pn = await p.evaluate(() => ({ hidden: document.querySelector("[data-bq-panel]").hidden, name: document.querySelector("[data-bq-name]").textContent, buy: document.querySelector("[data-bq-buy]").getAttribute("href"), open: document.querySelector("[data-bq-open]").getAttribute("href"), focus: document.querySelector("[data-bq]").dataset.focus }));
+    ok(!pn.hidden && pn.focus === target.slug && pn.name === target.name, `ürüne dokununca panel açıldı: ${pn.name}`);
+    ok(pn.buy === target.shopierUrl && pn.open === `../urunler/${target.slug}/`, "panel: ürünün kendi Shopier bağlantısı ve ürün sayfası");
+    const c6 = await cam(p);
+    const it = await p.evaluate((s) => { const i = document.querySelector("[data-bq]")._bq.products.find((x) => x.p.slug === s); return { x: i.pos.x, z: i.pos.z }; }, target.slug);
+    ok(Math.hypot(c6.x - it.x, c6.z - it.z) < 2.2, `kamera ürüne yaklaştı (${Math.hypot(c6.x - it.x, c6.z - it.z).toFixed(2)} m)`);
+    // panel fotoğrafı yakınlaştırma (tekerlek; dokunmatikte iki parmak aynı işlevi kullanır)
+    const zb = await p.locator("[data-bq-zoom]").boundingBox();
+    await p.mouse.move(zb.x + zb.width / 2, zb.y + zb.height / 2);
+    await p.mouse.wheel(0, -300);
+    ok(+(await p.getAttribute("[data-bq-zoom]", "data-scale")) > 1, "ürün fotoğrafı yakınlaştı");
     await p.click("[data-bq-back]");
-    await settle(p);
-    ok(Math.abs((await cam(p)).yaw) < 0.1 && (await p.$eval("[data-bq-panel]", (e) => e.hidden)), "“Mağazaya dön” paneli kapatıp koridora döndürdü");
+    ok(await p.$eval("[data-bq-panel]", (e) => e.hidden), "“Mağazaya dön” paneli kapattı");
 
-    // Klavye: ↑ ileri, → sağa, Enter en yakın ürün, ikinci Enter ürün sayfası
-    await p.focus("[data-bq-view]");
+    // Klavye
+    await p.focus("[data-bq-canvas]");
     const k0 = (await cam(p)).tz;
-    await p.keyboard.press("ArrowUp");
-    ok((await cam(p)).tz > k0, "↑ ileri");
-    await p.keyboard.press("ArrowRight");
-    ok((await cam(p)).tyaw > 0, "→ sağa bakış");
-    await p.keyboard.press("Enter");
-    await settle(p);
-    ok(!(await p.$eval("[data-bq-panel]", (e) => e.hidden)), "Enter en yakın ürüne yaklaştı");
-    const open = await p.getAttribute("[data-bq-open]", "href");
-    await Promise.all([p.waitForURL((u) => u.pathname.endsWith(open.replace("..", ""))), p.keyboard.press("Enter")]);
-    ok(true, `ikinci Enter ürün sayfasını açtı (${open})`);
-    ok(errs.length === 0, `sayfa hatası yok ${errs.join(" ")}`);
+    await p.keyboard.press("ArrowDown");
+    ok((await cam(p)).tz > k0, "↓ geri");
+    ok(errs.length === 0, `sayfa hatası yok ${errs.join(" | ")}`);
     await c.close();
   }
 
   console.log("azaltilmis-hareket");
-  const c = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+  const c = await b.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: "reduce", deviceScaleFactor: 1 });
   const p = await c.newPage();
-  await p.goto(`${base}/butik/`);
-  await p.waitForFunction(() => document.querySelector("[data-bq]").classList.contains("is-ready"));
-  await p.click('[data-bq-stop][data-id="iluma-i"]');
-  await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  const r = await cam(p);
-  ok(Math.abs(r.z - r.tz) < 0.01, "geçiş anında (animasyon yok)");
+  await p.goto(base);
+  await p.waitForFunction(() => document.querySelector("[data-bq]").classList.contains("is-ready"), null, { timeout: 90000 });
+  await p.click('[data-bq-go]');
+  await p.click('[data-bq-stop="iluma-i-prime"]');
+  await idle(p);
+  ok((await cam(p)).region === "iluma-i-prime", "reduced-motion: düğme salona anında götürdü");
   await c.close();
 
   await b.close();

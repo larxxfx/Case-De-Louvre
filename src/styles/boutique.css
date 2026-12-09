@@ -1,66 +1,46 @@
-/* Dijital butik: tek sürekli CSS 3D mekân. Kamera yalnızca .bq-world transform'u ile hareket eder. */
-.bq{position:relative;height:calc(100svh - var(--bq-top,86px));min-height:460px;overflow:hidden;background:#0d0204;color:var(--cream)}
-.bq-view{position:absolute;inset:0;perspective:var(--bq-p,900px);perspective-origin:50% 54%;touch-action:none;cursor:grab;outline:none;-webkit-user-select:none;user-select:none;overflow:hidden}
-.bq-view:active{cursor:grabbing}
-.bq-view:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
-.bq-world{position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.bq-world>*{position:absolute;left:0;top:0;backface-visibility:visible;transform-style:flat}
-.bq-world>.is-far{visibility:hidden}
-
-/* Duvarlar: ChatGPT kumaş görselleri, parçalı */
-.bq-wall{width:calc(var(--len)*1px);height:900px;background-size:1200px 900px;background-position:calc(var(--off)*-1px) 0;background-repeat:repeat-x}
-.bq-wall--l{transform-origin:0 50%;transform:translate3d(-560px,-450px,calc(var(--z)*-1px)) rotateY(90deg)}
-.bq-wall--r{transform-origin:100% 50%;transform:translate3d(calc(560px - var(--len)*1px),-450px,calc(var(--z)*-1px)) rotateY(-90deg)}
-.bq-velvet-a{background-image:url("assets/img/velvet-a-1150.jpg");background-color:#3a0a12}
-.bq-velvet-b{background-image:url("assets/img/velvet-b-1150.jpg");background-color:#22060b;filter:brightness(.8)}
-.bq-wall::after{content:"";position:absolute;left:0;right:0;bottom:118px;height:2px;background:rgba(198,164,106,.55)}
-
-/* Zemin: koyu bordo mermer (altın damarlı), tavan: koyu kumaş tonu */
-.bq-floor,.bq-ceil{width:1120px;height:800px;transform-origin:50% 0}
-.bq-floor{background:#2a0a10 url("assets/img/art-mermer-760.jpg") 0 0/560px 370px repeat;transform:translate3d(-560px,330px,calc(var(--z)*-1px)) rotateX(90deg)}
-.bq-ceil{background:#0b0203;transform:translate3d(-560px,-450px,calc(var(--z)*-1px)) rotateX(90deg)}
-
-/* Salon kemeri: ortası açık çerçeve, adı üst bantta */
-.bq-arch{width:1120px;height:900px;transform:translate3d(-560px,-450px,calc(var(--z)*-1px));box-sizing:border-box;border:solid #1c050a;border-width:210px 120px 0;pointer-events:none}
-.bq-arch::before{content:"";position:absolute;inset:-1px;border:1px solid rgba(198,164,106,.7);border-bottom:0}
-.bq-arch__name{position:absolute;left:0;right:0;top:-150px;text-align:center;font-family:var(--serif);font-size:54px;letter-spacing:.24em;color:var(--gold-light,#e8cf9e)}
-.bq-end{width:1120px;height:900px;transform:translate3d(-560px,-450px,calc(var(--z)*-1px));background:#1c050a url("assets/img/velvet-a-1150.jpg") center/cover;display:grid;place-items:center}
-.bq-end span{font-family:var(--serif);font-size:64px;letter-spacing:.3em;color:var(--gold-light,#e8cf9e)}
-
-/* Giriş başlığı: kamera içinden geçer */
-.bq-intro{width:800px;transform:translate3d(-400px,-170px,calc(var(--z)*-1px));text-align:center;pointer-events:none;transition:opacity .4s}
-.bq-intro__brand{margin:0 0 18px;font-size:22px;letter-spacing:.42em;color:var(--gold-light,#e8cf9e)}
-.bq-intro__title{margin:0;font-family:var(--serif);font-style:italic;font-size:66px;line-height:1.05;color:var(--cream)}
-
-/* Ürün çerçeveleri: duvarda, gerçek fotoğraf; altında krem traverten raf */
-.bq-card{width:300px;height:470px;display:block;color:var(--cream);text-decoration:none;-webkit-user-drag:none}
-.bq-card--l{transform-origin:0 50%;transform:translate3d(-556px,-230px,calc(var(--z)*-1px)) rotateY(90deg)}
-.bq-card--r{transform-origin:100% 50%;transform:translate3d(256px,-230px,calc(var(--z)*-1px)) rotateY(-90deg)}
-.bq-card__frame{display:block;width:300px;height:300px;padding:10px;box-sizing:border-box;background:#14040a;border:2px solid #c6a46a;box-shadow:0 26px 40px rgba(0,0,0,.55)}
-.bq-card__frame img,.bq-card__frame picture{display:block;width:100%;height:100%;object-fit:cover}
-.bq-card__frame .ph{width:100%;height:100%}
-.bq-card__ledge{display:block;width:340px;height:18px;margin:14px 0 0 -20px;background:#e3d3ba;border-top:2px solid #c6a46a;box-shadow:0 18px 24px rgba(0,0,0,.5)}
-.bq-card__name{display:block;margin-top:18px;text-align:center;font-family:var(--serif);font-size:25px;line-height:1.2}
-.bq-card:focus-visible .bq-card__frame,.bq-card.is-active .bq-card__frame{border-color:#f0d9aa;box-shadow:0 0 0 2px #f0d9aa,0 26px 40px rgba(0,0,0,.55)}
-
-/* Arayüz: mekânın önüne geçmeyen küçük öğeler */
-.bq-hint{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:min(520px,calc(100% - 40px));margin:0;padding:10px 16px;text-align:center;font-size:14px;line-height:1.45;background:rgba(13,2,4,.62);border:1px solid rgba(198,164,106,.35);border-radius:10px;transition:opacity .5s;pointer-events:none}
+/* Dijital butik: tam ekran WebGL sahnesi; arayüz mekânın önüne geçmeyen küçük öğeler. */
+body:has(.bq){overflow:hidden;overscroll-behavior:none}
+.bq{position:fixed;inset:0;z-index:40;background:#14040a;color:var(--cream);overflow:hidden;-webkit-user-select:none;user-select:none}
+.bq-canvas{position:absolute;inset:0;touch-action:none;outline:none;cursor:grab}
+.bq-canvas:active{cursor:grabbing}
+.bq-canvas canvas{display:block;width:100%;height:100%}
+.bq-canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
+.bq-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;pointer-events:none}
+.bq-top>*{pointer-events:auto}
+.bq-top a{white-space:nowrap;color:var(--cream);font-size:14px;text-decoration:none;padding:8px 10px;border-radius:999px;background:rgba(20,4,10,.45)}
+.bq-top__brand{margin:0;text-align:center;font-family:var(--caps);font-weight:600;letter-spacing:.26em;font-size:15px;line-height:1.2;color:var(--cream);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bq-top__brand span{display:block;font-size:9px;letter-spacing:.4em;opacity:.8}
+.bq-loading{position:absolute;inset:0;display:grid;place-items:center;background:#14040a;font-family:var(--caps);letter-spacing:.2em;font-size:14px;transition:opacity .5s}
+.bq-loading.is-done{opacity:0;pointer-events:none}
+.bq-enter{position:absolute;left:0;right:0;bottom:max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.bq-enter[hidden]{display:none}
+.bq-enter__brand{margin:0;font-family:var(--caps);font-weight:600;font-size:34px;letter-spacing:.16em;line-height:1.1;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.bq-enter__brand span{display:block;font-size:13px;letter-spacing:.5em;margin-top:6px}
+.bq-enter__btn{min-height:50px;padding:0 30px;font-size:17px}
+.bq-hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);width:min(560px,calc(100% - 28px));margin:0;padding:9px 14px;text-align:center;font-size:13px;line-height:1.45;background:rgba(20,4,10,.62);border:1px solid rgba(198,164,106,.35);border-radius:10px;pointer-events:none;transition:opacity .6s}
 .bq-hint.is-done{opacity:0}
-.bq-nav{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:6px;padding:0 10px;flex-wrap:wrap}
-.bq-stop{min-height:40px;padding:0 14px;border:1px solid rgba(198,164,106,.45);border-radius:999px;background:rgba(13,2,4,.7);color:var(--cream);font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
-.bq-stop span{margin-left:6px;opacity:.65}
+.bq-nav{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+.bq-nav[hidden]{display:none}
+.bq-stop{flex:none;min-height:38px;padding:0 13px;border:1px solid rgba(198,164,106,.45);border-radius:999px;background:rgba(20,4,10,.7);color:var(--cream);font:inherit;font-size:12.5px;letter-spacing:.06em;cursor:pointer}
 .bq-stop[aria-current="true"]{border-color:#e8cf9e;color:#e8cf9e}
-.bq-panel{position:absolute;right:20px;top:110px;width:min(340px,calc(100% - 40px));padding:20px 20px 16px;background:rgba(18,4,8,.9);border:1px solid rgba(198,164,106,.55);border-radius:14px}
+.bq-panel{position:absolute;right:16px;top:64px;bottom:16px;width:min(360px,calc(100% - 32px));overflow:auto;padding:16px;background:rgba(22,5,11,.94);border:1px solid rgba(198,164,106,.55);border-radius:16px;-webkit-user-select:text;user-select:text}
 .bq-panel[hidden]{display:none}
-.bq-panel__device{margin:0 0 6px;font-size:12px;letter-spacing:.18em;color:#e8cf9e}
-.bq-panel__name{margin:0 0 16px;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+.bq-panel__photo{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;border:1px solid rgba(198,164,106,.45);touch-action:none;background:#0e0306}
+.bq-panel__photo img{width:100%;height:100%;object-fit:cover;transform-origin:0 0;will-change:transform}
+.bq-panel__device{margin:14px 0 4px;font-size:12px;letter-spacing:.16em;color:#e8cf9e}
+.bq-panel__name{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+.bq-panel__note{margin:0 0 14px;font-size:13px;opacity:.75}
 .bq-panel__actions{display:flex;flex-direction:column;gap:10px}
 .bq-panel__actions .btn{justify-content:center;min-height:46px}
-.bq-panel__back{margin-top:10px;width:100%;min-height:40px;background:none;border:0;color:var(--cream);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
-.bq-noscript{position:absolute;inset:auto 0 40% 0;text-align:center}
+.bq-panel__back{margin-top:8px;width:100%;min-height:42px;background:none;border:0;color:var(--cream);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.bq-fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#14040a;text-align:center;padding:20px}
+.bq-fail[hidden]{display:none}
 @media (max-width:600px){
-  .bq-panel{left:12px;right:12px;top:auto;bottom:70px;width:auto}
-  .bq-hint{bottom:118px;font-size:13px}
+  .bq-panel{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:72%}
+  .bq-panel__photo{max-width:260px;margin:0 auto}
+  .bq-hint{bottom:66px;font-size:12px}
+  .bq-nav{justify-content:flex-start}
   .bq-stop{min-height:36px;padding:0 11px;font-size:12px}
+  .bq-top a{font-size:12.5px;padding:7px 9px}
 }
-@media (prefers-reduced-motion:reduce){.bq-intro,.bq-hint{transition:none}}
+@media (prefers-reduced-motion:reduce){.bq-hint,.bq-loading{transition:none}}
