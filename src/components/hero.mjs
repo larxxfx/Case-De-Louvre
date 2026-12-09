@@ -26,7 +26,7 @@ function showcase(media) {
   const hint = spin
     ? `<span class="showcase__hint-main">360° · Sürükleyerek inceleyin</span>`
     : `<span class="showcase__hint-main">${icon("drag")} Sürükleyerek inceleyin</span><span class="showcase__hint-sub">${set.frames} gerçek açı · 360° çekim yakında</span>`;
-  return `<div class="showcase" data-showcase data-anchor='${JSON.stringify(SHOWCASE_ANCHOR)}' data-ratio="${set.size[0] / set.size[1]}" hidden>
+  return `<div class="showcase" data-showcase data-anchor='${JSON.stringify(SHOWCASE_ANCHOR)}' data-ratio="${set.size[0] / set.size[1]}">
   <span class="showcase__shadow" aria-hidden="true"></span>
   <div class="spin spin--hero" data-spin data-mode="${mode}" data-base="${base}" data-frames="${set.frames}" data-w="${set.size[0]}" data-h="${set.size[1]}"${set.small ? ` data-small="sm/" data-small-w="${smallW}"` : ""}${spin ? "" : ` data-labels="${esc(sc.angleLabels.join("|"))}"`}>
     <div class="spin__stage" tabindex="0" role="img" aria-roledescription="${spin ? "360 derece görüntüleyici" : "açı görüntüleyici"}" aria-label="${esc(label)}">
