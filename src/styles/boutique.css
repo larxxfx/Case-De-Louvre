@@ -38,6 +38,8 @@ body:has(.bq){overflow:hidden;overscroll-behavior:none}
 @media (max-width:600px){
   .bq-panel{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:72%}
   .bq-panel__photo{max-width:260px;margin:0 auto}
+  .bq-panel__photo--cut{display:none}
+  .bq-panel__photo--cut + .bq-panel__device{margin-top:2px}
   .bq-hint{bottom:66px;font-size:12px}
   .bq-nav{justify-content:flex-start}
   .bq-stop{min-height:36px;padding:0 11px;font-size:12px}
