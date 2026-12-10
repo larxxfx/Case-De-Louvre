@@ -1,0 +1,11 @@
+// Cloudflare Workers (statik varlıklar): `npm run build` dist/ klasörünü üretir, `npx wrangler deploy` yükler.
+// Kod çalıştırmaz; yalnızca dist/ içindeki dosyaları sunar. _headers dosyası güvenlik başlıklarını uygular.
+{
+  "name": "case-de-louvre",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
