@@ -1,0 +1,60 @@
+/* Sahne: hero + özellik satırı, kadife ürün fotoğrafının üzerinde */
+.stage{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:max(600px,42.8vw);overflow:hidden;background:var(--wine-deep)}
+.stage__photo{position:absolute;inset:0;z-index:-2}
+.stage__photo img{width:100%;height:100%;object-fit:cover;object-position:66% 0}
+/* Pasif 360° rozeti (gerçek kareler gelene kadar yalnızca bilgi) */
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(25,3,7,.5) 0%,rgba(25,3,7,.22) 34%,rgba(25,3,7,0) 52%),
+    linear-gradient(180deg,rgba(25,3,7,.35) 0%,rgba(25,3,7,0) 18%,rgba(25,3,7,0) 70%,rgba(25,3,7,.9) 100%)}
+.hero{flex:1;display:flex;align-items:flex-start;padding:clamp(150px,13.2vw,230px) 0 24px clamp(24px,6.95vw,128px)}
+.hero__content{max-width:560px}
+.hero__eyebrow{font-size:14px;letter-spacing:.34em;margin-bottom:12px;padding-left:5px}
+.hero__title{font-family:var(--serif);font-style:italic;font-weight:400;font-variation-settings:"opsz" 72;font-size:clamp(44px,5.1vw,92px);line-height:.99;letter-spacing:-.012em;color:#F1E2C8;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero__title span{display:block}
+.hero__slogan{margin-top:24px;font-style:italic;font-weight:350;font-size:clamp(18px,1.55vw,26px);color:#F1E6D6;line-height:1.3}
+.hero__cta{margin-top:25px;min-height:56px;padding:0 26px 0 30px;white-space:nowrap;font-size:clamp(17px,1.36vw,21px);gap:14px}
+.hero__cta .icon{font-size:24px}
+.hero__cta .hero__cta-bag{font-size:25px;margin-top:-3px}
+.hero__note{margin-top:15px;padding-left:16px;font-size:14px;color:var(--cream-muted)}
+
+@media (max-width:900px){
+  .stage{min-height:0;background:var(--wine-deep) url(assets/img/velvet-b-700.jpg) center top/cover no-repeat;background-image:image-set(url(assets/img/velvet-b-700.avif) type("image/avif"),url(assets/img/velvet-b-700.webp) type("image/webp"),url(assets/img/velvet-b-700.jpg) type("image/jpeg"))}
+  .stage::before{background:linear-gradient(180deg,rgba(25,3,7,.45) 0%,rgba(25,3,7,.2) 30%,rgba(25,3,7,.55) 60%,rgba(25,3,7,.85) 100%)}
+  .stage__photo{position:relative;inset:auto;z-index:0;margin-top:118px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 70%,transparent 100%)}
+  .stage__photo img{height:auto;aspect-ratio:1016/819;object-position:center}
+        .hero{position:relative;z-index:1;margin-top:-9vw;padding:0 var(--pad) 8px;justify-content:center;text-align:center}
+  .hero__content{max-width:520px;display:flex;flex-direction:column;align-items:center}
+  .hero__eyebrow{padding-left:.34em;font-size:12.5px}
+  .hero__title{font-size:clamp(42px,11.4vw,64px)}
+  .hero__slogan{margin-top:16px;font-size:clamp(17px,4.6vw,21px);max-width:22em}
+  .hero__cta{margin-top:24px;width:100%;max-width:360px}
+  .hero__note{padding-left:0;font-size:13.5px;max-width:26em}
+}
+@media (min-width:701px) and (max-width:900px){.stage__photo img{aspect-ratio:1016/700;object-position:center 30%}.hero{margin-top:-8vw}}
+@media (max-width:360px){.hero__cta{font-size:16px;gap:10px;padding:0 18px}.hero__cta .icon{font-size:20px}}
+
+
+/* Vitrin: kaide üstünde, ayrı katmanda gerçek ürün (showcase.js konumlar, viewer360.js çevirir) */
+/* JS çalışmasa da ürün görünsün: yaklaşık konum; showcase.js tam yere oturtur */
+.showcase{position:absolute;z-index:1;left:57%;bottom:31%;height:52%;aspect-ratio:900/1300}
+@media (max-width:900px){.showcase{left:35.5%;bottom:auto;top:calc(118px + 13vw);height:auto;width:29%}}
+.showcase__shadow{position:absolute;left:50%;top:calc(100% + 7.5%);width:50%;height:6%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(38,10,6,.78),rgba(38,10,6,.34) 55%,transparent);filter:blur(3px);pointer-events:none}
+/* .showcase önekiyle: ürün sayfası .spin kuralları aynı sayfaya yüklense de vitrini bozmasın */
+.showcase .spin--hero{position:absolute;inset:0;max-width:none;width:auto;margin:0;border:0;border-radius:0;overflow:visible;background:none}
+.spin--hero .spin__stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:6px}
+.spin--hero.is-dragging .spin__stage{cursor:grabbing}
+.spin--hero.is-zoomed .spin__stage{touch-action:none;cursor:move}
+.spin--hero .spin__stage:focus-visible{outline:1px solid var(--gold)}
+.spin--hero .spin__poster,.spin--hero .spin__canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.spin--hero .spin__progress{position:absolute;left:30%;right:30%;bottom:-7%;height:1px;background:rgba(198,163,107,.18);overflow:hidden;transition:opacity .6s .3s}
+.spin--hero .spin__progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.spin--hero.is-loaded .spin__progress{opacity:0}
+.showcase__hint{position:absolute;left:calc(100% + clamp(8px,1.5vw,28px));top:52%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0 9px;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);white-space:nowrap;pointer-events:none}
+.showcase__hint-main{display:inline-flex;align-items:center;gap:8px;font-family:var(--caps);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#E9D2A8}
+.showcase__hint-main .icon{font-size:16px}
+.showcase__hint-sub{font-size:12px;letter-spacing:.06em;color:var(--cream-muted)}
+@media (max-width:900px){.showcase__hint{position:absolute;left:calc(100% + clamp(8px,1.5vw,28px));top:52%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0 9px;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);white-space:nowrap;pointer-events:none}.showcase__hint-main{font-size:10.5px;letter-spacing:.2em}.showcase__hint-sub{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.spin--hero .spin__progress,.spin--hero .spin__progress span{transition:none}}
+@media (max-width:600px){.showcase__hint{white-space:normal;width:min(118px,calc(50vw - 70px));gap:4px}.showcase__hint-main{letter-spacing:.14em;line-height:1.4}.showcase__hint-main .icon{display:none}.showcase__hint-sub{font-size:10.5px;line-height:1.35}}
+.spin--hero .spin__poster[hidden]{display:none}

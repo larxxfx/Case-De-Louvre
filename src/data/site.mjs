@@ -1,0 +1,111 @@
+// Menü bağlantıları site köküne göredir; derleme her sayfanın derinliğine göre önek ekler.
+// Sitenin tüm içeriği tek yerde. Metinler tasarım brief'indeki gibidir.
+
+export const SHOPIER_STORE = "https://www.shopier.com/casedelouvre";
+
+export const site = {
+  lang: "tr",
+  // Yayın adresi: casedelouvre.com (canonical, og:url, sitemap). SITE_URL ile değiştirilebilir;
+  // SITE_URL="" verilirse mutlak adresler üretilmez (önizleme).
+  url: process.env.SITE_URL ?? "https://casedelouvre.com/",
+  title: "Case De Louvre | Premium IQOS İluma Kılıfları",
+  description:
+    "Case De Louvre: IQOS İluma i Prime, İluma i One ve İluma i için premium kılıf koleksiyonları. Tüm siparişler Shopier üzerinden güvenle alınır.",
+  brand: "CASE DE LOUVRE",
+  established: "EST. 2026",
+  slogan: "Elegance is not just a style, it’s a statement.",
+  tagline: "PREMIUM IQOS ACCESSORIES",
+  // Marka sahibi 9 Aralık 2026'da doğruladı (paylaşım bağlantısındaki izleme parametresi atıldı).
+  instagram: { handle: "casedelouvre", url: "https://www.instagram.com/casedelouvre/" },
+  // İletişim e-postası (marka sahibi verdi, 10 Aralık 2026).
+  email: "casedelouvre@gmail.com",
+  shopier: { label: "shopier.com", url: SHOPIER_STORE },
+  themeColor: "#190307",
+};
+
+export const nav = [
+  { label: "Ana Sayfa", href: "#anasayfa" },
+  { label: "Ürünler", href: "urunler/", id: "urunler" },
+  { label: "Koleksiyonlar", href: "#koleksiyonlar" },
+  { label: "Hakkımızda", href: "#hakkimizda" },
+];
+
+export const hero = {
+  eyebrow: "CASE DE LOUVRE",
+  titleLines: ["Zarafetin", "Günlük Formu"],
+  cta: { label: "Shopier’de Sipariş Ver", href: SHOPIER_STORE },
+  note: "Tüm siparişler Shopier üzerinden güvenle alınmaktadır.",
+  image: {
+    alt: "Bordo kadife önünde boş krem mermer kaide",
+  },
+  // Vitrindeki ürün. Kareler src/assets/products/<slug>/ altında:
+  //   360/frame-001…036|072.webp  → gerçek 360° (varsa bu kullanılır)
+  //   aci/frame-001….webp         → elde çekilmiş gerçek açılar (geçici; ara açı üretilmez)
+  // Ürün değişince slug değişir; başka ürünün kareleri asla gösterilmez.
+  showcase: {
+    slug: "teshir-ekose",
+    name: "Ekose desenli IQOS ILUMA kılıfı",
+    angleLabels: ["Ön", "Yan"],
+  },
+};
+
+export const features = [
+  { icon: "diamond", title: "Özgün Tasarım", text: "Kendine özel koleksiyonlar" },
+  { icon: "leaf", title: "Seçkin Materyal", text: "İnce işçilik, premium hissiyat" },
+  { icon: "cube", title: "Sınırlı Koleksiyon", text: "Özel üretim serileri" },
+  { icon: "fleur", title: "Zarif ve Zamansız", text: "Her stile uyumlu" },
+];
+
+// Her ürünün kendi Shopier sayfası olmalı. Ürün sayfası adresleri henüz
+// verilmediği için şimdilik mağaza adresi kullanılıyor (tools/check.mjs uyarır).
+export const products = [
+  {
+    slug: "iluma-i-prime",
+    name: "İluma i Prime",
+    series: "Premium Seri",
+    image: "card-iluma-i-prime",
+    alt: "Bordo kadife üzerinde siyah, mat yüzeyli İluma i Prime kılıfı",
+    shopierUrl: SHOPIER_STORE,
+  },
+  {
+    slug: "iluma-i-one",
+    name: "İluma i One",
+    series: "Günlük Seri",
+    image: "card-iluma-i-one",
+    alt: "Bordo kadife üzerinde turuncu metalik ve taba deri İluma i One kılıfları",
+    shopierUrl: SHOPIER_STORE,
+  },
+  {
+    slug: "iluma-i",
+    name: "İluma i",
+    series: "Klasik Seri",
+    image: "card-iluma-i",
+    alt: "Bordo kadife üzerinde koyu kahve ve taşlı İluma i kılıfları",
+    shopierUrl: SHOPIER_STORE,
+  },
+];
+
+export const order = {
+  title: "NASIL SİPARİŞ VERİRİM?",
+  text: "Siparişlerinizi güvenle Shopier üzerinden oluşturabilirsiniz.",
+  steps: [
+    { no: "01", icon: "cursor", text: "Web sitemizden beğendiğiniz kılıfı inceleyin." },
+    { no: "02", icon: "bag", text: "Shopier sayfamıza yönlenerek siparişinizi oluşturun." },
+    { no: "03", icon: "box", text: "Siparişiniz özenle hazırlanarak kargoya verilir." },
+  ],
+};
+
+export const banner = {
+  title: "SHOPIER’DA SATIŞ",
+  text: "Tüm ürünlerimizi Shopier mağazamız üzerinden inceleyebilir ve sipariş verebilirsiniz.",
+  cta: { label: "SHOPIER MAĞAZAMIZA GİT", href: SHOPIER_STORE },
+  alt: "Mermer ve bordo kadife üzerinde leopar desenli ve kahverengi deri kılıflar",
+};
+
+// Dijital butik (/butik/). Marka adı hukuki inceleme bitene kadar geçicidir: yalnızca buradan değişir.
+export const boutique = {
+  brandName: site.brand,
+  headline: "Discover Your Signature.",
+  intro: "Kaydırarak butiğe girin. Sağa ve sola bakarak vitrinleri gezin, bir ürüne dokunarak yaklaşın.",
+  entranceLabel: "Giriş",
+};

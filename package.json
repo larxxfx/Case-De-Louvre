@@ -1,0 +1,15 @@
+{
+  "name": "case-de-louvre",
+  "private": true,
+  "type": "module",
+  "description": "Case De Louvre tanıtım sitesi (statik, bağımlılıksız).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs && node tools/check.mjs",
+    "test": "node tests/catalog.e2e.cjs",
+    "products": "python3 tools/prepare_products.py",
+    "shots": "node tools/build.mjs && node tools/shots.cjs",
+    "assets": "python3 tools/prepare_assets.py"
+  }
+}

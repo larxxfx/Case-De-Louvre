@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+// Derlenmiş siteyi denetler (ağ kullanmaz). Önce: node tools/build.mjs
+// Hata -> çıkış kodu 1. Uyarılar çıkışı bozmaz.
+import { readFileSync, existsSync } from "node:fs";
+import { join, dirname, posix } from "node:path";
+import { fileURLToPath } from "node:url";
+import { products as homeCards, features, order, banner, hero, site, SHOPIER_STORE } from "../src/data/site.mjs";
+import { products, collections } from "../src/data/catalog.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = process.env.CDL_DIST || join(ROOT, "dist");
+const errors = [];
+const warnings = [];
+const fail = (m) => errors.push(m);
+
+if (!existsSync(join(DIST, "index.html"))) {
+  console.error("dist/index.html yok. Önce: node tools/build.mjs");
+  process.exit(1);
+}
+const load = (path) => {
+  const file = join(DIST, path, "index.html");
+  if (!existsSync(file)) return fail(`Sayfa yok: /${path}`), null;
+  return readFileSync(file, "utf8");
+};
+const textOf = (html) =>
+  html.replace(/<style>[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")
+    .replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+
+// Her sayfada ortak denetimler: dosya yolları, erişilebilirlik, ödeme yok, SEO, ağırlık.
+let refCount = 0;
+function common(path, html) {
+  const where = `/${path}`;
+  const refs = new Set();
+  for (const m of html.matchAll(/(?:src|href|srcset|data-base)="([^"]+)"/g))
+    for (const part of m[1].split(",")) {
+      const u = part.trim().split(/\s+/)[0];
+      if (u && !/^(https?:|#|mailto:|data:)/.test(u)) refs.add(u.split("#")[0]);
+    }
+  for (const m of html.matchAll(/url\(((?:\.\.\/)*assets\/[^)]+)\)/g)) refs.add(m[1]);
+  for (const r of refs) {
+    const target = posix.normalize(posix.join(path, r));
+    if (target.startsWith("..") || !existsSync(join(DIST, target))) fail(`${where}: dosya yok: ${r}`);
+  }
+  refCount += refs.size;
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\balt="[^"]*"/.test(m[0])) fail(`${where}: alt eksik: ${m[0].slice(0, 80)}`);
+    if (!/\bsrc="/.test(m[0])) continue; // betikle doldurulan görsel (ör. büyütme penceresi)
+    if (!/\bwidth="\d+"/.test(m[0]) || !/\bheight="\d+"/.test(m[0])) fail(`${where}: img boyutu eksik: ${m[0].slice(0, 80)}`);
+  }
+  if ((html.match(/<h1\b/g) || []).length !== 1) fail(`${where}: tam bir h1 olmalı`);
+  if (!/<html lang="tr">/.test(html)) fail(`${where}: html lang="tr" değil`);
+  for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g))
+    if (!/rel="noopener noreferrer"/.test(m[0])) fail(`${where}: target=_blank rel eksik`);
+  if (/<form\b|checkout|sepete ekle|add to cart|kart numarası|type="password"/i.test(html)) fail(`${where}: ödeme/sepet öğesi bulundu`);
+  for (const t of ["<title>", 'name="description"', 'property="og:image"', "application/ld+json"])
+    if (!html.includes(t)) fail(`${where}: SEO öğesi eksik: ${t}`);
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch { fail(`${where}: JSON-LD geçersiz`); }
+  }
+  const kb = Buffer.byteLength(html) / 1024; // sıkıştırılmamış; sunucu gzip/brotli ile ~1/5 gönderir
+  if (kb > 130) fail(`${where}: sayfa çok büyük: ${kb.toFixed(1)} KB`);
+}
+
+// 1) Ana sayfa: brief'teki metinler aynen, koleksiyon kartları, Ürünler bağlantısı
+const home = load("");
+common("", home);
+const homeText = textOf(home);
+const required = [
+  site.brand, site.established, site.slogan, ...hero.titleLines, hero.cta.label, hero.note,
+  ...features.flatMap((f) => [f.title, f.text]),
+  ...homeCards.flatMap((p) => [p.name, p.series]),
+  order.title, order.text, ...order.steps.flatMap((s) => [s.no, s.text]),
+  banner.title, banner.text, banner.cta.label, "KOLEKSİYONLAR",
+];
+for (const t of required) if (!homeText.includes(t)) fail(`Ana sayfa metni eksik: "${t}"`);
+for (const p of homeCards) {
+  if (!p.shopierUrl?.startsWith("https://www.shopier.com/")) fail(`${p.name}: Shopier adresi geçersiz`);
+  if (!home.includes(`href="${p.shopierUrl}"`)) fail(`${p.name}: ana sayfa kart bağlantısı yok`);
+}
+if (!home.includes('href="urunler/"')) fail("Ana sayfada Ürünler bağlantısı yok");
+
+// 2) Katalog: 22 ürün, başlıklar, filtreler
+if (products.length !== 22) fail(`Ürün sayısı 22 değil: ${products.length}`);
+if (new Set(products.map((p) => p.slug)).size !== products.length) fail("Aynı adres (slug) iki üründe var");
+const cat = load("urunler");
+if (cat) {
+  common("urunler", cat);
+  const t = textOf(cat);
+  for (const s of ["OUR COLLECTION", "Her detayda zarafet."]) if (!t.includes(s)) fail(`Katalog metni eksik: ${s}`);
+  const cards = [...cat.matchAll(/<li class="pcard[" ][^>]*>/g)];
+  if (cards.length !== products.length) fail(`Katalogda ${cards.length} kart var, ${products.length} olmalı`);
+  for (const p of products) if (!cat.includes(`href="${p.slug}/"`)) fail(`Katalog: ${p.name} detay bağlantısı yok`);
+  for (const c of collections) {
+    if (!cat.includes(`data-filter="${c.id}"`)) fail(`Katalog: ${c.label} filtresi yok`);
+    if (!cat.includes(`data-group="${c.id}"`)) fail(`Katalog: ${c.label} grubu yok`);
+  }
+}
+
+// 3) Ürün detayları: başlık, sipariş düğmesi, stok, 360° alanı
+let noUrl = 0, noPrice = 0, noStock = 0;
+for (const p of products) {
+  const path = `urunler/${p.slug}`;
+  const html = load(path);
+  if (!html) continue;
+  common(path, html);
+  const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
+  if (h1 !== p.name) fail(`/${path}: h1 "${h1}" ≠ "${p.name}"`);
+  if (!/data-spin=|spin-soon/.test(html)) fail(`/${path}: 360° alanı yok`);
+  const btn = html.match(/<(a|button)\b[^>]*order-btn[^>]*>/)?.[0] || "";
+  if (!btn) fail(`/${path}: sipariş düğmesi yok`);
+  if (p.stock === "out") {
+    if (!/<button\b[^>]*disabled/.test(btn)) fail(`/${path}: tükenen ürünün düğmesi devre dışı değil`);
+  } else if (p.shopierUrl) {
+    if (!p.shopierUrl.startsWith("https://www.shopier.com/")) fail(`${p.name}: Shopier adresi geçersiz`);
+    if (!btn.includes(`href="${p.shopierUrl}"`)) fail(`/${path}: düğme ürünün Shopier sayfasına gitmiyor`);
+  } else if (!btn.includes(`href="${SHOPIER_STORE}"`)) fail(`/${path}: düğme mağazaya gitmiyor`);
+  const info = html.slice(html.indexOf('class="pdp__info"'), html.indexOf('class="pdp__back"'));
+  if (p.stock !== "in" && /\bStokta\b/.test(textOf(info))) fail(`/${path}: doğrulanmamış "Stokta" yazısı`);
+  if (p.price == null && /"price"/.test(html)) fail(`/${path}: bilinmeyen fiyat JSON-LD'de`);
+  if (!p.shopierUrl) noUrl++;
+  if (p.price == null) noPrice++;
+  if (p.stock == null) noStock++;
+}
+if (noUrl) warnings.push(`${noUrl} ürünün Shopier bağlantısı yok (mağazaya gidiyor). src/data/catalog.mjs → verified`);
+if (noPrice) warnings.push(`${noPrice} ürünün fiyatı doğrulanmadı ("Fiyat Shopier’de" gösteriliyor)`);
+if (noStock) warnings.push(`${noStock} ürünün stoku doğrulanmadı`);
+if (!site.url) warnings.push("SITE_URL verilmedi: canonical, og:url ve sitemap eklenmedi");
+
+for (const w of warnings) console.warn(`UYARI: ${w}`);
+if (errors.length) {
+  for (const e of errors) console.error(`HATA: ${e}`);
+  process.exit(1);
+}
+console.log(`Kontroller geçti: ${2 + products.length} sayfa, ${required.length} ana sayfa metni, ${refCount} dosya yolu.`);

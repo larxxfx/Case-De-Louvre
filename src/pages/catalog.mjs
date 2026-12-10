@@ -1,0 +1,35 @@
+import { layout } from "../layout.mjs";
+import { catalogBlock } from "../components/catalog.mjs";
+import { modelCarousel } from "../components/carousel.mjs";
+
+// /urunler/ — tüm koleksiyon. JS yokken bütün kartlar koleksiyonlara göre gruplu görünür.
+export function catalogPage({ css, js, products, media, butik = false }) {
+  return layout({
+    root: "../",
+    path: "urunler/",
+    current: "urunler",
+    title: "Our Collection | Case De Louvre IQOS İluma Kılıfları",
+    description: `Case De Louvre koleksiyonu: ILUMA i PRIME, ILUMA i ONE ve ILUMA i için ${products.length} premium kılıf. Ürünleri inceleyin, siparişinizi Shopier üzerinden verin.`,
+    css,
+    js,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Our Collection",
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: products.length,
+        itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${p.slug}/` })),
+      },
+    },
+    main: `<section class="page-hero" aria-labelledby="page-title">
+  <p class="eyebrow page-hero__eyebrow">CASE DE LOUVRE</p>
+  <h1 class="page-hero__title" id="page-title">OUR COLLECTION</h1>
+  <p class="page-hero__sub">Her detayda zarafet.</p>
+</section>
+<div class="catalog container">
+  ${modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" })}
+  ${catalogBlock(products, media)}
+</div>`,
+  });
+}
