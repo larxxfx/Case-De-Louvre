@@ -1,7 +1,8 @@
 // Cloudflare Workers (statik varlıklar): `npm run build` dist/ klasörünü üretir, `npx wrangler deploy` yükler.
 // Kod çalıştırmaz; yalnızca dist/ içindeki dosyaları sunar. _headers dosyası güvenlik başlıklarını uygular.
+// Ad, Cloudflare panelindeki Worker adıyla aynı olmalı (Workers Builds bu adı karşılaştırır).
 {
-  "name": "case-de-louvre",
+  "name": "case-de-louvre1",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
