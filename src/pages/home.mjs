@@ -9,7 +9,7 @@ import { modelCarousel } from "../components/carousel.mjs";
 import { icon } from "../components/icons.mjs";
 
 // Ana sayfa (onaylı tasarım; yapısı değiştirilmez). Ürünler bölümü: model bazlı 3D vitrin (9 Aralık 2026 talimatı).
-export function homePage({ css, js, products, media, showcase }) {
+export function homePage({ css, js, products, media, showcase, butik = false }) {
   return layout({
     path: "",
     title: site.title,
@@ -42,7 +42,7 @@ ${collectionsSection()}
   <div class="container">
     <h2 class="section-rule" id="home-products-title"><span>ÜRÜNLER</span></h2>
     <p class="home-products__sub">Koleksiyonun tamamı: ${products.length} kılıf. Modelinizi seçin, ürünleri çevirerek gezin, öndeki ürüne dokunup detayları ve Shopier bağlantısını görün.</p>
-    ${modelCarousel(products, media, { base: "urunler/", boutiqueHref: "butik/" }).replace('<h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>', "").replace('aria-labelledby="c3d-title"', 'aria-labelledby="home-products-title"')}
+    ${modelCarousel(products, media, { base: "urunler/", boutiqueHref: butik ? "butik/" : "" }).replace('<h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>', "").replace('aria-labelledby="c3d-title"', 'aria-labelledby="home-products-title"')}
     <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyon sayfası ${icon("arrowRight")}</a></p>
   </div>
 </section>

@@ -50,11 +50,13 @@ await rm(DIST, { recursive: true, force: true });
 await mkdir(join(DIST, "assets"), { recursive: true });
 await cp(join(SRC, "assets", "fonts"), join(DIST, "assets", "fonts"), { recursive: true });
 await cp(join(SRC, "assets", "img"), join(DIST, "assets", "img"), { recursive: true });
-await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
 if (existsSync(PRODUCTS_DIR)) await cp(PRODUCTS_DIR, join(DIST, "assets", "products"), { recursive: true });
 await cp(join(SRC, "assets", "apple-touch-icon.png"), join(DIST, "assets", "apple-touch-icon.png"));
 await writeFile(join(DIST, "assets", "favicon.svg"), monogramFavicon());
 await cp(join(SRC, "static"), DIST, { recursive: true });
+
+// 3D dijital butik kullanıcı kararıyla şimdilik yayında değil: yalnızca BUTIK=1 ile üretilir (testler ve önizleme için).
+const BUTIK = process.env.BUTIK === "1";
 
 const pages = [];
 const out = async (path, html) => {
@@ -65,10 +67,13 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 const showcase = hero.showcase ? productMedia(PRODUCTS_DIR, hero.showcase.slug) : null;
-await out("", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase", "viewer360"]), products, media, showcase }));
-await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media }));
-await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
-await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products, media }));
+await out("", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase", "viewer360"]), products, media, showcase, butik: BUTIK }));
+await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
+if (BUTIK) {
+  await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
+  await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
+  await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products, media }));
+}
 const productJs = await js(["menu", "gallery", "viewer360"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
@@ -77,7 +82,7 @@ await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: awa
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", "butik/", "urunler/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", ...(BUTIK ? ["butik/"] : []), "urunler/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 

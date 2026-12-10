@@ -26,7 +26,7 @@ const VIEWS = [
 const PAGES = [
   { name: "anasayfa", url: "" },
   { name: "katalog", url: "urunler/" },
-  { name: "butik", url: "butik/" },
+  ...(fs.existsSync(path.join(__dirname, "..", "dist", "butik", "index.html")) ? [{ name: "butik", url: "butik/" }] : []),
   { name: "urun", url: "urunler/cognac-brown-leather-pouch/" },
 ];
 

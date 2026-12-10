@@ -3,7 +3,7 @@ import { catalogBlock } from "../components/catalog.mjs";
 import { modelCarousel } from "../components/carousel.mjs";
 
 // /urunler/ — tüm koleksiyon. JS yokken bütün kartlar koleksiyonlara göre gruplu görünür.
-export function catalogPage({ css, js, products, media }) {
+export function catalogPage({ css, js, products, media, butik = false }) {
   return layout({
     root: "../",
     path: "urunler/",
@@ -28,7 +28,7 @@ export function catalogPage({ css, js, products, media }) {
   <p class="page-hero__sub">Her detayda zarafet.</p>
 </section>
 <div class="catalog container">
-  ${modelCarousel(products, media, { boutiqueHref: "../butik/" })}
+  ${modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" })}
   ${catalogBlock(products, media)}
 </div>`,
   });
