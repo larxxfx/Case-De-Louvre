@@ -3,7 +3,7 @@ import { esc, ext } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { monogram } from "./monogram.mjs";
 
-// Sade alt bilgi: logo, slogan etiketi, Instagram ve Shopier.
+// Sade alt bilgi: logo, slogan etiketi, Instagram, iletişim e-postası ve Shopier.
 export function footer({ root = "" } = {}) {
   return `<footer class="site-footer">
   <div class="container site-footer__inner">
@@ -13,6 +13,7 @@ export function footer({ root = "" } = {}) {
     <p class="eyebrow site-footer__tag">${esc(site.tagline)}</p>
     <ul class="site-footer__links">
       ${site.instagram ? `<li><a ${ext(site.instagram.url)}>${icon("instagram")}<span>${esc(site.instagram.handle)}</span><span class="sr-only">Instagram (yeni sekmede açılır)</span></a></li>` : ""}
+      ${site.email ? `<li><a href="mailto:${esc(site.email)}">${icon("mail")}<span>${esc(site.email)}</span><span class="sr-only"> (e-posta ile iletişim)</span></a></li>` : ""}
       <li><a ${ext(site.shopier.url)}>${icon("bag")}<span>${esc(site.shopier.label)}</span><span class="sr-only">(yeni sekmede açılır)</span></a></li>
     </ul>
   </div>

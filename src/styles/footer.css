@@ -17,5 +17,10 @@
   .site-footer__brand{padding-left:0}
   .site-footer__tag{padding-left:.32em}
   .site-footer__tag::before{display:none}
-  .site-footer__links{grid-column:1}
+  .site-footer__links{grid-column:1;flex-wrap:wrap;justify-content:center;row-gap:2px}
+  .site-footer__links li+li{margin-left:18px;padding-left:18px}
+}
+@media (max-width:560px){
+  .site-footer__links{flex-direction:column}
+  .site-footer__links li+li{border-left:0;margin-left:0;padding-left:0}
 }

@@ -17,6 +17,8 @@ export const site = {
   tagline: "PREMIUM IQOS ACCESSORIES",
   // Marka sahibi 9 Aralık 2026'da doğruladı (paylaşım bağlantısındaki izleme parametresi atıldı).
   instagram: { handle: "casedelouvre", url: "https://www.instagram.com/casedelouvre/" },
+  // İletişim e-postası (marka sahibi verdi, 10 Aralık 2026).
+  email: "casedelouvre@gmail.com",
   shopier: { label: "shopier.com", url: SHOPIER_STORE },
   themeColor: "#190307",
 };
