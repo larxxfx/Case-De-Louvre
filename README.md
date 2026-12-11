@@ -104,3 +104,11 @@ Cloudflare Pages (Workers & Pages → Create → Pages → GitHub deposunu bağl
 - Derleme `dist/404.html`, `robots.txt` (Sitemap satırıyla), `sitemap.xml` ve `_headers` (CSP, X-Frame-Options, nosniff, varlık önbelleği) üretir. 404.html sayesinde bilinmeyen adresler ana sayfayı değil 404 kodunu döndürür.
 - Önizleme dalları da aynı ayarla derlenir; canonical adresleri yine casedelouvre.com'u gösterir, bu yüzden arama motorları önizlemeyi kopya saymaz.
 - Alan adı (`casedelouvre.com`) Pages projesinin Custom domains bölümünden bağlanır; bu DNS değişikliğidir ve marka sahibinin onayıyla yapılır.
+
+## Sezon teması (kış)
+
+Kış teması geçici bir katmandır: `src/data/season.mjs` içinde `aktif: false` yapılırsa (ya da derleme `SEZON=kapali node tools/build.mjs` ile çalıştırılırsa) hero metni, düğmesi ve görünümü normal tasarıma döner; sezon CSS'i (`src/styles/season-kis.css`) sayfaya hiç eklenmez.
+
+## Instagram görselleri
+
+`pazarlama/instagram/`: ChatGPT görsellerinden kesilen 4:5 gönderiler (`-kaynak.png` kesitin kendisi, `-1080x1350.jpg` Instagram boyutu). Siteye dahil değildir.

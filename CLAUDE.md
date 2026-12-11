@@ -1,0 +1,33 @@
+# Case De Louvre — Claude Code operating guide
+
+## Non-negotiable brand and product decisions
+- Treat the existing approved homepage as the source of truth. Preserve its burgundy velvet identity, editorial luxury typography, restrained champagne-gold accents, and established layout. Do not redesign or replace the homepage unless the user explicitly requests it.
+- The homepage is a brand experience, not the product catalogue. Keep product discovery and shopping on `/urunler/` and individual `/urunler/<slug>/` pages.
+- Maintain a premium, photographic, tactile aesthetic: real materials, believable lighting, restrained motion, responsive layouts. Avoid generic AI-looking visuals, gradients/glows, cartoon styling, gratuitous 3D, and decorative effects that reduce clarity.
+- Never invent product photography, product specifications, prices, availability, materials, or Shopier URLs. Use verified product data only.
+- Never fake a 360° experience by rotating a still image or synthesizing missing frames. Only enable the viewer when genuine, complete 36- or 72-frame product photography exists; otherwise explain that 360° photography is not yet available.
+- Shopier is the checkout destination. This site has no cart, payment processing, or order capture. Preserve the existing verified Shopier routing and honest unavailable-data states.
+- Keep the site static and dependency-light unless a clearly justified proposal is approved.
+
+## Working method
+1. Inspect the current branch, recent commits, open PR, relevant implementation, design references, and tests before changing code. Do not assume old PR notes describe the current state.
+2. For substantial work, plan first. Use the configured specialist agents for independent review or genuinely separable tasks; avoid parallel edits to the same files. Use Agent Teams only when cross-agent communication materially helps.
+3. Prefer small, coherent, reviewable changes. Do not overwrite unrelated user work or rewrite whole files when a focused patch is possible.
+4. Keep mobile Safari/iPhone and iPad Safari first-class. Check keyboard access, focus states, reduced-motion preferences, semantic HTML, contrast, image loading, and responsive behavior.
+5. Preserve SEO metadata, canonical URLs, structured data, security headers, and accessibility checks.
+6. Never expose, commit, print, or overwrite secrets, tokens, credentials, or private environment files. Do not add credentials to GitHub workflows or MCP config.
+7. Do not merge PRs, change production DNS/domains, publish a production deployment, alter Cloudflare production settings, or spend money without explicit user approval.
+
+## Verified project commands
+- Build and static checks: `npm run check` (runs the build and `tools/check.mjs`).
+- Main browser test: `npm test` (runs `tests/catalog.e2e.cjs`; confirm required local dependencies are available).
+- Screenshot suite: `npm run shots` (requires Playwright/Chromium).
+- CI also runs homepage showcase, carousel, boutique, and 360° performance checks. Inspect `.github/workflows/ci.yml` for the exact current matrix.
+- Runtime requirement: Node.js 20+; CI and Cloudflare use Node 22.
+
+## Definition of done
+- State the user-visible outcome and the files changed.
+- Run the narrowest relevant tests, then `npm run check`; run browser tests when the environment supports them.
+- Inspect the rendered result at desktop, iPad, and phone widths when the change affects UI.
+- Report actual command output. Never claim tests, deployment, or visual verification that did not happen.
+- Keep changes on the current feature branch and open/update a PR for human review. Do not merge it automatically.

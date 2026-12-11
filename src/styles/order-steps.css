@@ -2,8 +2,8 @@
   background:var(--wine-deep) url(assets/img/velvet-b-1150.jpg) center/cover no-repeat;
   background-image:image-set(url(assets/img/velvet-b-1150.avif) type("image/avif"),url(assets/img/velvet-b-1150.webp) type("image/webp"),url(assets/img/velvet-b-1150.jpg) type("image/jpeg"))}
 .order::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(25,3,7,.88) 0%,rgba(25,3,7,.55) 25%,rgba(25,3,7,.68) 65%,var(--wine-deep) 100%)}
-.order__title{font-size:clamp(14px,1.15vw,17px);letter-spacing:.42em;padding-left:.42em}
-.order__text{margin-top:12px;font-style:italic;font-weight:350;font-size:clamp(18px,1.6vw,23px);color:#EADCC6}
+.order__title{font-size:clamp(14px,1.15vw,17px);letter-spacing:.24em;padding-left:.24em}
+.order__text{font-family:var(--serif);margin-top:12px;font-style:italic;font-weight:350;font-size:clamp(18px,1.6vw,23px);color:#EADCC6}
 .order__steps{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;column-gap:clamp(20px,3.4vw,46px);margin-top:clamp(28px,2.8vw,42px)}
 .step{position:relative;display:flex;flex-direction:column;align-items:center}
 .step__icon{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;border:1px solid var(--gold-soft);color:#E8D6B8;font-size:28px;background:rgba(25,3,7,.35)}

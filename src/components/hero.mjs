@@ -1,4 +1,5 @@
 import { hero } from "../data/site.mjs";
+import { season } from "../data/season.mjs";
 import { site } from "../data/site.mjs";
 import { esc, ext, picture } from "./util.mjs";
 import { icon } from "./icons.mjs";
@@ -40,6 +41,14 @@ function showcase(media) {
 </div>`;
 }
 
+// Sezon (kış) metni: başlık, alt metin, koleksiyon düğmesi. season.aktif false iken hiç kullanılmaz.
+function seasonCopy() {
+  return `    <p class="eyebrow hero__eyebrow">${esc(season.eyebrow)}</p>
+    <h1 class="hero__title" id="hero-title">${season.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h1>
+    <p class="hero__slogan">${esc(season.sub)}</p>
+    <a class="btn btn--cream hero__cta" href="${season.cta.href}"><span>${esc(season.cta.label)}</span>${icon("arrowRight")}</a>`;
+}
+
 export function heroSection({ showcase: media } = {}) {
   const img = picture({
     name: "art-kaide",
@@ -57,10 +66,10 @@ export function heroSection({ showcase: media } = {}) {
 ${showcase(media)}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__content">
-    <p class="eyebrow hero__eyebrow">${esc(hero.eyebrow)}</p>
+${season.aktif ? seasonCopy() : `    <p class="eyebrow hero__eyebrow">${esc(hero.eyebrow)}</p>
     <h1 class="hero__title" id="hero-title">${hero.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h1>
     <p class="hero__slogan">“${esc(site.slogan)}”</p>
-    <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a>
+    <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a>`}
     <p class="hero__note">${esc(hero.note)}</p>
   </div>
 </section>`;

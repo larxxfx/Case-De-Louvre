@@ -3,7 +3,7 @@
 .site-footer__brand{display:flex;flex-direction:column;align-items:center;gap:4px;padding-left:clamp(0px,3vw,46px);font-family:var(--caps);font-weight:600;font-size:13.5px;letter-spacing:.26em;color:#E3CFAD}
 .site-footer__brand span{margin-right:-.26em}
 .site-footer__mono{width:38px;height:auto;aspect-ratio:285/280}
-.site-footer__tag{position:relative;padding-left:clamp(20px,3vw,48px);font-size:13px;letter-spacing:.32em}
+.site-footer__tag{position:relative;padding-left:clamp(20px,3vw,48px);font-size:13px;letter-spacing:.22em}
 .site-footer__tag::before{content:"";position:absolute;left:0;top:50%;height:24px;transform:translateY(-50%);width:1px;background:var(--gold-line)}
 .site-footer__links{grid-column:4;display:flex;align-items:center;gap:0}
 .site-footer__links li+li{border-left:1px solid var(--gold-line);margin-left:26px;padding-left:26px}

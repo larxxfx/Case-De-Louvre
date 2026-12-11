@@ -2,7 +2,7 @@
   background:var(--wine-deep) url(assets/img/velvet-a-1150.jpg) center/cover no-repeat;
   background-image:image-set(url(assets/img/velvet-a-1150.avif) type("image/avif"),url(assets/img/velvet-a-1150.webp) type("image/webp"),url(assets/img/velvet-a-1150.jpg) type("image/jpeg"))}
 .collections::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(25,3,7,.9) 0%,rgba(25,3,7,.45) 28%,rgba(25,3,7,.45) 72%,rgba(25,3,7,.88) 100%)}
-.section-rule{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,40px);font-family:var(--caps);font-weight:600;font-size:clamp(15px,1.3vw,19px);letter-spacing:.46em;color:#C9976F;line-height:1}
+.section-rule{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,40px);font-family:var(--caps);font-weight:600;font-size:clamp(15px,1.3vw,19px);letter-spacing:.26em;color:#C9976F;line-height:1}
 .section-rule span{margin-right:-.46em}
 .section-rule::before,.section-rule::after{content:"";flex:0 1 112px;height:1px;background:var(--gold-soft)}
 .collections__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,26px);margin-top:clamp(28px,3.1vw,46px)}

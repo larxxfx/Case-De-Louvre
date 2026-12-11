@@ -28,6 +28,7 @@ export const nav = [
   { label: "Ürünler", href: "urunler/", id: "urunler" },
   { label: "Koleksiyonlar", href: "#koleksiyonlar" },
   { label: "Hakkımızda", href: "#hakkimizda" },
+  { label: "İletişim", href: "#iletisim" },
 ];
 
 export const hero = {
@@ -49,12 +50,12 @@ export const hero = {
   },
 };
 
-export const features = [
-  { icon: "diamond", title: "Özgün Tasarım", text: "Kendine özel koleksiyonlar" },
-  { icon: "leaf", title: "Seçkin Materyal", text: "İnce işçilik, premium hissiyat" },
-  { icon: "cube", title: "Sınırlı Koleksiyon", text: "Özel üretim serileri" },
-  { icon: "fleur", title: "Zarif ve Zamansız", text: "Her stile uyumlu" },
-];
+// Hakkımızda: marka sahibinin verdiği metin (11 Aralık 2026). Üretim/malzeme iddiası eklenmez.
+// (Hero altındaki dört özellik şeridi aynı talimatla kaldırıldı.)
+export const about = {
+  title: "HAKKIMIZDA",
+  text: "CASE DE LOUVRE, günlük aksesuarlarınıza zarafet katan özgün tasarımları ve seçkin koleksiyonları bir araya getirir. İnce işçilik ve zamansız stil anlayışıyla hazırlanan ürünlerimiz, kişisel tarzınıza eşlik eder.",
+};
 
 // Her ürünün kendi Shopier sayfası olmalı. Ürün sayfası adresleri henüz
 // verilmediği için şimdilik mağaza adresi kullanılıyor (tools/check.mjs uyarır).

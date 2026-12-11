@@ -4,7 +4,8 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname, posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { products as homeCards, features, order, banner, hero, site, SHOPIER_STORE } from "../src/data/site.mjs";
+import { season } from "../src/data/season.mjs";
+import { products as homeCards, about, order, banner, hero, site, SHOPIER_STORE } from "../src/data/site.mjs";
 import { products, collections } from "../src/data/catalog.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -66,8 +67,9 @@ const home = load("");
 common("", home);
 const homeText = textOf(home);
 const required = [
-  site.brand, site.established, site.slogan, ...hero.titleLines, hero.cta.label, hero.note,
-  ...features.flatMap((f) => [f.title, f.text]),
+  site.brand, site.established, hero.note,
+  ...(season.aktif ? [...season.titleLines, season.sub, season.cta.label] : [site.slogan, ...hero.titleLines, hero.cta.label]),
+  about.text,
   ...homeCards.flatMap((p) => [p.name, p.series]),
   order.title, order.text, ...order.steps.flatMap((s) => [s.no, s.text]),
   banner.title, banner.text, banner.cta.label, "KOLEKSİYONLAR",

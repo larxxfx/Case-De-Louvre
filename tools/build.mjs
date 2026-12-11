@@ -2,6 +2,7 @@
 // Siteyi derler: src/ -> dist/. Bağımlılık yok (Node 20+).
 // Sayfalar: / (ana sayfa), /urunler/ (katalog), /urunler/<slug>/ (ürün detayı)
 // Kullanım: node tools/build.mjs   (yayın adresi için: SITE_URL=https://... node tools/build.mjs)
+import { season } from "../src/data/season.mjs";
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -34,10 +35,12 @@ const minifyCss = (s) =>
     .trim();
 const minifyJs = (s) => s.replace(/^\s*\/\/.*$/gm, "").replace(/\n\s*/g, "\n").trim();
 const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(`styles/${n}.css`)))).join("\n"));
-const js = async (names) => (await Promise.all(names.map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
+// Kış teması açıkken (butik sayfaları hariç) her sayfaya kar betiği eklenir; kapalıyken hiç eklenmez.
+const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique")) ? [...names, "season-snow"] : names);
+const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
 const BASE = ["tokens", "base", "header", "footer"];
-const HOME_CSS = await css([...BASE, "hero", "features", "collections", "catalog", "carousel", "home-products", "order-steps", "shopier-banner"]);
+const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...(season.aktif ? [`season-${season.id}`] : [])]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel"]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product"]);
@@ -74,7 +77,7 @@ if (BUTIK) {
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products, media }));
 }
-const productJs = await js(["menu", "gallery", "viewer360"]);
+const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
 // Cloudflare Pages: 404.html varsa bilinmeyen adresler 404 döner (yoksa ana sayfa 200 ile sunulur).
