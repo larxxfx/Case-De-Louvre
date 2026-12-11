@@ -65,7 +65,7 @@
     raf = requestAnimationFrame(frame);
     var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
     ctx.clearRect(0, 0, W, H);
-    if (hidden()) return;
+    if (hidden()) { stop(); waitShown(); return; }
     if (dirty || t - holesAt > 400) { measure(t); dirty = false; }
     ctx.save();
     if (holes.length) {
@@ -92,6 +92,13 @@
     }
     ctx.globalAlpha = 1;
     ctx.restore();
+  }
+  // Menü/büyütme açıkken döngü durur; sınıf kalkınca yeniden başlar.
+  var mo = null;
+  function waitShown() {
+    if (mo) return;
+    mo = new MutationObserver(function () { if (!hidden()) { mo.disconnect(); mo = null; if (!document.hidden) start(); } });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   }
   function start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
   function stop() { running = false; cancelAnimationFrame(raf); }
