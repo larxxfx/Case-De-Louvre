@@ -50,19 +50,24 @@ function seasonCopy() {
 }
 
 export function heroSection({ showcase: media } = {}) {
+  // Kış teması: aynı boyut ve kırpımda pencereli kış sahnesi (tools/prepare_hero_kis.py); kaide ve ürün konumu aynı.
+  const k = season.aktif ? "art-kaide-kis" : "art-kaide";
   const img = picture({
-    name: "art-kaide",
+    name: k,
     widths: [1920, 1600, 1200],
     size: [1920, 819],
     sizes: "100vw",
-    alt: hero.image.alt,
+    alt: season.aktif ? "Karlı pencere önünde, fener ve hediye kutuları arasında boş krem mermer kaide" : hero.image.alt,
     cls: "stage__photo",
     eager: true,
     media: [
-      { media: "(max-width: 900px)", name: "art-kaide-mobil", widths: [1016, 800, 560], size: [1016, 819], sizes: "100vw" },
+      { media: "(max-width: 900px)", name: `${k}-mobil`, widths: [1016, 800, 560], size: [1016, 819], sizes: "100vw" },
     ],
   });
+  // Pencere camları (kaynak 1920×819 px): kar yalnızca bu alanlarda, ürünün arkasında yağar (season-snow.js).
+  const panes = season.aktif ? `<canvas class="stage__kar" aria-hidden="true" data-panes="[[612,0,1338,598],[1386,0,1716,540]]" data-src-w="1920" data-src-h="819" data-mobile-x="750"></canvas>` : "";
   return `${img}
+${panes}
 ${showcase(media)}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__content">

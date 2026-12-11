@@ -18,8 +18,12 @@
   var LAYERS = [
     [0.55, [0.6, 1.2], [14, 24], 0.35],
     [0.35, [1.1, 1.9], [26, 40], 0.5],
-    [0.10, [2.0, 3.0], [42, 60], 0.6],
+    [0.08, [2.0, 3.0], [42, 60], 0.6],
+    [0.02, [4.5, 7.0], [70, 95], 0.28], // en öndeki, kameraya yakın, yumuşak (odak dışı) taneler
   ];
+  // Rüzgâr: yavaş değişen, hafif yan esinti; ön katmanlar daha çok etkilenir.
+  var windT = Math.random() * 100;
+  function wind(t) { return Math.sin(t * 0.11) * 10 + Math.sin(t * 0.37 + 1.3) * 6 + 8; }
   function count() { var area = (W * H) / (1440 * 900); return Math.round((small ? 34 : 70) * Math.min(1.4, Math.max(0.5, area))); }
   function make(fromTop) {
     var r = Math.random(), acc = 0, L = LAYERS[0];
@@ -30,6 +34,7 @@
       v: L[2][0] + Math.random() * (L[2][1] - L[2][0]),
       a: L[3] * (0.75 + Math.random() * 0.25),
       ph: Math.random() * Math.PI * 2, sw: 0.4 + Math.random() * 0.8, amp: 6 + Math.random() * 14,
+      d: L[1][0] / 3, soft: L[1][0] >= 4,
     };
   }
   function resize() {
@@ -41,24 +46,124 @@
     while (flakes.length < n) flakes.push(make(false));
     flakes.length = n;
   }
+  // Kar, hero sahnesinin (orada pencere dışında ayrı katman yağar), ürün görsellerinin ve vitrinin üstüne düşmez: bu alanlar çizimden çıkarılır (kesme yolu).
+  // Menü ya da büyütülmüş görsel açıkken hiç çizilmez.
+  var HOLES = ".stage,.pcard__media,.c3d__media,.gallery__frame,.pdp__media,.showcase,.kis-vitrin,.spin";
+  var holes = [], holesAt = -1;
+  function measure(t) {
+    holesAt = t; holes = [];
+    var els = document.querySelectorAll(HOLES);
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && r.width > 0) holes.push(r);
+    }
+  }
+  var dirty = true;
+  addEventListener("scroll", function () { dirty = true; }, { passive: true });
+  function hidden() { var c = document.documentElement.classList; return c.contains("menu-open") || c.contains("lb-open"); }
   function frame(t) {
     raf = requestAnimationFrame(frame);
     var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#fffaf0";
+    if (hidden()) { stop(); waitShown(); return; }
+    if (dirty || t - holesAt > 400) { measure(t); dirty = false; }
+    ctx.save();
+    if (holes.length) {
+      ctx.beginPath(); ctx.rect(0, 0, W, H);
+      for (var h = 0; h < holes.length; h++) { var o = holes[h]; ctx.rect(o.left, o.top, o.width, o.height); }
+      ctx.clip("evenodd");
+    }
+    windT += dt;
+    var w = wind(windT);
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.y += f.v * dt; f.ph += f.sw * dt;
+      f.x += w * (0.4 + f.d) * dt;
+      if (f.x > W + 20) f.x -= W + 40; else if (f.x < -20) f.x += W + 40;
       var x = f.x + Math.sin(f.ph) * f.amp;
       if (f.y - f.r > H) { flakes[i] = make(true); continue; }
       ctx.globalAlpha = f.a;
+      if (f.soft) {
+        var g = ctx.createRadialGradient(x, f.y, 0, x, f.y, f.r);
+        g.addColorStop(0, "rgba(255,250,240,1)"); g.addColorStop(1, "rgba(255,250,240,0)");
+        ctx.fillStyle = g;
+      } else ctx.fillStyle = "#fffaf0";
       ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  // Menü/büyütme açıkken döngü durur; sınıf kalkınca yeniden başlar.
+  var mo = null;
+  function waitShown() {
+    if (mo) return;
+    mo = new MutationObserver(function () { if (!hidden()) { mo.disconnect(); mo = null; if (!document.hidden) start(); } });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   }
   function start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
   function stop() { running = false; cancelAnimationFrame(raf); }
   addEventListener("resize", resize);
   document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
   resize(); start();
+})();
+
+// Hero: kar yalnızca pencere camlarının içinde, dışarıda yağar (ürünün ve kaidenin arkasında).
+// Cam alanları kaynak görsel koordinatlarıyla verilir; görselin ekrandaki yerleşimine (object-fit: cover) göre hesaplanır.
+(function () {
+  var cv = document.querySelector(".stage__kar");
+  if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var stage = cv.parentElement, img = stage.querySelector(".stage__photo img");
+  var ctx = cv.getContext("2d");
+  if (!ctx || !img) return;
+  var panes = JSON.parse(cv.dataset.panes), SW = +cv.dataset.srcW, SH = +cv.dataset.srcH, MX = +cv.dataset.mobileX;
+  var W = 0, H = 0, rects = [], flakes = [], raf = 0, last = 0, on = false, t0 = Math.random() * 50;
+  function layout() {
+    var dpr = Math.min(devicePixelRatio || 1, 2), sr = stage.getBoundingClientRect(), ir = img.getBoundingClientRect();
+    W = sr.width; H = sr.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var mobile = /mobil/.test(img.currentSrc || img.src), srcW = mobile ? 1016 : SW, ox = mobile ? MX : 0;
+    var nw = img.naturalWidth || srcW, nh = img.naturalHeight || SH, k = nw / srcW;
+    var s = Math.max(ir.width / nw, ir.height / nh);
+    var pos = getComputedStyle(img).objectPosition.split(" ").map(parseFloat);
+    var dx = (ir.width - nw * s) * (isNaN(pos[0]) ? 0.5 : pos[0] / 100), dy = (ir.height - nh * s) * (isNaN(pos[1]) ? 0.5 : pos[1] / 100);
+    var bx = ir.left - sr.left + dx, by = ir.top - sr.top + dy, f = k * s;
+    rects = panes.map(function (p) {
+      var x0 = bx + (p[0] - ox) * f, y0 = by + p[1] * f, x1 = bx + (p[2] - ox) * f, y1 = by + p[3] * f;
+      x0 = Math.max(x0, ir.left - sr.left); y0 = Math.max(y0, ir.top - sr.top); x1 = Math.min(x1, ir.right - sr.left); y1 = Math.min(y1, ir.bottom - sr.top);
+      return [x0, y0, x1 - x0, y1 - y0];
+    }).filter(function (r) { return r[2] > 4 && r[3] > 4; });
+    var area = rects.reduce(function (a, r) { return a + r[2] * r[3]; }, 0);
+    var n = Math.min(160, Math.round(area / 2600));
+    while (flakes.length < n) flakes.push(make(false));
+    flakes.length = n;
+  }
+  function make(top) {
+    var r = Math.random(), z = r < 0.6 ? 0 : r < 0.9 ? 1 : 2; // uzak, orta, yakın (cama yakın)
+    return { x: Math.random() * W, y: top ? -6 : Math.random() * H, z: z, r: [0.6, 1.2, 2][z] + Math.random() * [0.6, 0.8, 1.2][z],
+      v: [18, 32, 52][z] + Math.random() * 14, a: [0.45, 0.65, 0.8][z], ph: Math.random() * 6.3, amp: 4 + Math.random() * 10 };
+  }
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; t0 += dt;
+    var wind = Math.sin(t0 * 0.13) * 8 + Math.sin(t0 * 0.41) * 4 + 6;
+    ctx.clearRect(0, 0, W, H);
+    ctx.save(); ctx.beginPath();
+    for (var i = 0; i < rects.length; i++) ctx.rect(rects[i][0], rects[i][1], rects[i][2], rects[i][3]);
+    ctx.clip(); ctx.fillStyle = "#f4f7fa";
+    for (var j = 0; j < flakes.length; j++) {
+      var f = flakes[j];
+      f.y += f.v * dt; f.x += wind * (0.5 + f.z * 0.4) * dt; f.ph += dt;
+      if (f.y > H) { flakes[j] = make(true); continue; }
+      if (f.x > W) f.x -= W;
+      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x + Math.sin(f.ph) * f.amp, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function start() { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function stop() { on = false; cancelAnimationFrame(raf); }
+  var io = new IntersectionObserver(function (e) { e[0].isIntersecting && !document.hidden ? start() : stop(); });
+  function go() { layout(); io.observe(stage); }
+  img.complete && img.naturalWidth ? go() : img.addEventListener("load", go, { once: true });
+  addEventListener("resize", function () { layout(); });
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : io.takeRecords && start(); });
 })();

@@ -60,7 +60,7 @@ export function catalogToolbar(products) {
     <label class="field field--search"><span class="sr-only">Ürün ara</span>${icon("search")}<input type="search" name="q" placeholder="Ürün ara" autocomplete="off" enterkeyhint="search"></label>
     <label class="field field--sort"><span class="sr-only">Sırala</span>
       <select name="sort"${anyPrice ? "" : ' disabled title="Fiyatlar doğrulandığında açılır"'}>
-        <option value="default">Önerilen sıralama</option>
+        <option value="default">Önerilen</option>
         <option value="price-asc">Fiyat: artan</option>
         <option value="price-desc">Fiyat: azalan</option>
       </select>${icon("chevronDown")}

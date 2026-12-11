@@ -40,10 +40,11 @@ const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("
 const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
 const BASE = ["tokens", "base", "header", "footer"];
-const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...(season.aktif ? [`season-${season.id}`] : [])]);
-const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel"]);
+const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...(season.aktif ? [`season-${season.id}`, "home-products-kis"] : [])]);
+const SEASON_CSS = season.aktif ? [`season-${season.id}`] : [];
+const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
-const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product"]);
+const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
 
 // Ürün medyası (fotoğraflar, 360° kareler) klasörlerden okunur.
 const media = Object.fromEntries(products.map((p) => [p.slug, productMedia(PRODUCTS_DIR, p.slug)]));
@@ -52,7 +53,7 @@ const problems = Object.values(media).flatMap((m) => m.problems);
 await rm(DIST, { recursive: true, force: true });
 await mkdir(join(DIST, "assets"), { recursive: true });
 await cp(join(SRC, "assets", "fonts"), join(DIST, "assets", "fonts"), { recursive: true });
-await cp(join(SRC, "assets", "img"), join(DIST, "assets", "img"), { recursive: true });
+await cp(join(SRC, "assets", "img"), join(DIST, "assets", "img"), { recursive: true, filter: (f) => season.aktif || !/[\\/](kis-|kup-|art-kaide-kis-)[^\\/]+$/.test(f) }); // sezon kapalıyken kış görselleri yayına girmez
 if (existsSync(PRODUCTS_DIR)) await cp(PRODUCTS_DIR, join(DIST, "assets", "products"), { recursive: true });
 await cp(join(SRC, "assets", "apple-touch-icon.png"), join(DIST, "assets", "apple-touch-icon.png"));
 await writeFile(join(DIST, "assets", "favicon.svg"), monogramFavicon());
