@@ -77,7 +77,7 @@ if (BUTIK) {
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products, media }));
 }
-const productJs = await js(["menu", "gallery", "viewer360"]);
+const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
 // Cloudflare Pages: 404.html varsa bilinmeyen adresler 404 döner (yoksa ana sayfa 200 ile sunulur).
