@@ -53,7 +53,7 @@ const problems = Object.values(media).flatMap((m) => m.problems);
 await rm(DIST, { recursive: true, force: true });
 await mkdir(join(DIST, "assets"), { recursive: true });
 await cp(join(SRC, "assets", "fonts"), join(DIST, "assets", "fonts"), { recursive: true });
-await cp(join(SRC, "assets", "img"), join(DIST, "assets", "img"), { recursive: true, filter: (f) => season.aktif || !/[\\/]kis-[^\\/]+$/.test(f) }); // sezon kapalıyken kış görselleri yayına girmez
+await cp(join(SRC, "assets", "img"), join(DIST, "assets", "img"), { recursive: true, filter: (f) => season.aktif || !/[\\/](kis-|kup-|art-kaide-kis-)[^\\/]+$/.test(f) }); // sezon kapalıyken kış görselleri yayına girmez
 if (existsSync(PRODUCTS_DIR)) await cp(PRODUCTS_DIR, join(DIST, "assets", "products"), { recursive: true });
 await cp(join(SRC, "assets", "apple-touch-icon.png"), join(DIST, "assets", "apple-touch-icon.png"));
 await writeFile(join(DIST, "assets", "favicon.svg"), monogramFavicon());
