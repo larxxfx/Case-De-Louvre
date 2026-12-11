@@ -3,6 +3,7 @@ import { layout } from "../layout.mjs";
 import { heroSection } from "../components/hero.mjs";
 import { aboutSection } from "../components/about.mjs";
 import { season } from "../data/season.mjs";
+import { seasonCampaignSection } from "../components/season-campaign.mjs";
 import { collectionsSection } from "../components/collections.mjs";
 import { orderStepsSection } from "../components/order-steps.mjs";
 import { shopierBannerSection } from "../components/shopier-banner.mjs";
@@ -37,6 +38,7 @@ export function homePage({ css, js, products, media, showcase, butik = false }) 
     main: `<div class="stage${season.aktif ? ` stage--${season.id}` : ""}">
 ${heroSection({ showcase })}
 </div>
+${seasonCampaignSection()}
 ${collectionsSection()}
 <section class="home-products" id="tum-urunler" aria-labelledby="home-products-title">
   <div class="container">

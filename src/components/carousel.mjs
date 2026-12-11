@@ -17,7 +17,7 @@ function card(p, photo, c, base) {
     <span class="c3d__media">${lazy(productImage(p, photo, { sizes: "(max-width: 600px) 62vw, 340px" }))}</span>
     <span class="c3d__text">
       <span class="c3d__name">${esc(p.name)}</span>
-      <span class="c3d__device">${esc(c.device)}</span>
+      <span class="c3d__device" lang="en">${esc(c.device)}</span>
     </span>
   </a>
 </li>`;
@@ -30,7 +30,7 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
   const tabs = cols
     .map((c) => {
       const n = products.filter((p) => p.collection === c.id).length;
-      return `<button type="button" class="c3d__tab" role="tab" id="c3d-tab-${c.id}" aria-controls="c3d-${c.id}" aria-selected="${c.id === first}" tabindex="${c.id === first ? 0 : -1}" data-c3d-tab="${c.id}">${esc(c.label)}<span class="c3d__count">${n} ürün</span></button>`;
+      return `<button type="button" class="c3d__tab" role="tab" id="c3d-tab-${c.id}" aria-controls="c3d-${c.id}" aria-selected="${c.id === first}" tabindex="${c.id === first ? 0 : -1}" data-c3d-tab="${c.id}"><span lang="en">${esc(c.label)}</span><span class="c3d__count">${n} ürün</span></button>`;
     })
     .join("");
   const panels = cols

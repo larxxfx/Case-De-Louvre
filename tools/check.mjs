@@ -31,6 +31,9 @@ const textOf = (html) =>
 let refCount = 0;
 function common(path, html) {
   const where = `/${path}`;
+  // Doğrulanmamış kampanya iddiaları (sezon metinleri dahil) yazılmaz.
+  const claim = textOf(html).match(/sınırlı (üretim|sayıda|stok)|son \d+ ürün|%\s?\d+ indirim|\d+\s?% indirim|indirimli|kampanyalı fiyat/i);
+  if (claim) fail(`${where}: doğrulanmamış iddia: "${claim[0]}"`);
   const refs = new Set();
   for (const m of html.matchAll(/(?:src|href|srcset|data-base)="([^"]+)"/g))
     for (const part of m[1].split(",")) {

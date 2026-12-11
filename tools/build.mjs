@@ -41,9 +41,10 @@ const js = async (names) => (await Promise.all(withSeason(names).map((n) => read
 
 const BASE = ["tokens", "base", "header", "footer"];
 const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...(season.aktif ? [`season-${season.id}`] : [])]);
-const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel"]);
+const SEASON_CSS = season.aktif ? [`season-${season.id}`] : [];
+const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
-const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product"]);
+const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
 
 // Ürün medyası (fotoğraflar, 360° kareler) klasörlerden okunur.
 const media = Object.fromEntries(products.map((p) => [p.slug, productMedia(PRODUCTS_DIR, p.slug)]));
