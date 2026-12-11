@@ -35,7 +35,9 @@ const minifyCss = (s) =>
     .trim();
 const minifyJs = (s) => s.replace(/^\s*\/\/.*$/gm, "").replace(/\n\s*/g, "\n").trim();
 const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(`styles/${n}.css`)))).join("\n"));
-const js = async (names) => (await Promise.all(names.map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
+// Kış teması açıkken (butik sayfaları hariç) her sayfaya kar betiği eklenir; kapalıyken hiç eklenmez.
+const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique")) ? [...names, "season-snow"] : names);
+const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
 const BASE = ["tokens", "base", "header", "footer"];
 const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...(season.aktif ? [`season-${season.id}`] : [])]);

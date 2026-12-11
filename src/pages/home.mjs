@@ -35,7 +35,6 @@ export function homePage({ css, js, products, media, showcase, butik = false }) 
       ],
     },
     main: `<div class="stage${season.aktif ? ` stage--${season.id}` : ""}">
-${season.aktif ? '<div class="season-snow" aria-hidden="true"></div>' : ""}
 ${heroSection({ showcase })}
 </div>
 ${collectionsSection()}
