@@ -40,7 +40,7 @@ const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("
 const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
 const BASE = ["tokens", "base", "header", "footer"];
-const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...(season.aktif ? [`season-${season.id}`] : [])]);
+const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...(season.aktif ? [`season-${season.id}`, "home-products-kis"] : [])]);
 const SEASON_CSS = season.aktif ? [`season-${season.id}`] : [];
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);

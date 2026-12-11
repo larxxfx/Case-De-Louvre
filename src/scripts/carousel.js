@@ -23,7 +23,14 @@
       return d > n / 2 ? d - n : d;
     }
     function clampPos(p) { return loop ? p : Math.max(0, Math.min(n - 1, p)); }
-    function measure() { W = cards[0].offsetWidth || 1; schedule(); }
+    // Geometri CSS değişkenleriyle ayarlanabilir (ör. ana sayfa kış bölümü); yoksa varsayılanlar.
+    var G = { rot: 42, gap: 0.74, depth: 0.55 };
+    function measure() {
+      W = cards[0].offsetWidth || 1;
+      var cs = getComputedStyle(stage);
+      ["rot", "gap", "depth"].forEach(function (k) { var v = parseFloat(cs.getPropertyValue("--c3d-" + k)); if (!isNaN(v)) G[k] = v; });
+      schedule();
+    }
     function schedule() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; paint(); }); }
 
     function paint() {
@@ -31,9 +38,9 @@
         var d = wrap(i - pos), a = Math.abs(d), s = d < 0 ? -1 : 1, c = cards[i];
         if (a > 3.4) { c.style.visibility = "hidden"; continue; }
         var near = Math.min(a, 1), far = Math.max(a - 1, 0);
-        var x = s * (near * W * 0.74 + far * W * 0.42);
-        var z = -(near * W * 0.55 + far * W * 0.32);
-        var rot = -s * near * 42 - s * far * 6;
+        var x = s * (near * W * G.gap + far * W * 0.42);
+        var z = -(near * W * G.depth + far * W * 0.32);
+        var rot = -s * near * G.rot - s * far * 6;
         c.style.visibility = "visible";
         c.style.transform = "translate3d(" + x.toFixed(1) + "px,0," + z.toFixed(1) + "px) rotateY(" + rot.toFixed(2) + "deg)";
         c.style.opacity = a < 2.4 ? 1 : Math.max(0, (3.4 - a) / 1);

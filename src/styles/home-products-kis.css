@@ -1,0 +1,85 @@
+/* Ana sayfa ÜRÜNLER bölümü, kış teması (design/reference/referans-3-urunler-kis.jpg). Yalnızca season.aktif iken
+   ve yalnızca .kup içinde; /urunler/ sayfasındaki vitrin etkilenmez. Ürün fotoğrafları değişmez. */
+.kup{--kup-w:clamp(214px,28vw,420px);overflow:hidden;isolation:isolate;padding:clamp(22px,2.4vw,34px) 0 clamp(56px,7vw,110px);
+  background:radial-gradient(34% 46% at 4% 30%,rgba(200,110,50,.22),transparent 70%),radial-gradient(70% 60% at 50% 45%,#2c070c,transparent 75%),linear-gradient(180deg,#1f0407,#2a060a 45%,#1d0406)}
+.kup .container{position:relative;z-index:2}
+
+/* Köşe dekorları (ayrı katmanlar) */
+.kup__deko-katman{position:absolute;inset:0;z-index:1;pointer-events:none}
+.kup__deko{position:absolute;display:block;height:auto;max-width:none}
+.kup__deko--cam-sol{top:0;left:0;width:25.2%}
+.kup__deko--cam-sag{top:0;right:0;width:17%}
+.kup__deko--kadife-sol{bottom:0;left:0;width:22%}
+.kup__deko--kadife-sag{bottom:0;right:0;width:23.6%}
+.kup__fener{position:absolute;left:0;width:10%;top:clamp(80px,9.3vw,140px)}
+.kup__fener .kup__deko{position:relative;width:100%}
+.kup__isik{position:absolute;left:12%;top:24%;width:120%;aspect-ratio:1;transform:translate(-30%,-10%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,178,92,.32),rgba(255,140,60,.12) 55%,transparent);mix-blend-mode:screen;animation:kup-alev 3.2s ease-in-out infinite alternate}
+@keyframes kup-alev{0%{opacity:.78}35%{opacity:1}55%{opacity:.86}80%{opacity:.97}100%{opacity:.82}}
+
+/* Başlık: fleur-de-lis, altın çizgiler */
+.kup__fleur{display:block;width:32px;height:32px;margin:0 auto 6px;color:#d2ae79}
+.kup__fleur .icon{width:100%;height:100%;stroke-width:1.3}
+.kup .section-rule{color:#d9b07c;font-size:clamp(17px,1.7vw,25px);letter-spacing:.42em}
+.kup .section-rule::before,.kup .section-rule::after{background:linear-gradient(90deg,transparent,#c6a36b 30%,#c6a36b 70%,transparent)}
+.kup .home-products__sub{color:rgba(242,232,216,.86);max-width:42em;font-size:clamp(16px,1.45vw,21px);margin-top:20px}
+
+/* Kategori düğmeleri: sol tarafta küçük kar tanesi */
+.kup .c3d__tabs{gap:clamp(10px,1.4vw,20px);margin:clamp(18px,2vw,28px) auto 8px}
+.kup .c3d__tab{position:relative;min-width:clamp(150px,14.6vw,220px);min-height:clamp(56px,4.8vw,72px);padding:8px 22px 8px 54px;border-radius:12px;border-color:rgba(198,163,107,.55);background:rgba(28,5,9,.7);font-family:var(--serif);font-size:clamp(14px,1.25vw,19px);letter-spacing:.06em;color:var(--cream)}
+.kup .c3d__tab[aria-selected="true"]{background:linear-gradient(180deg,#5a0f1a,#3e0911);border-color:#d2ae79;box-shadow:0 0 0 1px rgba(210,174,121,.25),0 8px 22px -10px rgba(0,0,0,.8)}
+.kup .c3d__count{font-size:clamp(12px,1vw,15px);color:rgba(242,232,216,.8)}
+.kup__tab-kar{position:absolute;left:clamp(14px,1.6vw,24px);top:50%;width:clamp(18px,1.6vw,24px);height:clamp(18px,1.6vw,24px);transform:translateY(-50%);color:#e9d6b4}
+.kup__tab-kar .icon{width:100%;height:100%;stroke-width:1.4}
+
+/* Vitrin: öndeki kart daha büyük ve önde; yan kartlar daha az döner */
+.kup .c3d__stage{--w:var(--kup-w);--c3d-rot:18;--c3d-gap:.78;--c3d-depth:.36;height:calc(var(--w) * .9 + 185px);perspective:1600px}
+.kup .c3d__card{top:30px}
+.kup .c3d__link{overflow:visible;border:1.5px solid #c9a066;border-radius:18px;background:#1a0407;box-shadow:inset 0 0 0 4px #1a0407,inset 0 0 0 5px rgba(210,174,121,.35),0 24px 50px -22px rgba(0,0,0,.9)}
+.kup .c3d__card.is-active .c3d__link{border-color:#e0bb84;box-shadow:inset 0 0 0 4px #1a0407,inset 0 0 0 5px rgba(224,187,132,.5),0 0 0 1px rgba(224,187,132,.25),0 30px 60px -20px rgba(0,0,0,.95)}
+.kup .c3d__link::after{border-radius:17px}
+.kup .c3d__media{position:relative;aspect-ratio:1.12/1;margin:5px 5px 0;border-radius:13px 13px 0 0;overflow:hidden}
+/* üst kenarda kar birikintisi */
+.kup .c3d__link::before{content:"";position:absolute;z-index:3;left:-2px;right:-2px;top:clamp(-12px,-.8vw,-8px);height:clamp(18px,1.6vw,26px);background:url(assets/img/kup-kar.svg) no-repeat center/100% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none}
+/* aktif kart: sağ üstte buz sarkıtları, görselin sol altında karlı çam dalı */
+.kup .c3d__card.is-active .c3d__media::before{content:"";position:absolute;z-index:2;top:0;right:3%;width:22%;aspect-ratio:90/70;background:url(assets/img/kup-buz.svg) no-repeat top/contain;pointer-events:none}
+.kup .c3d__card.is-active .c3d__media::after{content:"";position:absolute;z-index:2;left:-2%;bottom:-4px;width:34%;aspect-ratio:120/100;background:url(assets/img/kup-dal.svg) no-repeat left bottom/contain;pointer-events:none}
+/* alt kısım: bordo kadife, ortada kemer ve fleur-de-lis, kenarlarda kar ve buz kristali */
+.kup .c3d__text{position:relative;z-index:1;margin:0 5px 5px;padding:clamp(26px,2.4vw,36px) 14px clamp(18px,1.7vw,26px);border-top:0;border-radius:0 0 13px 13px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.05),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,rgba(0,0,0,.03) 2px 4px),linear-gradient(180deg,#5c111b,#430b13 60%,#360910)}
+.kup .c3d__text::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * clamp(14px,1.4vw,22px));height:clamp(16px,1.6vw,26px);background:url(assets/img/kup-kemer.svg) no-repeat top/100% 100%;pointer-events:none}
+.kup .c3d__text::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:url(assets/img/kup-kristal.svg) no-repeat left -10px bottom -10px/clamp(40px,4vw,62px) auto,url(assets/img/kup-kristal.svg) no-repeat right -10px bottom -10px/clamp(40px,4vw,62px) auto;opacity:.45;pointer-events:none}
+.kup .c3d__name{position:relative;font-size:clamp(17px,1.75vw,26px);color:#f6ecdc}
+.kup .c3d__device{position:relative;font-size:clamp(11px,1vw,15px);letter-spacing:.28em;color:#e2c08e}
+.kup .c3d__card.is-active .c3d__name::before{content:"";position:absolute;left:50%;top:calc(-1 * clamp(34px,3vw,46px));width:clamp(18px,1.6vw,24px);aspect-ratio:1;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b37c' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 2.5c-2.6 2.6-3.1 6.6 0 10.3 3.1-3.7 2.6-7.7 0-10.3z'/%3E%3Cpath d='M11 13.2c-1-2.4-3.6-4.4-5.9-3.2-1.9 1-1.5 3.8.6 4 1.2.1 1.7-1 1.2-1.7'/%3E%3Cpath d='M13 13.2c1-2.4 3.6-4.4 5.9-3.2 1.9 1 1.5 3.8-.6 4-1.2.1-1.7-1-1.2-1.7'/%3E%3Cpath d='M7.6 14.4h8.8'/%3E%3Cpath d='M12 14.4v4c-.6 1.3-1.8 2-3.2 2M12 18.4c.6 1.3 1.8 2 3.2 2'/%3E%3C/svg%3E") no-repeat center/contain}
+
+/* Alt gezinme: altın çerçeveli oklar, sayaç ve altında kar tanesi */
+.kup .c3d__nav{gap:clamp(20px,3.4vw,52px);margin-top:clamp(6px,.8vw,14px)}
+.kup .c3d__btn{width:clamp(48px,4.2vw,62px);height:clamp(48px,4.2vw,62px);border:1.5px solid #c9a066;color:#e9d3ad;background:rgba(26,4,8,.55)}
+.kup .c3d__btn:hover{border-color:#e6c48f}
+.kup .c3d__btn .icon{width:22px;height:22px}
+.kup__sayac{display:flex;flex-direction:column;align-items:center;gap:10px}
+.kup .c3d__status{font-family:var(--serif);font-size:clamp(15px,1.35vw,20px);color:#f2e8d8;letter-spacing:.02em}
+.kup__sayac-kar{position:relative;display:block;width:18px;height:18px;color:#d2ae79}
+.kup__sayac-kar .icon{width:100%;height:100%;stroke-width:1.5}
+.kup__sayac-kar::before,.kup__sayac-kar::after{content:"";position:absolute;top:50%;width:clamp(60px,7vw,110px);height:1px;background:linear-gradient(90deg,transparent,#c6a36b)}
+.kup__sayac-kar::before{right:calc(100% + 8px)}
+.kup__sayac-kar::after{left:calc(100% + 8px);transform:scaleX(-1)}
+.kup .home-products__all{position:relative;z-index:2}
+
+@media (max-width:900px){
+  .kup__deko--cam-sol{width:34%}.kup__deko--cam-sag{width:24%}
+  .kup__fener{width:13%;top:150px}
+  .kup__deko--kadife-sol{width:34%}.kup__deko--kadife-sag{width:36%}
+}
+@media (max-width:600px){
+  .kup{--kup-w:min(66vw,290px)}
+  .kup__deko--cam-sol{width:46%;opacity:.9}.kup__deko--cam-sag{width:32%;opacity:.85}
+  .kup{padding-bottom:clamp(110px,30vw,140px)}
+  .kup__fener{width:12%;top:150px;opacity:.6}
+  .kup .home-products__sub{position:relative;z-index:1}
+  .kup__deko--kadife-sol{width:48%}.kup__deko--kadife-sag{width:52%}
+  .kup .c3d__tab{min-width:0;padding:8px 4px 8px 26px;font-size:11.5px;letter-spacing:0}
+  .kup__tab-kar{left:8px;width:15px;height:15px}
+  .kup .c3d__stage{--c3d-gap:.7}
+}
+@media (prefers-reduced-motion:reduce){.kup__isik{animation:none}}
