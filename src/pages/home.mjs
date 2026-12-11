@@ -1,7 +1,8 @@
 import { site, products as homeCards } from "../data/site.mjs";
 import { layout } from "../layout.mjs";
 import { heroSection } from "../components/hero.mjs";
-import { featuresSection } from "../components/features.mjs";
+import { aboutSection } from "../components/about.mjs";
+import { season } from "../data/season.mjs";
 import { collectionsSection } from "../components/collections.mjs";
 import { orderStepsSection } from "../components/order-steps.mjs";
 import { shopierBannerSection } from "../components/shopier-banner.mjs";
@@ -33,9 +34,9 @@ export function homePage({ css, js, products, media, showcase, butik = false }) 
         },
       ],
     },
-    main: `<div class="stage">
+    main: `<div class="stage${season.aktif ? ` stage--${season.id}` : ""}">
+${season.aktif ? '<div class="season-snow" aria-hidden="true"></div>' : ""}
 ${heroSection({ showcase })}
-${featuresSection()}
 </div>
 ${collectionsSection()}
 <section class="home-products" id="tum-urunler" aria-labelledby="home-products-title">
@@ -46,6 +47,7 @@ ${collectionsSection()}
     <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyon sayfası ${icon("arrowRight")}</a></p>
   </div>
 </section>
+${aboutSection()}
 ${orderStepsSection()}
 ${shopierBannerSection()}`,
   });

@@ -1,0 +1,17 @@
+/* Kış sezonu katmanı (geçici). Yalnızca season.aktif iken sayfaya eklenir; kapalıyken normal tasarım aynen döner.
+   Sade kar: iki katman küçük, yarı saydam nokta; yavaş düşer. Hareket azaltma tercihinde durur. Görsel dosyası kullanmaz. */
+.stage--kis .season-snow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.stage--kis .season-snow::before,.stage--kis .season-snow::after{content:"";position:absolute;left:0;right:0;top:-320px;height:calc(100% + 320px);
+  background-image:
+    radial-gradient(1.6px 1.6px at 24px 40px,rgba(255,248,236,.8),transparent 70%),
+    radial-gradient(1.2px 1.2px at 132px 96px,rgba(255,248,236,.65),transparent 70%),
+    radial-gradient(2px 2px at 210px 190px,rgba(255,248,236,.7),transparent 70%),
+    radial-gradient(1.3px 1.3px at 78px 250px,rgba(255,248,236,.6),transparent 70%),
+    radial-gradient(1.8px 1.8px at 280px 300px,rgba(255,248,236,.55),transparent 70%);
+  background-size:320px 320px;opacity:.55;animation:kis-kar 34s linear infinite}
+.stage--kis .season-snow::after{top:-460px;height:calc(100% + 460px);background-size:460px 460px;opacity:.35;filter:blur(.6px);animation:kis-kar2 52s linear infinite}
+/* Sıcak pencere ışığı hissi: sol üstte hafif altın ışıma (metnin arkasında) */
+.stage--kis::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 18% 30%,rgba(214,160,90,.14),transparent 70%)}
+@keyframes kis-kar{from{transform:translateY(0)}to{transform:translateY(320px)}}
+@keyframes kis-kar2{from{transform:translateY(0)}to{transform:translateY(460px)}}
+@media (prefers-reduced-motion:reduce){.stage--kis .season-snow::before,.stage--kis .season-snow::after{animation:none}}

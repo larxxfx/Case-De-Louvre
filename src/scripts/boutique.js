@@ -14,7 +14,7 @@
   var coarse = matchMedia("(pointer: coarse)").matches;
   var fail = function () { $("[data-bq-loading]").classList.add("is-done"); $("[data-bq-fail]").hidden = false; };
   var fontsReady = Promise.race([
-    Promise.all([document.fonts.load('600 64px "Cormorant Garamond"'), document.fonts.load('400 64px "Newsreader"')]).catch(function () {}),
+    Promise.all([document.fonts.load('600 64px "Cormorant Garamond"'), document.fonts.load('400 64px "EB Garamond"')]).catch(function () {}),
     new Promise(function (r) { setTimeout(r, 1500); }),
   ]);
   Promise.all([import(BASE + DATA.three), fontsReady]).then(function (m) { start(m[0]); }, fail);
@@ -328,7 +328,7 @@
       box(0.6, 0.6, 0.05, M.gold, 0, 1.47, -0.02, 0, g).rotation.x = -0.12;
       var photo = new THREE.Mesh(photoGeo, pending); photo.position.set(0, 1.47, 0.009); photo.rotation.x = -0.12; g.add(photo);
       box(0.06, 0.2, 0.06, M.gold, 0, 1.18, -0.06, 0, g);
-      var pl = new THREE.Mesh(plaqueGeo, label([{ text: p.name, size: 0.42, font: '"Newsreader", Georgia, serif', weight: 400, color: "#f2e8d8" }], 0.66, 0.13, { bg: "#3a0c16" }));
+      var pl = new THREE.Mesh(plaqueGeo, label([{ text: p.name, size: 0.42, font: '"EB Garamond", Georgia, serif', weight: 400, color: "#f2e8d8" }], 0.66, 0.13, { bg: "#3a0c16" }));
       pl.position.set(0, 0.86, 0.3); g.add(pl);
       var sh = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.4), shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.set(0, 1.125, -0.02); g.add(sh);
       var hit = box(0.66, 1.9, 0.66, M.gold, x, 0.95, z); hit.visible = false; hit.userData.product = p; hits.push(hit);

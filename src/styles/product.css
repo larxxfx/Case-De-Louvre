@@ -10,7 +10,7 @@ main:has(>.pdp){background:linear-gradient(180deg,rgba(25,3,7,.25) 0,rgba(25,3,7
 .crumbs [aria-current]{color:var(--gold)}
 .pdp__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:22px;align-items:start}
 .pdp__collection{font-size:13px}
-.pdp__name{margin-top:10px;font-family:var(--serif);font-style:italic;font-weight:400;font-variation-settings:"opsz" 72;font-size:clamp(34px,3.4vw,52px);line-height:1.05;color:#F1E2C8}
+.pdp__name{margin-top:10px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(34px,3.4vw,52px);line-height:1.05;color:#F1E2C8}
 .pdp__price-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
 .pdp__price{font-size:26px}
 .pdp__price.price--unknown{font-size:18px}
@@ -61,7 +61,7 @@ main:has(>.pdp){background:linear-gradient(180deg,rgba(25,3,7,.25) 0,rgba(25,3,7
 
 /* 360° */
 .spin-section{margin-top:clamp(48px,5vw,80px);text-align:center}
-.spin-section__title{font-size:14px;letter-spacing:.4em;padding-left:.4em}
+.spin-section__title{font-size:14px;letter-spacing:.24em;padding-left:.24em}
 .spin-soon{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;max-width:1040px;min-height:clamp(260px,30vw,440px);margin:22px auto 0;padding:clamp(28px,4vw,56px);text-align:left;border:1px solid var(--gold-line);border-radius:var(--radius-card);overflow:hidden;background:linear-gradient(90deg,rgba(20,4,8,.72) 0%,rgba(20,4,8,.35) 42%,rgba(20,4,8,0) 62%),#1b0408 url(assets/img/art-kaide-1200.jpg) 70% center/cover no-repeat;background-image:linear-gradient(90deg,rgba(20,4,8,.72) 0%,rgba(20,4,8,.35) 42%,rgba(20,4,8,0) 62%),image-set(url(assets/img/art-kaide-1200.avif) type("image/avif"),url(assets/img/art-kaide-1200.webp) type("image/webp"),url(assets/img/art-kaide-1200.jpg) type("image/jpeg"))}
 @media (min-width:1201px){.spin-soon{background-image:linear-gradient(90deg,rgba(20,4,8,.72) 0%,rgba(20,4,8,.35) 42%,rgba(20,4,8,0) 62%),image-set(url(assets/img/art-kaide-1920.avif) type("image/avif"),url(assets/img/art-kaide-1920.webp) type("image/webp"),url(assets/img/art-kaide-1920.jpg) type("image/jpeg"))}}
 @media (max-width:640px){.spin-soon{justify-content:flex-start;min-height:420px;padding:28px 22px;background-position:72% center;background-image:linear-gradient(180deg,rgba(20,4,8,.8) 0%,rgba(20,4,8,.4) 45%,rgba(20,4,8,0) 70%),image-set(url(assets/img/art-kaide-760.avif) type("image/avif"),url(assets/img/art-kaide-760.webp) type("image/webp"),url(assets/img/art-kaide-760.jpg) type("image/jpeg"))}}
