@@ -11,6 +11,7 @@ import { shopierBannerSection } from "../components/shopier-banner.mjs";
 import { modelCarousel } from "../components/carousel.mjs";
 import { icon } from "../components/icons.mjs";
 
+// Sıra (12 Aralık 2026 talimatı): hero → ürünler → Yılbaşı'na Özel → koleksiyonlar ve Hakkımızda → nasıl sipariş → Shopier → alt bilgi.
 // Ana sayfa (onaylı tasarım; yapısı değiştirilmez). Ürünler bölümü: model bazlı 3D vitrin (9 Aralık 2026 talimatı).
 export function homePage({ css, js, products, media, showcase, butik = false }) {
   // Mağaza ana sayfası /magaza/ adresinde (kök adres: mağaza giriş ekranı, src/pages/entrance.mjs).
@@ -33,7 +34,7 @@ export function homePage({ css, js, products, media, showcase, butik = false }) 
         },
         {
           "@type": "ItemList",
-          name: "IQOS İluma kılıf koleksiyonları",
+          name: "Case De Louvre kılıf koleksiyonları",
           itemListElement: homeCards.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${p.name} – ${p.series}`, url: p.shopierUrl })),
         },
       ],
@@ -41,8 +42,6 @@ export function homePage({ css, js, products, media, showcase, butik = false }) 
     main: `<div class="stage${season.aktif ? ` stage--${season.id}` : ""}">
 ${heroSection({ showcase })}
 </div>
-${seasonCampaignSection()}
-${collectionsSection()}
 <section class="home-products${season.aktif ? " kup" : ""}" id="tum-urunler" aria-labelledby="home-products-title">
 ${season.aktif ? kupDeko() : ""}  <div class="container">
     ${season.aktif ? `<span class="kup__fleur" aria-hidden="true">${icon("fleur")}</span>` : ""}<h2 class="section-rule" id="home-products-title"><span>ÜRÜNLER</span></h2>
@@ -51,6 +50,8 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
     <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyon sayfası ${icon("arrowRight")}</a></p>
   </div>
 </section>
+${seasonCampaignSection()}
+${collectionsSection()}
 ${aboutSection()}
 ${orderStepsSection()}
 ${shopierBannerSection()}`,

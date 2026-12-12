@@ -56,3 +56,11 @@
 - Kaidenin ön yüzündeki "CASE DE LOUVRE" yazısı kaldırıldı; yerine ortada CL monogramı (sitenin logosu), iki yanda ince altın çizgiler, altta küçük fleur-de-lis — şampanya altını kakma, silindir perspektifine sarılmış (`tools/prepare_hero_kis.py`, maskeler `tools/render_ornaments.mjs`).
 - Alt kenar şeridi denendi, kaidenin sol altı kadifenin arkasında kaldığı için asimetrik durduğundan kullanılmadı.
 - Testler: check, showcase, season, entrance geçti. PR açıldı, birleştirilmedi (kullanıcı talimatı).
+
+## 2026-12-12 · Kaide defne dalları, hero çakışması, sıralama, ince kar, IQOS/ILUMA metinleri
+- Kaide: CL monogramı + iki yanda defne dalları + fleur-de-lis + alt kenara yakın bronz-altın şerit (silindir perspektifinde kakma; `tools/prepare_hero_kis.py`).
+- Hero: masaüstü/tablette sahne üst bölümün altından başlıyor; ürün kılıfı 1024–1920 px'te logoyla çakışmıyor (ölçüldü). "Sürükleyerek inceleyin" ipucu ürünün solunda.
+- Ana sayfa sırası: hero → ürünler → Yılbaşı'na Özel → koleksiyonlar → Hakkımızda → nasıl sipariş → Shopier → alt bilgi.
+- Kart karı: beyaz dalgalı şerit yerine kenarda ince, kesintili kar tozu (`tools/prepare_kar_svg.py`).
+- Metinler: sayfa başlığı "Premium IQOS Kılıfları"; kartlarda cihaz modeli tekrarı kaldırıldı (uyumluluk sekmelerde/filtrelerde ve ürün detayında); alt bilgi yasal metni yeniden yazıldı ve okunurluğu artırıldı.
+- Testler: check, catalog, carousel, showcase, season, entrance geçti. PR açıldı, birleştirilmedi.

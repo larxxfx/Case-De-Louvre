@@ -10,8 +10,8 @@ export function catalogPage({ css, js, products, media, butik = false }) {
     root: "../",
     path: "urunler/",
     current: "urunler",
-    title: "Our Collection | Case De Louvre IQOS İluma Kılıfları",
-    description: `Case De Louvre koleksiyonu: ILUMA i PRIME, ILUMA i ONE ve ILUMA i için ${products.length} premium kılıf. Ürünleri inceleyin, siparişinizi Shopier üzerinden verin.`,
+    title: "Our Collection | Case De Louvre Premium IQOS Kılıfları",
+    description: `Case De Louvre koleksiyonu: IQOS cihazları için ${products.length} premium kılıf; ILUMA i PRIME, ILUMA i ONE ve ILUMA i modelleriyle uyumlu. Ürünleri inceleyin, siparişinizi Shopier üzerinden verin.`,
     css,
     js,
     jsonLd: {

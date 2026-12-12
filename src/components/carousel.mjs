@@ -17,7 +17,6 @@ function card(p, photo, c, base) {
     <span class="c3d__media">${lazy(productImage(p, photo, { sizes: "(max-width: 600px) 62vw, 340px" }))}</span>
     <span class="c3d__text">
       <span class="c3d__name">${esc(p.name)}</span>
-      <span class="c3d__device" lang="en">${esc(c.device)}</span>
     </span>
   </a>
 </li>`;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hero kış sahnesi: marka sahibinin verdiği pencere-kaide görseli (incoming/giris/pencere-kaide.png, 12 Aralık 2026).
 Kaidenin ön yüzüne şampanya altını kakma süsler işlenir: ortada CL monogramı (sitenin logosundaki monogram),
-iki yanında mermere gömülü ince çizgiler, altta küçük fleur-de-lis.
+iki yanında defne dalları, altta küçük fleur-de-lis, alt kenara yakın ince bronz-altın şerit.
 Süsler önce düz bir yüzeye çizilir, sonra silindir perspektifine sarılır (kenarlara doğru daralır, kavise uyar);
 metal görünümü kabartma (yükseklik haritası + ışık) ve mermere gömülü ince gölgeyle verilir.
 Ürün fotoğrafı bu görselde yoktur; ürün ayrı katman olarak (showcase) kaidenin üstünde durur.
@@ -38,6 +38,50 @@ def mask(name, height):
     return cv2.resize(m, (w, height), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
 
 
+def laurel_mask(w, h, k=4):
+    """Defne dalı (sağa doğru açılan): kavisli sap ve sapa açılı, uçlara doğru küçülen sivri yapraklar. 4× çizip küçültür."""
+    from PIL import ImageDraw
+    W, H = w * k, h * k
+    im = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(im)
+    # sap: alt-içten (monogramın yanından) üst-dışa doğru hafif kavis
+    P = lambda t: ((0.04 + 0.86 * t) * W, (0.94 - 0.78 * t + 0.18 * math.sin(math.pi * t) * (t - 0.2)) * H)
+    pts = [P(t) for t in np.linspace(0, 1, 120)]
+    d.line(pts, fill=255, width=int(2.4 * k))
+    def leaf(cx, cy, ang, L, Wd):
+        ca, sa = math.cos(ang), math.sin(ang)
+        poly = []
+        for i in range(41):
+            u = i / 40
+            x = (u - 0.5) * L
+            y = Wd * 0.5 * math.sin(math.pi * u) ** 0.85
+            poly.append((cx + x * ca - y * sa, cy + x * sa + y * ca))
+        for i in range(40, -1, -1):
+            u = i / 40
+            x = (u - 0.5) * L
+            y = -Wd * 0.5 * math.sin(math.pi * u) ** 0.85
+            poly.append((cx + x * ca - y * sa, cy + x * sa + y * ca))
+        d.polygon(poly, fill=255)
+        # orta damar: ince oluk (kabartmada derinlik)
+        d.line([(cx - 0.38 * L * ca, cy - 0.38 * L * sa), (cx + 0.40 * L * ca, cy + 0.40 * L * sa)], fill=70, width=max(1, int(0.8 * k)))
+    n = 5
+    for i in range(n):
+        t = 0.12 + 0.8 * i / (n - 1)
+        x0, y0 = P(t)
+        x1, y1 = P(min(1, t + 0.01))
+        tang = math.atan2(y1 - y0, x1 - x0)
+        L = (44 - 16 * t) * k
+        Wd = (15 - 5 * t) * k
+        for sg in (-1, 1):
+            a = tang + sg * 0.55
+            cx, cy = x0 + math.cos(a) * L * 0.5, y0 + math.sin(a) * L * 0.5
+            leaf(cx, cy, a, L, Wd)
+    xe, ye = P(1.0)
+    leaf(xe + 0.4 * 22 * k * math.cos(-0.9), ye + 0.4 * 22 * k * math.sin(-0.9), -0.9, 22 * k, 8 * k)
+    im = im.resize((w, h), Image.LANCZOS)
+    return np.array(im).astype(np.float32) / 255
+
+
 def flat_layers():
     """Düz (açılmış) yüzey: x = yay uzunluğu (merkez 0), y = ön yüz üst kenarından aşağı piksel."""
     sw, sh = 1400, BOTTOM - TOP + 12
@@ -46,17 +90,19 @@ def flat_layers():
     mono = mask("monogram", 100)
     my = 26
     gold[my:my + mono.shape[0], ox - mono.shape[1] // 2: ox - mono.shape[1] // 2 + mono.shape[1]] = mono
-    # monogramın iki yanında ince, uçlara doğru incelen çizgiler
-    ly = my + 55
-    for sgn in (-1, 1):
-        for t in np.linspace(0, 1, 600):
-            x = ox + sgn * (70 + t * 250)
-            th = 1.6 * (1 - t ** 3) + 0.3
-            cv2.line(gold, (int(round(x)), ly), (int(round(x)), ly), 1.0, thickness=max(1, int(round(th))))
-    fl = mask("fleur", 26)
-    fy = my + 100 + 10
+    # monogramın iki yanında simetrik defne dalları (sap + sivri yapraklar, yaprak ortasında ince oluk)
+    laurel = laurel_mask(230, 120)
+    lw, lh = laurel.shape[1], laurel.shape[0]
+    ly = my + 4
+    gold[ly:ly + lh, ox + 58: ox + 58 + lw] = np.maximum(gold[ly:ly + lh, ox + 58: ox + 58 + lw], laurel)
+    gold[ly:ly + lh, ox - 58 - lw: ox - 58] = np.maximum(gold[ly:ly + lh, ox - 58 - lw: ox - 58], laurel[:, ::-1])
+    fl = mask("fleur", 24)
+    fy = my + 100 - 1
     gold[fy:fy + fl.shape[0], ox - fl.shape[1] // 2: ox - fl.shape[1] // 2 + fl.shape[1]] = np.maximum(gold[fy:fy + fl.shape[0], ox - fl.shape[1] // 2: ox - fl.shape[1] // 2 + fl.shape[1]], fl)
-    return cv2.GaussianBlur(gold, (0, 0), 0.6), ox
+    # alt kenara yakın ince bronz-altın metal şerit (kadife kıvrımlarının örtmediği yükseklikte)
+    band = np.zeros_like(gold)
+    band[BOTTOM - TOP - 26: BOTTOM - TOP - 19, :] = 1.0
+    return cv2.GaussianBlur(gold, (0, 0), 0.6), cv2.GaussianBlur(band, (0, 0), 0.6), ox
 
 
 def wrap(flat, ox, shape):
@@ -115,12 +161,13 @@ def pedestal(base):
 
 def inlay(im):
     base = np.array(im).astype(np.float32)
-    gold, ox = flat_layers()
+    gold, band, ox = flat_layers()
     clip = pedestal(base)
     g, cos_th = wrap(gold, ox, base.shape[:2])
-    g = g * clip
-    # Alt kenar şeridi kullanılmıyor: kaidenin sol alt kenarı kadife kıvrımlarının arkasında kaldığından şerit yalnızca sağda görünüp asimetrik duruyordu.
-    out = metal(base, g, cos_th, (246, 226, 182), (176, 132, 74))  # şampanya altını
+    b, _ = wrap(band, ox, base.shape[:2])
+    g = g * clip  # şerit kaidenin geometrisiyle sınırlı (wrap), renk maskesiyle kırpılmaz
+    out = metal(base, b, cos_th, (204, 156, 96), (118, 78, 38))   # bronz-altın şerit
+    out = metal(out, g, cos_th, (246, 226, 182), (176, 132, 74))  # şampanya altını
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 

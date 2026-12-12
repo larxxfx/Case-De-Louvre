@@ -39,7 +39,7 @@
 .kup .c3d__link::after{border-radius:17px}
 .kup .c3d__media{position:relative;aspect-ratio:1.12/1;margin:5px 5px 0;border-radius:13px 13px 0 0;overflow:hidden}
 /* üst kenarda kar birikintisi */
-.kup .c3d__link::before{--kar:clamp(24px,2.5vw,38px);content:"";position:absolute;z-index:3;left:-3px;right:-3px;top:calc(var(--kar) * -.458);height:var(--kar);background:url(assets/img/kup-kar.svg) no-repeat center/100% 100%;pointer-events:none}
+.kup .c3d__link::before{--kar:clamp(26px,2.6vw,40px);content:"";position:absolute;z-index:3;left:7px;right:7px;top:calc(var(--kar) * -.458 + 1px);height:var(--kar);background:url(assets/img/kup-kar.svg) no-repeat center/100% 100%;pointer-events:none}
 /* alt kısım: bordo kadife, ortada kemer ve fleur-de-lis, kenarlarda kar ve buz kristali */
 .kup .c3d__text{position:relative;z-index:1;margin:0 5px 5px;padding:clamp(26px,2.4vw,36px) 14px clamp(18px,1.7vw,26px);border-top:0;border-radius:0 0 13px 13px;
   background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.05),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,rgba(0,0,0,.03) 2px 4px),linear-gradient(180deg,#5c111b,#430b13 60%,#360910)}
