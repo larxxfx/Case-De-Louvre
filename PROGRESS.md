@@ -31,4 +31,6 @@
 
 **Testler**: `npm run check`, `npm test`, showcase, carousel, season, entrance, viewer360 perf, boutique (BUTIK=1) geçti; `npm run shots` güncellendi.
 
-**Sonraki adım**: Canlı doğrulama; fiyat/stok verisi, yüksek çözünürlüklü ürün fotoğrafları, 360° kareler.
+**Canlı (47252fa, PR #6)**: www.casedelouvre.com 5 cihazda doğrulandı. www'siz alan adı DNS'te yanıt vermiyor; canonical/sitemap www adresine çevrildi.
+
+**Sonraki adım**: www'siz alan adının Cloudflare'de www'ye yönlendirilmesi (kullanıcı); fiyat/stok verisi, yüksek çözünürlüklü ürün fotoğrafları, 360° kareler.
