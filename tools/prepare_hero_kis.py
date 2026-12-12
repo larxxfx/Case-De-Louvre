@@ -43,7 +43,6 @@ def flat_layers():
     sw, sh = 1400, BOTTOM - TOP + 12
     ox = sw // 2
     gold = np.zeros((sh, sw), np.float32)
-    band = np.zeros((sh, sw), np.float32)
     mono = mask("monogram", 100)
     my = 26
     gold[my:my + mono.shape[0], ox - mono.shape[1] // 2: ox - mono.shape[1] // 2 + mono.shape[1]] = mono
@@ -57,9 +56,7 @@ def flat_layers():
     fl = mask("fleur", 26)
     fy = my + 100 + 10
     gold[fy:fy + fl.shape[0], ox - fl.shape[1] // 2: ox - fl.shape[1] // 2 + fl.shape[1]] = np.maximum(gold[fy:fy + fl.shape[0], ox - fl.shape[1] // 2: ox - fl.shape[1] // 2 + fl.shape[1]], fl)
-    # alt kenarda ince metal şerit (yüzün tamamı boyunca)
-    band[BOTTOM - TOP - 14: BOTTOM - TOP - 7, :] = 1.0
-    return cv2.GaussianBlur(gold, (0, 0), 0.6), cv2.GaussianBlur(band, (0, 0), 0.5), ox
+    return cv2.GaussianBlur(gold, (0, 0), 0.6), ox
 
 
 def wrap(flat, ox, shape):
@@ -118,7 +115,7 @@ def pedestal(base):
 
 def inlay(im):
     base = np.array(im).astype(np.float32)
-    gold, _, ox = flat_layers()
+    gold, ox = flat_layers()
     clip = pedestal(base)
     g, cos_th = wrap(gold, ox, base.shape[:2])
     g = g * clip
