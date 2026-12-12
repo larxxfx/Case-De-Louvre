@@ -2,6 +2,8 @@ import { collectionOf } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
 import { esc } from "../components/util.mjs";
 import { icon } from "../components/icons.mjs";
+import { season } from "../data/season.mjs";
+import { kupDeko } from "../components/season-deco.mjs";
 import { gallery, orderButton, priceHtml, productCard, spinSection, stockBadge } from "../components/catalog.mjs";
 
 // /urunler/<slug>/ — ürün detayı. Yalnızca doğrulanmış bilgi gösterilir.
@@ -37,8 +39,9 @@ export function productPage({ css, js, product: p, products, media }) {
         ? { offers: { "@type": "Offer", price: p.price, priceCurrency: "TRY", url: p.shopierUrl, ...(p.stock ? { availability: p.stock === "in" ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" } : {}) } }
         : {}),
     },
-    main: `<div class="pdp container">
-  <nav class="crumbs" aria-label="Sayfa yolu"><ol><li><a href="../../">Ana Sayfa</a></li><li><a href="../">Ürünler</a></li><li><a href="../#${c.id}">${esc(c.label)}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
+    main: `<div class="${season.aktif ? "kup-alan kup-alan--sayfa" : ""}">
+${kupDeko({ fener: false })}<div class="pdp container">
+  <nav class="crumbs" aria-label="Sayfa yolu"><ol><li><a href="../../magaza/">Ana Sayfa</a></li><li><a href="../">Ürünler</a></li><li><a href="../#${c.id}">${esc(c.label)}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
   <div class="pdp__grid">
     <div class="pdp__media">${gallery(p, m)}</div>
     <div class="pdp__info">
@@ -53,6 +56,7 @@ export function productPage({ css, js, product: p, products, media }) {
   </div>
   ${spinSection(p, m)}
   ${related.length ? `<section class="related" aria-labelledby="related-title"><h2 class="section-rule" id="related-title"><span>AYNI KOLEKSİYONDAN</span></h2><ul class="pgrid pgrid--related">${related.map((r) => productCard(r, media[r.slug], { base: "../" })).join("")}</ul></section>` : ""}
+</div>
 </div>
 <dialog class="lightbox" data-lightbox aria-label="Büyük fotoğraf"><button class="lightbox__close" type="button" data-close aria-label="Kapat">${icon("close")}</button><div class="lightbox__frame" data-pan><img alt=""></div></dialog>`,
   });

@@ -1,6 +1,8 @@
 import { layout } from "../layout.mjs";
 import { catalogBlock } from "../components/catalog.mjs";
 import { modelCarousel } from "../components/carousel.mjs";
+import { season } from "../data/season.mjs";
+import { kupDeko, kupCarousel } from "../components/season-deco.mjs";
 
 // /urunler/ — tüm koleksiyon. JS yokken bütün kartlar koleksiyonlara göre gruplu görünür.
 export function catalogPage({ css, js, products, media, butik = false }) {
@@ -22,14 +24,16 @@ export function catalogPage({ css, js, products, media, butik = false }) {
         itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${p.slug}/` })),
       },
     },
-    main: `<section class="page-hero" aria-labelledby="page-title">
+    main: `<div class="${season.aktif ? "kup-alan kup-alan--sayfa kup-alan--ust" : ""}">
+${kupDeko()}<section class="page-hero" aria-labelledby="page-title">
   <p class="eyebrow page-hero__eyebrow">CASE DE LOUVRE</p>
   <h1 class="page-hero__title" id="page-title">OUR COLLECTION</h1>
   <p class="page-hero__sub">Her detayda zarafet.</p>
 </section>
 <div class="catalog container">
-  ${modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" })}
+  ${season.aktif ? `<div class="kup kup--sayfa">${kupCarousel(modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" }))}</div>` : modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" })}
   ${catalogBlock(products, media)}
+</div>
 </div>`,
   });
 }
