@@ -10,7 +10,7 @@ Tasarım kaynağı: `design/reference/` içindeki iki referans görsel. Site bu 
 src/
   data/site.mjs          Ana sayfa metinleri ve Shopier bağlantıları
   data/catalog.mjs       22 ürün, koleksiyonlar, doğrulanmış fiyat/stok/bağlantı (verified)
-  pages/                 home (/), catalog (/urunler/), product (/urunler/<adres>/)
+  pages/                 entrance (/ giriş ekranı), home (/magaza/), catalog (/urunler/), product (/urunler/<adres>/)
   layout.mjs             Ortak sayfa iskeleti, SEO meta, JSON-LD
   lib/media.mjs          Ürün fotoğraflarını ve 360° karelerini klasörden okur
   components/            header, hero, features, collections, order-steps,
@@ -43,10 +43,14 @@ node tools/shots.cjs shots    # ekran görüntüleri (Chromium emülasyonu)
 node tests/catalog.e2e.cjs    # katalog + 360° testi (Playwright, Pillow)
 node tests/showcase.e2e.cjs   # ana sayfa vitrini (önce node tools/build.mjs)
 node tests/viewer360.perf.cjs  # 360° motoru: 36/72 kare akıcılık, yavaş ağ, bozuk kare (sentetik test kareleri)
+node tests/entrance.e2e.cjs     # giriş ekranı → /magaza/ akışı, geri tuşu, derin bağlantılar (önce node tools/build.mjs)
 node tests/season.e2e.cjs       # kış teması: kampanya vitrini, kar ürün görsellerinin üstüne düşmüyor (önce node tools/build.mjs)
 node tests/carousel.e2e.cjs     # /urunler/ model vitrini: model ayrımı, sürükleme, klavye, Shopier bağlantıları (önce node tools/build.mjs)
 node tests/boutique.e2e.cjs     # /butik/ dijital butik: kamera hareketi, salonlar, ürüne yaklaşma, Shopier bağlantıları (önce node tools/build.mjs)
 python3 tools/prepare_assets.py   # görselleri yeniden üretir (Pillow, numpy, opencv)
+python3 tools/prepare_entrance.py  # giriş ekranı (/) cephe görselleri: incoming/giris/ → src/assets/img/giris-*
+python3 tools/prepare_hero_kis.py  # hero kış sahnesi + kaideye CASE DE LOUVRE yazısı: incoming/giris/pencere-kaide.png → art-kaide-kis-*
+python3 tools/prepare_urunler_kis.py  # ana sayfa ÜRÜNLER köşe dekorları
 python3 tools/prepare_season.py   # kış kampanyası üçlü vitrini: incoming/kis/ → src/assets/img/kis-* (yalnızca kırpma/sıkıştırma)
 python3 tools/prepare_art.py      # ChatGPT arka plan görselleri: incoming/art/ → src/assets/img/art-* (yalnızca kırpma/sıkıştırma)
 node tools/build.mjs                       # canonical/og:url: https://casedelouvre.com/ (SITE_URL ile değişir, SITE_URL="" kapatır)

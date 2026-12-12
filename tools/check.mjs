@@ -66,8 +66,13 @@ function common(path, html) {
 }
 
 // 1) Ana sayfa: brief'teki metinler aynen, koleksiyon kartları, Ürünler bağlantısı
-const home = load("");
-common("", home);
+// Giriş ekranı (/): marka, slogan ve mağazaya geçiş
+const giris = load("");
+common("", giris);
+for (const t of ["CASE DE LOUVRE", "PARIS", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"]) if (!textOf(giris).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
+if (!giris.includes('href="magaza/"')) fail("Giriş ekranında Mağazaya Gir bağlantısı yok");
+const home = load("magaza");
+common("magaza", home);
 const homeText = textOf(home);
 const required = [
   site.brand, site.established, hero.note,
@@ -82,7 +87,7 @@ for (const p of homeCards) {
   if (!p.shopierUrl?.startsWith("https://www.shopier.com/")) fail(`${p.name}: Shopier adresi geçersiz`);
   if (!home.includes(`href="${p.shopierUrl}"`)) fail(`${p.name}: ana sayfa kart bağlantısı yok`);
 }
-if (!home.includes('href="urunler/"')) fail("Ana sayfada Ürünler bağlantısı yok");
+if (!home.includes('href="../urunler/"')) fail("Ana sayfada Ürünler bağlantısı yok");
 
 // 2) Katalog: 22 ürün, başlıklar, filtreler
 if (products.length !== 22) fail(`Ürün sayısı 22 değil: ${products.length}`);

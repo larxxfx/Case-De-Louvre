@@ -48,7 +48,7 @@
   }
   // Kar, hero sahnesinin (orada pencere dışında ayrı katman yağar), ürün görsellerinin ve vitrinin üstüne düşmez: bu alanlar çizimden çıkarılır (kesme yolu).
   // Menü ya da büyütülmüş görsel açıkken hiç çizilmez.
-  var HOLES = ".stage,.pcard__media,.c3d__media,.gallery__frame,.pdp__media,.showcase,.kis-vitrin,.spin";
+  var HOLES = ".giris__icerik,.stage,.btn,.c3d__btn,.c3d__tab,.c3d__status,.section-rule,.home-products__sub,.kis-kampanya__copy,.about__text,.site-header,.pcard__media,.c3d__media,.gallery__frame,.pdp__media,.showcase,.kis-vitrin,.spin";
   var holes = [], holesAt = -1;
   function measure(t) {
     holesAt = t; holes = [];
@@ -115,14 +115,14 @@
   var stage = cv.parentElement, img = stage.querySelector(".stage__photo img");
   var ctx = cv.getContext("2d");
   if (!ctx || !img) return;
-  var panes = JSON.parse(cv.dataset.panes), SW = +cv.dataset.srcW, SH = +cv.dataset.srcH, MX = +cv.dataset.mobileX;
+  var P = JSON.parse(cv.dataset.panes);
   var W = 0, H = 0, rects = [], flakes = [], raf = 0, last = 0, on = false, t0 = Math.random() * 50;
   function layout() {
     var dpr = Math.min(devicePixelRatio || 1, 2), sr = stage.getBoundingClientRect(), ir = img.getBoundingClientRect();
     W = sr.width; H = sr.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var mobile = /mobil/.test(img.currentSrc || img.src), srcW = mobile ? 1016 : SW, ox = mobile ? MX : 0;
-    var nw = img.naturalWidth || srcW, nh = img.naturalHeight || SH, k = nw / srcW;
+    var m = /mobil/.test(img.currentSrc || img.src) ? P.mobile : P.desktop, panes = m.panes, ox = 0;
+    var nw = img.naturalWidth || m.w, nh = img.naturalHeight || m.h, k = nw / m.w;
     var s = Math.max(ir.width / nw, ir.height / nh);
     var pos = getComputedStyle(img).objectPosition.split(" ").map(parseFloat);
     var dx = (ir.width - nw * s) * (isNaN(pos[0]) ? 0.5 : pos[0] / 100), dy = (ir.height - nh * s) * (isNaN(pos[1]) ? 0.5 : pos[1] / 100);

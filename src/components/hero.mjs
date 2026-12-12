@@ -10,7 +10,12 @@ import { icon } from "./icons.mjs";
 //   - 36/72 karelik gerçek çekim varsa 360° görüntüleyici,
 //   - yoksa elde çekilmiş gerçek açılar (ör. ön + yan) arasında geçiş; ara açı üretilmez.
 // Konum, kaide görselindeki noktaya göre (showcase.js) hesaplanır: kaynak 1920×819 / telefon 1016×819.
-export const SHOWCASE_ANCHOR = { desktop: { w: 1920, h: 819, x: 1260, y: 562 }, mobile: { w: 1016, h: 819, x: 510, y: 562 }, height: 430 };
+const ANCHOR_NORMAL = { desktop: { w: 1920, h: 819, x: 1260, y: 562 }, mobile: { w: 1016, h: 819, x: 510, y: 562 }, height: 430 };
+// Kış sahnesi (tools/prepare_hero_kis.py): kaynak 1536×1024; masaüstünde tamamı, telefon/tablet kırpımı (230,120)-(1330,1024).
+const ANCHOR_KIS = { desktop: { w: 1536, h: 1024, x: 780, y: 727 }, mobile: { w: 1100, h: 904, x: 550, y: 607 }, height: 524 };
+export const SHOWCASE_ANCHOR = season.aktif ? ANCHOR_KIS : ANCHOR_NORMAL;
+// Pencere camları (her kırpımın kendi piksel koordinatlarında): kar yalnızca burada, ürünün arkasında yağar.
+const PANES_KIS = { desktop: { w: 1536, h: 1024, panes: [[492, 0, 1086, 592], [1190, 0, 1300, 592]] }, mobile: { w: 1100, h: 904, panes: [[262, 0, 856, 472], [960, 0, 1070, 472]] } };
 
 function showcase(media) {
   const sc = hero.showcase;
@@ -54,18 +59,18 @@ export function heroSection({ showcase: media } = {}) {
   const k = season.aktif ? "art-kaide-kis" : "art-kaide";
   const img = picture({
     name: k,
-    widths: [1920, 1600, 1200],
-    size: [1920, 819],
+    widths: season.aktif ? [1536, 1200, 800] : [1920, 1600, 1200],
+    size: season.aktif ? [1536, 1024] : [1920, 819],
     sizes: "100vw",
     alt: season.aktif ? "Karlı pencere önünde, fener ve hediye kutuları arasında boş krem mermer kaide" : hero.image.alt,
     cls: "stage__photo",
     eager: true,
     media: [
-      { media: "(max-width: 900px)", name: `${k}-mobil`, widths: [1016, 800, 560], size: [1016, 819], sizes: "100vw" },
+      { media: "(max-width: 900px)", name: `${k}-mobil`, widths: season.aktif ? [1100, 800, 560] : [1016, 800, 560], size: season.aktif ? [1100, 904] : [1016, 819], sizes: "100vw" },
     ],
   });
   // Pencere camları (kaynak 1920×819 px): kar yalnızca bu alanlarda, ürünün arkasında yağar (season-snow.js).
-  const panes = season.aktif ? `<canvas class="stage__kar" aria-hidden="true" data-panes="[[612,0,1338,598],[1386,0,1716,540]]" data-src-w="1920" data-src-h="819" data-mobile-x="750"></canvas>` : "";
+  const panes = season.aktif ? `<canvas class="stage__kar" aria-hidden="true" data-panes='${JSON.stringify(PANES_KIS)}'></canvas>` : "";
   return `${img}
 ${panes}
 ${showcase(media)}

@@ -11,6 +11,7 @@ import { homePage } from "../src/pages/home.mjs";
 import { catalogPage } from "../src/pages/catalog.mjs";
 import { productPage } from "../src/pages/product.mjs";
 import { boutiquePage } from "../src/pages/boutique.mjs";
+import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
 import { products } from "../src/data/catalog.mjs";
@@ -71,7 +72,8 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 const showcase = hero.showcase ? productMedia(PRODUCTS_DIR, hero.showcase.slug) : null;
-await out("", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase", "viewer360"]), products, media, showcase, butik: BUTIK }));
+await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: await js([]) }));
+await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase", "viewer360"]), products, media, showcase, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
 if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
@@ -86,7 +88,7 @@ await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: awa
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", ...(BUTIK ? ["butik/"] : []), "urunler/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 

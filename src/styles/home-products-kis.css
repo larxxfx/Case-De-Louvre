@@ -40,9 +40,6 @@
 .kup .c3d__media{position:relative;aspect-ratio:1.12/1;margin:5px 5px 0;border-radius:13px 13px 0 0;overflow:hidden}
 /* üst kenarda kar birikintisi */
 .kup .c3d__link::before{content:"";position:absolute;z-index:3;left:-2px;right:-2px;top:clamp(-12px,-.8vw,-8px);height:clamp(18px,1.6vw,26px);background:url(assets/img/kup-kar.svg) no-repeat center/100% 100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none}
-/* aktif kart: sağ üstte buz sarkıtları, görselin sol altında karlı çam dalı */
-.kup .c3d__card.is-active .c3d__media::before{content:"";position:absolute;z-index:2;top:0;right:3%;width:22%;aspect-ratio:90/70;background:url(assets/img/kup-buz.svg) no-repeat top/contain;pointer-events:none}
-.kup .c3d__card.is-active .c3d__media::after{content:"";position:absolute;z-index:2;left:-2%;bottom:-4px;width:34%;aspect-ratio:120/100;background:url(assets/img/kup-dal.svg) no-repeat left bottom/contain;pointer-events:none}
 /* alt kısım: bordo kadife, ortada kemer ve fleur-de-lis, kenarlarda kar ve buz kristali */
 .kup .c3d__text{position:relative;z-index:1;margin:0 5px 5px;padding:clamp(26px,2.4vw,36px) 14px clamp(18px,1.7vw,26px);border-top:0;border-radius:0 0 13px 13px;
   background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.05),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,rgba(0,0,0,.03) 2px 4px),linear-gradient(180deg,#5c111b,#430b13 60%,#360910)}

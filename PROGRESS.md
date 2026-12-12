@@ -19,3 +19,16 @@
 - `https://casedelouvre.com` (www'siz) ve `*.workers.dev` bu ortamdan açılamadı (ağ geçidi 502); canonical adres www'siz alan adı. Gerçek tarayıcıdan kontrol edilmeli.
 - Proje TypeScript/lint içermiyor (statik, bağımlılıksız); denetim `tools/check.mjs` ile.
 - QR kutu tasarımı depoda yok; eklenmedi.
+
+## 2026-12-12 · Giriş ekranı, /magaza, hero kaide yazısı, responsive
+**Tamamlanan**
+- `/` artık mağaza giriş ekranı (`src/pages/entrance.mjs`, `src/styles/entrance.css`, `tools/prepare_entrance.py`). Dikey ekranlarda dikey cephe + altta yazılar; yatay ekranlarda geniş cephe. "MAĞAZAYA GİR" → `/magaza/`.
+- Mevcut ana sayfa `/magaza/` altına taşındı; menü, logo ve alt bilgi bağlantıları `/magaza/`'ya gider. `/urunler/` ve ürün adresleri değişmedi.
+- Hero: yeni pencere–perde–fener sahnesi, kaideye silindir perspektifinde altın CASE DE LOUVRE yazısı (`tools/prepare_hero_kis.py`). Masaüstünde sahne sağda tam yükseklikte; telefon/tablette ayrı kırpım; telefonda logo küçüldü, ipucu yazısı gizlendi.
+- Ürün fotoğraflarının üstündeki çam dalı ve buz sarkıtları kaldırıldı; katalog kartında fotoğraf dışında ince buz kristali.
+- Kar: yazılar, düğmeler ve başlık alanında çizilmiyor.
+- `tests/entrance.e2e.cjs` eklendi (CI'de).
+
+**Testler**: `npm run check`, `npm test`, showcase, carousel, season, entrance, viewer360 perf, boutique (BUTIK=1) geçti; `npm run shots` güncellendi.
+
+**Sonraki adım**: Canlı doğrulama; fiyat/stok verisi, yüksek çözünürlüklü ürün fotoğrafları, 360° kareler.

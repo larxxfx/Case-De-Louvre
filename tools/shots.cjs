@@ -24,7 +24,8 @@ const VIEWS = [
 
 // Sayfalar: ana sayfa, katalog ve örnek bir ürün detayı.
 const PAGES = [
-  { name: "anasayfa", url: "" },
+  { name: "giris", url: "" },
+  { name: "anasayfa", url: "magaza/" },
   { name: "katalog", url: "urunler/" },
   ...(fs.existsSync(path.join(__dirname, "..", "dist", "butik", "index.html")) ? [{ name: "butik", url: "butik/" }] : []),
   { name: "urun", url: "urunler/cognac-brown-leather-pouch/" },

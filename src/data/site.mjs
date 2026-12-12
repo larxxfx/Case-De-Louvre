@@ -24,11 +24,11 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Ana Sayfa", href: "#anasayfa" },
+  { label: "Ana Sayfa", href: "magaza/" },
   { label: "Ürünler", href: "urunler/", id: "urunler" },
-  { label: "Koleksiyonlar", href: "#koleksiyonlar" },
-  { label: "Hakkımızda", href: "#hakkimizda" },
-  { label: "İletişim", href: "#iletisim" },
+  { label: "Koleksiyonlar", href: "magaza/#koleksiyonlar" },
+  { label: "Hakkımızda", href: "magaza/#hakkimizda" },
+  { label: "İletişim", href: "magaza/#iletisim" },
 ];
 
 export const hero = {

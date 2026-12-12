@@ -23,7 +23,7 @@ let fail = 0;
 const ok = (c, m) => (console.log(`  ${c ? "✓" : "✗"} ${m}`), c || fail++);
 
 (async () => {
-  const url = `http://localhost:${srv.address().port}/`;
+  const url = `http://localhost:${srv.address().port}/magaza/`;
   const b = await chromium.launch();
   for (const [name, opts] of [["masaustu", { viewport: { width: 1440, height: 900 } }], ["ipad", devices["iPad Pro 11"]], ["iphone-15", devices["iPhone 15"]]]) {
     console.log(name);
