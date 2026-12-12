@@ -45,7 +45,7 @@ export const hero = {
   // Ürün değişince slug değişir; başka ürünün kareleri asla gösterilmez.
   showcase: {
     slug: "teshir-ekose",
-    name: "Ekose desenli IQOS ILUMA kılıfı",
+    name: "Ekose desenli IQOS kılıfı",
     angleLabels: ["Ön", "Yan"],
   },
 };
@@ -62,10 +62,10 @@ export const about = {
 export const products = [
   {
     slug: "iluma-i-prime",
-    name: "İluma i Prime",
+    name: "IQOS Prime",
     series: "Premium Seri",
     image: "card-iluma-i-prime",
-    alt: "Bordo kadife üzerinde siyah, mat yüzeyli İluma i Prime kılıfı",
+    alt: "Bordo kadife üzerinde siyah, mat yüzeyli Midnight Black kılıf (IQOS ILUMA i PRIME uyumlu)",
     shopierUrl: SHOPIER_STORE,
   },
   {

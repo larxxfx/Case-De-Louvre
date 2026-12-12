@@ -1,6 +1,6 @@
 // Ana sayfa vitrini: gerçek ürün katmanını kaide görselindeki noktaya yerleştirir.
 // Kaide görseli object-fit: cover ile kırpıldığından konum, görselin ekrandaki gerçek
-// yerleşimi (ölçek + object-position) üzerinden hesaplanır. Görüntüleyici (viewer360.js) bundan sonra başlar.
+// yerleşimi (ölçek + object-position) üzerinden hesaplanır.
 (function () {
   var box = document.querySelector("[data-showcase]");
   if (!box) return;
