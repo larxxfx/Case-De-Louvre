@@ -1,93 +1,135 @@
 #!/usr/bin/env python3
 """Hero kış sahnesi: marka sahibinin verdiği pencere-kaide görseli (incoming/giris/pencere-kaide.png, 12 Aralık 2026).
-Kaidenin ön yüzüne CASE DE LOUVRE yazısı, silindir perspektifine uygun (yay boyunca, kenarlara doğru daralan)
-altın harfler olarak işlenir. Ürün fotoğrafı bu görselde yoktur; ürün ayrı katman olarak (showcase) kaidenin üstünde durur.
-Kar yağışı görsele eklenmez; pencere camında ayrı bir animasyon katmanı (season-snow.js) olarak çalışır.
+Kaidenin ön yüzüne şampanya altını kakma süsler işlenir: ortada CL monogramı (sitenin logosundaki monogram),
+iki yanında mermere gömülü ince çizgiler, altta küçük fleur-de-lis.
+Süsler önce düz bir yüzeye çizilir, sonra silindir perspektifine sarılır (kenarlara doğru daralır, kavise uyar);
+metal görünümü kabartma (yükseklik haritası + ışık) ve mermere gömülü ince gölgeyle verilir.
+Ürün fotoğrafı bu görselde yoktur; ürün ayrı katman olarak (showcase) kaidenin üstünde durur.
 Çıktı: src/assets/img/art-kaide-kis-*.{avif,webp,jpg} (masaüstü) ve art-kaide-kis-mobil-* (telefon/tablet)
-Gerekenler: Pillow, numpy, fonttools, brotli
+Gerekenler: Pillow, numpy, opencv-python-headless; maskeler için Node + Playwright (tools/render_ornaments.mjs)
 Kullanım: python3 tools/prepare_hero_kis.py
 """
-import io
 import math
+import subprocess
 from pathlib import Path
 
+import cv2
 import numpy as np
-from fontTools.ttLib import TTFont
-from PIL import Image, ImageChops, ImageFilter, ImageFont
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "incoming" / "giris" / "pencere-kaide.png"
-FONT = ROOT / "src" / "assets" / "fonts" / "eb-garamond-latin-500-normal.woff2"
+SUS = ROOT / "incoming" / "giris" / "sus"
 OUT = ROOT / "src" / "assets" / "img"
 
-# Kaide geometrisi (kaynak 1536×1024 px): üst elipsin merkezi ve yarı genişliği; yazının taban çizgisi elipsi.
-CX, R = 780, 472          # silindir ekseni ve yarıçapı (yatay)
-BASE_Y, BASE_B = 832, 40  # taban çizgisi: y = BASE_Y + BASE_B·cos θ
-TEXT, SPAN, TRACK = "CASE DE LOUVRE", 0.74, 0.14  # yazının kapladığı açı (radyan, yarım) ve harf aralığı (em)
+# Kaide geometrisi (kaynak 1536×1024 px): silindir ekseni, yarıçapı ve ön yüz eğrisinin dikey yarı ekseni.
+CX, R, B = 780, 472, 38
+TOP = 758      # ön yüzün üst kenarı (ortada)
+BOTTOM = 933   # ön yüzün alt kenarı (ortada)
 # Kırpımlar: masaüstü (görselin tamamı; hero'nun sağında durur) ve telefon/tablet. SHOWCASE_ANCHOR (hero.mjs) bu kutulara göredir.
 CROPS = {"kaide-kis": ((0, 0, 1536, 1024), (1536, 1200, 800)), "kaide-kis-mobil": ((230, 120, 1330, 1024), (1100, 800, 560))}
 
 
-def font(size):
-    f = TTFont(str(FONT))
-    f.flavor = None
-    buf = io.BytesIO()
-    f.save(buf)
-    buf.seek(0)
-    return ImageFont.truetype(buf, size)
+def mask(name, height):
+    m = np.array(Image.open(SUS / f"{name}.png").getchannel("A"))
+    y, x = np.nonzero(m > 8)
+    m = m[y.min():y.max() + 1, x.min():x.max() + 1]
+    w = round(m.shape[1] * height / m.shape[0])
+    return cv2.resize(m, (w, height), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
 
 
-def engrave(im):
-    size = 70
-    fnt = font(size)
-    adv = [fnt.getlength(c) + (TRACK * size if i < len(TEXT) - 1 else 0) for i, c in enumerate(TEXT)]
-    total = sum(adv)
-    k = (2 * SPAN * R) / total  # yay uzunluğuna sığacak ölçek
-    fnt = font(round(size * k))
-    adv = [a * k for a in adv]
-    total = sum(adv)
-    gold = Image.new("RGBA", im.size)
-    shadow = Image.new("L", im.size)
-    s = -total / 2
-    for c, a in zip(TEXT, adv):
-        if c != " ":
-            w = fnt.getlength(c)
-            th = (s + w / 2) / R
-            g = Image.new("L", (int(w) + 20, fnt.size + 20))
-            from PIL import ImageDraw
-            ImageDraw.Draw(g).text((10, 10), c, font=fnt, fill=255)
-            bb = g.getbbox()
-            g = g.crop(bb)
-            sx = max(0.05, math.cos(th))
-            g = g.resize((max(1, round(g.width * sx)), g.height), Image.LANCZOS)
-            ang = math.degrees(math.atan2(-BASE_B * math.sin(th), R * math.cos(th)))
-            g = g.rotate(-ang, resample=Image.BICUBIC, expand=True)
-            x = CX + R * math.sin(th) - g.width / 2
-            y = BASE_Y + BASE_B * math.cos(th) - g.height + 2
-            # altın: üstte açık, altta koyu; kenarlara doğru (ışıktan uzaklaştıkça) hafif koyulaşır
-            grad = np.linspace(0, 1, g.height)[:, None]
-            top, mid, bot = np.array([246, 222, 170]), np.array([201, 158, 98]), np.array([128, 88, 44])
-            col = np.where(grad < 0.5, top + (mid - top) * (grad / 0.5), mid + (bot - mid) * ((grad - 0.5) / 0.5))
-            col = col * (0.78 + 0.22 * math.cos(th))
-            rgb = np.repeat(col[:, None, :], g.width, axis=1)[:, :, 0, :] if col.ndim == 3 else np.broadcast_to(col[:, None, :], (g.height, g.width, 3))
-            glyph = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert("RGBA")
-            glyph.putalpha(g)
-            gold.alpha_composite(glyph, (round(x), round(y)))
-            shadow.paste(ImageChops.lighter(shadow.crop((round(x) + 2, round(y) + 3, round(x) + 2 + g.width, round(y) + 3 + g.height)), g), (round(x) + 2, round(y) + 3))
-        s += a
-    base = im.convert("RGBA")
-    sh = shadow.filter(ImageFilter.GaussianBlur(2.2)).point(lambda v: int(v * 0.55))
-    base.alpha_composite(Image.merge("RGBA", (Image.new("L", im.size, 40), Image.new("L", im.size, 24), Image.new("L", im.size, 12), sh)))
-    # ince üst ışık (harf kenarı)
-    hi = gold.getchannel("A").filter(ImageFilter.GaussianBlur(0.6))
-    base.alpha_composite(gold)
-    lift = Image.merge("RGBA", (Image.new("L", im.size, 255), Image.new("L", im.size, 244), Image.new("L", im.size, 214), ImageChops.subtract(hi, ImageChops.offset(hi, 0, 1)).point(lambda v: int(v * 0.45))))
-    base.alpha_composite(lift)
-    return base.convert("RGB")
+def flat_layers():
+    """Düz (açılmış) yüzey: x = yay uzunluğu (merkez 0), y = ön yüz üst kenarından aşağı piksel."""
+    sw, sh = 1400, BOTTOM - TOP + 12
+    ox = sw // 2
+    gold = np.zeros((sh, sw), np.float32)
+    band = np.zeros((sh, sw), np.float32)
+    mono = mask("monogram", 100)
+    my = 26
+    gold[my:my + mono.shape[0], ox - mono.shape[1] // 2: ox - mono.shape[1] // 2 + mono.shape[1]] = mono
+    # monogramın iki yanında ince, uçlara doğru incelen çizgiler
+    ly = my + 55
+    for sgn in (-1, 1):
+        for t in np.linspace(0, 1, 600):
+            x = ox + sgn * (70 + t * 250)
+            th = 1.6 * (1 - t ** 3) + 0.3
+            cv2.line(gold, (int(round(x)), ly), (int(round(x)), ly), 1.0, thickness=max(1, int(round(th))))
+    fl = mask("fleur", 26)
+    fy = my + 100 + 10
+    gold[fy:fy + fl.shape[0], ox - fl.shape[1] // 2: ox - fl.shape[1] // 2 + fl.shape[1]] = np.maximum(gold[fy:fy + fl.shape[0], ox - fl.shape[1] // 2: ox - fl.shape[1] // 2 + fl.shape[1]], fl)
+    # alt kenarda ince metal şerit (yüzün tamamı boyunca)
+    band[BOTTOM - TOP - 14: BOTTOM - TOP - 7, :] = 1.0
+    return cv2.GaussianBlur(gold, (0, 0), 0.6), cv2.GaussianBlur(band, (0, 0), 0.5), ox
+
+
+def wrap(flat, ox, shape):
+    """Düz katmanı silindir ön yüzüne sarar: x → CX + R·sin(s/R), y → TOP + y + B·(cos θ − 1)."""
+    h, w = shape
+    xs = np.arange(w, dtype=np.float32)
+    u = np.clip((xs - CX) / R, -0.999, 0.999)
+    th = np.arcsin(u)
+    src_x = ox + R * th
+    ys = np.arange(h, dtype=np.float32)[:, None]
+    map_y = ys - TOP - B * (np.cos(th)[None, :] - 1)
+    map_x = np.broadcast_to(src_x[None, :], (h, w)).astype(np.float32)
+    out = cv2.remap(flat, map_x, map_y.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    vis = (np.abs(xs - CX) < R * 0.985).astype(np.float32)[None, :]
+    return out * vis, np.cos(th)[None, :]
+
+
+def metal(base, a, cos_th, top, bot):
+    """Kabartmalı metal: yükseklik haritasından ışık (sol üstten), üstte açık şampanya, altta koyu altın."""
+    hgt = cv2.GaussianBlur(a, (0, 0), 1.1)
+    gy, gx = np.gradient(hgt)
+    shade = np.clip(-(gx * -0.6 + gy * -0.8) * 6.0, -1, 1)
+    rows = np.zeros_like(a)
+    ys, xs = np.nonzero(a > 0.02)
+    if len(ys):
+        y0, y1 = ys.min(), ys.max()
+        rows = np.clip((np.arange(a.shape[0])[:, None] - y0) / max(1, y1 - y0), 0, 1) * np.ones_like(a)
+    top, bot = np.array(top, np.float32), np.array(bot, np.float32)
+    col = top[None, None, :] * (1 - rows[..., None]) + bot[None, None, :] * rows[..., None]
+    light = (0.80 + 0.20 * cos_th)[..., None]
+    col = col * light * (0.92 + 0.38 * shade[..., None])
+    spec = np.clip(shade, 0, 1) ** 2 * 70
+    col = np.clip(col + spec[..., None], 0, 255)
+    # mermere gömülü: altta/sağda ince koyu gölge, üstte/solda ince açık kenar
+    sh = np.clip(cv2.GaussianBlur(np.roll(np.roll(a, 2, 0), 1, 1), (0, 0), 1.4) - a, 0, 1) * 0.42
+    lip = np.clip(cv2.GaussianBlur(np.roll(np.roll(a, -1, 0), -1, 1), (0, 0), 0.8) - a, 0, 1) * 0.22
+    out = base * (1 - sh[..., None]) + 255 * lip[..., None] * (1 - sh[..., None])
+    return out * (1 - a[..., None]) + col * a[..., None]
+
+
+def pedestal(base):
+    """Kaidenin sınırı (mermer rengi, dışbükey zarf, biraz içeri): süsler bunun dışına taşmaz."""
+    b, g, r = base[..., 2], base[..., 1], base[..., 0]
+    m = (((g / (r + 1)) > 0.55) & (g > 80)).astype(np.uint8) * 255
+    m[:TOP - 80] = 0
+    m[BOTTOM + 20:] = 0
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    m = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8) * 255
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    m = np.zeros_like(m)
+    cv2.drawContours(m, [cv2.convexHull(max(cs, key=cv2.contourArea))], -1, 255, cv2.FILLED)
+    m = cv2.erode(m, np.ones((9, 9), np.uint8))
+    return cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 1.5)
+
+
+def inlay(im):
+    base = np.array(im).astype(np.float32)
+    gold, _, ox = flat_layers()
+    clip = pedestal(base)
+    g, cos_th = wrap(gold, ox, base.shape[:2])
+    g = g * clip
+    # Alt kenar şeridi kullanılmıyor: kaidenin sol alt kenarı kadife kıvrımlarının arkasında kaldığından şerit yalnızca sağda görünüp asimetrik duruyordu.
+    out = metal(base, g, cos_th, (246, 226, 182), (176, 132, 74))  # şampanya altını
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 
 def main():
-    im = engrave(Image.open(SRC).convert("RGB"))
+    subprocess.run(["node", str(ROOT / "tools" / "render_ornaments.mjs"), str(SUS)], check=True)
+    im = inlay(Image.open(SRC).convert("RGB"))
     for old in OUT.glob("art-kaide-kis-*"):
         old.unlink()
     for name, (box, widths) in CROPS.items():
