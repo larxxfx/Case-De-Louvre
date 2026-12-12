@@ -4,9 +4,9 @@ html,body{height:100%}
 body{background:#140805}
 .giris{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#3a2416,#160a06 70%)}
 .giris__foto{position:absolute;inset:0;z-index:-1}
-.giris__foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.giris::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(16,7,4,.25),transparent 18%,transparent 52%,rgba(16,7,4,.62) 74%,rgba(14,6,3,.92))}
-.giris__icerik{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px var(--pad) calc(clamp(26px,5vh,56px) + env(safe-area-inset-bottom));text-align:center;color:var(--cream)}
+.giris__foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.giris::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(30% 28% at 50% 61%,rgba(18,7,3,.62),rgba(18,7,3,.28) 60%,transparent 100%),linear-gradient(180deg,rgba(16,7,4,.22),transparent 16%,transparent 80%,rgba(14,6,3,.55))}
+.giris__icerik{position:absolute;left:50%;top:61%;transform:translate(-50%,-50%);width:min(92vw,720px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;text-align:center;color:var(--cream)}
 .giris__fleur{display:block;width:30px;height:30px;color:#d9b37c}
 .giris__fleur .icon{width:100%;height:100%;stroke-width:1.3}
 .giris__fleur::before,.giris__fleur::after{content:"";position:absolute}
@@ -29,7 +29,8 @@ body{background:#140805}
   .giris__foto{position:relative;inset:auto;flex:1 1 auto;min-height:52svh;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
   .giris__foto img{position:absolute;inset:0;object-position:50% 100%}
   .giris::after{background:linear-gradient(180deg,rgba(16,7,4,.28),transparent 14%)}
-  .giris__icerik{margin-top:-6svh;padding-top:0}
+  .giris{background:radial-gradient(120% 60% at 50% 0%,#3b1e17,#1a0806 70%)}
+  .giris__icerik{position:static;transform:none;width:auto;margin-top:-6svh;padding:0 var(--pad) calc(clamp(26px,5vh,56px) + env(safe-area-inset-bottom))}
   .giris__marka{font-size:clamp(26px,7.4vw,46px)}
   .giris__slogan{font-size:clamp(17px,4.6vw,24px)}
   .giris__btn{width:100%;max-width:360px}

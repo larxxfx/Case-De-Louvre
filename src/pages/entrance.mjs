@@ -4,20 +4,20 @@ import { icon } from "../components/icons.mjs";
 
 // Mağaza giriş ekranı (/): Paris mağaza cephesi, marka, slogan ve "Mağazaya Gir" (→ /magaza/).
 // Görseller: tools/prepare_entrance.py. Telefon ve dikey tablette dikey kompozisyon (görsel üstte, yazılar altta);
-// yatay ekranlarda geniş kompozisyon (yazılar basamakların üstünde, koyu geçişle).
+// yatay ekranlarda geniş kompozisyon (yazılar kapının önünde ortada, referanstaki gibi).
 const IMG = "assets/img";
 const set = (n, ws, ext) => ws.map((w) => `${IMG}/${n}-${w}.${ext} ${w}w`).join(", ");
 const DIKEY = "(orientation: portrait), (max-aspect-ratio: 1/1)";
 
 export function entrancePage({ css, js }) {
-  const dikey = [1024, 768, 560], yatay = [1536, 1200, 800];
+  const dikey = [1024, 768, 560], yatay = [1672, 1200, 800];
   return layout({
     path: "",
     bare: true,
     title: "Case De Louvre Paris | Lüks Aksesuarların Yeni Adresi",
     description: site.description,
     ogImage: "assets/img/giris-yatay-1200.jpg",
-    ogSize: [1200, 629],
+    ogSize: [1200, 675],
     css,
     js,
     jsonLd: {
@@ -32,10 +32,10 @@ export function entrancePage({ css, js }) {
   <picture class="giris__foto">
     <source media="${DIKEY}" type="image/avif" srcset="${set("giris-dikey", dikey, "avif")}" sizes="100vw">
     <source media="${DIKEY}" type="image/webp" srcset="${set("giris-dikey", dikey, "webp")}" sizes="100vw">
-    <source media="${DIKEY}" srcset="${set("giris-dikey", dikey, "jpg")}" sizes="100vw" width="1024" height="1128">
+    <source media="${DIKEY}" srcset="${set("giris-dikey", dikey, "jpg")}" sizes="100vw" width="1024" height="1020">
     <source type="image/avif" srcset="${set("giris-yatay", yatay, "avif")}" sizes="100vw">
     <source type="image/webp" srcset="${set("giris-yatay", yatay, "webp")}" sizes="100vw">
-    <img src="${IMG}/giris-yatay-1200.jpg" srcset="${set("giris-yatay", yatay, "jpg")}" sizes="100vw" width="1536" height="805" alt="Case De Louvre Paris mağaza girişi: taş kemer, bordo tente, pirinç kapılar ve karlı mermer basamaklar" fetchpriority="high" decoding="async">
+    <img src="${IMG}/giris-yatay-1200.jpg" srcset="${set("giris-yatay", yatay, "jpg")}" sizes="100vw" width="1672" height="941" alt="Case De Louvre Paris mağaza girişi: taş kemer, bordo tente, kadife perdeler, karlı çam ağaçları, fenerler ve karlı mermer basamaklar" fetchpriority="high" decoding="async">
   </picture>
   <div class="giris__icerik">
     <span class="giris__fleur" aria-hidden="true">${icon("fleur")}</span>

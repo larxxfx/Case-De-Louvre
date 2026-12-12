@@ -24,7 +24,9 @@
   // Rüzgâr: yavaş değişen, hafif yan esinti; ön katmanlar daha çok etkilenir.
   var windT = Math.random() * 100;
   function wind(t) { return Math.sin(t * 0.11) * 10 + Math.sin(t * 0.37 + 1.3) * 6 + 8; }
-  function count() { var area = (W * H) / (1440 * 900); return Math.round((small ? 34 : 70) * Math.min(1.4, Math.max(0.5, area))); }
+  // Giriş ekranında kar daha belirgin
+  var boost = document.querySelector(".giris") ? 1.9 : 1;
+  function count() { var area = (W * H) / (1440 * 900); return Math.round((small ? 34 : 70) * boost * Math.min(1.4, Math.max(0.5, area))); }
   function make(fromTop) {
     var r = Math.random(), acc = 0, L = LAYERS[0];
     for (var i = 0; i < LAYERS.length; i++) { acc += LAYERS[i][0]; if (r <= acc) { L = LAYERS[i]; break; } }

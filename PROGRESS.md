@@ -45,3 +45,9 @@
 - Ürün sayfası: dallar ve kadife (fener yok, galeriyle çakışmasın), galeri çerçevesinde kar; sayfa yolu "Ana Sayfa" → /magaza/.
 - Kış stilleri `assets/kis.css?v=<özet>` tek dosyada (önbellekli); sayfa boyutları sınırın altında.
 - Testler: check, npm test, carousel, season, entrance, showcase geçti.
+
+## 2026-12-12 · Yeni kış görselleri, kart köşe dekoru
+- Giriş ekranı: yatayda kadife perdeli/çam ağaçlı cephe (yazılar kapının önünde ortada, görsele işlenmiş yazı temizlendi), dikeyde kırmızı halılı cephe; kar daha yoğun (`tools/prepare_entrance.py`).
+- /urunler/ ve ürün sayfası kartları: üstteki kar kaldırıldı (son talimat); kart gövdesinin sağ alt köşesinde gerçek fotoğraf dokusunda karlı çam ve kırmızı meyve (fotoğrafın dışında). Galeri çerçevesinde ince altın köşe detayları.
+- Hakkımızda bölümünde köşe dalları. Ana sayfa ÜRÜNLER vitrini (onaylı referans) değişmedi.
+- Testler: check, npm test, carousel, season, entrance, showcase, viewer360 perf, boutique geçti. Gizli bilgi taraması temiz.
