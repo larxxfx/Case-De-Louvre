@@ -5,9 +5,9 @@ export const SHOPIER_STORE = "https://www.shopier.com/casedelouvre";
 
 export const site = {
   lang: "tr",
-  // Yayın adresi: casedelouvre.com (canonical, og:url, sitemap). SITE_URL ile değiştirilebilir;
+  // Yayın adresi: www.casedelouvre.com (canonical, og:url, sitemap); www'siz adres şu an yanıt vermiyor (12 Aralık 2026). SITE_URL ile değiştirilebilir;
   // SITE_URL="" verilirse mutlak adresler üretilmez (önizleme).
-  url: process.env.SITE_URL ?? "https://casedelouvre.com/",
+  url: process.env.SITE_URL ?? "https://www.casedelouvre.com/",
   title: "Case De Louvre | Premium IQOS İluma Kılıfları",
   description:
     "Case De Louvre: IQOS İluma i Prime, İluma i One ve İluma i için premium kılıf koleksiyonları. Tüm siparişler Shopier üzerinden güvenle alınır.",
