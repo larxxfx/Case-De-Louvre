@@ -13,7 +13,7 @@ const path = require("node:path");
 const { chromium, devices } = require("playwright");
 
 const DIST = path.join(__dirname, "..", "dist");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const srv = http
   .createServer((q, r) => {
     let p = path.join(DIST, decodeURIComponent(q.url.split("?")[0]));

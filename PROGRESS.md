@@ -64,3 +64,9 @@
 - Kart karı: beyaz dalgalı şerit yerine kenarda ince, kesintili kar tozu (`tools/prepare_kar_svg.py`).
 - Metinler: sayfa başlığı "Premium IQOS Kılıfları"; kartlarda cihaz modeli tekrarı kaldırıldı (uyumluluk sekmelerde/filtrelerde ve ürün detayında); alt bilgi yasal metni yeniden yazıldı ve okunurluğu artırıldı.
 - Testler: check, catalog, carousel, showcase, season, entrance geçti. PR açıldı, birleştirilmedi.
+
+## 2026-12-12 · Hero kaide: referans kaide birebir
+- Önceki çizim yöntemiyle yapılan kaide (defne dalları SVG/kabartma) bırakıldı. Kullanıcının referans kaidesi (CL monogramı, defne dalları, fleur-de-lis, altın taban) referans görselden olduğu gibi kesilip (GrabCut + dışbükey zarf) sahnedeki eski kaidenin yerine yerleştirildi; üstündeki referans ürün temizlendi (sitedeki gerçek ürün katmanı orada durur), eski kaidenin kalan kenarları kadifeyle dolduruldu, temas gölgesi eklendi (`tools/prepare_hero_kis.py`).
+- Ürün katmanı yeni kaidenin üst yüzeyine göre konumlandı; logo ile çakışma 1024–1920 px ve telefon/dikey iPad'de ölçüldü, yok. Altın taban hero'nun alt koyulaştırmasında kaybolmuyor.
+- Test sunucularına `.css` içerik türü eklendi (harici kış stil dosyası testlerde de yüklenir; showcase testi bunu yakaladı).
+- Testler: check, npm test, showcase, season, entrance, carousel, boutique geçti. PR #12.ye eklendi, birleştirilmedi.

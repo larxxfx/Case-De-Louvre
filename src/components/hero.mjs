@@ -12,7 +12,7 @@ import { icon } from "./icons.mjs";
 // Konum, kaide görselindeki noktaya göre (showcase.js) hesaplanır: kaynak 1920×819 / telefon 1016×819.
 const ANCHOR_NORMAL = { desktop: { w: 1920, h: 819, x: 1260, y: 562 }, mobile: { w: 1016, h: 819, x: 510, y: 562 }, height: 430 };
 // Kış sahnesi (tools/prepare_hero_kis.py): kaynak 1536×1024; masaüstünde tamamı, telefon/tablet kırpımı (230,120)-(1330,1024).
-const ANCHOR_KIS = { desktop: { w: 1536, h: 1024, x: 780, y: 727 }, mobile: { w: 1100, h: 904, x: 550, y: 607 }, height: 524 };
+const ANCHOR_KIS = { desktop: { w: 1536, h: 1024, x: 780, y: 602 }, mobile: { w: 1100, h: 904, x: 550, y: 482 }, height: 470 };
 export const SHOWCASE_ANCHOR = season.aktif ? ANCHOR_KIS : ANCHOR_NORMAL;
 // Pencere camları (her kırpımın kendi piksel koordinatlarında): kar yalnızca burada, ürünün arkasında yağar.
 const PANES_KIS = { desktop: { w: 1536, h: 1024, panes: [[492, 0, 1086, 592], [1190, 0, 1300, 592]] }, mobile: { w: 1100, h: 904, panes: [[262, 0, 856, 472], [960, 0, 1070, 472]] } };
