@@ -8,7 +8,7 @@ import { footer } from "./components/footer.mjs";
 // Alt sayfalarda "assets/..." yollarına kök öneki ekler ("../", "../../").
 export const withRoot = (html, root) => (root ? html.replace(/(["(,]\s*)assets\//g, `$1${root}assets/`) : html);
 
-export function layout({ root = "", path = "", current = "", title, description, css, js = "", main, jsonLd, ogImage = "assets/img/art-vitrin-1200.jpg", ogSize = [1200, 512], preloadItalic = true, noindex = false }) {
+export function layout({ root = "", path = "", current = "", title, description, css, js = "", main, jsonLd, ogImage = "assets/img/art-vitrin-1200.jpg", ogSize = [1200, 512], preloadItalic = true, noindex = false, bare = false }) {
   const abs = (p) => (site.url ? new URL(p, site.url).href : `${root}${p}`);
   const canonical = site.url && path != null ? new URL(path, site.url).href : "";
   const html = `<!DOCTYPE html>
@@ -41,11 +41,11 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <body>
 ${monogramSymbol()}
 <a class="skip-link" href="#main">İçeriğe geç</a>
-${header({ root, current })}
+${bare ? "" : header({ root, current })}
 <main id="main">
 ${main}
 </main>
-${footer({ root })}
+${bare ? "" : footer({ root })}
 <script>${js}</script>
 </body>
 </html>

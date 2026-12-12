@@ -1,81 +1,103 @@
 #!/usr/bin/env python3
-"""Hero kış sahnesi: marka sahibinin verdiği pencere görselinden (incoming/kis/pencere.png, 11 Aralık 2026)
-görsele işlenmiş yazılar temizlenir (OpenCV inpaint) ve mevcut boş mermer kaide (src/assets/img/art-kaide-1920.jpg)
-aynı konuma yerleştirilir. Ürün fotoğrafı bu görselde yoktur; ürün ayrı katman olarak (showcase) kaidenin üstünde durur.
-Kar yağışı görsele eklenmez; pencerenin camında ayrı bir animasyon katmanı (season-snow.js) olarak çalışır.
-Çıktı: src/assets/img/art-kaide-kis-*.{avif,webp,jpg} ve art-kaide-kis-mobil-* (art-kaide ile aynı boyut ve kırpımlar)
-Gerekenler: Pillow, numpy, opencv-python-headless
+"""Hero kış sahnesi: marka sahibinin verdiği pencere-kaide görseli (incoming/giris/pencere-kaide.png, 12 Aralık 2026).
+Kaidenin ön yüzüne CASE DE LOUVRE yazısı, silindir perspektifine uygun (yay boyunca, kenarlara doğru daralan)
+altın harfler olarak işlenir. Ürün fotoğrafı bu görselde yoktur; ürün ayrı katman olarak (showcase) kaidenin üstünde durur.
+Kar yağışı görsele eklenmez; pencere camında ayrı bir animasyon katmanı (season-snow.js) olarak çalışır.
+Çıktı: src/assets/img/art-kaide-kis-*.{avif,webp,jpg} (masaüstü) ve art-kaide-kis-mobil-* (telefon/tablet)
+Gerekenler: Pillow, numpy, fonttools, brotli
 Kullanım: python3 tools/prepare_hero_kis.py
 """
+import io
+import math
 from pathlib import Path
 
-import cv2
 import numpy as np
-from PIL import Image
+from fontTools.ttLib import TTFont
+from PIL import Image, ImageChops, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "incoming" / "kis" / "pencere.png"
-KAIDE = ROOT / "src" / "assets" / "img" / "art-kaide-1920.jpg"
+SRC = ROOT / "incoming" / "giris" / "pencere-kaide.png"
+FONT = ROOT / "src" / "assets" / "fonts" / "eb-garamond-latin-500-normal.woff2"
 OUT = ROOT / "src" / "assets" / "img"
-W, H = 1920, 819  # art-kaide ile aynı (SHOWCASE_ANCHOR buna göre)
 
-# pencere görselindeki yazı kutuları (kaynak px): orta başlık + düğme, logo, menü, simgeler
-TEXT_BOXES = [(725, 115, 1350, 540), (140, 22, 410, 82), (735, 28, 1335, 70), (1715, 20, 1925, 75)]
-
-
-def clean(img):
-    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    mask = np.zeros(img.shape[:2], np.uint8)
-    for x0, y0, x1, y1 in TEXT_BOXES:
-        roi = hsv[y0:y1, x0:x1]
-        m = ((roi[..., 2] > 120) & (roi[..., 1] < 120)).astype(np.uint8) * 255
-        mask[y0:y1, x0:x1] = np.maximum(mask[y0:y1, x0:x1], m)
-    mask = cv2.dilate(mask, np.ones((5, 5), np.uint8), iterations=2)
-    return cv2.inpaint(img, mask, 9, cv2.INPAINT_TELEA)
+# Kaide geometrisi (kaynak 1536×1024 px): üst elipsin merkezi ve yarı genişliği; yazının taban çizgisi elipsi.
+CX, R = 780, 472          # silindir ekseni ve yarıçapı (yatay)
+BASE_Y, BASE_B = 832, 40  # taban çizgisi: y = BASE_Y + BASE_B·cos θ
+TEXT, SPAN, TRACK = "CASE DE LOUVRE", 0.74, 0.14  # yazının kapladığı açı (radyan, yarım) ve harf aralığı (em)
+# Kırpımlar: masaüstü (görselin tamamı; hero'nun sağında durur) ve telefon/tablet. SHOWCASE_ANCHOR (hero.mjs) bu kutulara göredir.
+CROPS = {"kaide-kis": ((0, 0, 1536, 1024), (1536, 1200, 800)), "kaide-kis-mobil": ((230, 120, 1330, 1024), (1100, 800, 560))}
 
 
-def pedestal_mask(k):
-    """Boş kaide görselinde mermeri bordo kadifeden renkle ayırır (yumuşak kenarlı alfa)."""
-    f = k.astype(np.float32)
-    b, g, r = f[..., 0], f[..., 1], f[..., 2]
-    marble = ((g / (r + 1)) > 0.5) & (g > 55)
-    m = marble.astype(np.uint8) * 255
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-    # en büyük parça (kaide)
-    n, lab, stats, _ = cv2.connectedComponentsWithStats(m)
-    i = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-    m = (lab == i).astype(np.uint8) * 255
-    # mermerdeki koyu damarlar delik bırakmasın: dışbükey zarfla doldurulur
-    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    m = np.zeros_like(m)
-    cv2.drawContours(m, [cv2.convexHull(max(cs, key=cv2.contourArea))], -1, 255, cv2.FILLED)  # kaide dışbükey bir silindir
-    return cv2.erode(m, np.ones((3, 3), np.uint8))
+def font(size):
+    f = TTFont(str(FONT))
+    f.flavor = None
+    buf = io.BytesIO()
+    f.save(buf)
+    buf.seek(0)
+    return ImageFont.truetype(buf, size)
+
+
+def engrave(im):
+    size = 70
+    fnt = font(size)
+    adv = [fnt.getlength(c) + (TRACK * size if i < len(TEXT) - 1 else 0) for i, c in enumerate(TEXT)]
+    total = sum(adv)
+    k = (2 * SPAN * R) / total  # yay uzunluğuna sığacak ölçek
+    fnt = font(round(size * k))
+    adv = [a * k for a in adv]
+    total = sum(adv)
+    gold = Image.new("RGBA", im.size)
+    shadow = Image.new("L", im.size)
+    s = -total / 2
+    for c, a in zip(TEXT, adv):
+        if c != " ":
+            w = fnt.getlength(c)
+            th = (s + w / 2) / R
+            g = Image.new("L", (int(w) + 20, fnt.size + 20))
+            from PIL import ImageDraw
+            ImageDraw.Draw(g).text((10, 10), c, font=fnt, fill=255)
+            bb = g.getbbox()
+            g = g.crop(bb)
+            sx = max(0.05, math.cos(th))
+            g = g.resize((max(1, round(g.width * sx)), g.height), Image.LANCZOS)
+            ang = math.degrees(math.atan2(-BASE_B * math.sin(th), R * math.cos(th)))
+            g = g.rotate(-ang, resample=Image.BICUBIC, expand=True)
+            x = CX + R * math.sin(th) - g.width / 2
+            y = BASE_Y + BASE_B * math.cos(th) - g.height + 2
+            # altın: üstte açık, altta koyu; kenarlara doğru (ışıktan uzaklaştıkça) hafif koyulaşır
+            grad = np.linspace(0, 1, g.height)[:, None]
+            top, mid, bot = np.array([246, 222, 170]), np.array([201, 158, 98]), np.array([128, 88, 44])
+            col = np.where(grad < 0.5, top + (mid - top) * (grad / 0.5), mid + (bot - mid) * ((grad - 0.5) / 0.5))
+            col = col * (0.78 + 0.22 * math.cos(th))
+            rgb = np.repeat(col[:, None, :], g.width, axis=1)[:, :, 0, :] if col.ndim == 3 else np.broadcast_to(col[:, None, :], (g.height, g.width, 3))
+            glyph = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert("RGBA")
+            glyph.putalpha(g)
+            gold.alpha_composite(glyph, (round(x), round(y)))
+            shadow.paste(ImageChops.lighter(shadow.crop((round(x) + 2, round(y) + 3, round(x) + 2 + g.width, round(y) + 3 + g.height)), g), (round(x) + 2, round(y) + 3))
+        s += a
+    base = im.convert("RGBA")
+    sh = shadow.filter(ImageFilter.GaussianBlur(2.2)).point(lambda v: int(v * 0.55))
+    base.alpha_composite(Image.merge("RGBA", (Image.new("L", im.size, 40), Image.new("L", im.size, 24), Image.new("L", im.size, 12), sh)))
+    # ince üst ışık (harf kenarı)
+    hi = gold.getchannel("A").filter(ImageFilter.GaussianBlur(0.6))
+    base.alpha_composite(gold)
+    lift = Image.merge("RGBA", (Image.new("L", im.size, 255), Image.new("L", im.size, 244), Image.new("L", im.size, 214), ImageChops.subtract(hi, ImageChops.offset(hi, 0, 1)).point(lambda v: int(v * 0.45))))
+    base.alpha_composite(lift)
+    return base.convert("RGB")
 
 
 def main():
-    scene = clean(cv2.imread(str(SRC)))
-    sh, sw = scene.shape[:2]
-    s = H / sh
-    scene = cv2.resize(scene, (round(sw * s), H), interpolation=cv2.INTER_LANCZOS4)
-    x0 = (scene.shape[1] - W) // 2
-    scene = scene[:, x0:x0 + W]
-    k = cv2.imread(str(KAIDE))
-    m = pedestal_mask(k)
-    # kaidenin altındaki gölge: maskenin alt kenarından aşağı yumuşak koyuluk
-    shadow = cv2.GaussianBlur(cv2.dilate(m, np.ones((1, 61), np.uint8)), (0, 0), 18).astype(np.float32) / 255
-    scene = (scene.astype(np.float32) * (1 - 0.45 * shadow[..., None])).astype(np.uint8)
-    a = cv2.GaussianBlur(m, (0, 0), 1.6).astype(np.float32)[..., None] / 255
-    comp = (k.astype(np.float32) * a + scene.astype(np.float32) * (1 - a)).astype(np.uint8)
-    im = Image.fromarray(cv2.cvtColor(comp, cv2.COLOR_BGR2RGB))
-    jobs = {"kaide-kis": (None, (1920, 1600, 1200)), "kaide-kis-mobil": ((750, 0, 1766, 819), (1016, 800, 560))}
-    for name, (box, widths) in jobs.items():
-        src = im.crop(box) if box else im
+    im = engrave(Image.open(SRC).convert("RGB"))
+    for old in OUT.glob("art-kaide-kis-*"):
+        old.unlink()
+    for name, (box, widths) in CROPS.items():
+        src = im.crop(box)
         for w in widths:
             out = src if w >= src.width else src.resize((w, round(src.height * w / src.width)), Image.LANCZOS)
             base = OUT / f"art-{name}-{out.width}"
-            out.save(f"{base}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
-            out.save(f"{base}.webp", "WEBP", quality=82, method=6)
-            out.save(f"{base}.avif", "AVIF", quality=60)
+            out.save(f"{base}.jpg", "JPEG", quality=86, optimize=True, progressive=True)
+            out.save(f"{base}.webp", "WEBP", quality=84, method=6)
+            out.save(f"{base}.avif", "AVIF", quality=62)
             print(base.name, out.size)
 
 

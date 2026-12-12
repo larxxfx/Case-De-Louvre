@@ -46,9 +46,25 @@
 @keyframes kis-belir{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.kis-vitrin__img img{transition:none}}
 
-/* Ürün kartları: köşede küçük karlı çam dalı ve kurdele; görselin kenarında, ürünün önünde değil */
-.pcard__media::after{content:"";position:absolute;top:0;right:0;width:clamp(64px,27%,92px);aspect-ratio:1;z-index:2;pointer-events:none;opacity:.9;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M63 3C50 10 38 20 27 33' stroke='%235a3d24' stroke-width='1.4'/%3E%3Cpath d='M63.0 3.0l0.0 7.0M63.0 3.0l-6.9 -1.2M59.7 5.7l0.0 6.7M59.7 5.7l-6.6 -1.2M56.5 8.5l0.0 6.5M56.5 8.5l-6.4 -1.1M53.2 11.2l0.0 6.2M53.2 11.2l-6.1 -1.1M49.9 13.9l0.0 5.9M49.9 13.9l-5.8 -1.0M46.6 16.6l0.0 5.6M46.6 16.6l-5.6 -1.0M43.4 19.4l0.0 5.4M43.4 19.4l-5.3 -0.9M40.1 22.1l0.0 5.1M40.1 22.1l-5.0 -0.9M36.8 24.8l0.0 4.8M36.8 24.8l-4.7 -0.8M33.5 27.5l0.0 4.5M33.5 27.5l-4.5 -0.8M30.3 30.3l0.0 4.3M30.3 30.3l-4.2 -0.7M27.0 33.0l0.0 4.0M27.0 33.0l-3.9 -0.7' stroke='%232c4636' stroke-width='1.2'/%3E%3Cpath d='M63.0 1.5l-3.0 -2.0M55.8 7.5l-2.6 -2.0M48.6 13.5l-2.2 -2.0M41.4 19.5l-1.8 -2.0M34.2 25.5l-1.4 -2.0M27.0 31.5l-1.0 -2.0' stroke='%23f4efe6' stroke-width='1.3' opacity='.8'/%3E%3C/g%3E%3Cpath d='M27 33v5' stroke='%23c6a36b' stroke-width='.8'/%3E%3Ccircle cx='27' cy='42' r='4' fill='%23c6a36b'/%3E%3Ccircle cx='25.6' cy='40.6' r='1.2' fill='%23fff6e0' opacity='.75'/%3E%3Cpath d='M30 31c4 1 6 4 6 8M31 30c3-2 7-2 9 0' stroke='%236e0f1c' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat top right/contain}
-/* 360° rozeti olan kartta süs sol üst köşeye geçer (rozet sağ üstte) */
-.pcard__media:has(.pcard__360)::after{right:auto;left:0;transform:scaleX(-1)}
 .stage__kar{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 @media (max-width:900px){.stage__kar{z-index:0}}
+/* Ürün kartları: fotoğrafın dışında, kart gövdesinin sağ alt köşesinde ince buz kristali */
+.pcard__body{position:relative}
+.pcard__body::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;background:url(assets/img/kup-kristal.svg) no-repeat center/contain;opacity:.35;pointer-events:none}
+/* Kış sahnesi görsel oranları (tools/prepare_hero_kis.py): masaüstü 1536×656, telefon/tablet 1100×904 */
+/* Masaüstü: sahne kırpılmadan sağda tam yükseklikte; sol kenar koyu zemine yumuşakça geçer, başlık solda boşlukta */
+@media (min-width:901px){
+  .stage--kis{background:radial-gradient(70% 90% at 0% 40%,#2a0c0a,#120605 70%)}
+  .stage--kis .stage__photo{left:auto;right:0;width:auto;height:100%;aspect-ratio:1536/1024;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+  .stage--kis .stage__photo img{object-position:50% 50%}
+}
+@media (max-width:900px){
+  .stage--kis .stage__photo img{aspect-ratio:1100/904;object-position:50% 50%}
+  .stage--kis .stage__photo{margin-top:96px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%)}
+}
+/* Telefonda: logo daha küçük; "sürükleyerek inceleyin" ipucu kaide ve sahneyle çakışmasın diye gizli (ekran okuyucu etiketi kalır) */
+@media (max-width:600px){
+  .brand__mono{width:46px}
+  .brand__name{font-size:15px;letter-spacing:.3em}
+  .stage--kis .showcase__hint{display:none}
+}

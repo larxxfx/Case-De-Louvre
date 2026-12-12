@@ -27,8 +27,10 @@ function kupCarousel(html) {
 
 // Ana sayfa (onaylı tasarım; yapısı değiştirilmez). Ürünler bölümü: model bazlı 3D vitrin (9 Aralık 2026 talimatı).
 export function homePage({ css, js, products, media, showcase, butik = false }) {
-  return layout({
-    path: "",
+  // Mağaza ana sayfası /magaza/ adresinde (kök adres: mağaza giriş ekranı, src/pages/entrance.mjs).
+  const html = layout({
+    root: "../",
+    path: "magaza/",
     title: site.title,
     description: site.description,
     css,
@@ -67,4 +69,6 @@ ${aboutSection()}
 ${orderStepsSection()}
 ${shopierBannerSection()}`,
   });
+  // Sayfa /magaza/ altında: ürün ve butik bağlantıları köke göre (../urunler/...)
+  return html.replace(/href="(urunler\/|butik\/)/g, 'href="../$1');
 }

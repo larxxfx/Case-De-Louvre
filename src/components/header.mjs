@@ -15,7 +15,7 @@ export function header({ root = "", current = "" } = {}) {
       <span class="sr-only">Menü</span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Ana menü"><ul>${links}</ul></nav>
-    <a class="brand" href="${root}#anasayfa" aria-label="${esc(site.brand)} ana sayfa">
+    <a class="brand" href="${root}magaza/" aria-label="${esc(site.brand)} mağaza ana sayfası">
       ${monogram("brand__mono")}
       <span class="brand__name">${esc(site.brand)}</span>
       <span class="brand__est"><span>${esc(site.established)}</span></span>

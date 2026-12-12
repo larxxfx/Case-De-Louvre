@@ -7,7 +7,7 @@ import { monogram } from "./monogram.mjs";
 export function footer({ root = "" } = {}) {
   return `<footer class="site-footer" id="iletisim">
   <div class="container site-footer__inner">
-    <a class="site-footer__brand" href="${root}#anasayfa" aria-label="${esc(site.brand)} başa dön">
+    <a class="site-footer__brand" href="${root}magaza/#anasayfa" aria-label="${esc(site.brand)} başa dön">
       ${monogram("site-footer__mono")}<span>${esc(site.brand)}</span>
     </a>
     <p class="eyebrow site-footer__tag">${esc(site.tagline)}</p>

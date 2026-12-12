@@ -33,7 +33,7 @@ const painted = (page, sel) => page.evaluate((sel) => {
     console.log(name);
     const page = await b.newPage(opts);
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(base);
+    await page.goto(base + "magaza/");
     const imgs = page.locator(".kis-vitrin img");
     ok((await imgs.count()) === 3, "kış vitrininde 3 görsel");
     await page.locator(".kis-vitrin").scrollIntoViewIfNeeded();
@@ -56,7 +56,7 @@ const painted = (page, sel) => page.evaluate((sel) => {
   }
   console.log("azaltilmis-hareket");
   const rm = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
-  await rm.goto(base);
+  await rm.goto(base + "magaza/");
   ok((await rm.locator(".season-snow-canvas").count()) === 0, "reduced-motion: kar yok");
   await rm.close();
   ok(errors.length === 0, `sayfa hatası yok ${errors.join(" | ")}`);
