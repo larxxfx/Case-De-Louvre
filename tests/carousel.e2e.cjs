@@ -17,7 +17,7 @@ const srv = http
     let p = path.join(DIST, decodeURIComponent(q.url.split("?")[0]));
     if (fs.statSync(p, { throwIfNoEntry: false })?.isDirectory()) p = path.join(p, "index.html");
     if (!fs.existsSync(p)) return (r.statusCode = 404), r.end();
-    r.setHeader("content-type", { ".html": "text/html", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" }[path.extname(p)] || "application/octet-stream");
+    r.setHeader("content-type", { ".html": "text/html", ".css": "text/css", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" }[path.extname(p)] || "application/octet-stream");
     r.end(fs.readFileSync(p));
   })
   .listen(0);

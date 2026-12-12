@@ -56,3 +56,23 @@
 - Kaidenin ön yüzündeki "CASE DE LOUVRE" yazısı kaldırıldı; yerine ortada CL monogramı (sitenin logosu), iki yanda ince altın çizgiler, altta küçük fleur-de-lis — şampanya altını kakma, silindir perspektifine sarılmış (`tools/prepare_hero_kis.py`, maskeler `tools/render_ornaments.mjs`).
 - Alt kenar şeridi denendi, kaidenin sol altı kadifenin arkasında kaldığı için asimetrik durduğundan kullanılmadı.
 - Testler: check, showcase, season, entrance geçti. PR açıldı, birleştirilmedi (kullanıcı talimatı).
+
+## 2026-12-12 · Kaide defne dalları, hero çakışması, sıralama, ince kar, IQOS/ILUMA metinleri
+- Kaide: CL monogramı + iki yanda defne dalları + fleur-de-lis + alt kenara yakın bronz-altın şerit (silindir perspektifinde kakma; `tools/prepare_hero_kis.py`).
+- Hero: masaüstü/tablette sahne üst bölümün altından başlıyor; ürün kılıfı 1024–1920 px'te logoyla çakışmıyor (ölçüldü). "Sürükleyerek inceleyin" ipucu ürünün solunda.
+- Ana sayfa sırası: hero → ürünler → Yılbaşı'na Özel → koleksiyonlar → Hakkımızda → nasıl sipariş → Shopier → alt bilgi.
+- Kart karı: beyaz dalgalı şerit yerine kenarda ince, kesintili kar tozu (`tools/prepare_kar_svg.py`).
+- Metinler: sayfa başlığı "Premium IQOS Kılıfları"; kartlarda cihaz modeli tekrarı kaldırıldı (uyumluluk sekmelerde/filtrelerde ve ürün detayında); alt bilgi yasal metni yeniden yazıldı ve okunurluğu artırıldı.
+- Testler: check, catalog, carousel, showcase, season, entrance geçti. PR açıldı, birleştirilmedi.
+
+## 2026-12-12 · Hero kaide: referans kaide birebir
+- Önceki çizim yöntemiyle yapılan kaide (defne dalları SVG/kabartma) bırakıldı. Kullanıcının referans kaidesi (CL monogramı, defne dalları, fleur-de-lis, altın taban) referans görselden olduğu gibi kesilip (GrabCut + dışbükey zarf) sahnedeki eski kaidenin yerine yerleştirildi; üstündeki referans ürün temizlendi (sitedeki gerçek ürün katmanı orada durur), eski kaidenin kalan kenarları kadifeyle dolduruldu, temas gölgesi eklendi (`tools/prepare_hero_kis.py`).
+- Ürün katmanı yeni kaidenin üst yüzeyine göre konumlandı; logo ile çakışma 1024–1920 px ve telefon/dikey iPad'de ölçüldü, yok. Altın taban hero'nun alt koyulaştırmasında kaybolmuyor.
+- Test sunucularına `.css` içerik türü eklendi (harici kış stil dosyası testlerde de yüklenir; showcase testi bunu yakaladı).
+- Testler: check, npm test, showcase, season, entrance, carousel, boutique geçti. PR #12.ye eklendi, birleştirilmedi.
+
+## 2026-12-12 · "Her Sipariş, Özel Bir Sunum" bölümü
+- Ana sayfaya Hakkımızda ile "Nasıl sipariş verilir?" arasına eklendi (`src/components/presentation.mjs`, `src/styles/presentation.css`).
+- Sol: referanstaki gerçek ambalaj fotoğrafı olduğu gibi (`tools/prepare_sunum.py`: menü şeridi kırpıldı, sağdaki yazılar temizlendi, telefon/dikey için yalnızca ambalaj kırpımı). Sağ: gerçek HTML başlık/metin, aynı ölçü ve 1.4 çizgi kalınlığında üç SVG altın ikon, dikey altın ayırıcılar; daire/rozet yok.
+- Ekranlar: 1774 (referansla yan yana), 1440, iPad yatay/dikey, iPhone 15, iPhone SE; taşma yok.
+- Testler: check, npm test, showcase, season, entrance, carousel geçti. PR açıldı, birleştirilmedi.

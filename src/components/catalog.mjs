@@ -40,7 +40,6 @@ export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
     <span class="pcard__body">
       <span class="pcard__collection">${esc(c.label)}</span>
       <${h} class="pcard__name">${esc(p.name)}</${h}>
-      <span class="pcard__device">Uyumlu: ${esc(c.device)}</span>
       ${priceHtml(p, "pcard__price").replace(/<p /, "<span ").replace(/<\/p>$/, "</span>")}
       <span class="pcard__cta">Detayları incele ${icon("arrowRight")}</span>
     </span>

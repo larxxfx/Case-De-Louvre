@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Hero kış sahnesi: marka sahibinin verdiği pencere-kaide görseli (incoming/giris/pencere-kaide.png, 12 Aralık 2026).
-Kaidenin ön yüzüne şampanya altını kakma süsler işlenir: ortada CL monogramı (sitenin logosundaki monogram),
-iki yanında mermere gömülü ince çizgiler, altta küçük fleur-de-lis.
-Süsler önce düz bir yüzeye çizilir, sonra silindir perspektifine sarılır (kenarlara doğru daralır, kavise uyar);
-metal görünümü kabartma (yükseklik haritası + ışık) ve mermere gömülü ince gölgeyle verilir.
-Ürün fotoğrafı bu görselde yoktur; ürün ayrı katman olarak (showcase) kaidenin üstünde durur.
+"""Hero kış sahnesi: pencere-perde-fener sahnesi (incoming/giris/pencere-kaide.png) ve marka sahibinin verdiği
+kaide tasarımı (incoming/giris/kaide-referans.png, 12 Aralık 2026: CL monogramı, defne dalları, fleur-de-lis, altın taban).
+
+Kaide referans görselden olduğu gibi kesilir (yeniden çizilmez): GrabCut ile ayrılır, dışbükey zarfla düzeltilir.
+Referanstaki ürünün kaide üstünde kaldığı küçük bölüm temizlenir; orası sitede gerçek ürün katmanının (showcase)
+altında kalır. Kaide sahnedeki eski kaidenin yerine, aynı merkezde, sahnenin ışığına uyacak şekilde ve temas
+gölgesiyle yerleştirilir. Ürün fotoğrafı bu görselde yoktur.
 Çıktı: src/assets/img/art-kaide-kis-*.{avif,webp,jpg} (masaüstü) ve art-kaide-kis-mobil-* (telefon/tablet)
-Gerekenler: Pillow, numpy, opencv-python-headless; maskeler için Node + Playwright (tools/render_ornaments.mjs)
+SHOWCASE_ANCHOR (src/components/hero.mjs) KAIDE_* değerlerine göredir (betiğin yazdığı üst yüzey merkezi).
+Gerekenler: Pillow, numpy, opencv-python-headless
 Kullanım: python3 tools/prepare_hero_kis.py
 """
-import math
-import subprocess
 from pathlib import Path
 
 import cv2
@@ -18,121 +18,115 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "incoming" / "giris" / "pencere-kaide.png"
-SUS = ROOT / "incoming" / "giris" / "sus"
+SAHNE = ROOT / "incoming" / "giris" / "pencere-kaide.png"
+REF = ROOT / "incoming" / "giris" / "kaide-referans.png"
 OUT = ROOT / "src" / "assets" / "img"
 
-# Kaide geometrisi (kaynak 1536×1024 px): silindir ekseni, yarıçapı ve ön yüz eğrisinin dikey yarı ekseni.
-CX, R, B = 780, 472, 38
-TOP = 758      # ön yüzün üst kenarı (ortada)
-BOTTOM = 933   # ön yüzün alt kenarı (ortada)
-# Kırpımlar: masaüstü (görselin tamamı; hero'nun sağında durur) ve telefon/tablet. SHOWCASE_ANCHOR (hero.mjs) bu kutulara göredir.
+REF_RECT = (55, 235, 1430, 585)      # referansta kaideyi içine alan kutu (x, y, g, y)
+REF_URUN = (640, 236, 955, 320)      # referanstaki ürünün kaide üstüne düşen kısmı (temizlenir)
+KAIDE_W = 1040                        # sahnedeki genişlik (eski kaide 944 px; onu tamamen örter)
+KAIDE_CX, KAIDE_ALT = 780, 966        # sahnede kaidenin merkezi ve tabanının alt kenarı
+ISIK = 0.9                            # sahnenin daha loş ışığına uyum
 CROPS = {"kaide-kis": ((0, 0, 1536, 1024), (1536, 1200, 800)), "kaide-kis-mobil": ((230, 120, 1330, 1024), (1100, 800, 560))}
 
 
-def mask(name, height):
-    m = np.array(Image.open(SUS / f"{name}.png").getchannel("A"))
-    y, x = np.nonzero(m > 8)
-    m = m[y.min():y.max() + 1, x.min():x.max() + 1]
-    w = round(m.shape[1] * height / m.shape[0])
-    return cv2.resize(m, (w, height), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-
-
-def flat_layers():
-    """Düz (açılmış) yüzey: x = yay uzunluğu (merkez 0), y = ön yüz üst kenarından aşağı piksel."""
-    sw, sh = 1400, BOTTOM - TOP + 12
-    ox = sw // 2
-    gold = np.zeros((sh, sw), np.float32)
-    mono = mask("monogram", 100)
-    my = 26
-    gold[my:my + mono.shape[0], ox - mono.shape[1] // 2: ox - mono.shape[1] // 2 + mono.shape[1]] = mono
-    # monogramın iki yanında ince, uçlara doğru incelen çizgiler
-    ly = my + 55
-    for sgn in (-1, 1):
-        for t in np.linspace(0, 1, 600):
-            x = ox + sgn * (70 + t * 250)
-            th = 1.6 * (1 - t ** 3) + 0.3
-            cv2.line(gold, (int(round(x)), ly), (int(round(x)), ly), 1.0, thickness=max(1, int(round(th))))
-    fl = mask("fleur", 26)
-    fy = my + 100 + 10
-    gold[fy:fy + fl.shape[0], ox - fl.shape[1] // 2: ox - fl.shape[1] // 2 + fl.shape[1]] = np.maximum(gold[fy:fy + fl.shape[0], ox - fl.shape[1] // 2: ox - fl.shape[1] // 2 + fl.shape[1]], fl)
-    return cv2.GaussianBlur(gold, (0, 0), 0.6), ox
-
-
-def wrap(flat, ox, shape):
-    """Düz katmanı silindir ön yüzüne sarar: x → CX + R·sin(s/R), y → TOP + y + B·(cos θ − 1)."""
-    h, w = shape
-    xs = np.arange(w, dtype=np.float32)
-    u = np.clip((xs - CX) / R, -0.999, 0.999)
-    th = np.arcsin(u)
-    src_x = ox + R * th
-    ys = np.arange(h, dtype=np.float32)[:, None]
-    map_y = ys - TOP - B * (np.cos(th)[None, :] - 1)
-    map_x = np.broadcast_to(src_x[None, :], (h, w)).astype(np.float32)
-    out = cv2.remap(flat, map_x, map_y.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-    vis = (np.abs(xs - CX) < R * 0.985).astype(np.float32)[None, :]
-    return out * vis, np.cos(th)[None, :]
-
-
-def metal(base, a, cos_th, top, bot):
-    """Kabartmalı metal: yükseklik haritasından ışık (sol üstten), üstte açık şampanya, altta koyu altın."""
-    hgt = cv2.GaussianBlur(a, (0, 0), 1.1)
-    gy, gx = np.gradient(hgt)
-    shade = np.clip(-(gx * -0.6 + gy * -0.8) * 6.0, -1, 1)
-    rows = np.zeros_like(a)
-    ys, xs = np.nonzero(a > 0.02)
-    if len(ys):
-        y0, y1 = ys.min(), ys.max()
-        rows = np.clip((np.arange(a.shape[0])[:, None] - y0) / max(1, y1 - y0), 0, 1) * np.ones_like(a)
-    top, bot = np.array(top, np.float32), np.array(bot, np.float32)
-    col = top[None, None, :] * (1 - rows[..., None]) + bot[None, None, :] * rows[..., None]
-    light = (0.80 + 0.20 * cos_th)[..., None]
-    col = col * light * (0.92 + 0.38 * shade[..., None])
-    spec = np.clip(shade, 0, 1) ** 2 * 70
-    col = np.clip(col + spec[..., None], 0, 255)
-    # mermere gömülü: altta/sağda ince koyu gölge, üstte/solda ince açık kenar
-    sh = np.clip(cv2.GaussianBlur(np.roll(np.roll(a, 2, 0), 1, 1), (0, 0), 1.4) - a, 0, 1) * 0.42
-    lip = np.clip(cv2.GaussianBlur(np.roll(np.roll(a, -1, 0), -1, 1), (0, 0), 0.8) - a, 0, 1) * 0.22
-    out = base * (1 - sh[..., None]) + 255 * lip[..., None] * (1 - sh[..., None])
-    return out * (1 - a[..., None]) + col * a[..., None]
-
-
-def pedestal(base):
-    """Kaidenin sınırı (mermer rengi, dışbükey zarf, biraz içeri): süsler bunun dışına taşmaz."""
-    b, g, r = base[..., 2], base[..., 1], base[..., 0]
-    m = (((g / (r + 1)) > 0.55) & (g > 80)).astype(np.uint8) * 255
-    m[:TOP - 80] = 0
-    m[BOTTOM + 20:] = 0
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+def kaide():
+    im = cv2.imread(str(REF))
+    mask = np.zeros(im.shape[:2], np.uint8)
+    bgd, fgd = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
+    cv2.grabCut(im, mask, REF_RECT, bgd, fgd, 6, cv2.GC_INIT_WITH_RECT)
+    m = np.where((mask == 1) | (mask == 3), 255, 0).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(m)
     m = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8) * 255
     cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     m = np.zeros_like(m)
-    cv2.drawContours(m, [cv2.convexHull(max(cs, key=cv2.contourArea))], -1, 255, cv2.FILLED)
-    m = cv2.erode(m, np.ones((9, 9), np.uint8))
-    return cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 1.5)
+    cv2.drawContours(m, [cv2.convexHull(max(cs, key=cv2.contourArea))], -1, 255, cv2.FILLED)  # kaide dışbükey bir silindir
+    m = cv2.erode(m, np.ones((3, 3), np.uint8))
+    # GrabCut referans ürünün gövdesini de alır: o sütunlarda maskenin üst kenarı, yanlardaki kaide kenarından
+    # (elipsin arka kenarı) aradeğerlenir; üstündeki her şey çıkarılır.
+    tops = np.array([np.argmax(m[:, x] > 0) if m[:, x].any() else 0 for x in range(m.shape[1])], np.float32)
+    ux0, ux1 = REF_URUN[0] - 10, REF_URUN[2] + 10
+    xs_ok = [x for x in range(ux0 - 120, ux1 + 120) if (x < ux0 or x > ux1) and tops[x] > 0]
+    fit = np.polyfit(xs_ok, tops[xs_ok], 2)
+    for x in range(ux0, ux1 + 1):
+        m[: int(round(np.polyval(fit, x))), x] = 0
+    # referans ürünün kaide üstündeki kısmı: koyu ve doygun pikseller temizlenir (orada sitedeki ürün durur)
+    x0, y0, x1, y1 = REF_URUN
+    hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
+    pr = np.zeros_like(m)
+    roi = hsv[y0:y1, x0:x1]
+    pr[y0:y1, x0:x1] = ((roi[..., 2] < 150) | (roi[..., 1] > 90)).astype(np.uint8) * 255
+    pr[y0:y0 + 40, x0 + 12:x1 - 12] = 255
+    pr[y0:y1, x0:x1] = 255  # ürünün kapladığı bütün kutu
+    pr = cv2.dilate(pr, np.ones((7, 7), np.uint8)) & m
+    # üst yüzeyin solundan ve sağından aynı genişlikte iki parçanın ortalamasıyla doldurulur (parlak mermer dokusu
+    # ve yansımalar korunur); dolgu kaidenin arka kenarının hemen altından başlar (arkadaki koyu zemin karışmaz)
+    pad = 32  # geçiş kutunun dışına taşar: kenarlarda sınır görünmez
+    X0, X1 = x0 - pad, x1 + pad
+    dx = X1 - X0 + 10
+    f32 = im.astype(np.float32)
+    top_edge = int(round(np.polyval(fit, (x0 + x1) / 2))) - 2
+    ya = max(y0, top_edge)
+    fill = 0.5 * (f32[ya:y1, X0 - dx:X1 - dx] + f32[ya:y1, X0 + dx:X1 + dx])
+    f = np.zeros(m.shape, np.float32)
+    f[ya:y1, x0:x1] = 1
+    f = np.clip(cv2.GaussianBlur(f, (0, 0), 14) * 1.5, 0, 1)[ya:y1, X0:X1][..., None]
+    f32[ya:y1, X0:X1] = fill * f + f32[ya:y1, X0:X1] * (1 - f)
+    im = np.clip(f32, 0, 255).astype(np.uint8)
+    ys, xs = np.nonzero(m)
+    box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    rgb = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)[box[1]:box[3], box[0]:box[2]].astype(np.float32)
+    a = cv2.GaussianBlur(m, (0, 0), 1.2)[box[1]:box[3], box[0]:box[2]].astype(np.float32) / 255
+    return rgb, a
 
 
-def inlay(im):
-    base = np.array(im).astype(np.float32)
-    gold, ox = flat_layers()
-    clip = pedestal(base)
-    g, cos_th = wrap(gold, ox, base.shape[:2])
-    g = g * clip
-    # Alt kenar şeridi kullanılmıyor: kaidenin sol alt kenarı kadife kıvrımlarının arkasında kaldığından şerit yalnızca sağda görünüp asimetrik duruyordu.
-    out = metal(base, g, cos_th, (246, 226, 182), (176, 132, 74))  # şampanya altını
-    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+def eski_kaide(scene):
+    """Sahnedeki eski (yazısız) mermer kaidenin maskesi: mermer rengi, dışbükey zarf."""
+    r, g = scene[..., 0], scene[..., 1]
+    m = (((g / (r + 1)) > 0.55) & (g > 70)).astype(np.uint8) * 255
+    m[:640] = 0
+    m[980:] = 0
+    m[:, :280] = 0
+    m[:, 1290:] = 0
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    m = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8) * 255
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    out = np.zeros_like(m)
+    cv2.drawContours(out, [cv2.convexHull(max(cs, key=cv2.contourArea))], -1, 255, cv2.FILLED)
+    return out
 
 
 def main():
-    subprocess.run(["node", str(ROOT / "tools" / "render_ornaments.mjs"), str(SUS)], check=True)
-    im = inlay(Image.open(SRC).convert("RGB"))
+    scene = np.array(Image.open(SAHNE).convert("RGB")).astype(np.float32)
+    rgb, a = kaide()
+    s = KAIDE_W / rgb.shape[1]
+    w, h = KAIDE_W, round(rgb.shape[0] * s)
+    rgb = cv2.resize(rgb, (w, h), interpolation=cv2.INTER_AREA) * ISIK
+    a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)
+    x0, y0 = KAIDE_CX - w // 2, KAIDE_ALT - h
+    # temas gölgesi: tabanın altında ve çevresinde kadifeye düşen yumuşak koyuluk
+    g = np.zeros(scene.shape[:2], np.float32)
+    cv2.ellipse(g, (KAIDE_CX, KAIDE_ALT - 6), (w // 2 + 10, 30), 0, 0, 360, 1.0, -1)
+    g = cv2.GaussianBlur(g, (0, 0), 16)
+    scene *= (1 - 0.55 * g)[..., None]
+    # eski kaidenin yeni kaidenin dışında kalan ince kenarları kadifeyle doldurulur
+    eski = eski_kaide(scene)
+    yeni = np.zeros(scene.shape[:2], np.float32)
+    yeni[y0:y0 + h, x0:x0 + w] = a
+    artik = ((eski > 0) & (yeni < 0.6)).astype(np.uint8) * 255
+    artik = cv2.dilate(artik, np.ones((7, 7), np.uint8))
+    scene = cv2.inpaint(np.clip(scene, 0, 255).astype(np.uint8), artik, 7, cv2.INPAINT_TELEA).astype(np.float32)
+    reg = scene[y0:y0 + h, x0:x0 + w]
+    scene[y0:y0 + h, x0:x0 + w] = rgb * a[..., None] + reg * (1 - a[..., None])
+    im = Image.fromarray(np.clip(scene, 0, 255).astype(np.uint8))
+    print(f"kaide: {w}×{h}, sol üst ({x0}, {y0}); ölçek {s:.3f}; üst yüzey merkezi ≈ ({KAIDE_CX}, {y0 + round(62 * s)})")
     for old in OUT.glob("art-kaide-kis-*"):
         old.unlink()
-    for name, (box, widths) in CROPS.items():
-        src = im.crop(box)
-        for w in widths:
-            out = src if w >= src.width else src.resize((w, round(src.height * w / src.width)), Image.LANCZOS)
+    for name, (crop, widths) in CROPS.items():
+        src = im.crop(crop)
+        for wd in widths:
+            out = src if wd >= src.width else src.resize((wd, round(src.height * wd / src.width)), Image.LANCZOS)
             base = OUT / f"art-{name}-{out.width}"
             out.save(f"{base}.jpg", "JPEG", quality=86, optimize=True, progressive=True)
             out.save(f"{base}.webp", "WEBP", quality=84, method=6)

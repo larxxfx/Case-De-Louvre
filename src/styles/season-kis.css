@@ -52,12 +52,13 @@
 /* Masaüstü: sahne kırpılmadan sağda tam yükseklikte; sol kenar koyu zemine yumuşakça geçer, başlık solda boşlukta */
 @media (min-width:901px){
   .stage--kis{background:radial-gradient(70% 90% at 0% 40%,#2a0c0a,#120605 70%)}
-  .stage--kis .stage__photo{left:auto;right:0;width:auto;height:100%;aspect-ratio:1536/1024;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+  /* sahne üst bölümün (logo) altından başlar: ürün kılıfı logoyla hiçbir genişlikte çakışmaz; üst ve sol kenar zemine yumuşakça geçer */
+  .stage--kis .stage__photo{inset:auto;top:clamp(134px,10.6vw,158px);bottom:0;right:0;width:auto;height:auto;aspect-ratio:1536/1024;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 14%);mask-composite:intersect}
   .stage--kis .stage__photo img{object-position:50% 50%}
 }
 @media (max-width:900px){
   .stage--kis .stage__photo img{aspect-ratio:1100/904;object-position:50% 50%}
-  .stage--kis .stage__photo{margin-top:96px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%)}
+  .stage--kis .stage__photo{margin-top:108px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 80%,transparent 100%)}
 }
 /* Telefonda: logo daha küçük; "sürükleyerek inceleyin" ipucu kaide ve sahneyle çakışmasın diye gizli (ekran okuyucu etiketi kalır) */
 @media (max-width:600px){
@@ -105,3 +106,7 @@
 .kup-alan--about .kup__deko--cam-sol{width:20%;opacity:.9}
 .kup-alan--about .kup__deko--cam-sag{width:14%;opacity:.85}
 @media (max-width:600px){.kup-alan--about .kup__deko--cam-sol{width:30%}.kup-alan--about .kup__deko--cam-sag{width:22%}}
+/* Masaüstü/tablet: "sürükleyerek inceleyin" ipucu ürünün solunda (pencerenin önünde), sağ kenarda kesilmesin */
+@media (min-width:901px){.stage--kis .showcase__hint{left:auto;right:calc(100% + clamp(14px,1.6vw,30px));top:14%;align-items:flex-end;text-align:right}}
+/* Kaidenin altın tabanı hero'nun alt koyulaştırmasında kaybolmasın: alt geçiş yalnızca en altta (masaüstü/tablet) */
+@media (min-width:901px){.stage--kis::before{background:linear-gradient(90deg,rgba(25,3,7,.5) 0%,rgba(25,3,7,.22) 34%,rgba(25,3,7,0) 52%),linear-gradient(180deg,rgba(25,3,7,.35) 0%,rgba(25,3,7,0) 18%,rgba(25,3,7,0) 93%,rgba(25,3,7,.85) 100%)}}

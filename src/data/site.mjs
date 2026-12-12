@@ -8,13 +8,13 @@ export const site = {
   // Yayın adresi: www.casedelouvre.com (canonical, og:url, sitemap); www'siz adres şu an yanıt vermiyor (12 Aralık 2026). SITE_URL ile değiştirilebilir;
   // SITE_URL="" verilirse mutlak adresler üretilmez (önizleme).
   url: process.env.SITE_URL ?? "https://www.casedelouvre.com/",
-  title: "Case De Louvre | Premium IQOS İluma Kılıfları",
+  title: "Case De Louvre | Premium IQOS Kılıfları",
   description:
-    "Case De Louvre: IQOS İluma i Prime, İluma i One ve İluma i için premium kılıf koleksiyonları. Tüm siparişler Shopier üzerinden güvenle alınır.",
+    "Case De Louvre: IQOS cihazları için premium kılıf koleksiyonları; ILUMA i PRIME, ILUMA i ONE ve ILUMA i modelleriyle uyumlu. Tüm siparişler Shopier üzerinden güvenle alınır.",
   brand: "CASE DE LOUVRE",
   established: "EST. 2026",
   slogan: "Elegance is not just a style, it’s a statement.",
-  tagline: "PREMIUM IQOS ACCESSORIES",
+  tagline: "PREMIUM KILIF KOLEKSİYONU",
   // Marka sahibi 9 Aralık 2026'da doğruladı (paylaşım bağlantısındaki izleme parametresi atıldı).
   instagram: { handle: "casedelouvre", url: "https://www.instagram.com/casedelouvre/" },
   // İletişim e-postası (marka sahibi verdi, 10 Aralık 2026).

@@ -1,0 +1,38 @@
+/* "Her Sipariş, Özel Bir Sunum": masaüstünde referanstaki gibi tam genişlik kadife fotoğraf, metin sağda;
+   telefon/dikey tablette ambalaj fotoğrafı üstte, metin ve özellikler altta. */
+.sunum{position:relative;isolation:isolate;display:flex;justify-content:flex-end;align-items:center;aspect-ratio:1774/723;max-height:100svh;overflow:hidden;background:#120203;border-top:1px solid rgba(198,163,107,.42);border-bottom:1px solid rgba(198,163,107,.42)}
+.sunum__foto{position:absolute;inset:0;z-index:-1}
+.sunum__foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.sunum__icerik{width:35.5%;margin-right:1.6%;padding-bottom:4.5%;display:flex;flex-direction:column;align-items:center;text-align:center;color:#efe2cc}
+.sunum__baslik{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3.95vw,72px);line-height:1.1;letter-spacing:.005em;color:#d8aa7b}
+.sunum__ayrac{display:flex;align-items:center;gap:clamp(12px,1.3vw,24px);margin-top:clamp(10px,1.4vw,26px);color:#c9985f}
+.sunum__ayrac .icon{width:clamp(22px,2.1vw,38px);height:clamp(22px,2.1vw,38px);stroke-width:1.4}
+.sunum__ayrac::before,.sunum__ayrac::after{content:"";width:clamp(70px,8.8vw,160px);height:1px;background:linear-gradient(90deg,transparent,#c6a36b)}
+.sunum__ayrac::after{transform:scaleX(-1)}
+.sunum__metin{max-width:27.5em;margin:clamp(12px,1.4vw,26px) 0 0;font-family:var(--serif);font-size:clamp(15px,1.28vw,23px);line-height:1.6;text-wrap:balance;color:#efe2cc}
+.sunum__ozellikler{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin:clamp(18px,2.4vw,44px) 0 0;padding:0;list-style:none}
+.sunum__ozellikler li{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,.9vw,16px);padding:clamp(2px,.4vw,8px) clamp(6px,1vw,18px)}
+.sunum__ozellikler li+li{border-left:1px solid rgba(198,163,107,.55)}
+.sunum__ikon{width:clamp(40px,4.1vw,74px);height:clamp(40px,4.1vw,74px);color:#cf9f68}
+.sunum__ozellikler span{font-family:var(--serif);font-size:clamp(14px,1.3vw,23px);line-height:1.3;color:#efe2cc}
+/* Dar ve dikey ekranlar: fotoğraf üstte (kırpılmadan), metin altta */
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){
+  .sunum{display:block;aspect-ratio:auto;max-height:none}
+  .sunum__foto{position:relative;inset:auto;z-index:0;display:block}
+  .sunum__foto img{height:auto;aspect-ratio:1135/723;object-fit:cover}
+  .sunum__foto::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(180deg,transparent,#120203)}
+  .sunum__icerik{width:auto;margin:0;padding-bottom:0;padding:clamp(18px,4vw,34px) var(--pad) clamp(34px,7vw,56px)}
+  .sunum__baslik{font-size:clamp(32px,8.6vw,54px)}
+  .sunum__metin{font-size:clamp(15.5px,4.1vw,19px)}
+  .sunum__ozellikler{max-width:560px}
+  .sunum__ikon{width:clamp(34px,9vw,46px);height:clamp(34px,9vw,46px)}
+  .sunum__ozellikler span{font-size:clamp(13.5px,3.6vw,17px)}
+}
+/* Dikey tablet: yazılar ve ikonlar telefondaki oranda değil, tabletin genişliğine göre */
+@media (min-width:600px) and (max-width:1100px) and (orientation:portrait){
+  .sunum__baslik{font-size:clamp(44px,6.6vw,64px)}
+  .sunum__metin{font-size:clamp(19px,2.6vw,23px);max-width:30em}
+  .sunum__ozellikler{max-width:640px}
+  .sunum__ikon{width:56px;height:56px}
+  .sunum__ozellikler span{font-size:clamp(17px,2.3vw,20px)}
+}
