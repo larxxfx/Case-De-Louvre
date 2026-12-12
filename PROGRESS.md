@@ -77,6 +77,9 @@
 - Ekranlar: 1774 (referansla yan yana), 1440, iPad yatay/dikey, iPhone 15, iPhone SE; taşma yok.
 - Testler: check, npm test, showcase, season, entrance, carousel geçti. PR açıldı, birleştirilmedi.
 
+## 2026-12-12 · Ürün sayfası "360° Yakında" kaidesi
+- Ana sayfadaki referans kaide (CL monogramı, defne dalları, fleur-de-lis, altın taban) ürün sayfalarındaki "Yakında" kutusunun düz kaidesinin yerine kondu (`tools/prepare_kaide_urun.py` → `art-kaide-sus-*`). Tablette metin kaideyle çakışmasın diye sütun daraltıldı.
+- Testler: check, npm test geçti. PR açıldı, birleştirilmedi.
 ## 2026-12-12 · Hero sabit ürün, IQOS etiketi, Prime kartı
 - Hero: 360°/açı görüntüleyici, sürükleme ve "sürükleyerek inceleyin" ipucu kaldırıldı; ürün gerçek fotoğrafıyla kaidenin üstünde sabit, daha büyük (anchor height 520). Logo ile çakışma ölçüldü, yok. Ana sayfadan viewer360.js çıkarıldı (ürün sayfalarında gerçek 360 için kalıyor).
 - Kaidenin altındaki etiket "IQOS" (telefonda iki yanda altın çizgi); vitrin ürün adı "Ekose desenli IQOS kılıfı".
