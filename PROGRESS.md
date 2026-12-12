@@ -70,3 +70,9 @@
 - Ürün katmanı yeni kaidenin üst yüzeyine göre konumlandı; logo ile çakışma 1024–1920 px ve telefon/dikey iPad'de ölçüldü, yok. Altın taban hero'nun alt koyulaştırmasında kaybolmuyor.
 - Test sunucularına `.css` içerik türü eklendi (harici kış stil dosyası testlerde de yüklenir; showcase testi bunu yakaladı).
 - Testler: check, npm test, showcase, season, entrance, carousel, boutique geçti. PR #12.ye eklendi, birleştirilmedi.
+
+## 2026-12-12 · "Her Sipariş, Özel Bir Sunum" bölümü
+- Ana sayfaya Hakkımızda ile "Nasıl sipariş verilir?" arasına eklendi (`src/components/presentation.mjs`, `src/styles/presentation.css`).
+- Sol: referanstaki gerçek ambalaj fotoğrafı olduğu gibi (`tools/prepare_sunum.py`: menü şeridi kırpıldı, sağdaki yazılar temizlendi, telefon/dikey için yalnızca ambalaj kırpımı). Sağ: gerçek HTML başlık/metin, aynı ölçü ve 1.4 çizgi kalınlığında üç SVG altın ikon, dikey altın ayırıcılar; daire/rozet yok.
+- Ekranlar: 1774 (referansla yan yana), 1440, iPad yatay/dikey, iPhone 15, iPhone SE; taşma yok.
+- Testler: check, npm test, showcase, season, entrance, carousel geçti. PR açıldı, birleştirilmedi.

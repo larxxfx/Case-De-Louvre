@@ -4,6 +4,7 @@ import { heroSection } from "../components/hero.mjs";
 import { aboutSection } from "../components/about.mjs";
 import { season } from "../data/season.mjs";
 import { seasonCampaignSection } from "../components/season-campaign.mjs";
+import { presentationSection } from "../components/presentation.mjs";
 import { kupDeko, kupCarousel } from "../components/season-deco.mjs";
 import { collectionsSection } from "../components/collections.mjs";
 import { orderStepsSection } from "../components/order-steps.mjs";
@@ -53,6 +54,7 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
 ${seasonCampaignSection()}
 ${collectionsSection()}
 ${aboutSection()}
+${presentationSection()}
 ${orderStepsSection()}
 ${shopierBannerSection()}`,
   });
