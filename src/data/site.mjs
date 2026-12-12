@@ -64,8 +64,8 @@ export const products = [
     slug: "iluma-i-prime",
     name: "IQOS Prime",
     series: "Premium Seri",
-    image: "card-iluma-i-prime",
-    alt: "Bordo kadife üzerinde siyah, mat yüzeyli Midnight Black kılıf (IQOS ILUMA i PRIME uyumlu)",
+    image: "card-iqos-prime",
+    alt: "Bordo kadife üzerinde siyah IQOS Prime cihazı ve siyah deri kılıfı",
     shopierUrl: SHOPIER_STORE,
   },
   {
@@ -100,7 +100,7 @@ export const banner = {
   title: "SHOPIER’DA SATIŞ",
   text: "Tüm ürünlerimizi Shopier mağazamız üzerinden inceleyebilir ve sipariş verebilirsiniz.",
   cta: { label: "SHOPIER MAĞAZAMIZA GİT", href: SHOPIER_STORE },
-  alt: "Mermer ve bordo kadife üzerinde leopar desenli ve kahverengi deri kılıflar",
+  alt: "Bordo kadife ve koyu mermer üzerinde leopar desenli kılıf ile kahverengi deri kılıf",
 };
 
 // Dijital butik (/butik/). Marka adı hukuki inceleme bitene kadar geçicidir: yalnızca buradan değişir.
