@@ -38,7 +38,7 @@ function common(path, html) {
   for (const m of html.matchAll(/(?:src|href|srcset|data-base)="([^"]+)"/g))
     for (const part of m[1].split(",")) {
       const u = part.trim().split(/\s+/)[0];
-      if (u && !/^(https?:|#|mailto:|data:)/.test(u)) refs.add(u.split("#")[0]);
+      if (u && !/^(https?:|#|mailto:|data:)/.test(u)) refs.add(u.split(/[?#]/)[0]);
     }
   for (const m of html.matchAll(/url\(((?:\.\.\/)*assets\/[^)]+)\)/g)) refs.add(m[1]);
   for (const r of refs) {

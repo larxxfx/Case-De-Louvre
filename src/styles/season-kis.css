@@ -68,3 +68,30 @@
   .brand__name{font-size:15px;letter-spacing:.3em}
   .stage--kis .showcase__hint{display:none}
 }
+
+/* ── Tüm sayfalarda kış dekoru (/urunler/, ürün sayfaları): köşe dekorları üst bölümün altından başlar ── */
+.kup-alan{position:relative;isolation:isolate;overflow:hidden}
+.kup-alan>.kup__deko-katman{z-index:auto}
+.kup-alan .kup__deko{z-index:0}
+/* /urunler/: üst köşe dekorları ve fener başlık alanının üstünde (orada yalnızca ortada metin var); alt kadife içeriğin arkasında */
+.kup-alan--ust .kup__deko--cam-sol,.kup-alan--ust .kup__deko--cam-sag,.kup-alan--ust .kup__fener{z-index:2}
+.kup-alan>*:not(.kup__deko-katman){position:relative;z-index:1}
+.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:clamp(96px,9vw,128px)}
+.kup-alan--sayfa .kup__fener{top:clamp(180px,17vw,250px)}
+.kup-alan--sayfa .kup__deko--kadife-sol,.kup-alan--sayfa .kup__deko--kadife-sag{opacity:.9}
+@media (max-width:600px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:84px}.kup-alan--sayfa .kup__fener{top:150px}}
+/* /urunler/ döner vitrini: ana sayfa kartlarıyla aynı kış kartları, bölüm arka planı ve boşluklar sayfanınki */
+.kup.kup--sayfa{overflow:visible;isolation:auto;padding:0;background:none}
+/* Ürün ızgarası ve ilgili ürünler: kartın üst kenarında kar, altın çerçeve */
+.pcard{position:relative}
+.pcard::before{--kar:clamp(20px,2vw,30px);content:"";position:absolute;z-index:3;left:-3px;right:-3px;top:calc(var(--kar) * -.458);height:var(--kar);background:url(assets/img/kup-kar.svg) no-repeat center/100% 100%;pointer-events:none}
+.pcard__link{border-color:rgba(201,160,102,.55);box-shadow:inset 0 0 0 1px rgba(26,4,7,.9),inset 0 0 0 2px rgba(210,174,121,.18),0 22px 44px -26px rgba(0,0,0,.9)}
+.pcard:hover .pcard__link{border-color:#d9b37c}
+/* Ürün sayfası galeri çerçevesinin üst kenarında kar */
+.gallery__frame{position:relative}
+.gallery__frame::before{--kar:clamp(26px,2.6vw,40px);content:"";position:absolute;z-index:3;left:-4px;right:-4px;top:calc(var(--kar) * -.458);height:var(--kar);background:url(assets/img/kup-kar.svg) no-repeat center/100% 100%;pointer-events:none}
+/* Ürün sayfası: üst köşe dalları daha küçük; sayfa yolu dalın önünde okunur kalsın */
+.kup-alan--sayfa:not(.kup-alan--ust) .kup__deko--cam-sol{width:17%}
+.kup-alan--sayfa:not(.kup-alan--ust) .kup__deko--cam-sag{width:12%}
+.kup-alan--sayfa .crumbs{text-shadow:0 1px 3px rgba(10,2,4,.95),0 0 12px rgba(10,2,4,.85)}
+@media (max-width:600px){.kup-alan--sayfa:not(.kup-alan--ust) .kup__deko--cam-sol{width:34%}.kup-alan--sayfa:not(.kup-alan--ust) .kup__deko--cam-sag{width:24%}}

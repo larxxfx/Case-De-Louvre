@@ -2,6 +2,7 @@
 // Siteyi derler: src/ -> dist/. Bağımlılık yok (Node 20+).
 // Sayfalar: / (ana sayfa), /urunler/ (katalog), /urunler/<slug>/ (ürün detayı)
 // Kullanım: node tools/build.mjs   (yayın adresi için: SITE_URL=https://... node tools/build.mjs)
+import { createHash } from "node:crypto";
 import { season } from "../src/data/season.mjs";
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -41,8 +42,9 @@ const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("
 const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
 const BASE = ["tokens", "base", "header", "footer"];
-const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...(season.aktif ? [`season-${season.id}`, "home-products-kis"] : [])]);
-const SEASON_CSS = season.aktif ? [`season-${season.id}`] : [];
+// Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
+const SEASON_CSS = [];
+const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "order-steps", "shopier-banner", ...SEASON_CSS]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
@@ -59,6 +61,11 @@ if (existsSync(PRODUCTS_DIR)) await cp(PRODUCTS_DIR, join(DIST, "assets", "produ
 await cp(join(SRC, "assets", "apple-touch-icon.png"), join(DIST, "assets", "apple-touch-icon.png"));
 await writeFile(join(DIST, "assets", "favicon.svg"), monogramFavicon());
 await cp(join(SRC, "static"), DIST, { recursive: true });
+if (season.aktif) {
+  const kis = (await css([`season-${season.id}`, "home-products-kis"])).replace(/url\(assets\//g, "url(");
+  await writeFile(join(DIST, "assets", "kis.css"), kis);
+  process.env.CDL_KIS_CSS = `assets/kis.css?v=${createHash("sha1").update(kis).digest("hex").slice(0, 10)}`;
+}
 
 // 3D dijital butik kullanıcı kararıyla şimdilik yayında değil: yalnızca BUTIK=1 ile üretilir (testler ve önizleme için).
 const BUTIK = process.env.BUTIK === "1";

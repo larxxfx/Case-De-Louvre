@@ -38,3 +38,10 @@
 ## 2026-12-12 · Ürün kartlarında kar detayı
 - `tools/prepare_kar_svg.py`: kart üst kenarındaki kar yeniden çizildi (düz ve hafif dalgalı yüzey, köşelerde kalınlaşan ve sarkan birikinti, ön kenarda düzensiz dudak, ince buz sarkıtları, kristal doku, parıltılar, alt gölge); alt köşelerde ince işçilikli buz kristali ve hafif buz pusu.
 - Testler: check, carousel, season, entrance, showcase geçti.
+
+## 2026-12-12 · Kış dekoru tüm sayfalarda
+- `src/components/season-deco.mjs` (ortak): köşelerde karlı çam dalları, fener, kadife; /magaza/ ÜRÜNLER, /urunler/ ve ürün sayfalarında.
+- /urunler/: başlık alanında dallar + fener, döner vitrinde ana sayfadaki kış kartları, ızgara kartlarında üst kenarda kar ve altın çerçeve.
+- Ürün sayfası: dallar ve kadife (fener yok, galeriyle çakışmasın), galeri çerçevesinde kar; sayfa yolu "Ana Sayfa" → /magaza/.
+- Kış stilleri `assets/kis.css?v=<özet>` tek dosyada (önbellekli); sayfa boyutları sınırın altında.
+- Testler: check, npm test, carousel, season, entrance, showcase geçti.
