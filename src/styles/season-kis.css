@@ -48,9 +48,6 @@
 
 .stage__kar{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 @media (max-width:900px){.stage__kar{z-index:0}}
-/* Ürün kartları: fotoğrafın dışında, kart gövdesinin sağ alt köşesinde ince buz kristali */
-.pcard__body{position:relative}
-.pcard__body::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;background:url(assets/img/kup-kristal.svg) no-repeat center/contain;opacity:.35;pointer-events:none}
 /* Kış sahnesi görsel oranları (tools/prepare_hero_kis.py): masaüstü 1536×656, telefon/tablet 1100×904 */
 /* Masaüstü: sahne kırpılmadan sağda tam yükseklikte; sol kenar koyu zemine yumuşakça geçer, başlık solda boşlukta */
 @media (min-width:901px){
@@ -82,16 +79,29 @@
 @media (max-width:600px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:84px}.kup-alan--sayfa .kup__fener{top:150px}}
 /* /urunler/ döner vitrini: ana sayfa kartlarıyla aynı kış kartları, bölüm arka planı ve boşluklar sayfanınki */
 .kup.kup--sayfa{overflow:visible;isolation:auto;padding:0;background:none}
-/* Ürün ızgarası ve ilgili ürünler: kartın üst kenarında kar, altın çerçeve */
+/* Ürün ızgarası ve ilgili ürünler: ince altın çerçeve; köşe dekoru yalnızca kart gövdesinde (ürün fotoğrafının dışında) */
 .pcard{position:relative}
-.pcard::before{--kar:clamp(20px,2vw,30px);content:"";position:absolute;z-index:3;left:-3px;right:-3px;top:calc(var(--kar) * -.458);height:var(--kar);background:url(assets/img/kup-kar.svg) no-repeat center/100% 100%;pointer-events:none}
 .pcard__link{border-color:rgba(201,160,102,.55);box-shadow:inset 0 0 0 1px rgba(26,4,7,.9),inset 0 0 0 2px rgba(210,174,121,.18),0 22px 44px -26px rgba(0,0,0,.9)}
 .pcard:hover .pcard__link{border-color:#d9b37c}
-/* Ürün sayfası galeri çerçevesinin üst kenarında kar */
+/* Ürün sayfası: galeri çerçevesinde ince altın köşe detayları (fotoğrafın dışında, çerçeve kenarında) */
+.gallery__frame::before,.gallery__frame::after{content:"";position:absolute;z-index:2;width:clamp(26px,3vw,44px);height:clamp(26px,3vw,44px);pointer-events:none;border-color:#d9b37c;border-style:solid;opacity:.85}
+.gallery__frame::before{top:6px;left:6px;border-width:1.5px 0 0 1.5px;border-top-left-radius:14px}
+.gallery__frame::after{bottom:6px;right:6px;border-width:0 1.5px 1.5px 0;border-bottom-right-radius:14px}
 .gallery__frame{position:relative}
-.gallery__frame::before{--kar:clamp(26px,2.6vw,40px);content:"";position:absolute;z-index:3;left:-4px;right:-4px;top:calc(var(--kar) * -.458);height:var(--kar);background:url(assets/img/kup-kar.svg) no-repeat center/100% 100%;pointer-events:none}
 /* Ürün sayfası: üst köşe dalları daha küçük; sayfa yolu dalın önünde okunur kalsın */
 .kup-alan--sayfa:not(.kup-alan--ust) .kup__deko--cam-sol{width:17%}
 .kup-alan--sayfa:not(.kup-alan--ust) .kup__deko--cam-sag{width:12%}
 .kup-alan--sayfa .crumbs{text-shadow:0 1px 3px rgba(10,2,4,.95),0 0 12px rgba(10,2,4,.85)}
 @media (max-width:600px){.kup-alan--sayfa:not(.kup-alan--ust) .kup__deko--cam-sol{width:34%}.kup-alan--sayfa:not(.kup-alan--ust) .kup__deko--cam-sag{width:24%}}
+/* Kart köşe dekoru: gövdenin sağ alt köşesinde karlı çam ve kırmızı meyve (gerçek fotoğraf dokusu) */
+.pcard__body{position:relative;overflow:hidden}
+.pcard__body::before{content:"";position:absolute;right:-8px;bottom:-6px;width:clamp(84px,9vw,118px);aspect-ratio:260/140;background:url(assets/img/kis-deko-kart.webp) no-repeat center/contain;transform:scaleX(-1) rotate(-8deg);opacity:.95;pointer-events:none}
+.pcard__body>*{position:relative;z-index:1}
+.pcard__cta{z-index:1}
+/* /urunler/ vitrin kartları: kartın üstünde kar yok; köşelerde kristal ve altın çerçeve kalır */
+.kup--sayfa .c3d__link::before{content:none}
+@media (max-width:560px){.pcard__body::before{width:60px;right:-10px;bottom:-8px;opacity:.85}}
+/* Hakkımızda: üst köşelerde karlı dallar, metnin arkasında ve kenarlarda */
+.kup-alan--about .kup__deko--cam-sol{width:20%;opacity:.9}
+.kup-alan--about .kup__deko--cam-sag{width:14%;opacity:.85}
+@media (max-width:600px){.kup-alan--about .kup__deko--cam-sol{width:30%}.kup-alan--about .kup__deko--cam-sag{width:22%}}

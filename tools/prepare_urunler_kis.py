@@ -20,6 +20,7 @@ JOBS = {
     "cam-sag": ((1250, 0, 1505, 180), "lb", 70),
     "kadife-sol": ((0, 735, 330, 979), "tr", 60),
     "kadife-sag": ((1150, 770, 1505, 979), "tl", 60),
+    "kart": ((60, 0, 320, 140), "lrtb", 46),  # ürün kartı köşesi: karlı çam ve kırmızı meyveler (fotoğrafın dışında)
 }
 
 
