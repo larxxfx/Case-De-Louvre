@@ -34,3 +34,7 @@
 **Canlı (47252fa, PR #6)**: www.casedelouvre.com 5 cihazda doğrulandı. www'siz alan adı DNS'te yanıt vermiyor; canonical/sitemap www adresine çevrildi.
 
 **Sonraki adım**: www'siz alan adının Cloudflare'de www'ye yönlendirilmesi (kullanıcı); fiyat/stok verisi, yüksek çözünürlüklü ürün fotoğrafları, 360° kareler.
+
+## 2026-12-12 · Ürün kartlarında kar detayı
+- `tools/prepare_kar_svg.py`: kart üst kenarındaki kar yeniden çizildi (düz ve hafif dalgalı yüzey, köşelerde kalınlaşan ve sarkan birikinti, ön kenarda düzensiz dudak, ince buz sarkıtları, kristal doku, parıltılar, alt gölge); alt köşelerde ince işçilikli buz kristali ve hafif buz pusu.
+- Testler: check, carousel, season, entrance, showcase geçti.
