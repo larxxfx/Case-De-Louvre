@@ -5,7 +5,7 @@
 import { createHash } from "node:crypto";
 import { season } from "../src/data/season.mjs";
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { homePage } from "../src/pages/home.mjs";
@@ -61,8 +61,21 @@ if (existsSync(PRODUCTS_DIR)) await cp(PRODUCTS_DIR, join(DIST, "assets", "produ
 await cp(join(SRC, "assets", "apple-touch-icon.png"), join(DIST, "assets", "apple-touch-icon.png"));
 await writeFile(join(DIST, "assets", "favicon.svg"), monogramFavicon());
 await cp(join(SRC, "static"), DIST, { recursive: true });
+// Önbellek: /assets/* 7 gün önbellekte kalır. Görsel aynı adla güncellenince tarayıcı eskisini göstermesin diye
+// her görsel adresine içeriğinin özeti eklenir (?v=...): içerik değişince adres de değişir.
+const surumOnbellek = new Map();
+const surum = (rel) => {
+  if (!surumOnbellek.has(rel)) {
+    const f = join(DIST, "assets", rel);
+    surumOnbellek.set(rel, existsSync(f) ? createHash("sha1").update(readFileSync(f)).digest("hex").slice(0, 8) : null);
+  }
+  return surumOnbellek.get(rel);
+};
+const surumle = (text) =>
+  text.replace(/assets\/((?:img|products)\/[^\s"'(),?]+\.(?:avif|webp|jpg|png|svg))(?![?\w])/g, (m, rel) => (surum(rel) ? `${m}?v=${surum(rel)}` : m));
+
 if (season.aktif) {
-  const kis = (await css([`season-${season.id}`, "home-products-kis"])).replace(/url\(assets\//g, "url(");
+  const kis = surumle((await css([`season-${season.id}`, "home-products-kis"])).replace(/url\(assets\//g, "url(assets/")).replace(/url\(assets\//g, "url(");
   await writeFile(join(DIST, "assets", "kis.css"), kis);
   process.env.CDL_KIS_CSS = `assets/kis.css?v=${createHash("sha1").update(kis).digest("hex").slice(0, 10)}`;
 }
@@ -73,6 +86,7 @@ const BUTIK = process.env.BUTIK === "1";
 const pages = [];
 const out = async (path, html) => {
   await mkdir(join(DIST, path), { recursive: true });
+  html = surumle(html);
   await writeFile(join(DIST, path, "index.html"), html);
   pages.push({ path, kb: Buffer.byteLength(html) / 1024 });
 };

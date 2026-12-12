@@ -5,14 +5,14 @@ import { monogram } from "./monogram.mjs";
 
 // Büyük Shopier afişi: solda ürün fotoğrafı, sağda logo, başlık ve mağaza düğmesi.
 export function shopierBannerSection() {
+  // Ürün fotoğrafı (referans tasarım, tools/prepare_koleksiyon.py): masaüstünde solda kendi sütununda, tablet ve telefonda üstte.
   const img = picture({
-    name: "banner",
-    widths: [1113, 760],
-    size: [1113, 198],
-    sizes: "(max-width: 1300px) 100vw, 1256px",
+    name: "promo-urun",
+    widths: [664, 500],
+    size: [664, 244],
+    sizes: "(max-width: 900px) 100vw, 56vw",
     alt: banner.alt,
-    cls: "promo__media",
-    media: [{ media: "(max-width: 700px)", name: "banner-mobile", widths: [400], size: [400, 198], sizes: "100vw" }],
+    cls: "promo__media promo__media--foto",
   });
   return `<section class="promo-wrap" id="magaza" aria-labelledby="promo-title">
   <div class="container">

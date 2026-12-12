@@ -40,7 +40,7 @@ function common(path, html) {
       const u = part.trim().split(/\s+/)[0];
       if (u && !/^(https?:|#|mailto:|data:)/.test(u)) refs.add(u.split(/[?#]/)[0]);
     }
-  for (const m of html.matchAll(/url\(((?:\.\.\/)*assets\/[^)]+)\)/g)) refs.add(m[1]);
+  for (const m of html.matchAll(/url\(((?:\.\.\/)*assets\/[^)]+)\)/g)) refs.add(m[1].split(/[?#]/)[0]);
   for (const r of refs) {
     const target = posix.normalize(posix.join(path, r));
     if (target.startsWith("..") || !existsSync(join(DIST, target))) fail(`${where}: dosya yok: ${r}`);

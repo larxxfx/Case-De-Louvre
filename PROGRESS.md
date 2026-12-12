@@ -86,3 +86,8 @@
 - Koleksiyonlar: Prime kartı başlığı "IQOS Prime"; görsel aynı gerçek Midnight Black kılıf, ışık/netlik artırıldı.
 - Shopier alanı: daha yüksek çözünürlüklü gerçek kaynak yok (mevcut 1113×198 kaynağın tamamı); gerçek fotoğraf gerekli.
 - tests/showcase.e2e.cjs sabit ürün için yeniden yazıldı. Testler: check, npm test, showcase, season, entrance, carousel, viewer360 perf geçti.
+
+## 2026-12-12 · Referans: IQOS Prime kartı, Shopier görseli, önbellek
+- Koleksiyonlar "IQOS Prime" kartı ve Shopier alanı görseli kullanıcının referans tasarımından olduğu gibi (`tools/prepare_koleksiyon.py`; kart görselindeki yazılar temizlendi). Shopier görseli masaüstünde solda, tablet/telefonda üstte.
+- Görsel adreslerine içerik özeti eklendi (`?v=...`, tools/build.mjs): aynı adla güncellenen görseller telefonda eski hâliyle kalmıyor (önceki sorun buydu). check.mjs sürüm parametresini yok sayar.
+- Testler: check, npm test, showcase, season, entrance, carousel geçti. PR açıldı; kullanıcı onayı olmadan yayınlanmayacak.
