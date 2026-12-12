@@ -76,3 +76,7 @@
 - Sol: referanstaki gerçek ambalaj fotoğrafı olduğu gibi (`tools/prepare_sunum.py`: menü şeridi kırpıldı, sağdaki yazılar temizlendi, telefon/dikey için yalnızca ambalaj kırpımı). Sağ: gerçek HTML başlık/metin, aynı ölçü ve 1.4 çizgi kalınlığında üç SVG altın ikon, dikey altın ayırıcılar; daire/rozet yok.
 - Ekranlar: 1774 (referansla yan yana), 1440, iPad yatay/dikey, iPhone 15, iPhone SE; taşma yok.
 - Testler: check, npm test, showcase, season, entrance, carousel geçti. PR açıldı, birleştirilmedi.
+
+## 2026-12-12 · Ürün sayfası "360° Yakında" kaidesi
+- Ana sayfadaki referans kaide (CL monogramı, defne dalları, fleur-de-lis, altın taban) ürün sayfalarındaki "Yakında" kutusunun düz kaidesinin yerine kondu (`tools/prepare_kaide_urun.py` → `art-kaide-sus-*`). Tablette metin kaideyle çakışmasın diye sütun daraltıldı.
+- Testler: check, npm test geçti. PR açıldı, birleştirilmedi.
