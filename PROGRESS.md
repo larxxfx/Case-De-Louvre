@@ -51,3 +51,8 @@
 - /urunler/ ve ürün sayfası kartları: üstteki kar kaldırıldı (son talimat); kart gövdesinin sağ alt köşesinde gerçek fotoğraf dokusunda karlı çam ve kırmızı meyve (fotoğrafın dışında). Galeri çerçevesinde ince altın köşe detayları.
 - Hakkımızda bölümünde köşe dalları. Ana sayfa ÜRÜNLER vitrini (onaylı referans) değişmedi.
 - Testler: check, npm test, carousel, season, entrance, showcase, viewer360 perf, boutique geçti. Gizli bilgi taraması temiz.
+
+## 2026-12-12 · Hero kaide: CL monogram kakma
+- Kaidenin ön yüzündeki "CASE DE LOUVRE" yazısı kaldırıldı; yerine ortada CL monogramı (sitenin logosu), iki yanda ince altın çizgiler, altta küçük fleur-de-lis — şampanya altını kakma, silindir perspektifine sarılmış (`tools/prepare_hero_kis.py`, maskeler `tools/render_ornaments.mjs`).
+- Alt kenar şeridi denendi, kaidenin sol altı kadifenin arkasında kaldığı için asimetrik durduğundan kullanılmadı.
+- Testler: check, showcase, season, entrance geçti. PR açıldı, birleştirilmedi (kullanıcı talimatı).
