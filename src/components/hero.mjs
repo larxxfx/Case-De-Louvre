@@ -12,37 +12,22 @@ import { icon } from "./icons.mjs";
 // Konum, kaide görselindeki noktaya göre (showcase.js) hesaplanır: kaynak 1920×819 / telefon 1016×819.
 const ANCHOR_NORMAL = { desktop: { w: 1920, h: 819, x: 1260, y: 562 }, mobile: { w: 1016, h: 819, x: 510, y: 562 }, height: 430 };
 // Kış sahnesi (tools/prepare_hero_kis.py): kaynak 1536×1024; masaüstünde tamamı, telefon/tablet kırpımı (230,120)-(1330,1024).
-const ANCHOR_KIS = { desktop: { w: 1536, h: 1024, x: 780, y: 602 }, mobile: { w: 1100, h: 904, x: 550, y: 482 }, height: 470 };
+const ANCHOR_KIS = { desktop: { w: 1536, h: 1024, x: 780, y: 615 }, mobile: { w: 1100, h: 904, x: 550, y: 495 }, height: 520 };
 export const SHOWCASE_ANCHOR = season.aktif ? ANCHOR_KIS : ANCHOR_NORMAL;
 // Pencere camları (her kırpımın kendi piksel koordinatlarında): kar yalnızca burada, ürünün arkasında yağar.
 const PANES_KIS = { desktop: { w: 1536, h: 1024, panes: [[492, 0, 1086, 592], [1190, 0, 1300, 592]] }, mobile: { w: 1100, h: 904, panes: [[262, 0, 856, 472], [960, 0, 1070, 472]] } };
 
+// Vitrin: kaidenin üstünde sabit duran gerçek ürün fotoğrafı (döndürme, sürükleme ya da 360° yok; 12 Aralık 2026 talimatı).
+// Fotoğraf ürünün gerçek ön açısıdır (prepare_showcase.py, 900×1300, saydam zemin); konumu showcase.js kaide noktasına göre verir.
 function showcase(media) {
   const sc = hero.showcase;
-  if (!sc || !media) return "";
-  const spin = media.spin;
-  const set = spin || media.angles;
-  if (!set) return "";
-  const mode = spin ? "360" : "angles";
-  const base = `assets/products/${sc.slug}/${spin ? "360" : "aci"}/`;
-  const smallW = spin ? (spin.small ? 640 : 0) : media.angles.small ? media.angles.smallSize?.[0] || 0 : 0;
-  const label = spin
-    ? `${sc.name}, 360 derece. Döndürmek için sürükleyin ya da ok tuşlarını kullanın.`
-    : `${sc.name}, ${set.frames} gerçek açı: ${sc.angleLabels.slice(0, set.frames).join(", ")}. Açı değiştirmek için sürükleyin ya da ok tuşlarını kullanın.`;
-  const hint = spin
-    ? `<span class="showcase__hint-main">360° · Sürükleyerek inceleyin</span>`
-    : `<span class="showcase__hint-main">${icon("drag")} Sürükleyerek inceleyin</span><span class="showcase__hint-sub">${set.frames} gerçek açı · 360° çekim yakında</span>`;
+  const set = media?.angles || media?.spin;
+  if (!sc || !set) return "";
+  const base = `assets/products/${sc.slug}/${media.angles ? "aci" : "360"}/`;
+  const small = set.small ? `${base}sm/frame-001.webp ${set.smallSize?.[0] || 450}w, ` : "";
   return `<div class="showcase" data-showcase data-anchor='${JSON.stringify(SHOWCASE_ANCHOR)}' data-ratio="${set.size[0] / set.size[1]}">
   <span class="showcase__shadow" aria-hidden="true"></span>
-  <div class="spin spin--hero" data-spin data-mode="${mode}" data-base="${base}" data-frames="${set.frames}" data-w="${set.size[0]}" data-h="${set.size[1]}"${set.small ? ` data-small="sm/" data-small-w="${smallW}"` : ""}${spin ? "" : ` data-labels="${esc(sc.angleLabels.join("|"))}"`}>
-    <div class="spin__stage" tabindex="0" role="img" aria-roledescription="${spin ? "360 derece görüntüleyici" : "açı görüntüleyici"}" aria-label="${esc(label)}">
-      <img class="spin__poster" src="${base}${set.small ? "sm/" : ""}frame-001.webp" width="${set.size[0]}" height="${set.size[1]}" alt="" decoding="async">
-      <canvas class="spin__canvas" aria-hidden="true"></canvas>
-    </div>
-    <div class="spin__progress" aria-hidden="true"><span></span></div>
-    <p class="sr-only" aria-live="polite" data-spin-status></p>
-  </div>
-  <p class="showcase__hint" aria-hidden="true">${hint}</p>
+  <img class="showcase__urun" src="${base}frame-001.webp" srcset="${small}${base}frame-001.webp ${set.size[0]}w" sizes="(max-width: 900px) 34vw, 22vw" width="${set.size[0]}" height="${set.size[1]}" alt="${esc(sc.name)}, mermer kaide üzerinde" fetchpriority="high" decoding="async">
 </div>`;
 }
 

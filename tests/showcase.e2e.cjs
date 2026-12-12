@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Ana sayfa vitrini testi: gerçek ürün katmanı kaidenin üstünde mi, sürükleme/klavye ile
-// yalnızca gerçek açılar arasında mı geçiyor, 360° gibi tanıtılmıyor mu.
+// Ana sayfa vitrini testi: gerçek ürün fotoğrafı kaidenin üstünde sabit mi (360°, sürükleme ya da döndürme yok),
+// logoyla çakışıyor mu, yatay taşma var mı.
 // Gerçek site derlemesi (dist/) kullanılır. Chromium emülasyonudur; gerçek Safari testi değildir.
 // Kullanım: node tools/build.mjs && node tests/showcase.e2e.cjs
 const http = require("node:http");
@@ -32,39 +32,22 @@ const ok = (c, m) => (console.log(`  ${c ? "✓" : "✗"} ${m}`), c || fail++);
     const errs = [];
     p.on("pageerror", (e) => errs.push(e.message));
     await p.goto(url);
-    await p.waitForFunction(() => document.querySelector(".spin--hero.is-ready"));
+    await p.waitForFunction(() => { const i = document.querySelector(".showcase__urun"); return i && i.complete && i.naturalWidth > 0; });
+    await p.waitForTimeout(300);
     const g = await p.evaluate(() => {
       const r = (s) => document.querySelector(s).getBoundingClientRect();
-      const box = r(".showcase"), photo = r(".stage__photo img");
-      const s = document.querySelector(".spin--hero");
-      return { box, photo, mode: s.dataset.mode, frames: +s.dataset.frames, hint: document.querySelector(".showcase__hint").textContent, posterHidden: getComputedStyle(s.querySelector(".spin__poster")).display === "none" };
+      const box = r(".showcase"), photo = r(".stage__photo img"), brand = r(".brand");
+      return { box, photo, brand, viewer: !!document.querySelector("[data-spin], .spin, canvas.spin__canvas"), hint: !!document.querySelector(".showcase__hint"), drag: /360|sürük/i.test(document.querySelector(".showcase").textContent) };
     });
-    ok(!g.box.width || (g.box.left >= g.photo.left - 1 && g.box.right <= g.photo.right + 1 && g.box.top >= g.photo.top - 1), "ürün katmanı kaide görselinin içinde");
-    ok(g.mode === "angles" ? g.frames >= 2 && /gerçek açı/.test(g.hint) && /360° çekim yakında/.test(g.hint) : g.frames === 36 || g.frames === 72, `kip: ${g.mode}, ${g.frames} gerçek kare; 360° gibi tanıtılmıyor`);
-    ok(g.posterHidden, "çizim sonrası ilk kare (poster) gizli, katmanlar üst üste binmiyor");
-    const vis = await p.$eval(".spin--hero", (e) => {
-      const cv = e.querySelector("canvas"), d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
-      let px = 0; for (let i = 3; i < d.length; i += 40) if (d[i] > 0) px++;
-      return { h: e.querySelector(".spin__stage").clientHeight, px };
-    });
-    ok(vis.h > 50 && vis.px > 500, `ürün gerçekten çizildi (yükseklik ${vis.h}px, ${vis.px} dolu nokta)`);
-    // Ürün sayfasının .spin kuralları aynı sayfaya gelirse (önizleme) vitrin çökmemeli
-    await p.addStyleTag({ content: ".spin{position:relative;max-width:760px;margin:22px auto 0;overflow:hidden}" });
-    ok((await p.$eval(".spin--hero .spin__stage", (e) => e.clientHeight)) > 50, "ürün sayfası stilleriyle de vitrin yüksekliği korunuyor");
-    const st = await p.$(".spin--hero .spin__stage");
-    await st.focus();
-    await p.keyboard.press("ArrowRight");
-    ok((await p.$eval(".spin--hero", (e) => e.dataset.frame)) === "2", "klavye ile sonraki gerçek açı");
-    await p.keyboard.press("ArrowLeft");
-    const bb = await st.boundingBox();
-    await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
-    await p.mouse.down();
-    await p.mouse.move(bb.x + bb.width / 2 - bb.width * 0.6, bb.y + bb.height / 2, { steps: 8 });
-    await p.mouse.up();
-    ok((await p.$eval(".spin--hero", (e) => e.dataset.frame)) === "2", "sürükleyerek açı değişiyor");
-    await p.keyboard.press("+");
-    ok((await p.$eval(".spin--hero", (e) => +e.dataset.zoom)) > 1, "yakınlaştırma");
-    await p.keyboard.press("0");
+    // görünen ürün (görselin üst/alt saydam payı hariç) sahne görselinin içinde; üst kenar sahnenin yumuşak geçişinde birkaç px taşabilir
+    ok(g.box.width > 0 && g.box.left >= g.photo.left - 1 && g.box.right <= g.photo.right + 1 && g.box.top + g.box.height * 52 / 1300 >= g.photo.top - 6, "ürün sahne görselinin içinde");
+    ok(!g.viewer && !g.hint && !g.drag, "360°, sürükleme ya da döndürme yok; ürün sabit");
+    ok(g.box.top + g.box.height * 52 / 1300 > g.brand.bottom, "ürün logoyla çakışmıyor");
+    // sürüklemek ürünü değiştirmez
+    const before = await p.$eval(".showcase__urun", (i) => i.currentSrc);
+    const bb = await p.$eval(".showcase", (e) => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    await p.mouse.move(bb.x, bb.y); await p.mouse.down(); await p.mouse.move(bb.x + 120, bb.y, { steps: 6 }); await p.mouse.up();
+    ok((await p.$eval(".showcase__urun", (i) => i.currentSrc)) === before, "sürükleyince ürün görseli değişmiyor");
     const ow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok(ow <= 0, "yatay taşma yok");
     ok(!errs.length, "sayfa hatası yok" + (errs.length ? `: ${errs.join("; ")}` : ""));

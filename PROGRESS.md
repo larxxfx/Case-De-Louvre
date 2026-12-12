@@ -76,3 +76,10 @@
 - Sol: referanstaki gerçek ambalaj fotoğrafı olduğu gibi (`tools/prepare_sunum.py`: menü şeridi kırpıldı, sağdaki yazılar temizlendi, telefon/dikey için yalnızca ambalaj kırpımı). Sağ: gerçek HTML başlık/metin, aynı ölçü ve 1.4 çizgi kalınlığında üç SVG altın ikon, dikey altın ayırıcılar; daire/rozet yok.
 - Ekranlar: 1774 (referansla yan yana), 1440, iPad yatay/dikey, iPhone 15, iPhone SE; taşma yok.
 - Testler: check, npm test, showcase, season, entrance, carousel geçti. PR açıldı, birleştirilmedi.
+
+## 2026-12-12 · Hero sabit ürün, IQOS etiketi, Prime kartı
+- Hero: 360°/açı görüntüleyici, sürükleme ve "sürükleyerek inceleyin" ipucu kaldırıldı; ürün gerçek fotoğrafıyla kaidenin üstünde sabit, daha büyük (anchor height 520). Logo ile çakışma ölçüldü, yok. Ana sayfadan viewer360.js çıkarıldı (ürün sayfalarında gerçek 360 için kalıyor).
+- Kaidenin altındaki etiket "IQOS" (telefonda iki yanda altın çizgi); vitrin ürün adı "Ekose desenli IQOS kılıfı".
+- Koleksiyonlar: Prime kartı başlığı "IQOS Prime"; görsel aynı gerçek Midnight Black kılıf, ışık/netlik artırıldı.
+- Shopier alanı: daha yüksek çözünürlüklü gerçek kaynak yok (mevcut 1113×198 kaynağın tamamı); gerçek fotoğraf gerekli.
+- tests/showcase.e2e.cjs sabit ürün için yeniden yazıldı. Testler: check, npm test, showcase, season, entrance, carousel, viewer360 perf geçti.
