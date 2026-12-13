@@ -17,6 +17,6 @@ export function footer({ root = "" } = {}) {
       <li><a ${ext(site.shopier.url)}>${icon("bag")}<span>${esc(site.shopier.label)}</span><span class="sr-only">(yeni sekmede açılır)</span></a></li>
     </ul>
   </div>
-  <p class="site-footer__legal container"><span>© 2026 Case De Louvre. Tüm hakları saklıdır.</span> <span>Case De Louvre bağımsız bir aksesuar markasıdır. IQOS ve ILUMA, Philip Morris Products S.A.’nın tescilli markalarıdır; sitede yalnızca ürünlerin uyumlu olduğu cihazları belirtmek için anılır.</span></p>
+  <p class="site-footer__legal container"><span>© 2026 Case De Louvre. Tüm hakları saklıdır.</span> <span>Case De Louvre bağımsız bir aksesuar markasıdır. IQOS, Philip Morris Products S.A.’nın tescilli markasıdır; sitede yalnızca ürünlerin uyumlu olduğu cihazları belirtmek için anılır.</span></p>
 </footer>`;
 }

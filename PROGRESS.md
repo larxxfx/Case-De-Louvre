@@ -91,3 +91,7 @@
 - Koleksiyonlar "IQOS Prime" kartı ve Shopier alanı görseli kullanıcının referans tasarımından olduğu gibi (`tools/prepare_koleksiyon.py`; kart görselindeki yazılar temizlendi). Shopier görseli masaüstünde solda, tablet/telefonda üstte.
 - Görsel adreslerine içerik özeti eklendi (`?v=...`, tools/build.mjs): aynı adla güncellenen görseller telefonda eski hâliyle kalmıyor (önceki sorun buydu). check.mjs sürüm parametresini yok sayar.
 - Testler: check, npm test, showcase, season, entrance, carousel geçti. PR açıldı; kullanıcı onayı olmadan yayınlanmayacak.
+
+## Hero ürünü tam görsel; footer'dan ILUMA kaldırıldı (13 Aralık 2026)
+- Hero vitrin ürünü artık referans görseldeki (incoming/koleksiyon/referans.png) ekose kılıfın tamamı: yuvarlak üst kapak, yan pencere, alt taban. `tools/prepare_teshir_urun.py` yalnızca silueti keser ve ölçekler; desen ve şekil değişmez. Eski kırpık ön kare ve kullanılmayan ikinci kare kaldırıldı; `src/lib/media.mjs` vitrin için tek kareyi kabul eder.
+- Footer yasal metni: "IQOS, Philip Morris Products S.A.’nın tescilli markasıdır" (ILUMA kaldırıldı).
