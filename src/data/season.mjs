@@ -4,7 +4,7 @@ export const season = {
   aktif: process.env.SEZON ? process.env.SEZON !== "kapali" : true,
   id: "kis",
   // Marka sahibinin verdiği metinler (11 Aralık 2026)
-  eyebrow: "IQOS",
+  eyebrow: "", // 13 Aralık: kaidenin altında yazı yok
   titleLines: ["Kış", "Koleksiyonu"],
   sub: "Yılın en özel dönemine eşlik eden seçkin tasarımlar.",
   cta: { label: "Koleksiyonu Keşfet", href: "urunler/" },

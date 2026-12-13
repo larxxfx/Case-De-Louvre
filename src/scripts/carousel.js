@@ -46,6 +46,7 @@
         c.style.opacity = a < 2.4 ? 1 : Math.max(0, (3.4 - a) / 1);
         c.style.zIndex = 100 - Math.round(a * 10);
         c.style.setProperty("--shade", Math.min(a, 2) * 0.32);
+        c.style.setProperty("--uzak", a.toFixed(2));
         if (a < 2.6) warm(c);
       }
       var k = ((Math.round(pos) % n) + n) % n;

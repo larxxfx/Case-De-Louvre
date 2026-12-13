@@ -95,3 +95,8 @@
 ## Hero ürünü tam görsel; footer'dan ILUMA kaldırıldı (13 Aralık 2026)
 - Hero vitrin ürünü artık referans görseldeki (incoming/koleksiyon/referans.png) ekose kılıfın tamamı: yuvarlak üst kapak, yan pencere, alt taban. `tools/prepare_teshir_urun.py` yalnızca silueti keser ve ölçekler; desen ve şekil değişmez. Eski kırpık ön kare ve kullanılmayan ikinci kare kaldırıldı; `src/lib/media.mjs` vitrin için tek kareyi kabul eder.
 - Footer yasal metni: "IQOS, Philip Morris Products S.A.’nın tescilli markasıdır" (ILUMA kaldırıldı).
+
+## Prime kartı, küçük kaide, eski ürün, kart taşmaları (13 Aralık 2026)
+- Koleksiyonlar: "İluma i Prime" kartı gerçek ürün fotoğrafıyla (Tan Leather Case, İluma i Prime); `prepare_koleksiyon.py` yalnızca kırpar. Referanstaki IQOS cihaz görseli kaldırıldı.
+- Hero: kaidenin altındaki "IQOS" yazısı kaldırıldı. Kaide 1040 → 800 px (`prepare_hero_kis.py`); sahnedeki eski büyük kaide kaldırılıp yanları sahnenin kendi kadifesi aynalanarak dolduruldu. Ürün eski düz (minimal) görsele döndü; ANCHOR y 697/577.
+- Ürünler döner vitrini: karttaki kar birikintisi ve buz kristalleri kaldırıldı; ad 2 satıra sarılır, küçük punto; arkadaki kartların adı (öndeki kartın altında yarım kalmasın diye) solar (`--uzak`).
