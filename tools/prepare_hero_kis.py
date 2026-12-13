@@ -24,7 +24,7 @@ OUT = ROOT / "src" / "assets" / "img"
 
 REF_RECT = (55, 235, 1430, 585)      # referansta kaideyi içine alan kutu (x, y, g, y)
 REF_URUN = (640, 236, 955, 320)      # referanstaki ürünün kaide üstüne düşen kısmı (temizlenir)
-KAIDE_W = 1040                        # sahnedeki genişlik (eski kaide 944 px; onu tamamen örter)
+KAIDE_W = 800                         # sahnedeki genişlik (13 Aralık: ürüne göre küçültüldü; eski 944 px kaide kaldırılır)
 KAIDE_CX, KAIDE_ALT = 780, 966        # sahnede kaidenin merkezi ve tabanının alt kenarı
 ISIK = 0.9                            # sahnenin daha loş ışığına uyum
 CROPS = {"kaide-kis": ((0, 0, 1536, 1024), (1536, 1200, 800)), "kaide-kis-mobil": ((230, 120, 1330, 1024), (1100, 800, 560))}
@@ -105,18 +105,35 @@ def main():
     rgb = cv2.resize(rgb, (w, h), interpolation=cv2.INTER_AREA) * ISIK
     a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)
     x0, y0 = KAIDE_CX - w // 2, KAIDE_ALT - h
+    # sahnedeki eski (yazısız) kaide kaldırılır: önce yumuşak dolgu, yeni kaidenin dışında kalan yan
+    # şeritlere komşu kadife aynalanarak kopyalanır (yeni doku üretilmez, sahnenin kendi kadifesi)
+    eski = cv2.dilate(eski_kaide(scene), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
+    f = 4
+    small = cv2.resize(np.clip(scene, 0, 255).astype(np.uint8), (scene.shape[1] // f, scene.shape[0] // f), interpolation=cv2.INTER_AREA)
+    sm = (cv2.resize(eski, (small.shape[1], small.shape[0])) > 0).astype(np.uint8) * 255
+    up = cv2.resize(cv2.inpaint(small, sm, 12, cv2.INPAINT_TELEA), (scene.shape[1], scene.shape[0]), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    k = cv2.GaussianBlur(eski.astype(np.float32) / 255, (0, 0), 6)[..., None]
+    scene = scene * (1 - k) + up * k
+    yeni = np.zeros(scene.shape[:2], np.uint8)
+    yeni[y0:y0 + h, x0:x0 + w] = (a > 0.02) * 255
+    serit = ((eski > 0) & (cv2.dilate(yeni, np.ones((9, 9), np.uint8)) == 0)).astype(np.float32)
+    ayna = scene.copy()
+    for y in range(eski.shape[0]):
+        xs = np.where(eski[y] > 0)[0]
+        if len(xs) == 0:
+            continue
+        sol, sag = xs.min(), xs.max()
+        for x in xs:
+            sx = 2 * sol - x if x < (sol + sag) // 2 else 2 * sag - x
+            if 0 <= sx < eski.shape[1]:
+                ayna[y, x] = scene[y, sx]
+    k = cv2.GaussianBlur(serit, (0, 0), 4)[..., None]
+    scene = scene * (1 - k) + ayna * k
     # temas gölgesi: tabanın altında ve çevresinde kadifeye düşen yumuşak koyuluk
     g = np.zeros(scene.shape[:2], np.float32)
     cv2.ellipse(g, (KAIDE_CX, KAIDE_ALT - 6), (w // 2 + 10, 30), 0, 0, 360, 1.0, -1)
     g = cv2.GaussianBlur(g, (0, 0), 16)
     scene *= (1 - 0.55 * g)[..., None]
-    # eski kaidenin yeni kaidenin dışında kalan ince kenarları kadifeyle doldurulur
-    eski = eski_kaide(scene)
-    yeni = np.zeros(scene.shape[:2], np.float32)
-    yeni[y0:y0 + h, x0:x0 + w] = a
-    artik = ((eski > 0) & (yeni < 0.6)).astype(np.uint8) * 255
-    artik = cv2.dilate(artik, np.ones((7, 7), np.uint8))
-    scene = cv2.inpaint(np.clip(scene, 0, 255).astype(np.uint8), artik, 7, cv2.INPAINT_TELEA).astype(np.float32)
     reg = scene[y0:y0 + h, x0:x0 + w]
     scene[y0:y0 + h, x0:x0 + w] = rgb * a[..., None] + reg * (1 - a[..., None])
     im = Image.fromarray(np.clip(scene, 0, 255).astype(np.uint8))

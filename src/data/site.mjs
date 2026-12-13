@@ -62,10 +62,10 @@ export const about = {
 export const products = [
   {
     slug: "iluma-i-prime",
-    name: "IQOS Prime",
+    name: "İluma i Prime",
     series: "Premium Seri",
-    image: "card-iqos-prime",
-    alt: "Bordo kadife üzerinde siyah IQOS Prime cihazı ve siyah deri kılıfı",
+    image: "card-iluma-i-prime",
+    alt: "Gri kumaş üzerinde taba rengi deri İluma i Prime kılıfı ve cihazı",
     shopierUrl: SHOPIER_STORE,
   },
   {
