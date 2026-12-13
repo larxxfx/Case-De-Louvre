@@ -14,7 +14,7 @@ export function entrancePage({ css, js }) {
   return layout({
     path: "",
     bare: true,
-    title: "Case De Louvre Paris | Lüks Aksesuarların Yeni Adresi",
+    title: "Case De Luevra Paris | Lüks Aksesuarların Yeni Adresi",
     description: site.description,
     ogImage: "assets/img/giris-yatay-1200.jpg",
     ogSize: [1200, 675],
@@ -23,7 +23,7 @@ export function entrancePage({ css, js }) {
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "Case De Louvre",
+      name: "CASE DE LUEVRA",
       slogan: site.slogan,
       sameAs: [site.instagram?.url, site.shopier.url].filter(Boolean),
       ...(site.url ? { url: site.url, logo: new URL("assets/favicon.svg", site.url).href } : {}),
@@ -35,11 +35,11 @@ export function entrancePage({ css, js }) {
     <source media="${DIKEY}" srcset="${set("giris-dikey", dikey, "jpg")}" sizes="100vw" width="1024" height="1020">
     <source type="image/avif" srcset="${set("giris-yatay", yatay, "avif")}" sizes="100vw">
     <source type="image/webp" srcset="${set("giris-yatay", yatay, "webp")}" sizes="100vw">
-    <img src="${IMG}/giris-yatay-1200.jpg" srcset="${set("giris-yatay", yatay, "jpg")}" sizes="100vw" width="1672" height="941" alt="Case De Louvre Paris mağaza girişi: taş kemer, bordo tente, kadife perdeler, karlı çam ağaçları, fenerler ve karlı mermer basamaklar" fetchpriority="high" decoding="async">
+    <img src="${IMG}/giris-yatay-1200.jpg" srcset="${set("giris-yatay", yatay, "jpg")}" sizes="100vw" width="1672" height="941" alt="Case De Luevra Paris mağaza girişi: taş kemer, bordo tente, kadife perdeler, karlı çam ağaçları, fenerler ve karlı mermer basamaklar" fetchpriority="high" decoding="async">
   </picture>
   <div class="giris__icerik">
     <span class="giris__fleur" aria-hidden="true">${icon("fleur")}</span>
-    <h1 class="giris__marka" id="giris-title">CASE DE LOUVRE <span class="giris__paris">PARIS</span></h1>
+    <h1 class="giris__marka" id="giris-title">CASE DE LUEVRA </h1>
     <p class="giris__slogan">Lüks Aksesuarların Yeni Adresi</p>
     <a class="giris__btn" href="magaza/"><span>MAĞAZAYA GİR</span>${icon("arrowRight")}</a>
   </div>
