@@ -8,10 +8,10 @@ export const site = {
   // Yayın adresi: www.casedelouvre.com (canonical, og:url, sitemap); www'siz adres şu an yanıt vermiyor (12 Aralık 2026). SITE_URL ile değiştirilebilir;
   // SITE_URL="" verilirse mutlak adresler üretilmez (önizleme).
   url: process.env.SITE_URL ?? "https://www.casedelouvre.com/",
-  title: "Case De Louvre | Premium IQOS Kılıfları",
+  title: "CASE DE LUEVRA | Premium IQOS Kılıfları",
   description:
-    "Case De Louvre: IQOS cihazları için premium kılıf koleksiyonları; ILUMA i PRIME, ILUMA i ONE ve ILUMA i modelleriyle uyumlu. Tüm siparişler Shopier üzerinden güvenle alınır.",
-  brand: "CASE DE LOUVRE",
+    "Case De Luevra: IQOS cihazları için premium kılıf koleksiyonları; ILUMA i PRIME, ILUMA i ONE ve ILUMA i modelleriyle uyumlu. Tüm siparişler Shopier üzerinden güvenle alınır.",
+  brand: "CASE DE LUEVRA",
   established: "EST. 2026",
   slogan: "Elegance is not just a style, it’s a statement.",
   tagline: "PREMIUM KILIF KOLEKSİYONU",
@@ -32,7 +32,7 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "CASE DE LOUVRE",
+  eyebrow: "CASE DE LUEVRA",
   titleLines: ["Zarafetin", "Günlük Formu"],
   cta: { label: "Shopier’de Sipariş Ver", href: SHOPIER_STORE },
   note: "Tüm siparişler Shopier üzerinden güvenle alınmaktadır.",
@@ -54,7 +54,7 @@ export const hero = {
 // (Hero altındaki dört özellik şeridi aynı talimatla kaldırıldı.)
 export const about = {
   title: "HAKKIMIZDA",
-  text: "CASE DE LOUVRE, günlük aksesuarlarınıza zarafet katan özgün tasarımları ve seçkin koleksiyonları bir araya getirir. İnce işçilik ve zamansız stil anlayışıyla hazırlanan ürünlerimiz, kişisel tarzınıza eşlik eder.",
+  text: "CASE DE LUEVRA, günlük aksesuarlarınıza zarafet katan özgün tasarımları ve seçkin koleksiyonları bir araya getirir. İnce işçilik ve zamansız stil anlayışıyla hazırlanan ürünlerimiz, kişisel tarzınıza eşlik eder.",
 };
 
 // Her ürünün kendi Shopier sayfası olmalı. Ürün sayfası adresleri henüz
