@@ -17,13 +17,13 @@ export function productPage({ css, js, product: p, products, media }) {
     p.materials ? ["Malzeme", p.materials] : null,
     ["Stok", p.stock === "in" ? "Stokta" : p.stock === "out" ? "Tükendi" : "Güncel stok Shopier’de"],
   ].filter(Boolean);
-  const desc = p.description || `${p.name}, ${c.device} için Case De Louvre ${c.label} koleksiyonundan bir kılıf.`;
+  const desc = p.description || `${p.name}, ${c.device} için Case De Luevra ${c.label} koleksiyonundan bir kılıf.`;
   const ogPhoto = m.photos[0];
   return layout({
     root: "../../",
     path: `urunler/${p.slug}/`,
     current: "urunler",
-    title: `${p.name} | ${c.label} | Case De Louvre`,
+    title: `${p.name} | ${c.label} | Case De Luevra`,
     description: desc.slice(0, 160),
     css,
     js,
@@ -32,7 +32,7 @@ export function productPage({ css, js, product: p, products, media }) {
       "@context": "https://schema.org",
       "@type": "Product",
       name: p.name,
-      brand: { "@type": "Brand", name: "Case De Louvre" },
+      brand: { "@type": "Brand", name: "Case De Luevra" },
       category: `${c.device} kılıfı`,
       ...(p.description ? { description: p.description } : {}),
       ...(p.price != null && p.shopierUrl
