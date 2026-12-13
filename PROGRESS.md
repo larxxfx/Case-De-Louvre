@@ -100,3 +100,4 @@
 - Koleksiyonlar: "İluma i Prime" kartı gerçek ürün fotoğrafıyla (Tan Leather Case, İluma i Prime); `prepare_koleksiyon.py` yalnızca kırpar. Referanstaki IQOS cihaz görseli kaldırıldı.
 - Hero: kaidenin altındaki "IQOS" yazısı kaldırıldı. Kaide 1040 → 800 px (`prepare_hero_kis.py`); sahnedeki eski büyük kaide kaldırılıp yanları sahnenin kendi kadifesi aynalanarak dolduruldu. Ürün eski düz (minimal) görsele döndü; ANCHOR y 697/577.
 - Ürünler döner vitrini: karttaki kar birikintisi ve buz kristalleri kaldırıldı; ad 2 satıra sarılır, küçük punto; arkadaki kartların adı (öndeki kartın altında yarım kalmasın diye) solar (`--uzak`).
+- Prime kartı zemini: gri kumaş bordoya boyandı (kıvrımlar korunur); ürün GrabCut maskesiyle ayrılıp hiç değiştirilmedi (`prepare_koleksiyon.py`).
