@@ -10,8 +10,8 @@ export function catalogPage({ css, js, products, media, butik = false }) {
     root: "../",
     path: "urunler/",
     current: "urunler",
-    title: "Our Collection | Case De Louvre Premium IQOS Kılıfları",
-    description: `Case De Louvre koleksiyonu: IQOS cihazları için ${products.length} premium kılıf; ILUMA i PRIME, ILUMA i ONE ve ILUMA i modelleriyle uyumlu. Ürünleri inceleyin, siparişinizi Shopier üzerinden verin.`,
+    title: "Our Collection | Case De Luevra Premium IQOS Kılıfları",
+    description: `Case De Luevra koleksiyonu: IQOS cihazları için ${products.length} premium kılıf; ILUMA i PRIME, ILUMA i ONE ve ILUMA i modelleriyle uyumlu. Ürünleri inceleyin, siparişinizi Shopier üzerinden verin.`,
     css,
     js,
     jsonLd: {
@@ -26,7 +26,7 @@ export function catalogPage({ css, js, products, media, butik = false }) {
     },
     main: `<div class="${season.aktif ? "kup-alan kup-alan--sayfa kup-alan--ust" : ""}">
 ${kupDeko()}<section class="page-hero" aria-labelledby="page-title">
-  <p class="eyebrow page-hero__eyebrow">CASE DE LOUVRE</p>
+  <p class="eyebrow page-hero__eyebrow">CASE DE LUEVRA</p>
   <h1 class="page-hero__title" id="page-title">OUR COLLECTION</h1>
   <p class="page-hero__sub">Her detayda zarafet.</p>
 </section>
