@@ -28,14 +28,14 @@ export function homePage({ css, js, products, media, showcase, butik = false }) 
       "@graph": [
         {
           "@type": "Organization",
-          name: "Case De Louvre",
+          name: "Case De Luevra",
           slogan: site.slogan,
           sameAs: [site.instagram?.url, site.shopier.url].filter(Boolean),
           ...(site.url ? { url: site.url, logo: new URL("assets/favicon.svg", site.url).href } : {}),
         },
         {
           "@type": "ItemList",
-          name: "Case De Louvre kılıf koleksiyonları",
+          name: "Case De Luevra kılıf koleksiyonları",
           itemListElement: homeCards.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${p.name} – ${p.series}`, url: p.shopierUrl })),
         },
       ],
