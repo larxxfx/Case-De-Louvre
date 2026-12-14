@@ -65,6 +65,9 @@
   .brand__mono{width:46px}
   .brand__name{font-size:15px;letter-spacing:.3em}
 }
+/* Çok dar telefonlar: marka yazısı sağdaki yuvarlak Shopier düğmesine değmesin (header.css'teki dar kurallar bu katmanın altında kalır) */
+@media (max-width:360px){.brand__name{font-size:14px;letter-spacing:.22em;margin-right:-.22em}}
+@media (max-width:340px){.brand__name{font-size:13px;letter-spacing:.18em;margin-right:-.18em}}
 
 /* ── Tüm sayfalarda kış dekoru (/urunler/, ürün sayfaları): köşe dekorları üst bölümün altından başlar ── */
 .kup-alan{position:relative;isolation:isolate;overflow:hidden}

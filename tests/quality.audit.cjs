@@ -2,7 +2,8 @@
 // Yayın kalite kapısı (sıfır bilinen kusur standardı): tüm sayfalar × iPhone SE / iPhone 15 / iPad dikey / iPad yatay / masaüstü.
 // Her sayfa sonuna kadar kaydırılır (tembel görseller yüklenir), sonra şunlar denetlenir:
 //   yatay taşma · kırık görsel · gerilmiş/ezilmiş görsel (object-fit olmadan oranı bozulan) · sayfa hatası / konsol hatası ·
-//   4xx/5xx istek · düzen kayması (CLS > 0,1) · telefon/tablette başlığın içine giren köşe dekoru.
+//   4xx/5xx istek · düzen kayması (CLS > 0,1) · telefon/tablette başlığın içine giren köşe dekoru ·
+//   başlıktaki marka yazısının düğmelere değmesi.
 // Azaltılmış hareket (prefers-reduced-motion) ile ana sayfalar bir kez daha denetlenir.
 // Not: Chromium emülasyonudur; gerçek iPhone/iPad Safari testi yerine geçmez. Önce: node tools/build.mjs
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
@@ -59,7 +60,16 @@ async function audit(ctx, base, url) {
     const headerCross = W < 1024 && header
       ? [...document.querySelectorAll(".kup-alan--sayfa .kup__deko--cam-sol, .kup-alan--sayfa .kup__deko--cam-sag")].filter((d) => shown(d) && d.getBoundingClientRect().top < header.getBoundingClientRect().bottom - 1 && d.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom).length
       : 0;
-    return { overflow: document.documentElement.scrollWidth - W, broken, distorted, headerCross, cls: window.__cls };
+    // Başlıktaki marka yazısı, başlıktaki düğme ve bağlantılara değmemeli (en az 4 px boşluk)
+    const bn = document.querySelector(".site-header .brand__name");
+    let brandHit = [];
+    if (bn) {
+      const rg = document.createRange(); rg.selectNodeContents(bn); const t = rg.getBoundingClientRect();
+      brandHit = [...document.querySelectorAll(".site-header a, .site-header button")].filter((e) => !e.closest(".brand") && shown(e)).filter((e) => {
+        const q = e.getBoundingClientRect(); return q.width > 0 && q.left < t.right + 4 && q.right > t.left - 4 && q.top < t.bottom && q.bottom > t.top;
+      }).map((e) => (e.getAttribute("aria-label") || e.textContent).trim().slice(0, 24));
+    }
+    return { overflow: document.documentElement.scrollWidth - W, broken, distorted, headerCross, brandHit, cls: window.__cls };
   });
   await p.close();
   const problems = [];
@@ -67,6 +77,7 @@ async function audit(ctx, base, url) {
   if (r.broken.length) problems.push(`kırık görsel: ${r.broken.join(", ")}`);
   if (r.distorted.length) problems.push(`oranı bozuk görsel: ${r.distorted.join(", ")}`);
   if (r.headerCross) problems.push(`başlığın içine giren köşe dekoru: ${r.headerCross}`);
+  if (r.brandHit.length) problems.push(`marka yazısı başlık düğmesine değiyor: ${r.brandHit.join(", ")}`);
   if (r.cls > 0.1) problems.push(`düzen kayması CLS ${r.cls.toFixed(3)}`);
   problems.push(...new Set(errs));
   return problems;
