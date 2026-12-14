@@ -1,0 +1,23 @@
+active_profile: case-de-luevra
+profile:
+  display_name: "Case De Luevra"
+  repository: "larxxfx/Case-De-Louvre"
+  product_type: "Premium ecommerce for IQOS ILUMA accessory cases (not phone cases); Shopier checkout"
+  market: "Türkiye"
+  language: ["tr"]
+  visual_direction:
+    materials: ["burgundy velvet fabric", "marble", "champagne-gold metal"]
+    palette: ["deep burgundy", "warm cream", "champagne gold", "marble neutrals"]
+    typography: "premium editorial serif headings with restrained readable sans-serif UI"
+    imagery: "realistic premium product photography; authentic product imagery only"
+    motion: ["cinematic editorial scroll transitions", "controlled product showcase", "subtle fabric movement"]
+    avoid: ["AI-looking imagery", "gradients", "glow", "cartoon/illustration style", "gratuitous 3D", "generic ecommerce templates"]
+  product_constraints:
+    - "Preserve the existing site and its approved burgundy velvet identity."
+    - "Public brand is CASE DE LUEVRA (owner decision, 14 Dec 2026); repository name stays Case-De-Louvre; domain, Instagram, e-mail and Shopier store keep casedelouvre until the owner changes them."
+    - "Do not invent product variants, prices, availability, materials or product imagery."
+    - "Shopier remains the checkout destination unless explicitly changed."
+    - "Homepage must retain the approved brand-led presentation; do not insert an unrequested product catalog."
+    - "Phone and tablet layouts are first-class; respect reduced motion."
+  critical_journeys: ["homepage discovery", "product detail", "product imagery/360-degree experience when genuinely available", "Shopier checkout handoff"]
+

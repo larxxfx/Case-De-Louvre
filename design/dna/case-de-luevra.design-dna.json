@@ -1,0 +1,292 @@
+{
+ "meta": {
+  "name": "CASE DE LUEVRA — mevcut site DNA'sı",
+  "version": "1.0",
+  "created": "2026-12-14",
+  "sources": [
+   "src/styles/tokens.css ve bileşen CSS'leri",
+   "dist/ derlemesinin ekran görüntüleri (masaüstü 1440, iPhone 15)",
+   "Design DNA measure-colors.mjs ölçümü (k=8)"
+  ],
+  "authority": "Onaylı mevcut kimlik bağlayıcıdır; bu dosya onu ölçer, değiştirmez."
+ },
+ "design_system": {
+  "color": {
+   "primary": {
+    "hex": "#37050D",
+    "name": "wine (--wine)",
+    "usage": "bölüm zeminleri, kart gövdeleri, koyu bordo yüzeyler"
+   },
+   "secondary": {
+    "hex": "#190307",
+    "name": "wine-deep (--wine-deep)",
+    "usage": "sayfa zemini, alt bilgi"
+   },
+   "accent": {
+    "hex": "#dcba9b",
+    "code_token": "#C6A36B (--gold)",
+    "name": "şampanya altını",
+    "usage": "ince çizgiler, logo, düğme kenarları, etiketler; ölçülen değer ışıklı altın yüzeyleri de içerir"
+   },
+   "surface": {
+    "background": "#1a0406",
+    "code_token": "#190307",
+    "raised": "#361514",
+    "overlay": "rgba(25,3,7,.55)"
+   },
+   "neutral": {
+    "scale": [
+     "#F2E8D8",
+     "#eed9c2",
+     "#b18d72",
+     "#7e6858",
+     "#3d3a39",
+     "#100D0D"
+    ],
+    "usage": "#F2E8D8 / #eed9c2 krem metin koyu zemin üzerinde; #100D0D yalnızca mürekkep"
+   },
+   "semantic": {
+    "success": "tanımlı değil",
+    "error": "tanımlı değil",
+    "note": "Sitede durum renkleri yok; stok/fiyat durumları metinle gösterilir"
+   },
+   "measured_palette": [
+    {
+     "hex": "#1a0406",
+     "coverage": 0.6898,
+     "role": "background"
+    },
+    {
+     "hex": "#361514",
+     "coverage": 0.1317,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#3d3a39",
+     "coverage": 0.0493,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#7e6858",
+     "coverage": 0.0405,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#6d3f2a",
+     "coverage": 0.0284,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#b18d72",
+     "coverage": 0.0256,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#dcba9b",
+     "coverage": 0.0235,
+     "role": "accent"
+    },
+    {
+     "hex": "#eed9c2",
+     "coverage": 0.0112,
+     "role": "text"
+    }
+   ],
+   "measurement": {
+    "k": 8,
+    "sampling": {
+     "method": "deterministic_stratified",
+     "max_pixels": 160000,
+     "sampled_pixels": 160000
+    }
+   },
+   "measured_palette_mobile": [
+    {
+     "hex": "#180306",
+     "coverage": 0.6483,
+     "role": "background"
+    },
+    {
+     "hex": "#380e10",
+     "coverage": 0.1347,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#836f61",
+     "coverage": 0.0537,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#624435",
+     "coverage": 0.0492,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#322e2f",
+     "coverage": 0.0489,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#bda186",
+     "coverage": 0.0326,
+     "role": "unassigned"
+    },
+    {
+     "hex": "#e9d5bc",
+     "coverage": 0.0273,
+     "role": "text"
+    },
+    {
+     "hex": "#c46830",
+     "coverage": 0.0052,
+     "role": "accent"
+    }
+   ]
+  },
+  "typography": {
+   "families": {
+    "display_caps": "Cormorant Garamond 500–600 (--caps)",
+    "heading_serif": "EB Garamond 400/500, italik (--serif)",
+    "body_ui": "Jost 400 (--sans)"
+   },
+   "scale": {
+    "hero_title": "clamp(36px,4.6vw,66px) büyük harf, letter-spacing .2em",
+    "section_title": "clamp(38px,4.6vw,62px) serif",
+    "eyebrow": "12–13px büyük harf, letter-spacing .24–.42em",
+    "body": "14–16px Jost",
+    "small": "12–13.5px"
+   },
+   "rhythm": "Büyük harf + geniş aralıklı göz başlıkları, italik serif alt başlıklar, sakin sans gövde"
+  },
+  "spacing": {
+   "density": "ferah",
+   "section_padding": "clamp(48px,6vw,88px) dikey",
+   "page_padding": "--pad: clamp(20px,5.1vw,73px)"
+  },
+  "layout": {
+   "max_width": "1256px (--container)",
+   "grid": "merkezli tek sütun bölümler; ürün ızgarası 4/2 sütun; koleksiyon 3 kart",
+   "symmetry": "çoğunlukla simetrik, hero asimetrik (metin sol, sahne sağ)"
+  },
+  "shape": {
+   "radius": {
+    "card": "18px",
+    "pill": "999px",
+    "small": "10–12px",
+    "circle": "50%"
+   },
+   "borders": "1px altın çizgiler rgba(198,163,107,.28–.42)"
+  },
+  "elevation": {
+   "style": "derin, yumuşak, aşağı düşen gölgeler; içe altın çerçeve",
+   "example": "inset 0 0 0 5px rgba(224,187,132,.5), 0 30px 60px -20px rgba(0,0,0,.95)"
+  },
+  "iconography": {
+   "style": "ince çizgili SVG (stroke 1.3–1.6), altın",
+   "set": "src/components/icons.mjs (ok, zambak, kar tanesi, hediye, rozet, katmanlar)"
+  },
+  "motion": {
+   "easing": "cubic-bezier(.2,.7,.2,1)",
+   "durations": {
+    "micro": "0.2–0.35s",
+    "reveal": "0.7–0.9s",
+    "scene": "1.1–1.8s"
+   },
+   "reduced_motion": "var: animasyonlar ve geçişler kapanıyor (prefers-reduced-motion)"
+  },
+  "components": [
+   "üst bölüm (ortada CL logo + CASE DE LUEVRA, PARIS)",
+   "hero kaide sahnesi",
+   "3D CSS perspektifli ürün vitrini (sürükleme, klavye)",
+   "model sekmeleri",
+   "koleksiyon kartları",
+   "ürün kartı ızgarası + filtre/arama/sıralama",
+   "ürün detay + galeri + 360° (yalnızca gerçek karelerle)",
+   "sunum/ambalaj bölümü",
+   "sipariş adımları",
+   "Shopier bandı",
+   "alt bilgi"
+  ]
+ },
+ "design_style": {
+  "aesthetic": {
+   "mood": "karanlık, sıcak, lüks butik; kış vitrini",
+   "genre": "editoryal lüks e-ticaret",
+   "personality": "ölçülü, zarif, dokunsal"
+  },
+  "visual_language": {
+   "materials": [
+    "bordo kadife",
+    "mermer",
+    "şampanya altını metal",
+    "krem kâğıt"
+   ],
+   "ornamentation": "orta: ince altın çizgiler, zambak, köşe süsleri; sezon katmanında çam dalları"
+  },
+  "composition": {
+   "strategy": "tek güçlü görsel etrafında bölüm; ortalanmış başlık bloğu",
+   "whitespace": "koyu zeminde bol boşluk"
+  },
+  "imagery": {
+   "type": "fotoğrafik: gerçek ürün fotoğrafları (458px, gri kumaş zemin) + üretilmiş atmosfer sahneleri (kadife, kaide, mağaza cephesi)",
+   "risk": "atmosfer görselleri ile ürün fotoğraflarının ışık/zemin dili farklı"
+  },
+  "interaction_feel": "yavaş, yumuşak, sürtünmeli; sürükleme ve ok tuşlarıyla vitrin",
+  "brand_voice_in_ui": "Türkçe, kısa, saygılı; doğrulanmamış iddia yok"
+ },
+ "visual_effects": {
+  "overview": {
+   "effect_intensity": "low-medium",
+   "performance_tier": "light (WebGL yalnızca kapalı /butik/ prototipinde)"
+  },
+  "background_effects": {
+   "enabled": true,
+   "notes": "kadife fotoğraf zeminleri; kış katmanında canvas kar (season-snow.js), ürün görselleri ve metinlerin üstüne çizilmez"
+  },
+  "particle_systems": {
+   "enabled": true,
+   "type": "canvas kar taneleri (sezonluk)",
+   "reduced_motion": "kapalı"
+  },
+  "3d_elements": {
+   "enabled": true,
+   "notes": "CSS 3D perspektifli carousel; three.js yalnızca BUTIK=1 derlemesinde (yayında değil)"
+  },
+  "shader_effects": {
+   "enabled": false
+  },
+  "scroll_effects": {
+   "parallax": {
+    "enabled": false
+   },
+   "scroll_triggered_animations": {
+    "enabled": true,
+    "notes": "IntersectionObserver ile tembel yükleme/görünme; GSAP/ScrollTrigger yok"
+   },
+   "scroll_morphing": {
+    "enabled": false
+   }
+  },
+  "text_effects": {
+   "enabled": false
+  },
+  "cursor_effects": {
+   "enabled": false
+  },
+  "image_effects": {
+   "enabled": true,
+   "notes": "hover'da hafif ölçek (1.4s yumuşak)"
+  },
+  "glassmorphism_neumorphism": {
+   "enabled": false
+  },
+  "canvas_drawings": {
+   "enabled": true,
+   "notes": "kar canvas'ı; 360° görüntüleyici canvas"
+  },
+  "svg_animations": {
+   "enabled": false
+  },
+  "composite_notes": "Marka kuralı: gradient/glow/blur süsü yok; mevcut CSS'te karartma geçişleri (overlay gradient) teknik amaçlı kullanılıyor."
+ }
+}
