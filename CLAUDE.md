@@ -57,5 +57,5 @@ Read AI_TOOLKIT.md before design/frontend tasks. This project's approved brand, 
 - Use Impeccable for design critique, audits and polish; run /impeccable init during fresh project setup. Brand and product rules in this file outrank generic recommendations.
 - Use GSAP Skills for relevant animation API guidance, timelines, ScrollTrigger and performance. Do not add GSAP runtime dependencies unless implementation requires them.
 - Use Three.js Skills for justified 3D scenes, product viewing, materials, lighting, loaders and performance. Do not introduce 3D or dependencies merely because the skills are installed.
-- Use Design Intelligence from the shared creative-system repository for profile-aware audits and evidence-backed reports.
+- Use the committed Design Intelligence skill in .claude/skills/design-intelligence/SKILL.md for profile-aware, read-only audits and evidence-backed reports. Read .design-intelligence/project.yml before auditing.
 - For every motion/3D change, check mobile/iPad fallbacks, reduced motion, accessibility and performance. Use only specialists relevant to the task.
