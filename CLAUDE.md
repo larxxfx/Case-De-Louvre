@@ -38,3 +38,16 @@
 - For reference-led visual work: Design DNA → Taste Skill → (only when justified) Scroll Craft. Use Anthropic `frontend-design` for UI direction, `webapp-testing` for browser verification and `skill-creator` only for skill authoring.
 - The project's existing brand/product constraints in this file are the highest-priority rules. Upstream defaults never authorize redesigning approved pages, inventing product assets/data, adding gratuitous 3D/scroll effects, changing checkout, or weakening mobile/reduced-motion/accessibility requirements.
 - Do not merge the toolkit PR or deploy/publish anything without explicit user approval.
+
+
+## Automatic specialist routing
+
+Do not ask the user which helper to use. For every relevant task, automatically select and invoke the installed specialists:
+- Design DNA for approved reference analysis and design-token extraction.
+- Taste Skill for art direction, visual hierarchy, typography, layout, imagery and frontend polish.
+- Anthropic frontend-design for frontend design work.
+- Anthropic webapp-testing for browser interaction, responsive and regression checks.
+- Scroll Craft only when scroll-led storytelling materially serves the brief.
+- Anthropic skill-creator only when creating or refining reusable skills.
+
+Read AI_TOOLKIT.md before design/frontend tasks. This project's approved brand, product, architecture and responsive constraints always take precedence. Use only relevant specialists, report which ones were actually invoked, and never claim a skill ran when it did not. The user authorizes automatic specialist selection and invocation without asking; this does not authorize destructive changes, paid API usage, purchases, production data changes, DNS/domain/hosting changes, merging, deployment or publishing.
