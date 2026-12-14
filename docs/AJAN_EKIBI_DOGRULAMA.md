@@ -28,12 +28,13 @@ Kanıtların ham kopyaları: `.design-intelligence/reports/2026-12-14-luevra/` (
 - Depoda: tüm hafif beceriler (~5,5 MB), `skills-lock.json` (commit'ler), profil, kurallar.
 - Git dışında: Taste Skill (~80 MB). Yeni oturumda: `bash scripts/restore-agent-skills.sh` (temiz klonda test edildi: yalnızca eksik klasörü sabit commit'ten kurar, izlenen dosya değişmez, ikinci çalıştırma "değişiklik yok").
 - impeccable kancaları kişisel ayar dosyasında; her oturumda istenirse `npx impeccable install --providers=claude --scope=project`.
+- Bulut ortamı açılış betiği (sahibin kişisel ortamı) her yeni oturumda Case-De-Louvre ve KATS için geri yükleme betiğini çalıştırır; yeni oturumda henüz denenmedi.
 
 ## Projeler
 | Proje | Durum |
 |---|---|
 | Case De Luevra (bu depo) | Kuruldu, doğrulandı |
-| KATS | Ayrı PR'da (bkz. sohbet raporu) |
+| KATS | Kuruldu (larxxfx/KATS#11, taslak): mevcut 13 beceri ve kancalar değişmedi, 7 birim testi PASS, Claude Code `kats:*` ve Codex keşfi PASS |
 | KesimUp | Kurulamadı: `ariforgun/KesimUp` deposunu oturuma eklemek izin denetiminde reddedildi |
 | ZeBit | Kurulamadı: hesapta bu adda depo bulunamadı |
 
