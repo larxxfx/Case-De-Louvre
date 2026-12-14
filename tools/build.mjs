@@ -15,6 +15,7 @@ import { boutiquePage } from "../src/pages/boutique.mjs";
 import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
+import { experiencePage } from "../src/pages/experience.mjs";
 import { products } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
 import { productMedia } from "../src/lib/media.mjs";
@@ -82,6 +83,8 @@ if (season.aktif) {
 
 // 3D dijital butik kullanıcı kararıyla şimdilik yayında değil: yalnızca BUTIK=1 ile üretilir (testler ve önizleme için).
 const BUTIK = process.env.BUTIK === "1";
+// Kart teslimi prototipi (/deneyim/): yalnızca DENEYIM=1 ile üretilir; yayına ve site haritasına girmez.
+const DENEYIM = process.env.DENEYIM === "1";
 
 const pages = [];
 const out = async (path, html) => {
@@ -101,6 +104,7 @@ if (BUTIK) {
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products, media }));
 }
+if (DENEYIM) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
