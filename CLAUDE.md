@@ -51,3 +51,11 @@ Do not ask the user which helper to use. For every relevant task, automatically 
 - Anthropic skill-creator only when creating or refining reusable skills.
 
 Read AI_TOOLKIT.md before design/frontend tasks. This project's approved brand, product, architecture and responsive constraints always take precedence. Use only relevant specialists, report which ones were actually invoked, and never claim a skill ran when it did not. The user authorizes automatic specialist selection and invocation without asking; this does not authorize destructive changes, paid API usage, purchases, production data changes, DNS/domain/hosting changes, merging, deployment or publishing.
+
+
+## Additional specialist systems
+- Use Impeccable for design critique, audits and polish; run /impeccable init during fresh project setup. Brand and product rules in this file outrank generic recommendations.
+- Use GSAP Skills for relevant animation API guidance, timelines, ScrollTrigger and performance. Do not add GSAP runtime dependencies unless implementation requires them.
+- Use Three.js Skills for justified 3D scenes, product viewing, materials, lighting, loaders and performance. Do not introduce 3D or dependencies merely because the skills are installed.
+- Use Design Intelligence from the shared creative-system repository for profile-aware audits and evidence-backed reports.
+- For every motion/3D change, check mobile/iPad fallbacks, reduced motion, accessibility and performance. Use only specialists relevant to the task.
