@@ -76,7 +76,12 @@
 .kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:clamp(96px,9vw,128px)}
 .kup-alan--sayfa .kup__fener{top:clamp(180px,17vw,250px)}
 .kup-alan--sayfa .kup__deko--kadife-sol,.kup-alan--sayfa .kup__deko--kadife-sag{opacity:.9}
-@media (max-width:600px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:84px}.kup-alan--sayfa .kup__fener{top:150px}}
+/* Telefon/tablette başlık tam genişlik: köşe dekorları başlığın altından başlar (kesik üst kenar başlığın içinde görünmez) */
+@media (min-width:601px) and (max-width:1023px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:calc(122px + env(safe-area-inset-top))}}
+@media (max-width:600px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:calc(106px + env(safe-area-inset-top))}.kup-alan--sayfa .kup__fener{top:172px}}
+/* /urunler/ başlığı ortada ve geniş: dar ekranlarda köşe dalları başlık metnine uzanmasın */
+@media (max-width:1023px){.kup-alan--ust .kup__deko--cam-sol{width:22%}.kup-alan--ust .kup__deko--cam-sag{width:20%}}
+@media (max-width:600px){.kup-alan--ust .kup__deko--cam-sol{width:26%}.kup-alan--ust .kup__deko--cam-sag{width:22%}}
 /* /urunler/ döner vitrini: ana sayfa kartlarıyla aynı kış kartları, bölüm arka planı ve boşluklar sayfanınki */
 .kup.kup--sayfa{overflow:visible;isolation:auto;padding:0;background:none}
 /* Ürün ızgarası ve ilgili ürünler: ince altın çerçeve; köşe dekoru yalnızca kart gövdesinde (ürün fotoğrafının dışında) */

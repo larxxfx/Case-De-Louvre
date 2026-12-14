@@ -47,6 +47,7 @@ node tests/entrance.e2e.cjs     # giriş ekranı → /magaza/ akışı, geri tu�
 node tests/season.e2e.cjs       # kış teması: kampanya vitrini, kar ürün görsellerinin üstüne düşmüyor (önce node tools/build.mjs)
 node tests/carousel.e2e.cjs     # /urunler/ model vitrini: model ayrımı, sürükleme, klavye, Shopier bağlantıları (önce node tools/build.mjs)
 node tests/boutique.e2e.cjs     # /butik/ dijital butik: kamera hareketi, salonlar, ürüne yaklaşma, Shopier bağlantıları (önce node tools/build.mjs)
+node tests/quality.audit.cjs    # kalite kapısı: tüm sayfalar × 5 cihaz; taşma, kırık/bozuk görsel, konsol/ağ hatası, CLS, başlık–dekor çakışması, azaltılmış hareket (önce node tools/build.mjs)
 python3 tools/prepare_assets.py   # görselleri yeniden üretir (Pillow, numpy, opencv)
 python3 tools/prepare_entrance.py  # giriş ekranı (/) cephe görselleri: incoming/giris/ → src/assets/img/giris-*
 python3 tools/prepare_hero_kis.py  # hero kış sahnesi + kaideye CASE DE LOUVRE yazısı: incoming/giris/pencere-kaide.png → art-kaide-kis-*
