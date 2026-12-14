@@ -28,10 +28,34 @@ git clone --depth 1 https://github.com/nateherkai/scroll-craft.git "$TMP_DIR/scr
 SCROLL_SKILL="$TMP_DIR/scroll-craft/plugins/nateherk-design/skills/scroll-craft"
 test -f "$SCROLL_SKILL/SKILL.md" || { echo "Scroll Craft skill source not found." >&2; exit 1; }
 
-mkdir -p .claude/skills .agents/skills
-rm -rf .claude/skills/scroll-craft .agents/skills/scroll-craft
-cp -R "$SCROLL_SKILL" .claude/skills/scroll-craft
-cp -R "$SCROLL_SKILL" .agents/skills/scroll-craft
+for destination in ".claude/skills/scroll-craft" ".agents/skills/scroll-craft"; do
+  if [[ -e "$destination" ]]; then
+    echo "Existing $destination found; preserving it."
+  else
+    mkdir -p "$(dirname "$destination")"
+    cp -R "$SCROLL_SKILL" "$destination"
+  fi
+done
+
+RULES_TEXT=$(cat <<'EOF'
+<!-- BEGIN SHARED AGENT TOOLKIT RULES -->
+## Automatic specialist routing
+
+For every relevant task, automatically select and use installed specialists without asking which one to invoke: Design DNA for approved reference analysis and tokens; Taste Skill for art direction and frontend polish; Anthropic frontend-design for frontend design; webapp-testing for browser verification; Scroll Craft only for meaningful scroll-led storytelling; skill-creator only for authoring skills. Read AI_TOOLKIT.md and this project's instructions first. The approved project identity and product constraints always win. Never claim a skill ran unless it was actually invoked.
+
+This permission covers specialist selection and use for analysis, design, coding assistance and testing. It does not authorize destructive file changes, paid API usage, purchases, production data changes, DNS/domain/hosting changes, merging, deployment or publishing. Preserve existing files and customizations.
+<!-- END SHARED AGENT TOOLKIT RULES -->
+EOF
+)
+for instruction_file in "CLAUDE.md" "AGENTS.md"; do
+  if [[ -f "$instruction_file" ]]; then
+    if ! grep -Fq "BEGIN SHARED AGENT TOOLKIT RULES" "$instruction_file"; then
+      printf '\n%s\n' "$RULES_TEXT" >> "$instruction_file"
+    fi
+  else
+    printf '%s\n' "$RULES_TEXT" > "$instruction_file"
+  fi
+done
 
 echo
 echo "Agent toolkit installation completed."
