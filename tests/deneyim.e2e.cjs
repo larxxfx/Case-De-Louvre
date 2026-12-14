@@ -32,7 +32,8 @@ const near = (a, b, tol) => Math.abs(a.x - b.x) <= tol && Math.abs(a.y - b.y) <=
     const rect = (sel) => p.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; }, sel);
     const IMG = "[data-teslim-hedef] .pcard__media img", START = "[data-teslim-baslangic] .teslim__sabit", SLOT = "[data-teslim-hedef] .pcard__media";
     ok(await p.evaluate(() => document.querySelector("[data-teslim]").dataset.teslim === "acik"), "hareket açık (data-teslim=acik)");
-    ok(near(await rect(IMG), await rect(START), 3), "başta kartın görseli hero çerçevesinde");
+    { const [a, b2] = await p.evaluate(([i, s]) => [i, s].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; }), [IMG, START]);
+      ok(near(a, b2, 3), "başta kartın görseli hero çerçevesinde"); }
     const seen = () => p.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); const pts = [[.5,.5],[.2,.2],[.8,.8],[.2,.8],[.8,.2]].map(([a,c]) => [r.left + r.width*a, r.top + r.height*c]).filter(([x,y]) => x > 0 && y > 0 && x < innerWidth && y < innerHeight); return pts.length >= 2 && pts.every(([x,y]) => { const e = document.elementFromPoint(x, y); return e && e.closest("[data-teslim-hedef] .pcard__media"); }); }, IMG);
     ok(await seen(), "başta görsel çerçevede gerçekten görünüyor (kırpılmıyor, üstü kapalı değil)");
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-0.png` });
@@ -60,7 +61,10 @@ const near = (a, b, tol) => Math.abs(a.x - b.x) <= tol && Math.abs(a.y - b.y) <=
     await p.evaluate(() => document.querySelector("[data-teslim-hedef]").scrollIntoView({ block: "center" })); await p.waitForTimeout(200);
     const prog = await p.evaluate(() => +document.querySelector("[data-teslim]").dataset.teslimIlerleme);
     ok(prog === 1, `kart görününce ilerleme 1 (${prog})`);
-    ok(near(await rect(IMG), await rect(SLOT), 2), "sonda görsel kendi kart yuvasında");
+    await p.waitForLoadState("networkidle");
+    // iki konum aynı karede ölçülür (ayrı ölçümler arasında tembel görseller ve kaydırma sabitlemesi sayfayı kaydırabilir)
+    { const [a, b2, tf] = await p.evaluate(([i, s]) => { const f = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; }; return [f(i), f(s), document.querySelector(i).style.transform]; }, [IMG, SLOT]);
+      ok(near(a, b2, 2), `sonda görsel kendi kart yuvasında (${name}: img ${JSON.stringify(a)} yuva ${JSON.stringify(b2)} ${tf})`); }
     ok(await seen(), "sonda görsel kartta görünüyor");
     ok(await p.evaluate(() => getComputedStyle(document.querySelector("[data-teslim-hedef] .pcard__body")).opacity === "1"), "kart metni görünür");
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-son.png` });
