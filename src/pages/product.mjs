@@ -40,7 +40,7 @@ export function productPage({ css, js, product: p, products, media }) {
         : {}),
     },
     main: `<div class="${season.aktif ? "kup-alan kup-alan--sayfa" : ""}">
-${kupDeko({ fener: false })}<div class="pdp container">
+${kupDeko({ fener: false, ilk: true })}<div class="pdp container">
   <nav class="crumbs" aria-label="Sayfa yolu"><ol><li><a href="../../magaza/">Ana Sayfa</a></li><li><a href="../">Ürünler</a></li><li><a href="../#${c.id}">${esc(c.label)}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
   <div class="pdp__grid">
     <div class="pdp__media">${gallery(p, m)}</div>
