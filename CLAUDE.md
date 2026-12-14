@@ -31,3 +31,10 @@
 - Inspect the rendered result at desktop, iPad, and phone widths when the change affects UI.
 - Report actual command output. Never claim tests, deployment, or visual verification that did not happen.
 - Keep changes on the current feature branch and open/update a PR for human review. Do not merge it automatically.
+
+## Agent design toolkit
+- The four upstream systems and their responsibilities are documented in `AI_TOOLKIT.md`. Read it before visual/design work.
+- Install the project-scoped skills with `bash scripts/install-agent-toolkit.sh` when setting up a fresh local checkout. This is a local setup step; a GitHub commit alone does not install software on a developer's device.
+- For reference-led visual work: Design DNA → Taste Skill → (only when justified) Scroll Craft. Use Anthropic `frontend-design` for UI direction, `webapp-testing` for browser verification and `skill-creator` only for skill authoring.
+- The project's existing brand/product constraints in this file are the highest-priority rules. Upstream defaults never authorize redesigning approved pages, inventing product assets/data, adding gratuitous 3D/scroll effects, changing checkout, or weakening mobile/reduced-motion/accessibility requirements.
+- Do not merge the toolkit PR or deploy/publish anything without explicit user approval.
