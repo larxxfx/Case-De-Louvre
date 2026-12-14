@@ -43,3 +43,10 @@ The existing product, brand, content, architecture, accessibility and performanc
 - Never merge, deploy, alter DNS/production settings or spend money without explicit approval.
 
 These are integration references, not a claim that skills have already been installed on every developer machine. The installer must be run in each local checkout/agent environment.
+
+
+## Mandatory automatic specialist routing
+
+Automatically select and invoke relevant installed helpers for each task without asking the user which one to use. Use Design DNA for reference analysis and design tokens; Taste Skill for visual direction and frontend polish; Anthropic frontend-design for frontend work; webapp-testing for browser verification; Scroll Craft only for meaningful scroll-led storytelling; skill-creator only for skill authoring. Read CLAUDE.md and the project instructions first. The approved Case De Luevra identity and product constraints take precedence. Never claim a skill ran unless it was actually invoked. Report which specialists were used and why.
+
+The user's permission covers automatic specialist selection and use for analysis, design, coding assistance and testing. It does not authorize destructive changes, paid API usage, purchases, secrets disclosure, production data changes, DNS/domain/hosting changes, merging, deployment or publishing. Preserve existing files and customizations.
