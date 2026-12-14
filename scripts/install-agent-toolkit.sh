@@ -26,8 +26,16 @@ install_skill "anthropics/skills" "skill-creator"
 npx --yes impeccable install --providers=claude,codex --scope=project
 
 # Official GSAP and Three.js skill collections.
-install_skill "greensock/gsap-skills" ""
-install_skill "CloudAI-X/threejs-skills" ""
+install_all_skills() {
+  local repo="$1"
+  echo "Installing all skills from $repo for Claude Code..."
+  npx --yes skills add "$repo" -a claude-code -y
+  echo "Installing all skills from $repo for Codex..."
+  npx --yes skills add "$repo" -a codex -y
+}
+
+install_all_skills "https://github.com/greensock/gsap-skills"
+install_all_skills "https://github.com/CloudAI-X/threejs-skills"
 
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
