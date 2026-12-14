@@ -113,6 +113,20 @@ async function drag(p, box, from, to, steps, dy = 0) {
     await p.keyboard.press("ArrowLeft"); await settle(p);
     ok((await idx(p)) === before, "← tuşu önceki ürün");
 
+    // Ekran kenarından taşan yan kartların adı yarım görünmemeli: dar ekranda yalnızca öndeki kartın adı görünür
+    await p.waitForTimeout(400);
+    const names = await p.evaluate(() => {
+      const W = innerWidth, out = [];
+      for (const c of document.querySelectorAll("[data-c3d-panel]:not([hidden]) .c3d__card")) {
+        const n = c.querySelector(".c3d__name"); if (!n || getComputedStyle(c).visibility === "hidden") continue;
+        const r = n.getBoundingClientRect(); if (!r.width) continue;
+        const visible = +getComputedStyle(n).opacity > 0.05, cut = r.left < 0 || r.right > W;
+        if (visible && cut) out.push(n.textContent.trim());
+      }
+      return out;
+    });
+    ok(!names.length, `ekran kenarında yarım ürün adı yok${names.length ? ": " + names.join(", ") : ""}`);
+
     // Yan karta dokununca öne gelir, sayfa değişmez
     const k = (await idx(p)) - 1;
     const side = p.locator("[data-c3d-panel]:not([hidden]) .c3d__card").nth((k + 1) % 14);

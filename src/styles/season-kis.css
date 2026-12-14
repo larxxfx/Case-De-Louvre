@@ -21,7 +21,7 @@
 .kis-vitrin__panel--2 .kis-vitrin__img img{object-position:50% 40%}
 /* soğuk cam hissi: kenarlarda çok hafif buz, iç kenarda ince ışık */
 .kis-vitrin__panel::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(242,232,216,.08),inset 0 0 60px rgba(210,226,240,.10);background:linear-gradient(180deg,transparent 62%,rgba(16,3,6,.55))}
-.kis-vitrin__cap{position:absolute;left:18px;bottom:14px;z-index:1;font-family:var(--caps);font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream)}
+.kis-vitrin__cap{position:absolute;left:18px;bottom:14px;z-index:1;font-family:var(--caps);font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);text-shadow:0 1px 8px rgba(10,2,4,.85)}
 .kis-kampanya__copy{max-width:34em;margin:clamp(28px,4vw,48px) auto 0;text-align:center}
 .kis-kampanya__eyebrow{letter-spacing:.42em}
 .kis-kampanya__title{margin:12px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.05;color:var(--cream)}
