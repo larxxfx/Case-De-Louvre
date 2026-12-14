@@ -3,7 +3,7 @@
 // Her sayfa sonuna kadar kaydırılır (tembel görseller yüklenir), sonra şunlar denetlenir:
 //   yatay taşma · kırık görsel · gerilmiş/ezilmiş görsel (object-fit olmadan oranı bozulan) · sayfa hatası / konsol hatası ·
 //   4xx/5xx istek · düzen kayması (CLS > 0,1) · telefon/tablette başlığın içine giren köşe dekoru ·
-//   başlıktaki marka yazısının düğmelere değmesi.
+//   başlıktaki marka yazısının düğmelere değmesi · 24 px'ten küçük dokunma hedefi.
 // Azaltılmış hareket (prefers-reduced-motion) ile ana sayfalar bir kez daha denetlenir.
 // Not: Chromium emülasyonudur; gerçek iPhone/iPad Safari testi yerine geçmez. Önce: node tools/build.mjs
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
@@ -69,7 +69,11 @@ async function audit(ctx, base, url) {
         const q = e.getBoundingClientRect(); return q.width > 0 && q.left < t.right + 4 && q.right > t.left - 4 && q.top < t.bottom && q.bottom > t.top;
       }).map((e) => (e.getAttribute("aria-label") || e.textContent).trim().slice(0, 24));
     }
-    return { overflow: document.documentElement.scrollWidth - W, broken, distorted, headerCross, brandHit, cls: window.__cls };
+    // Dokunma hedefi: metin paragrafı içinde olmayan bağlantı ve düğmeler en az 24×24 px (WCAG 2.2, 2.5.8)
+    const smallTap = [...document.querySelectorAll("a[href], button, [role=button]")].filter((e) => shown(e) && !e.closest("p, li.footer-legal, .sr-only, [aria-hidden=true]")).filter((e) => {
+      const q = e.getBoundingClientRect(); return q.width > 0 && q.height > 0 && (q.height < 24 || q.width < 24);
+    }).map((e) => `${(e.getAttribute("aria-label") || e.textContent).trim().slice(0, 20)} ${Math.round(e.getBoundingClientRect().width)}×${Math.round(e.getBoundingClientRect().height)}`);
+    return { overflow: document.documentElement.scrollWidth - W, broken, distorted, headerCross, brandHit, smallTap, cls: window.__cls };
   });
   await p.close();
   const problems = [];
@@ -77,6 +81,7 @@ async function audit(ctx, base, url) {
   if (r.broken.length) problems.push(`kırık görsel: ${r.broken.join(", ")}`);
   if (r.distorted.length) problems.push(`oranı bozuk görsel: ${r.distorted.join(", ")}`);
   if (r.headerCross) problems.push(`başlığın içine giren köşe dekoru: ${r.headerCross}`);
+  if (r.smallTap.length) problems.push(`24 px'ten küçük dokunma hedefi: ${[...new Set(r.smallTap)].slice(0, 4).join(", ")}`);
   if (r.brandHit.length) problems.push(`marka yazısı başlık düğmesine değiyor: ${r.brandHit.join(", ")}`);
   if (r.cls > 0.1) problems.push(`düzen kayması CLS ${r.cls.toFixed(3)}`);
   problems.push(...new Set(errs));
