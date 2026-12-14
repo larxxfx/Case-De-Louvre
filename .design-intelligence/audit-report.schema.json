@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:design-intelligence:audit-report:1.0.0",
+  "title": "Design Intelligence Audit Report",
+  "type": "object",
+  "required": ["schemaVersion", "project", "audit", "scores", "findings", "checks", "artifacts"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "project": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "repository": { "type": "string" }, "profile": { "type": "string" }, "commit": { "type": "string" } }, "additionalProperties": true },
+    "audit": { "type": "object", "required": ["id", "createdAt", "mode", "scope"], "properties": { "id": { "type": "string" }, "createdAt": { "type": "string", "format": "date-time" }, "mode": { "enum": ["read-only", "implementation-review"] }, "scope": { "type": "array", "items": { "type": "string" } }, "environment": { "type": "string" }, "limitations": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": true },
+    "scores": { "type": "object", "required": ["overall", "dimensions"], "properties": { "overall": { "type": ["number", "null"], "minimum": 0, "maximum": 100 }, "method": { "type": "string" }, "dimensions": { "type": "object", "additionalProperties": { "type": "object", "required": ["score", "evidence"], "properties": { "score": { "type": ["number", "null"], "minimum": 0, "maximum": 100 }, "evidence": { "type": "array", "items": { "type": "string" } }, "notes": { "type": "string" } }, "additionalProperties": true } } }, "additionalProperties": true },
+    "findings": { "type": "array", "items": { "type": "object", "required": ["id", "severity", "title", "evidence", "impact", "recommendation"], "properties": { "id": { "type": "string" }, "severity": { "enum": ["critical", "high", "medium", "low", "info"] }, "title": { "type": "string" }, "route": { "type": "string" }, "component": { "type": "string" }, "viewport": { "type": "string" }, "evidence": { "type": "array", "items": { "type": "string" } }, "impact": { "type": "string" }, "recommendation": { "type": "string" }, "effort": { "enum": ["small", "medium", "large", "unknown"] }, "confidence": { "enum": ["high", "medium", "low"] }, "screenshot": { "type": "string" } }, "additionalProperties": true } },
+    "checks": { "type": "object", "properties": { "viewports": { "type": "array", "items": { "type": "string" } }, "commandsRun": { "type": "array", "items": { "type": "string" } }, "tests": { "type": "array", "items": { "type": "object" } }, "accessibility": { "type": "array", "items": { "type": "string" } }, "performance": { "type": "array", "items": { "type": "string" } }, "notRun": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": true },
+    "artifacts": { "type": "object", "properties": { "reportMarkdown": { "type": "string" }, "screenshots": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": true }
+  },
+  "additionalProperties": true
+}
