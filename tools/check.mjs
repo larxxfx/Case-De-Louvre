@@ -69,8 +69,8 @@ function common(path, html) {
 // Giriş ekranı (/): marka, slogan ve mağazaya geçiş
 const giris = load("");
 common("", giris);
-for (const t of ["CASE DE LOUVRE", "PARIS", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"]) if (!textOf(giris).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
-if (!giris.includes('href="magaza/"')) fail("Giriş ekranında Mağazaya Gir bağlantısı yok");
+for (const t of ["CASE DE LUEVRA", "PARIS", "Zamansız tasarım,", "seçkin dokunuş.", "MAĞAZAYA GİT"]) if (!textOf(giris).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
+if (!giris.includes('href="magaza/"')) fail("Giriş ekranında Mağazaya Git bağlantısı yok");
 const home = load("magaza");
 common("magaza", home);
 const homeText = textOf(home);

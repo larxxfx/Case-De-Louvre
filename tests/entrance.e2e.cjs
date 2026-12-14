@@ -18,7 +18,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
   const base = `http://localhost:${server.address().port}/`;
   const b = await chromium.launch();
   const errors = [];
-  for (const [name, opts] of [["iphone-se", devices["iPhone SE"]], ["iphone-15", devices["iPhone 15"]], ["ipad-dikey", devices["iPad (gen 7)"]], ["ipad-yatay", devices["iPad (gen 7) landscape"]], ["masaustu", { viewport: { width: 1440, height: 900 } }]]) {
+  for (const [name, opts] of [["iphone-se", devices["iPhone SE"]], ["iphone-15", devices["iPhone 15"]], ["ipad-dikey", devices["iPad (gen 7)"]], ["ipad-yatay", devices["iPad (gen 7) landscape"]], ["masaustu", { viewport: { width: 1440, height: 900 } }], ["android-telefon", devices["Pixel 7"]], ["android-tablet", devices["Galaxy Tab S4"]], ["iphone-yatay", devices["iPhone 15 landscape"]], ["laptop", { viewport: { width: 1280, height: 800 } }], ["masaustu-1920", { viewport: { width: 1920, height: 1080 } }]]) {
     console.log(name);
     const p = await b.newPage(opts);
     p.on("pageerror", (e) => errors.push(e.message));
@@ -32,6 +32,26 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(g.inView, "Mağazaya Gir düğmesi ilk ekranda tamamen görünür");
     ok(!g.overflow, "yatay taşma yok");
     ok(!g.nav, "giriş ekranında menü ve ürün kartı yok");
+    // Referans tasarım: logo, marka, PARIS, zambak, slogan ve düğme ilk ekranda, birbirine değmeden ve sahne oranı korunarak
+    const k = await p.evaluate(async () => {
+      await document.fonts.ready;
+      const box = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+      const h1 = document.querySelector(".giris__marka"), ad = document.createRange();
+      ad.setStart(h1.firstChild, 0); ad.setEnd(h1.firstChild, h1.firstChild.textContent.trimEnd().length);
+      const els = { logo: document.querySelector(".giris__logo").getBoundingClientRect(), marka: ad.getBoundingClientRect(), paris: box(document.querySelector(".giris__paris")), zambak: document.querySelector(".giris__fleur").getBoundingClientRect(), slogan: box(document.querySelector(".giris__slogan")), dugme: document.querySelector(".giris__btn").getBoundingClientRect() };
+      const names = Object.keys(els), cak = [];
+      for (let i = 0; i < names.length - 1; i++) { const a = els[names[i]], b = els[names[i + 1]]; if (a.bottom > b.top + 1) cak.push(`${names[i]}/${names[i + 1]}`); }
+      const st = document.querySelector(".giris__sahne").getBoundingClientRect();
+      return {
+        ekranda: Object.values(els).every((r) => r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight),
+        cak, oran: st.width / st.height, dugme: [els.dugme.width, els.dugme.height], ad: h1.textContent.replace(/\s+/g, " ").trim(),
+      };
+    });
+    ok(k.ad === "CASE DE LUEVRA PARIS", `marka adı: ${k.ad}`);
+    ok(k.ekranda, "logo, marka, slogan ve düğme ilk ekranda tamamen görünür");
+    ok(!k.cak.length, `öğeler üst üste binmiyor${k.cak.length ? ": " + k.cak.join(", ") : ""}`);
+    ok(Math.abs(k.oran - 1086 / 1448) < 0.005, `sahne görsel oranı korunuyor (${k.oran.toFixed(3)})`);
+    ok(k.dugme[0] >= 44 && k.dugme[1] >= 44, `düğme dokunmaya uygun (${Math.round(k.dugme[0])}×${Math.round(k.dugme[1])})`);
     if (name === "iphone-15") {
       await p.click(".giris__btn");
       await p.waitForURL(/\/magaza\/$/);
