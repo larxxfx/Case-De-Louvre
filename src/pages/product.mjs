@@ -1,5 +1,6 @@
 import { collectionOf } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
+import { site } from "../data/site.mjs";
 import { esc } from "../components/util.mjs";
 import { icon } from "../components/icons.mjs";
 import { season } from "../data/season.mjs";
@@ -19,6 +20,8 @@ export function productPage({ css, js, product: p, products, media }) {
   ].filter(Boolean);
   const desc = p.description || `${p.name}, ${c.device} için CASE DE LUEVRA ${c.label} koleksiyonundan bir kılıf.`;
   const ogPhoto = m.photos[0];
+  const ogPath = ogPhoto ? `assets/products/${p.slug}/photos/${ogPhoto.name}-${ogPhoto.widths.at(-1)}.jpg` : null;
+  const absUrl = (x) => (site.url ? new URL(x, site.url).href : null);
   return layout({
     root: "../../",
     path: `urunler/${p.slug}/`,
@@ -27,11 +30,14 @@ export function productPage({ css, js, product: p, products, media }) {
     description: desc.slice(0, 160),
     css,
     js,
-    ...(ogPhoto ? { ogImage: `assets/products/${p.slug}/photos/${ogPhoto.name}-${ogPhoto.widths.at(-1)}.jpg`, ogSize: ogPhoto.size } : {}),
+    ...(ogPath ? { ogImage: ogPath, ogSize: ogPhoto.size } : {}),
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Product",
       name: p.name,
+      // yalnızca doğrulanmış veriler: sayfa adresi ve sitedeki gerçek ürün fotoğrafı (fiyat yalnızca doğrulanınca, offers'ta)
+      ...(absUrl(`urunler/${p.slug}/`) ? { url: absUrl(`urunler/${p.slug}/`) } : {}),
+      ...(ogPath && absUrl(ogPath) ? { image: absUrl(ogPath) } : {}),
       brand: { "@type": "Brand", name: "CASE DE LUEVRA" },
       category: `${c.device} kılıfı`,
       ...(p.description ? { description: p.description } : {}),
