@@ -1,4 +1,7 @@
-# Case De Louvre
+# CASE DE LUEVRA
+
+Depo adı tarihsel olarak `Case-De-Louvre`; marka adı CASE DE LUEVRA. Yeni logo dosyaları: `design/brand/` (SVG ve PNG).
+
 
 Case De Louvre premium IQOS İluma kılıfları için tanıtım sitesi. Satış ve ödeme sitede yoktur; her ürün ve düğme Shopier'e (<https://www.shopier.com/casedelouvre>) gider.
 

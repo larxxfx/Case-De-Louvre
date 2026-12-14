@@ -108,3 +108,11 @@
 - Dikey/kare ekranlar: sahne ekranı doldurur. Yatay ekranlar: sahne tam yükseklikte ortada, yanlarda bordo kadife. Telefon yatayda sahne en az 520 px; düğme ilk ekranda.
 - Testler: check, npm test, entrance (10 cihaz: iPhone SE/15/yatay, Pixel 7, Galaxy Tab S4, iPad dikey/yatay, laptop, 1440, 1920), showcase, carousel, season, viewer360 perf, boutique, kalite kapısı geçti. Gerçek cihazda Safari testi yapılmadı.
 - Açık konu: "PARIS" referansta olduğu için kondu; creative-system belgesi PARIS eklenmemesini söylüyor. Sitenin diğer sayfaları hâlâ "Case De Louvre".
+
+## 14 Aralık 2026 · Marka adı: CASE DE LUEVRA
+- Sitedeki tüm "Case De Louvre / CASE DE LOUVRE" metinleri CASE DE LUEVRA oldu: başlık logosu (alt satır taslağa göre PARIS), mobil menü, alt bilgi ve yasal metin, sayfa başlıkları, meta açıklamaları, og:site_name, JSON-LD (Organization, Brand, ItemList), ürün açıklama şablonu, Hakkımızda, sunum metni ve alt metni, katalog üst etiketi, 404.
+- Görseller: ambalaj görselinde (sunum-genis, sunum-kutu) kutu kapağı, iç kapak ve sertifikadaki yazılar CASE DE LUEVRA; iç kapaktaki ve sertifikanın altındaki Louvre piramidi/saray çizimi kaldırıldı. Kış kampanyası "elde" görselindeki filigran CASE DE LUEVRA. Ürün fotoğraflarına dokunulmadı. CL monogramı (favicon, kaide, mühür) aynı kaldı.
+- Yeni logo: `design/brand/` (altın, bordo zeminli, koyu; SVG yazı yol olarak, PNG 2x).
+- `tools/check.mjs` artık derlenmiş sayfalarda eski marka adını arar (gerçek dış adresler hariç).
+- Değişmeyenler (sahibin kararı gerekir): casedelouvre.com alan adı, Instagram @casedelouvre, casedelouvre@gmail.com, Shopier mağaza adresi, Cloudflare Worker adı.
+- Testler: check, npm test, entrance, showcase, carousel, season, viewer360 perf, boutique, kalite kapısı geçti.

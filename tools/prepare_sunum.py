@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Ana sayfa "Her Sipariş, Özel Bir Sunum" bölümü: marka sahibinin verdiği referans tasarım
+"""UYARI (14 Aralık 2026): Sitedeki görseller CASE DE LUEVRA için elle güncellendi (eski marka yazıları ve Louvre çizimi
+kaldırıldı). Bu betik incoming/ kaynağından yeniden çalıştırılırsa eski marka geri gelir; önce kaynağı güncelleyin.
+Ana sayfa "Her Sipariş, Özel Bir Sunum" bölümü: marka sahibinin verdiği referans tasarım
 (incoming/sunum/referans.png, 1774×887, 12 Aralık 2026). Görseldeki ambalaj fotoğrafı (kutular, sertifika,
 kadife yuva) değiştirilmez. Üst menü şeridi kırpılır; sağdaki başlık, metin ve ikonlar görselden temizlenir
 (sitede gerçek HTML ve SVG olarak tam o alanda yer alır), kadife kıvrımları arkada sürer.
