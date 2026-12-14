@@ -46,7 +46,7 @@ The existing product, brand, content, architecture, accessibility and performanc
 - Never treat an upstream skill's example content, asset, palette or page layout as this brand's approved design.
 - Never merge, deploy, alter DNS/production settings or spend money without explicit approval.
 
-These are integration references, not a claim that skills have already been installed on every developer machine. The installer must be run in each local checkout/agent environment.
+The Design Intelligence skill and Case De Luevra project profile are committed in .claude/skills/design-intelligence, .agents/skills/design-intelligence and .design-intelligence/project.yml, so they are available in this repository checkout. The seven upstream systems still require the installer to be run in each local checkout/agent environment. A GitHub PR alone does not install software on a developer device.
 
 
 ## Mandatory automatic specialist routing
