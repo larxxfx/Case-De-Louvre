@@ -22,6 +22,13 @@ install_skill "anthropics/skills" "frontend-design"
 install_skill "anthropics/skills" "webapp-testing"
 install_skill "anthropics/skills" "skill-creator"
 
+# Impeccable installs its project-scoped skill and supported native design hook.
+npx --yes impeccable install --providers=claude,codex --scope=project
+
+# Official GSAP and Three.js skill collections.
+install_skill "greensock/gsap-skills" ""
+install_skill "CloudAI-X/threejs-skills" ""
+
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 git clone --depth 1 https://github.com/nateherkai/scroll-craft.git "$TMP_DIR/scroll-craft"
