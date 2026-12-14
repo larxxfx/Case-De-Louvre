@@ -1,6 +1,6 @@
 # Agent design toolkit
 
-This repository uses four upstream agent systems as an opt-in, locally installed toolchain. The integration keeps upstream code in its own repositories and installs the skills into the local agent workspace; it does not vendor or silently fork their source.
+This repository uses seven upstream specialist systems as an opt-in, locally installed toolchain, plus the shared Design Intelligence engine from the creative-system repository. The integration keeps upstream code in its own repositories and installs the skills into the local agent workspace; it does not vendor or silently fork their source.
 
 ## Upstream systems and roles
 
@@ -10,6 +10,10 @@ This repository uses four upstream agent systems as an opt-in, locally installed
 | Anthropic Skills | https://github.com/anthropics/skills | Use the `frontend-design`, `webapp-testing` and `skill-creator` skills as focused workflows. |
 | Taste Skill | https://github.com/Leonxlnx/taste-skill | Frontend art direction, authentic imagery, layout and browser-based quality gates. |
 | Scroll Craft | https://github.com/nateherkai/scroll-craft | Selective scroll-led storytelling, depth planning, responsive motion and scroll verification. |
+| Impeccable | https://github.com/pbakaus/impeccable | Design critique, interface polish, audits and project-aware frontend guidance. |
+| GSAP Skills | https://github.com/greensock/gsap-skills | Official GSAP API, timelines, ScrollTrigger, framework integration and animation performance. |
+| Three.js Skills | https://github.com/CloudAI-X/threejs-skills | Current Three.js API, 3D scenes, PBR materials, lighting, loaders, interaction and performance. |
+| Design Intelligence | https://github.com/larxxfx/design-case-de-luevra-creative-system- | Project-aware audits, profiles, evidence-backed reports and portfolio quality tracking. |
 
 ## Install
 
@@ -19,7 +23,7 @@ From the repository root, run:
 bash scripts/install-agent-toolkit.sh
 ```
 
-The installer uses the Agent Skills CLI for Design DNA, Taste Skill and the selected Anthropic skills. It also places the complete Scroll Craft skill folder in both Claude Code and Codex project skill directories. It requires Git, Node.js/npm and network access. Review upstream repositories and licenses before updating; rerun the installer to refresh.
+The installer uses the Agent Skills CLI for Design DNA, Taste Skill, Impeccable, GSAP Skills, Three.js Skills and the selected Anthropic skills; it also runs Impeccable's project installer for its supported native setup. It also places the complete Scroll Craft skill folder in both Claude Code and Codex project skill directories. It requires Git, Node.js/npm and network access. Review upstream repositories and licenses before updating; rerun the installer to refresh.
 
 ## Required execution order
 
@@ -50,3 +54,13 @@ These are integration references, not a claim that skills have already been inst
 Automatically select and invoke relevant installed helpers for each task without asking the user which one to use. Use Design DNA for reference analysis and design tokens; Taste Skill for visual direction and frontend polish; Anthropic frontend-design for frontend work; webapp-testing for browser verification; Scroll Craft only for meaningful scroll-led storytelling; skill-creator only for skill authoring. Read CLAUDE.md and the project instructions first. The approved Case De Luevra identity and product constraints take precedence. Never claim a skill ran unless it was actually invoked. Report which specialists were used and why.
 
 The user's permission covers automatic specialist selection and use for analysis, design, coding assistance and testing. It does not authorize destructive changes, paid API usage, purchases, secrets disclosure, production data changes, DNS/domain/hosting changes, merging, deployment or publishing. Preserve existing files and customizations.
+
+
+## Additional specialist routing — Impeccable, GSAP and Three.js
+
+- **Impeccable:** use for design critique, audit, polish and frontend quality improvements. Run /impeccable init when setting up a fresh project after installation. Its generic recommendations must never override the approved brand or product constraints.
+- **GSAP Skills:** use the relevant gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-react, gsap-plugins, gsap-performance, gsap-utils or gsap-frameworks skill when implementing or reviewing motion. Prefer GSAP only when it fits the existing stack; do not add the GSAP runtime package just because the skill is installed.
+- **Three.js Skills:** use relevant threejs-* skills only for a justified 3D scene, product viewer, lighting, materials, asset pipeline or performance task. Do not add Three.js/React Three Fiber dependencies or a 3D scene just because the skills are installed.
+- **Design Intelligence:** use the shared project profile and read-only audit workflow for cross-project quality audits. Keep project profiles isolated.
+
+Use reduced-motion alternatives, mobile/tablet fallbacks and performance budgets. 3D and scroll effects are opt-in per task, not global defaults.
