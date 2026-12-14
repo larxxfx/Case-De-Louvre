@@ -133,7 +133,8 @@ async function drag(p, box, from, to, steps, dy = 0) {
     const sb = await side.boundingBox();
     await p.mouse.click(Math.min(sb.x + sb.width * 0.8, box.x + box.width - 4), sb.y + sb.height * 0.5);
     await settle(p);
-    ok(p.url() === url && (await idx(p)) === k + 2, "yan karta dokununca o ürün öne geliyor");
+    // sekme seçimi adrese #cihaz yazar (cihaz-önce akışı); sayfa değişmemeli
+    ok(p.url().split("#")[0] === url && (await idx(p)) === k + 2, "yan karta dokununca o ürün öne geliyor (sayfa değişmiyor)");
 
     // Öndeki karta dokununca doğru ürün sayfası
     const want = first[(await idx(p)) - 1];

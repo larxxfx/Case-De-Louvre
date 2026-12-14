@@ -56,16 +56,32 @@
     state.filter = valid ? h : "all";
   }
 
+  // Cihaz-önce akışı: sayfanın üstündeki model vitrini sekmeleri ([data-c3d-tab]) ile ızgara aynı seçimi paylaşır.
+  // Vitrin sekmesi seçilince ızgara o cihaza süzülür; çip veya adresle (#cihaz) seçilince vitrin o sekmeye geçer.
+  // "Tümü" yalnızca ızgarayı açar; vitrin son seçilen sekmede kalır.
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-c3d-tab]"));
+  function setFilter(id) {
+    state.filter = id;
+    history.replaceState(null, "", id === "all" ? location.pathname + location.search : "#" + id);
+    apply();
+  }
+  function syncTab() {
+    if (state.filter === "all") return;
+    var t = tabs.filter(function (x) { return x.dataset.c3dTab === state.filter; })[0];
+    if (t && t.getAttribute("aria-selected") !== "true") t.click();
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { if (state.filter !== t.dataset.c3dTab) setFilter(t.dataset.c3dTab); });
+  });
+
   chips.forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.filter = b.dataset.filter;
-      history.replaceState(null, "", state.filter === "all" ? location.pathname + location.search : "#" + state.filter);
-      apply();
-    });
+    b.addEventListener("click", function () { setFilter(b.dataset.filter); syncTab(); });
   });
   q.addEventListener("input", function () { state.q = q.value; apply(); });
   sort.addEventListener("change", function () { state.sort = sort.value; apply(); });
-  window.addEventListener("hashchange", function () { fromHash(); apply(); });
+  window.addEventListener("hashchange", function () { fromHash(); apply(); syncTab(); });
   fromHash();
   apply();
+  // Vitrin betiği (carousel.js) bu betikten sonra yüklenir; sekme eşlemesi o hazır olunca yapılır.
+  setTimeout(syncTab, 0);
 })();

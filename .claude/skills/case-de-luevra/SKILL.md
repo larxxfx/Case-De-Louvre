@@ -27,7 +27,7 @@ Bu site gerçek ürün satan bir markanın yüzü; bir hata müşteriyi yanlış
 | Görsel kalite incelemesi | design-taste-frontend | yalnızca inceleme; palet/stok foto/render dağıtma kuralları bu markada geçersiz |
 | Kaydırma hikâyesi | scroll-craft | önce BRIEF (`design/scrollcraft/`), ücretli kie.ai yok |
 | Arayüz uygulama | frontend-design | mevcut bileşen ve token'larla |
-| Tarayıcı doğrulama | webapp-testing | + projenin kendi testleri |
+| Tarayıcı doğrulama | webapp-testing | + projenin kendi testleri; `with_server.py --server "exec python3 -m http.server …"` (exec olmadan sunucu sahipsiz kalır, sonraki çalıştırma boş yanıt alır) |
 | Animasyon / 3D | gsap-*, threejs-* | yalnızca gerekçeli, dist ağırlığı ölçülerek |
 | Denetim raporu | design-intelligence | salt okunur |
 

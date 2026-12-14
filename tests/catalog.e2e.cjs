@@ -73,6 +73,15 @@ async function catalogTests(page, base) {
   ok((await page.locator("[data-group]:visible").count()) === 3, "varsayılan sırada 3 koleksiyon grubu");
   await page.goto(`${base}urunler/#iluma-i`);
   ok((await visible()) === 4, "adresle (#iluma-i) açılan filtre");
+  // Cihaz-önce akışı: üstteki model vitrini ile alttaki ızgara aynı cihaz seçimini paylaşır
+  await page.waitForTimeout(100);
+  ok((await page.getAttribute('[data-c3d-tab="iluma-i"]', "aria-selected")) === "true", "adresle açılınca vitrin de ILUMA i sekmesinde");
+  await page.click('[data-c3d-tab="iluma-i-prime"]');
+  ok((await visible()) === 4 && page.url().endsWith("#iluma-i-prime") && (await page.getAttribute('[data-filter="iluma-i-prime"]', "aria-pressed")) === "true", "vitrin sekmesi ızgarayı süzüyor ve adrese yazıyor (#iluma-i-prime)");
+  await page.click('[data-filter="iluma-i-one"]');
+  ok((await page.getAttribute('[data-c3d-tab="iluma-i-one"]', "aria-selected")) === "true", "ızgara çipi vitrin sekmesini değiştiriyor");
+  await page.click('[data-filter="all"]');
+  ok((await visible()) === 22 && (await page.getAttribute('[data-c3d-tab="iluma-i-one"]', "aria-selected")) === "true", "'Tümü' ızgarayı açar, vitrin son sekmede kalır");
   const out = page.locator('.pcard:has-text("Soft Purple Case")');
   ok((await out.locator(".stock--out").count()) === 1, "tükenen ürün katalogda görünüyor ve 'Tükendi' rozetli");
 }
