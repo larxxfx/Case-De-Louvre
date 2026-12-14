@@ -11,6 +11,7 @@
     "products": "python3 tools/prepare_products.py",
     "shots": "node tools/build.mjs && node tools/shots.cjs",
     "assets": "python3 tools/prepare_assets.py",
-    "audit": "node tools/build.mjs && node tests/quality.audit.cjs"
+    "audit": "node tools/build.mjs && node tests/quality.audit.cjs",
+    "a11y": "node tools/build.mjs && node tests/a11y.e2e.cjs"
   }
 }
