@@ -10,7 +10,7 @@ export const site = {
   url: process.env.SITE_URL ?? "https://www.casedelouvre.com/",
   title: "CASE DE LUEVRA | Premium IQOS Kılıfları",
   description:
-    "CASE DE LUEVRA: IQOS cihazları için premium kılıf koleksiyonları; ILUMA i PRIME, ILUMA i ONE ve ILUMA i modelleriyle uyumlu. Tüm siparişler Shopier üzerinden güvenle alınır.",
+    "CASE DE LUEVRA: IQOS ILUMA cihazları için premium kılıf ve aksesuar koleksiyonları. Modelinize uygun kılıfı seçin, siparişinizi Shopier üzerinden verin.",
   brand: "CASE DE LUEVRA",
   established: "PARIS",
   slogan: "Elegance is not just a style, it’s a statement.",

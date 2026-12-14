@@ -18,7 +18,7 @@ export function entrancePage({ css, js }) {
     path: "",
     bare: true,
     title: "CASE DE LUEVRA | Zamansız tasarım, seçkin dokunuş",
-    description: site.description,
+    description: "CASE DE LUEVRA dijital butiğine hoş geldiniz. Zamansız tasarım, seçkin dokunuş: IQOS ILUMA cihazlarınız için premium kılıflar.",
     ogImage: "assets/img/giris-og-1200.jpg",
     ogSize: [1200, 630],
     css,
