@@ -1,6 +1,11 @@
-/* Showroom prototipi (/showroom/): gerçek fotoğraflar DOM'da (iPad Safari'de keskin), konumlar JS ile transform. */
-html,body{background:#1d0409;height:100%}
-body{overflow:hidden;overscroll-behavior:none}
+/* Showroom (/showroom/): gerçek fotoğraflar DOM'da (iPad Safari'de keskin), konumlar JS ile transform.
+   Sahne ekrana sabit; altındaki görünmez kaydırma izi (.sx-iz) sayfanın doğal kaydırmasını ürün geçişine bağlar:
+   kaydırdıkça ürünler yay boyunca kayar, tarayıcının yumuşak oturtması (scroll-snap proximity) en yakını merkeze getirir. */
+html{background:#1d0409;scroll-snap-type:y proximity}
+body{background:#1d0409;margin:0;overscroll-behavior-y:none}
+html.sx-kilit{overflow:hidden;scroll-snap-type:none}
+.sx-iz{position:absolute;top:0;left:0;width:1px;pointer-events:none}
+.sx-iz span{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sx{position:fixed;inset:0;color:var(--cream);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 

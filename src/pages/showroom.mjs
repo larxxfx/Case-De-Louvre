@@ -100,6 +100,7 @@ export function showroomPage({ css, js, products }) {
       <button type="button" class="sx-tour" data-sx-tour aria-pressed="true">Açı turu</button>
     </div>
   </section>
-</div>`,
+</div>
+<div class="sx-iz" data-sx-iz aria-hidden="true">${items.map(() => "<span></span>").join("")}</div>`,
   });
 }
