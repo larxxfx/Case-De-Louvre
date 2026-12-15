@@ -4,16 +4,24 @@ import { icon } from "./icons.mjs";
 
 // Yılbaşı "Hediye Seçkisi" bandı: fildişi krem saten (sahibin kumaş fotoğrafı, tools/prepare_gift_fabric.py) üzerinde sahibin üç ürünü, orijinal gri kumaşlı
 // fotoğraflarıyla çerçeve içinde. Yalnızca season.aktif iken. Ürünler kendi sayfalarına bağlanır.
-export function seasonGiftSection(products) {
+const foto = (p, ph) => {
+  const w = ph.widths[ph.widths.length - 1], base = `assets/products/${p.slug}/photos/${ph.name}-${w}`;
+  return `<picture class="hediye__foto"><source type="image/avif" srcset="${base}.avif"><source type="image/webp" srcset="${base}.webp"><img src="${base}.jpg" width="${ph.size[0]}" height="${ph.size[1]}" alt="${esc(p.name)}" loading="lazy" decoding="async"></picture>`;
+};
+
+export function seasonGiftSection(products, media) {
   const h = season.aktif && season.hediye;
   if (!h) return "";
-  const list = h.urunler.map((slug) => products.find((p) => p.slug === slug)).filter(Boolean);
-  if (list.length !== h.urunler.length) throw new Error("hediye seçkisi: ürün bulunamadı");
+  // Yalnızca gerçek fotoğrafı olan ürünler; üçü de yoksa bant hiç gösterilmez (fotoğrafsız kart yok).
+  const list = h.urunler
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p) => p && media[p.slug] && media[p.slug].photos.length);
+  if (list.length !== h.urunler.length) return "";
   const cards = list
     .map(
       (p, i) => `<li class="hediye__urun hediye__urun--${i + 1}">
         <a href="urunler/${p.slug}/" class="hediye__link">
-          <picture class="hediye__foto"><source type="image/avif" srcset="assets/products/${p.slug}/photos/01-458.avif"><source type="image/webp" srcset="assets/products/${p.slug}/photos/01-458.webp"><img src="assets/products/${p.slug}/photos/01-458.jpg" width="458" height="458" alt="${esc(p.name)}" loading="lazy" decoding="async"></picture>
+          ${foto(p, media[p.slug].photos[0])}
           <span class="hediye__ad">${esc(p.name)}</span>
         </a>
       </li>`,

@@ -52,7 +52,7 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
     <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyon sayfası ${icon("arrowRight")}</a></p>
   </div>
 </section>
-${seasonGiftSection(products)}
+${seasonGiftSection(products, media)}
 ${seasonCampaignSection()}
 ${collectionsSection()}
 ${aboutSection()}
