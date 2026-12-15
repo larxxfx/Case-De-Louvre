@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Erişilebilirlik taraması: axe-core (WCAG 2.0/2.1/2.2 A ve AA kuralları), tüm sayfalar × iPhone 15 ve masaüstü.
-// Tek bir ihlal testi düşürür. Kurulum: npm install --no-save playwright@1 axe-core@4.14.1 ; önce: node tools/build.mjs
+// Tek bir ihlal testi düşürür. Kurulum: npm install --no-save playwright@1 axe-core@4.14.1 (ikisi tek komutta) ; önce: node tools/build.mjs
 // Not: otomatik tarama sorunların yalnızca bir kısmını bulur; klavye ve ekran okuyucu denetiminin yerine geçmez.
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium, devices } = require("playwright");
 let AXE;
 try { AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"); }
-catch { console.error("axe-core bulunamadı: npm install --no-save axe-core@4.14.1"); process.exit(1); }
+catch { console.error("axe-core bulunamadı: npm install --no-save playwright@1 axe-core@4.14.1"); process.exit(1); }
 const DIST = path.join(__dirname, "..", "dist");
 const T = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".png": "image/png" };
 const server = http.createServer((q, r) => {
