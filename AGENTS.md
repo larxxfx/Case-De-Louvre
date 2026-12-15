@@ -1,14 +1,17 @@
-<!-- BEGIN SHARED AGENT TOOLKIT RULES -->
-## Shared Agent Toolkit — automatic routing
+# Case De Luevra — agent instructions
 
-For every relevant task, automatically inspect and use the installed specialist skills without asking the user which one to invoke:
-- Design DNA for approved reference analysis, design-token extraction and project-specific visual profiles.
-- Taste Skill for art direction, layout, typography, imagery and frontend polish.
-- Scroll Craft only when scroll-led storytelling or scroll-driven motion materially serves the brief.
-- Anthropic frontend-design for frontend design; webapp-testing for browser verification; skill-creator only for authoring/refining skills.
-- Design Intelligence for project discovery, audits and evidence-backed quality reports.
+Read CLAUDE.md and AI_TOOLKIT.md before making changes. The active project profile is .design-intelligence/project.yml.
 
-Read AI_TOOLKIT.md, the project's own instructions, and .design-intelligence/project.yml when present. The active project's approved identity and constraints always outrank generic defaults. If a skill is missing or unavailable, state that accurately; never claim it ran. Do not ask permission to select or invoke a relevant installed skill.
+## Automatic specialist routing
+- Design DNA: analyze approved visual references and extract design tokens.
+- Anthropic frontend-design: frontend design work; webapp-testing: browser and responsive verification; skill-creator: authoring skills only.
+- Taste Skill: art direction, typography, layout, imagery and frontend polish.
+- Scroll Craft: only when scroll-led storytelling materially serves the brief.
+- Design Intelligence: use .agents/skills/design-intelligence/SKILL.md for read-only audits and evidence-backed reports.
+- Impeccable: critique, audit and polish interfaces without overriding the approved brand.
+- GSAP Skills: use relevant official skills for timelines, ScrollTrigger, framework integration and motion performance.
+- Three.js Skills: use relevant skills only for justified 3D scenes, product viewing, lighting, materials, loaders and performance.
 
-This permission covers selecting and using specialist skills for analysis, design, coding assistance and testing. It does not authorize destructive changes, paid API usage, purchases, production data changes, merging, deployment, DNS/domain changes or publishing. Preserve existing files and local customizations.
-<!-- END SHARED AGENT TOOLKIT RULES -->
+Use only specialists relevant to the task. Do not add GSAP or Three.js runtime dependencies, gratuitous motion or 3D solely because skills are installed. Preserve the approved Case De Luevra identity, verified product data, Shopier checkout, responsive behavior, accessibility and reduced-motion support.
+
+Never claim a skill ran unless it was actually invoked. Do not merge, deploy, change DNS/Cloudflare production settings, spend money or publish without explicit approval.

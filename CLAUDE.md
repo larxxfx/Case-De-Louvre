@@ -32,17 +32,30 @@
 - Report actual command output. Never claim tests, deployment, or visual verification that did not happen.
 - Keep changes on the current feature branch and open/update a PR for human review. Do not merge it automatically.
 
-<!-- BEGIN SHARED AGENT TOOLKIT RULES -->
-## Shared Agent Toolkit — automatic routing
+## Agent design toolkit
+- The four upstream systems and their responsibilities are documented in `AI_TOOLKIT.md`. Read it before visual/design work.
+- Install the project-scoped skills with `bash scripts/install-agent-toolkit.sh` when setting up a fresh local checkout. This is a local setup step; a GitHub commit alone does not install software on a developer's device.
+- For reference-led visual work: Design DNA → Taste Skill → (only when justified) Scroll Craft. Use Anthropic `frontend-design` for UI direction, `webapp-testing` for browser verification and `skill-creator` only for skill authoring.
+- The project's existing brand/product constraints in this file are the highest-priority rules. Upstream defaults never authorize redesigning approved pages, inventing product assets/data, adding gratuitous 3D/scroll effects, changing checkout, or weakening mobile/reduced-motion/accessibility requirements.
+- Do not merge the toolkit PR or deploy/publish anything without explicit user approval.
 
-For every relevant task, automatically inspect and use the installed specialist skills without asking the user which one to invoke:
-- Design DNA for approved reference analysis, design-token extraction and project-specific visual profiles.
-- Taste Skill for art direction, layout, typography, imagery and frontend polish.
-- Scroll Craft only when scroll-led storytelling or scroll-driven motion materially serves the brief.
-- Anthropic frontend-design for frontend design; webapp-testing for browser verification; skill-creator only for authoring/refining skills.
-- Design Intelligence for project discovery, audits and evidence-backed quality reports.
 
-Read AI_TOOLKIT.md, the project's own instructions, and .design-intelligence/project.yml when present. The active project's approved identity and constraints always outrank generic defaults. If a skill is missing or unavailable, state that accurately; never claim it ran. Do not ask permission to select or invoke a relevant installed skill.
+## Automatic specialist routing
 
-This permission covers selecting and using specialist skills for analysis, design, coding assistance and testing. It does not authorize destructive changes, paid API usage, purchases, production data changes, merging, deployment, DNS/domain changes or publishing. Preserve existing files and local customizations.
-<!-- END SHARED AGENT TOOLKIT RULES -->
+Do not ask the user which helper to use. For every relevant task, automatically select and invoke the installed specialists:
+- Design DNA for approved reference analysis and design-token extraction.
+- Taste Skill for art direction, visual hierarchy, typography, layout, imagery and frontend polish.
+- Anthropic frontend-design for frontend design work.
+- Anthropic webapp-testing for browser interaction, responsive and regression checks.
+- Scroll Craft only when scroll-led storytelling materially serves the brief.
+- Anthropic skill-creator only when creating or refining reusable skills.
+
+Read AI_TOOLKIT.md before design/frontend tasks. This project's approved brand, product, architecture and responsive constraints always take precedence. Use only relevant specialists, report which ones were actually invoked, and never claim a skill ran when it did not. The user authorizes automatic specialist selection and invocation without asking; this does not authorize destructive changes, paid API usage, purchases, production data changes, DNS/domain/hosting changes, merging, deployment or publishing.
+
+
+## Additional specialist systems
+- Use Impeccable for design critique, audits and polish; run /impeccable init during fresh project setup. Brand and product rules in this file outrank generic recommendations.
+- Use GSAP Skills for relevant animation API guidance, timelines, ScrollTrigger and performance. Do not add GSAP runtime dependencies unless implementation requires them.
+- Use Three.js Skills for justified 3D scenes, product viewing, materials, lighting, loaders and performance. Do not introduce 3D or dependencies merely because the skills are installed.
+- Use the committed Design Intelligence skill in .claude/skills/design-intelligence/SKILL.md for profile-aware, read-only audits and evidence-backed reports. Read .design-intelligence/project.yml before auditing.
+- For every motion/3D change, check mobile/iPad fallbacks, reduced motion, accessibility and performance. Use only specialists relevant to the task.
