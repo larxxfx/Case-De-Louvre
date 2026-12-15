@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Yaşayan kumaş (WebGL) varlıkları.
 - Kadife dokusu: sahibin bordo kadife fotoğrafı (design/kumas/bordo-kadife-kaynak.png, 1774×887) → src/assets/kumas/
-  kadife-{1600,960}.{webp,jpg}. Aynı görsel WebGL olmayan cihazlarda durağan arka plandır.
+  kadife-{1774,1200,800}.{avif,webp,jpg}. Aynı görsel WebGL olmayan cihazlarda durağan arka plandır.
 - Giriş perdeleri maskesi: giriş sahnesindeki bordo kadife perdeler (renk tonu + doygunluk) → src/assets/kumas/
   giris-{yatay,dikey}-perde.png (gri tonlu, yumuşak kenarlı). Kumaş hareketi yalnızca bu maskenin içinde olur;
   kemer, kapı, butik ve yazılar kıpırdamaz.
@@ -18,8 +18,9 @@ OUT = ROOT / "src" / "assets" / "kumas"
 OUT.mkdir(parents=True, exist_ok=True)
 
 src = Image.open(ROOT / "design" / "kumas" / "bordo-kadife-kaynak.png").convert("RGB")
-for w in (1600, 960):
-    r = src.resize((w, round(src.height * w / src.width)), Image.LANCZOS)
+for w in (1774, 1200, 800):  # 1774: kaynağın kendisi (büyütülmez)
+    r = src if w == src.width else src.resize((w, round(src.height * w / src.width)), Image.LANCZOS)
+    r.save(OUT / f"kadife-{w}.avif", quality=64)
     r.save(OUT / f"kadife-{w}.webp", quality=84, method=6)
     r.save(OUT / f"kadife-{w}.jpg", quality=86, optimize=True, progressive=True)
     print(f"kadife-{w}", r.size)

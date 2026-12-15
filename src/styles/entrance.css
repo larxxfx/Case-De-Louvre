@@ -21,9 +21,10 @@ body{background:#140507}
 .menu-open .giris__menu-btn .i-close{display:inline-grid}
 
 /* Menü: tam ekran koyu bordo katman, ortada serif bağlantılar */
-.giris__menu{position:fixed;z-index:2;inset:0;display:grid;place-items:center;background:rgba(22,5,8,.96);visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.giris__menu{position:fixed;z-index:2;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(22,5,8,.8),rgba(22,5,8,.8)),#1d0409 image-set(url(assets/kumas/kadife-800.avif) type("image/avif"),url(assets/kumas/kadife-800.webp) type("image/webp"),url(assets/kumas/kadife-800.jpg) type("image/jpeg")) 30% 60%/cover no-repeat;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
 .menu-open .giris__menu{visibility:visible;opacity:1;transition:opacity .3s}
-.giris__menu ul{list-style:none;margin:0;padding:0;text-align:center}
+.giris__menu ul{list-style:none;margin:0;padding:0;text-align:center;transform:scale(.97);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.menu-open .giris__menu ul{transform:none}
 .giris__menu a{display:inline-block;padding:.45em 1em;font-family:var(--serif);font-weight:400;font-size:clamp(24px,4.2vw,40px);line-height:1.2;color:var(--ink);text-decoration:none}
 .giris__menu a:hover{color:#fff4dd}
 

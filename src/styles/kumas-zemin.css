@@ -1,0 +1,27 @@
+/* Ortak kumaş arka planı (src/components/fabric.mjs). Katman bölümün en altında; içerik üstte.
+   Odak noktası (--fx/--fy) her ekran biçimi için ayrı: kumaşın büyük kıvrımları yatayda, dikey tablette ve telefonda
+   kadrajda kalır. --ortu: yalnızca okunabilirlik için düz, kontrollü koyu örtü (geçişli değil). */
+.kz{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#1d0409}
+.kz picture,.kz img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
+.kz img{object-fit:cover;object-position:var(--fx,50%) var(--fy,50%)}
+.kz::after{content:"";position:absolute;inset:0;background:rgba(20,4,8,var(--ortu,.3))}
+@media (max-aspect-ratio:1/1){.kz img{object-position:var(--fxt,var(--fx,50%)) var(--fyt,var(--fy,50%))}}
+@media (max-aspect-ratio:3/4) and (max-width:600px){.kz img{object-position:var(--fxm,var(--fxt,50%)) var(--fym,var(--fyt,50%))}}
+/* Odak noktaları: kaynakta büyük diyagonal kıvrım sol-orta (x≈30%), ağır alt kıvrım sol-alt (y≈62%), ışıklı sırt sağ-üst (x≈78%) */
+.kz--katalog{--fx:50%;--fy:60%;--fxt:32%;--fyt:55%;--fxm:28%;--fym:56%;--ortu:.42}
+.kz--showroom{--fx:50%;--fy:50%;--fxt:62%;--fyt:50%;--fxm:66%;--fym:50%;--ortu:.18}
+.kz--urun{--fx:30%;--fy:66%;--fxt:30%;--fyt:62%;--fxm:24%;--fym:62%;--ortu:.62}
+.kz--yilbasi{--fx:55%;--fy:40%;--fxt:72%;--fyt:42%;--fxm:76%;--fym:40%;--ortu:.4}
+.kz--hakkimizda{--fx:70%;--fy:35%;--fxt:78%;--fyt:35%;--fxm:80%;--fym:30%;--ortu:.55}
+.kz--iletisim{--fx:25%;--fy:75%;--fxt:22%;--fyt:72%;--fxm:20%;--fym:70%;--ortu:.62}
+/* Menü panelleri: durağan kumaş yüzeyi (menü kısa süre açık kalır; WebGL gerekmez), açılışta yumuşak belirme ve yakınlaşma */
+.kz-panel{background:#1d0409 image-set(url(assets/kumas/kadife-800.avif) type("image/avif"),url(assets/kumas/kadife-800.webp) type("image/webp"),url(assets/kumas/kadife-800.jpg) type("image/jpeg")) 30% 60%/cover no-repeat}
+/* Kumaşlı bölümler: kendi katman bağlamı; kumaş bölümün en altında */
+.page-hero--kumas,.pdp-sahne,.about,.kis-kampanya,.site-footer{position:relative;isolation:isolate}
+.page-hero--kumas{background-image:none!important}
+.page-hero--kumas>.kz{z-index:-2} /* sayfa başlığının alt kenarındaki mevcut geçiş katmanı kumaşın üstünde kalır */
+.kup-alan>.kz.kz{position:absolute;z-index:-1} /* kış teması doğrudan çocukları öne alır; kumaş altta kalmalı */
+/* Mobil menü (sayfalar) ve giriş menüsü: kumaş yüzeyi, açılışta yumuşak belirme + hafif yakınlaşma */
+@media (max-width:900px){
+  .js .site-nav{background:linear-gradient(rgba(22,5,8,.72),rgba(22,5,8,.72)),#1d0409 image-set(url(assets/kumas/kadife-800.avif) type("image/avif"),url(assets/kumas/kadife-800.webp) type("image/webp"),url(assets/kumas/kadife-800.jpg) type("image/jpeg")) 30% 60%/cover no-repeat}
+}

@@ -62,17 +62,25 @@ const fark = (p, a, b, kutular) => p.evaluate(async ([a, b, kutular]) => {
   console.log("sahneler (/kumas/)");
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
   await p.goto(base + "kumas/", { waitUntil: "networkidle" }); await p.waitForTimeout(600);
-  for (const i of [0, 1, 2, 3]) { await p.evaluate((i) => scrollTo(0, document.querySelectorAll(".ks__sahne")[i].offsetTop), i); await p.waitForTimeout(1600); }
+  await p.addStyleTag({ content: ".kumas-gl{transition:none!important}" }); // ölçümde belirme geçişi beklenmez
+  for (let i = 0; i < 8; i++) {
+    await p.evaluate((i) => scrollTo(0, document.querySelectorAll(".ks__sahne")[i].offsetTop), i);
+    await p.waitForFunction((i) => document.querySelectorAll(".ks__sahne .kz")[i].classList.contains("kumas-hazir"), i, { timeout: 15000 }).catch(() => {});
+  }
   await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(600);
-  const ks = await p.evaluate(() => [...document.querySelectorAll(".ks__sahne")].map((e) => [e.dataset.kumas, e.classList.contains("kumas-hazir")]));
-  ok(ks.length === 4 && ks.every((x) => x[1]), `4 sahne çizildi (${ks.map((x) => x[0]).join(", ")})`);
-  const f0 = await p.evaluate(() => document.querySelectorAll(".ks__sahne")[3]._kumasKare || 0); await p.waitForTimeout(800);
-  const f1 = await p.evaluate(() => document.querySelectorAll(".ks__sahne")[3]._kumasKare || 0);
+  const ks = await p.evaluate(() => [...document.querySelectorAll(".ks__sahne .kz")].map((e) => [e.dataset.kumas, e.classList.contains("kumas-hazir")]));
+  ok(ks.length === 8 && ks.every((x) => x[1]), `8 sahne çizildi (${ks.map((x) => x[0]).join(", ")})`);
+  const f0 = await p.evaluate(() => document.querySelectorAll(".ks__sahne .kz")[7]._kumasKare || 0); await p.waitForTimeout(800);
+  const f1 = await p.evaluate(() => document.querySelectorAll(".ks__sahne .kz")[7]._kumasKare || 0);
   ok(f1 === f0, `ekran dışındaki sahne duruyor (${f0} → ${f1} kare)`);
-  for (const i of [0, 1, 2, 3]) {
+  for (let i = 0; i < 8; i++) {
     await p.evaluate((i) => { const s = document.querySelectorAll(".ks__sahne")[i]; scrollTo(0, s.offsetTop); }, i);
-    await p.evaluate((i) => { document.querySelectorAll(".ks__sahne")[i]._kumasFaz = 0; }, i); await p.waitForTimeout(450); const a = await p.screenshot();
-    await p.evaluate((i) => { document.querySelectorAll(".ks__sahne")[i]._kumasFaz = 0.99999; }, i); await p.waitForTimeout(450); const c = await p.screenshot();
+    await p.waitForFunction((i) => document.querySelectorAll(".ks__sahne .kz")[i].classList.contains("kumas-hazir"), i, { timeout: 15000 }).catch(() => {});
+    const kare = (i) => p.evaluate((i) => document.querySelectorAll(".ks__sahne .kz")[i]._kumasKare || 0, i);
+    const yeniKare = async (i) => { const k0 = await kare(i); await p.waitForFunction(([i, k0]) => (document.querySelectorAll(".ks__sahne .kz")[i]._kumasKare || 0) > k0 + 1, [i, k0], { timeout: 15000 }); };
+    await p.waitForTimeout(600); // kaydırmadan sonra görünürlük gözlemcisi
+    await p.evaluate((i) => { document.querySelectorAll(".ks__sahne .kz")[i]._kumasFaz = 0; }, i); await yeniKare(i); const a = await p.screenshot();
+    await p.evaluate((i) => { document.querySelectorAll(".ks__sahne .kz")[i]._kumasFaz = 0.99999; }, i); await yeniKare(i); const c = await p.screenshot();
     const [d] = await fark(p, a, c, [[0, 0, 1280, 800]]);
     ok(d < 0.05, `${ks[i][0]}: döngü dikişi görünmüyor (ortalama fark ${d.toFixed(3)})`);
   }

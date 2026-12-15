@@ -1,3 +1,4 @@
+import { fabricBg } from "./fabric.mjs";
 import { season } from "../data/season.mjs";
 import { esc, picture } from "./util.mjs";
 import { icon } from "./icons.mjs";
@@ -15,6 +16,7 @@ export function seasonCampaignSection() {
     )
     .join("\n    ");
   return `<section class="kis-kampanya" id="kis-koleksiyonu" aria-labelledby="kis-title">
+  ${fabricBg("yilbasi")}
   <div class="container">
     <div class="kis-vitrin" role="group" tabindex="0" aria-label="Kış koleksiyonu görselleri">
     ${panels}

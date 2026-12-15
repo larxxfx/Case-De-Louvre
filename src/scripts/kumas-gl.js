@@ -8,13 +8,18 @@
 // Performans: dokunmatik / küçük ekranda düşük çözünürlük ve 30 fps; sekme arka plandayken ya da sahne ekran dışındayken durur.
 // WebGL yoksa, veri tasarrufu açıksa ya da azaltılmış hareket isteniyorsa hiçbir şey yapılmaz: altındaki fotoğraf kalır.
 (function () {
+  // amp: bükülme, frek: kıvrım sıklığı, isik: ışık gücü, kis: genel parlaklık, sure: döngü (sn), dokuma: lif dokusu,
+  // kar: kar, yon: akış yönü, ayna: dokuyu aynala, olcek/kx/ky: kesit (yakınlık ve kaydırma), zoom: döngü boyunca yavaş yakınlaşma
   var PRESETS = {
-    // amp: bükülme, frek: kıvrım sıklığı, isik: ışık gücü, kis: genel parlaklık, sure: döngü (sn), dokuma: lif dokusu, kar: kar
-    giris: { amp: 0.0065, frek: 1.15, isik: 0.42, kis: 1.0, sure: 26, dokuma: 0.0, kar: 0, yon: 1 },
-    anagiris: { amp: 0.016, frek: 0.9, isik: 0.5, kis: 1.0, sure: 30, dokuma: 0.0, kar: 0, yon: 1 },
-    katalog: { amp: 0.007, frek: 0.75, isik: 0.22, kis: 0.72, sure: 44, dokuma: 0.0, kar: 0, yon: -1 },
-    yilbasi: { amp: 0.012, frek: 1.0, isik: 0.46, kis: 0.95, sure: 32, dokuma: 0.0, kar: 1, yon: 1 },
-    koleksiyon: { amp: 0.011, frek: 1.45, isik: 0.38, kis: 0.9, sure: 28, dokuma: 0.9, kar: 0, yon: -1, cevir: 1 },
+    giris: { amp: 0.0065, frek: 1.15, isik: 0.42, kis: 1.0, sure: 26, yon: 1 },
+    anagiris: { amp: 0.016, frek: 0.9, isik: 0.5, kis: 1.0, sure: 30, yon: 1 },
+    katalog: { amp: 0.007, frek: 0.75, isik: 0.22, kis: 0.72, sure: 44, yon: -1, olcek: 1.15, ky: 0.06 },
+    showroom: { amp: 0.009, frek: 0.85, isik: 0.3, kis: 0.62, sure: 40, yon: 1, ayna: 1, olcek: 1.05 },
+    urun: { amp: 0.006, frek: 0.7, isik: 0.2, kis: 0.6, sure: 48, yon: -1, olcek: 1.35, kx: 0.12, ky: 0.08, zoom: 0.06 },
+    yilbasi: { amp: 0.012, frek: 1.0, isik: 0.46, kis: 0.95, sure: 32, kar: 1, yon: 1, olcek: 1.1, kx: -0.05 },
+    koleksiyon: { amp: 0.011, frek: 1.45, isik: 0.38, kis: 0.9, sure: 28, dokuma: 0.9, yon: -1, ayna: 1, olcek: 1.25 },
+    hakkimizda: { amp: 0.006, frek: 0.65, isik: 0.24, kis: 0.7, sure: 50, yon: 1, ayna: 1, olcek: 1.45, kx: 0.15, ky: -0.1 },
+    iletisim: { amp: 0.005, frek: 0.6, isik: 0.18, kis: 0.55, sure: 56, yon: -1, olcek: 1.6, kx: -0.18, ky: 0.12 },
   };
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
@@ -23,7 +28,7 @@
   var VS = "attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}";
   var FS = [
     "precision mediump float;",
-    "varying vec2 v;uniform sampler2D T,M;uniform vec2 R,I;uniform vec2 O;uniform float ph,amp,frek,isik,kis,dokuma,kar,yon,maske,cevir;",
+    "varying vec2 v;uniform sampler2D T,M;uniform vec2 R,I;uniform vec2 O;uniform float ph,amp,frek,isik,kis,dokuma,kar,yon,maske,ayna,olcek,zoom;uniform vec2 K;",
     "float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
     "float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}",
     "float H(vec2 p){float a=6.2831853*ph;",
@@ -31,7 +36,7 @@
     " h+=(vn(p*1.4*frek+vec2(cos(a),sin(a))*.9)-.5)*.6;return h;}",
     // object-fit: cover + object-position (O) ile ekran → görsel koordinatı
     "vec2 cover(vec2 u){float ra=R.x/R.y,ia=I.x/I.y;vec2 s=ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.);return (u-.5)*s+.5+(1.-s)*(O-.5);}",
-    "void main(){vec2 u=vec2(v.x,1.-v.y);vec2 t=cover(u);if(cevir>.5)t=vec2(1.-t.x,t.y)*.8+.1;",
+    "void main(){vec2 u=vec2(v.x,1.-v.y);vec2 t=cover(u);float a0=6.2831853*ph;t=(t-.5)/(olcek*(1.+zoom*(.5-.5*cos(a0))))+.5+K;if(ayna>.5)t.x=1.-t.x;t=clamp(t,.002,.998);",
     " float m=maske>.5?texture2D(M,t).r:1.;",
     " vec2 p=t*vec2(I.x/I.y,1.)*3.;float e=.02;float h=H(p);vec2 g=vec2(H(p+vec2(e,0))-h,H(p+vec2(0,e))-h)/e;",
     " vec2 tu=t+g*amp*m*vec2(1.,.6);vec3 c=texture2D(T,tu).rgb*kis;",
@@ -69,7 +74,7 @@
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var al = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ["T", "M", "R", "I", "O", "ph", "amp", "frek", "isik", "kis", "dokuma", "kar", "yon", "maske", "cevir"].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}; ["T", "M", "R", "I", "O", "K", "ph", "amp", "frek", "isik", "kis", "dokuma", "kar", "yon", "maske", "ayna", "olcek", "zoom"].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     var tex = function (unit, im) {
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -82,6 +87,7 @@
     var maxFps = kucuk ? 30 : 60, olcek = kucuk ? 0.75 : 1;
     var on = false, vis = !document.hidden, raf = 0, t0 = performance.now(), last = 0, last0 = 0, iw = 1, ih = 1, ready = false;
     var resize = function () {
+      pos = getComputedStyle(img).objectPosition.split(" ").map(function (x) { return parseFloat(x) / 100; }); // odak noktası ekran boyutuna göre
       var r = el.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, kucuk ? 1.5 : 2) * olcek;
       cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
       gl.viewport(0, 0, cv.width, cv.height);
@@ -97,9 +103,10 @@
       last0 = now;
       gl.uniform2f(U.R, cv.width, cv.height); gl.uniform2f(U.I, iw, ih); gl.uniform2f(U.O, pos[0] || 0.5, pos[1] || 0.5);
       gl.uniform1f(U.ph, ph); gl.uniform1f(U.amp, P.amp); gl.uniform1f(U.frek, P.frek); gl.uniform1f(U.isik, P.isik);
-      gl.uniform1f(U.kis, P.kis); gl.uniform1f(U.dokuma, P.dokuma); gl.uniform1f(U.kar, P.kar); gl.uniform1f(U.yon, P.yon); gl.uniform1f(U.cevir, P.cevir || 0);
+      gl.uniform1f(U.kis, P.kis); gl.uniform1f(U.dokuma, P.dokuma || 0); gl.uniform1f(U.kar, P.kar || 0); gl.uniform1f(U.yon, P.yon || 1);
+      gl.uniform1f(U.ayna, P.ayna || 0); gl.uniform1f(U.olcek, P.olcek || 1); gl.uniform1f(U.zoom, P.zoom || 0); gl.uniform2f(U.K, P.kx || 0, P.ky || 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (!ready) { ready = true; el.classList.add("kumas-hazir"); }
+      if (!ready) { ready = true; el.classList.add("kumas-hazir"); cv.classList.add("is-hazir"); }
       el._kumasKare = (el._kumasKare || 0) + 1;
     };
     var start = function () { if (!raf && on && vis) raf = requestAnimationFrame(frame); };
@@ -112,7 +119,8 @@
       (img.closest("picture") || img).insertAdjacentElement("afterend", cv);
       resize();
       addEventListener("resize", resize);
-      new IntersectionObserver(function (es) { on = es[0].isIntersecting; start(); }).observe(el);
+      // aynı anda birden çok kayıt gelirse en yenisi geçerlidir
+      new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; start(); }).observe(el);
       document.addEventListener("visibilitychange", function () { vis = !document.hidden; start(); });
       // kadraj değişirse (telefon çevrildi): fotoğraf yeniden seçilir, sahne yeniden kurulur
       var mq = matchMedia("(min-aspect-ratio: 1/1)");
@@ -123,9 +131,14 @@
     el._kumas = { canvas: cv, preset: P };
   }
 
-  var go = function () { Array.prototype.forEach.call(document.querySelectorAll("[data-kumas]"), function (el) {
+  // Tembel kurulum: WebGL bağlamı yalnızca sahne ekrana yaklaşınca açılır (bir sayfada birden çok sahne olabilir)
+  var kur = function (el) {
     var img = el.querySelector("img");
     if (img && !img.complete) img.addEventListener("load", function () { mount(el); }, { once: true }); else mount(el);
-  }); };
+  };
+  var go = function () {
+    var io = "IntersectionObserver" in window && new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); kur(e.target); } }); }, { rootMargin: "200px 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-kumas]"), function (el) { if (io) io.observe(el); else kur(el); });
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
