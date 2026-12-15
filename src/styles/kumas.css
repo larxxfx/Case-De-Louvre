@@ -1,0 +1,33 @@
+/* Bu sayfada üst bölüm kumaşın üstüne binmez: bordo şerit (krem menü yazısı açık satende okunmazdı) */
+body:has(.kumas) .site-header{position:relative;background:var(--wine-deep);padding-bottom:16px}
+/* Hareketli kumaş sahnesi. 170vh kaydırma alanı içinde yapışkan sahne (yalnızca hero; kaydırma ele geçirilmez). */
+.kumas{--kp:0;position:relative;height:170vh;background:#5a3a24}
+.kumas__sahne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.kumas__foto,.kumas__kadife,.kumas__tuval{position:absolute;inset:0;width:100%;height:100%}
+.kumas__foto img,.kumas__kadife img{width:100%;height:100%;object-fit:cover;display:block}
+/* Durağan yedek: kaydırmada bordo kadife saten üzerine yerleşir (yalnızca opaklık) */
+.kumas__kadife{opacity:clamp(0,calc((var(--kp) - .35) * 2.2),1)}
+.kumas__tuval{opacity:0;transition:opacity 1.2s ease}
+.kumas.is-canli .kumas__tuval{opacity:1}
+.kumas.is-canli .kumas__kadife{opacity:0}
+.kumas__marka{position:relative;z-index:2;text-align:center;padding:0 24px;color:#2a0b10;transition:color .8s ease;max-width:900px}
+.kumas.is-kadife .kumas__marka{color:var(--cream)}
+.kumas__mono{width:clamp(64px,8vw,96px);height:auto;color:currentColor;display:block;margin:0 auto 18px}
+.kumas__ad{font-family:var(--caps);font-weight:500;font-size:clamp(34px,7.2vw,96px);letter-spacing:.2em;margin:0 -.2em 0 0;line-height:1.05}
+.kumas__alt{font-family:var(--caps);letter-spacing:.5em;margin:14px -.5em 0 0;font-size:clamp(13px,1.3vw,16px)}
+.kumas__slogan{font-family:var(--serif);font-style:italic;font-size:clamp(17px,1.9vw,24px);margin:22px 0 0;opacity:.92}
+/* Açılış: marka zarifçe belirir (yalnızca opaklık ve küçük kayma) */
+.kumas__marka>*{animation:kumas-gir 1.6s cubic-bezier(.2,.7,.2,1) both}
+.kumas__ad{animation-delay:.25s}.kumas__alt{animation-delay:.5s}.kumas__slogan{animation-delay:.8s}
+@keyframes kumas-gir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Kaydırmada marka yazısı yavaşça uzaklaşır; sahnenin sonunda koleksiyona bağlanır */
+.kumas__marka{transform:translateY(calc(var(--kp) * -6vh));opacity:calc(1 - max(0, var(--kp) - .82) * 5)}
+@media (prefers-reduced-motion:reduce){
+  .kumas{height:auto}.kumas__sahne{position:relative;height:88vh;height:88svh}
+  .kumas__marka,.kumas__marka>*{animation:none;transform:none;opacity:1}
+  .kumas__kadife{opacity:0}.kumas__tuval{display:none}
+}
+/* Koleksiyon girişi: kadifeden krem zemine geçiş, sahne ile vitrin arasında */
+.kumas-giris{background:var(--wine-deep);text-align:center;padding:clamp(56px,9vw,120px) 0 clamp(24px,4vw,48px)}
+.kumas-giris h2{font-family:var(--caps);font-weight:500;letter-spacing:.18em;font-size:clamp(28px,4vw,48px);margin:0;color:var(--cream)}
+.kumas-giris p{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:clamp(18px,2vw,24px);margin:12px 0 0}
