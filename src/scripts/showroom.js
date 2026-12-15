@@ -93,7 +93,6 @@
 
   // ---------- Detay: aç / kapat ----------
   var panel = $("[data-sx-panel]"), tools = $("[data-sx-tools]"), viewsEl = $("[data-sx-views]");
-  var tour = !reduce, tourAt = 0;
   var syncView = function () {
     var it = items[center()], v = it.p.views[it.view];
     $("[data-sx-p-view]").textContent = v.label;
@@ -125,7 +124,6 @@
     viewsEl.innerHTML = p.views.map(function (v, vi) { return '<button type="button" data-sx-view="' + vi + '" aria-pressed="false" aria-label="' + v.label + '">' + (vi + 1) + "</button>"; }).join("");
     syncView();
     panel.hidden = false; tools.hidden = false; root.classList.add("is-detail");
-    tourAt = performance.now() + 2600;
     setTimeout(function () { $("[data-sx-p-name]").focus({ preventScroll: true }); }, reduce ? 0 : 700);
     kick();
   };
@@ -146,16 +144,12 @@
   $("[data-sx-next]").addEventListener("click", function () { go(center() + 1); });
   $("[data-sx-open]").addEventListener("click", open);
   $("[data-sx-back]").addEventListener("click", close);
-  viewsEl.addEventListener("click", function (e) { var b = e.target.closest("[data-sx-view]"); if (b) { tour = false; syncTour(); setView(+b.dataset.sxView); } });
+  viewsEl.addEventListener("click", function (e) { var b = e.target.closest("[data-sx-view]"); if (b) setView(+b.dataset.sxView); });
   $$("[data-sx-zoom]").forEach(function (b) { b.addEventListener("click", function () { zoomBy(+b.dataset.sxZoom > 0 ? 1.35 : 1 / 1.35); }); });
-  var tourBtn = $("[data-sx-tour]");
-  var syncTour = function () { tourBtn.setAttribute("aria-pressed", tour ? "true" : "false"); tourBtn.hidden = reduce; };
-  tourBtn.addEventListener("click", function () { tour = !tour; tourAt = performance.now() + 600; syncTour(); kick(); });
-  syncTour();
   addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest("a,input,textarea")) return;
-    if (e.key === "ArrowLeft") { if (S.dT) { tour = false; syncTour(); turnTo(-1); } else go(center() - 1); e.preventDefault(); }
-    else if (e.key === "ArrowRight") { if (S.dT) { tour = false; syncTour(); turnTo(1); } else go(center() + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { if (S.dT) turnTo(-1); else go(center() - 1); e.preventDefault(); }
+    else if (e.key === "ArrowRight") { if (S.dT) turnTo(1); else go(center() + 1); e.preventDefault(); }
     else if (e.key === "Escape" && S.dT) close();
     else if ((e.key === "+" || e.key === "=") && S.dT) zoomBy(1.35);
     else if (e.key === "-" && S.dT) zoomBy(1 / 1.35);
@@ -183,7 +177,7 @@
     if (drag.axis === "y" && !S.dT) return; // dikey hareket sayfanın
     if (!S.dT) { S.target = S.cur = Math.max(-0.4, Math.min(P.length - 0.6, drag.cur - dx / V.gap)); }
     else if (S.zoomT > 1.02) { S.panX = drag.panX + dx; S.panY = drag.panY + dy; }
-    else { tour = false; syncTour(); S.dragTurn = Math.max(-1, Math.min(1, dx / (V.w * 0.28))); }
+    else { S.dragTurn = Math.max(-1, Math.min(1, dx / (V.w * 0.28))); }
     kick();
   });
   var up = function (e) {
@@ -246,7 +240,6 @@
     } else if (S.dragTurn) {
       turnSX = Math.max(0.12, Math.cos(Math.abs(S.dragTurn) * Math.PI / 2 * 0.9));
     }
-    if (S.dT && tour && !S.turning && !drag && S.zoomT <= 1.02 && D > 0.99 && now > tourAt) { tourAt = now + 3400; turnTo(1); }
 
     var c = center();
     var detBottom = V.plinthTop + V.ph * PL.top; // ürünün kaide üstündeki taban noktası
@@ -292,7 +285,7 @@
     root.style.setProperty("--zoy", oy.toFixed(1) + "px");
     world.style.transform = S.zoom > 1.001 || S.panX || S.panY ? "translate3d(" + (S.panX * (S.zoom > 1.02 ? 1 : 0)).toFixed(1) + "px," + (S.panY * (S.zoom > 1.02 ? 1 : 0)).toFixed(1) + "px,0) scale(" + S.zoom.toFixed(4) + ")" : "";
 
-    var moving = Math.abs(S.cur - S.target) > 1e-3 || now - S.t0 < DUR + 50 || Math.abs(S.zoom - S.zoomT) > 1e-3 || S.turning || (S.dT && tour);
+    var moving = Math.abs(S.cur - S.target) > 1e-3 || now - S.t0 < DUR + 50 || Math.abs(S.zoom - S.zoomT) > 1e-3 || S.turning;
     if (moving) raf = requestAnimationFrame(frame);
   }
 
@@ -303,5 +296,5 @@
   if (iz) { hedef = S.target * STEP(); hedefT = performance.now() + 600; scrollTo({ top: hedef, behavior: "auto" }); lastC = center(); }
   syncRail();
   root.dataset.ready = "1";
-  root._sx = { S: S, items: items, open: open, close: close, go: go, setView: setView, turnTo: turnTo, center: center, V: V, setTour: function (v) { tour = v; syncTour(); } };
+  root._sx = { S: S, items: items, open: open, close: close, go: go, setView: setView, turnTo: turnTo, center: center, V: V };
 })();
