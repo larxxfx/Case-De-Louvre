@@ -12,6 +12,7 @@ import { homePage } from "../src/pages/home.mjs";
 import { catalogPage } from "../src/pages/catalog.mjs";
 import { productPage } from "../src/pages/product.mjs";
 import { boutiquePage } from "../src/pages/boutique.mjs";
+import { showroomPage } from "../src/pages/showroom.mjs";
 import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
@@ -39,7 +40,7 @@ const minifyCss = (s) =>
 const minifyJs = (s) => s.replace(/^\s*\/\/.*$/gm, "").replace(/\n\s*/g, "\n").trim();
 const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(`styles/${n}.css`)))).join("\n"));
 // Kış teması açıkken (butik sayfaları hariç) her sayfaya kar betiği eklenir; kapalıyken hiç eklenmez.
-const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique")) ? [...names, "season-snow"] : names);
+const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique") || n === "showroom") ? [...names, "season-snow"] : names);
 const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
 const BASE = ["tokens", "base", "header", "footer"];
@@ -103,6 +104,12 @@ if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products: curated, media }));
+}
+// 3D showroom prototipi (/showroom/): yalnızca SHOWROOM=1 ile üretilir; yayına ve site haritasına girmez.
+if (process.env.SHOWROOM === "1") {
+  await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
+  await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
+  await out("showroom", showroomPage({ css: await css([...BASE, "showroom"]), js: await js(["showroom"]), products }));
 }
 if (DENEYIM) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
