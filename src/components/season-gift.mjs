@@ -6,7 +6,8 @@ import { icon } from "./icons.mjs";
 // fotoğraflarıyla çerçeve içinde. Yalnızca season.aktif iken. Ürünler kendi sayfalarına bağlanır.
 const foto = (p, ph) => {
   const w = ph.widths[ph.widths.length - 1], base = `assets/products/${p.slug}/photos/${ph.name}-${w}`;
-  return `<picture class="hediye__foto"><source type="image/avif" srcset="${base}.avif"><source type="image/webp" srcset="${base}.webp"><img src="${base}.jpg" width="${ph.size[0]}" height="${ph.size[1]}" alt="${esc(p.name)}" loading="lazy" decoding="async"></picture>`;
+  const sigdir = Math.abs(ph.size[0] / ph.size[1] - 1) > 0.02 ? " sigdir" : "";
+  return `<picture class="hediye__foto${sigdir}"><source type="image/avif" srcset="${base}.avif"><source type="image/webp" srcset="${base}.webp"><img src="${base}.jpg" width="${ph.size[0]}" height="${ph.size[1]}" alt="${esc(p.name)}" loading="lazy" decoding="async"></picture>`;
 };
 
 export function seasonGiftSection(products, media) {

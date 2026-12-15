@@ -17,6 +17,7 @@
 .hediye__link{display:block;color:#2a0b10;text-decoration:none}
 .hediye__foto{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid rgba(74,15,28,.16);box-shadow:0 22px 26px -20px rgba(70,40,22,.5),0 3px 8px -4px rgba(70,40,22,.3);transition:transform .4s ease,box-shadow .4s ease}
 .hediye__foto img{width:100%;height:100%;object-fit:cover;display:block}
+.hediye__foto.sigdir img{object-fit:contain}
 .hediye__link:hover .hediye__foto,.hediye__link:focus-visible .hediye__foto{transform:translateY(-3px);box-shadow:0 26px 28px -20px rgba(70,40,22,.55),0 3px 8px -4px rgba(70,40,22,.3)}
 .hediye__link:focus-visible{outline:2px solid #4a0f1c;outline-offset:4px;border-radius:10px}
 .hediye__ad{display:block;margin-top:12px;font-family:var(--serif);font-size:clamp(15px,1.25vw,18px);line-height:1.25;text-align:center;color:#2a0b10;text-wrap:balance}
