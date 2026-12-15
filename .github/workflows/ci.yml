@@ -40,4 +40,5 @@ jobs:
       - run: node tests/viewer360.perf.cjs
       - run: node tools/build.mjs && node tests/quality.audit.cjs
       - run: DENEYIM=1 node tools/build.mjs && node tests/deneyim.e2e.cjs
-      - run: npm install --no-save axe-core@4.14.1 && DENEYIM=1 node tools/build.mjs && node tests/a11y.e2e.cjs
+      # playwright ile birlikte: tek başına --no-save kurulumu önceki --no-save paketleri (playwright) kaldırır
+      - run: npm install --no-save playwright@1 axe-core@4.14.1 && DENEYIM=1 node tools/build.mjs && node tests/a11y.e2e.cjs
