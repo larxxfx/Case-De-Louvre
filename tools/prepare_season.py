@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Kış kampanyası vitrini (üçlü görsel) için marka sahibinin verdiği görselleri siteye hazırlar.
+"""UYARI (14 Aralık 2026): Sitedeki görseller CASE DE LUEVRA için elle güncellendi (eski marka yazıları ve Louvre çizimi
+kaldırıldı). Bu betik incoming/ kaynağından yeniden çalıştırılırsa eski marka geri gelir; önce kaynağı güncelleyin.
+Kış kampanyası vitrini (üçlü görsel) için marka sahibinin verdiği görselleri siteye hazırlar.
 
 Görselin içeriği değiştirilmez: yalnızca kırpma, küçültme ve sıkıştırma. Büyütme yapılmaz.
 Kaynak (git dışında): incoming/kis/{kar-tas,kolaj-palto,kadife-fener}.png  (11 Aralık 2026, marka sahibi)

@@ -32,6 +32,10 @@ let refCount = 0;
 function common(path, html) {
   const where = `/${path}`;
   // Doğrulanmamış kampanya iddiaları (sezon metinleri dahil) yazılmaz.
+  // Marka: CASE DE LUEVRA. Eski ad görünür metinde, başlıkta, açıklamada, alt metinde ve JSON-LD'de yer almaz.
+  // İstisna: gerçek dış hesap adresleri (alan adı, Instagram, e-posta, Shopier mağaza adresi) değişmeden kalır.
+  const eski = html.replace(/(https?:\/\/)?(www\.)?casedelouvre\.com|instagram\.com\/casedelouvre|shopier\.com\/casedelouvre|casedelouvre@gmail\.com|>casedelouvre</g, "").match(/.{0,30}louvre.{0,20}/i);
+  if (eski) fail(`${where}: eski marka adı geçiyor: "${eski[0]}"`);
   const claim = textOf(html).match(/sınırlı (üretim|sayıda|stok)|son \d+ ürün|%\s?\d+ indirim|\d+\s?% indirim|indirimli|kampanyalı fiyat/i);
   if (claim) fail(`${where}: doğrulanmamış iddia: "${claim[0]}"`);
   const refs = new Set();
@@ -69,8 +73,8 @@ function common(path, html) {
 // Giriş ekranı (/): marka, slogan ve mağazaya geçiş
 const giris = load("");
 common("", giris);
-for (const t of ["CASE DE LOUVRE", "PARIS", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"]) if (!textOf(giris).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
-if (!giris.includes('href="magaza/"')) fail("Giriş ekranında Mağazaya Gir bağlantısı yok");
+for (const t of ["CASE DE LUEVRA", "PARIS", "Zamansız tasarım,", "seçkin dokunuş.", "MAĞAZAYA GİT"]) if (!textOf(giris).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
+if (!giris.includes('href="magaza/"')) fail("Giriş ekranında Mağazaya Git bağlantısı yok");
 const home = load("magaza");
 common("magaza", home);
 const homeText = textOf(home);

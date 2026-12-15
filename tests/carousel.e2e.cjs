@@ -113,13 +113,28 @@ async function drag(p, box, from, to, steps, dy = 0) {
     await p.keyboard.press("ArrowLeft"); await settle(p);
     ok((await idx(p)) === before, "← tuşu önceki ürün");
 
+    // Ekran kenarından taşan yan kartların adı yarım görünmemeli: dar ekranda yalnızca öndeki kartın adı görünür
+    await p.waitForTimeout(400);
+    const names = await p.evaluate(() => {
+      const W = innerWidth, out = [];
+      for (const c of document.querySelectorAll("[data-c3d-panel]:not([hidden]) .c3d__card")) {
+        const n = c.querySelector(".c3d__name"); if (!n || getComputedStyle(c).visibility === "hidden") continue;
+        const r = n.getBoundingClientRect(); if (!r.width) continue;
+        const visible = +getComputedStyle(n).opacity > 0.05, cut = r.left < 0 || r.right > W;
+        if (visible && cut) out.push(n.textContent.trim());
+      }
+      return out;
+    });
+    ok(!names.length, `ekran kenarında yarım ürün adı yok${names.length ? ": " + names.join(", ") : ""}`);
+
     // Yan karta dokununca öne gelir, sayfa değişmez
     const k = (await idx(p)) - 1;
     const side = p.locator("[data-c3d-panel]:not([hidden]) .c3d__card").nth((k + 1) % 14);
     const sb = await side.boundingBox();
     await p.mouse.click(Math.min(sb.x + sb.width * 0.8, box.x + box.width - 4), sb.y + sb.height * 0.5);
     await settle(p);
-    ok(p.url() === url && (await idx(p)) === k + 2, "yan karta dokununca o ürün öne geliyor");
+    // sekme seçimi adrese #cihaz yazar (cihaz-önce akışı); sayfa değişmemeli
+    ok(p.url().split("#")[0] === url && (await idx(p)) === k + 2, "yan karta dokununca o ürün öne geliyor (sayfa değişmiyor)");
 
     // Öndeki karta dokununca doğru ürün sayfası
     const want = first[(await idx(p)) - 1];

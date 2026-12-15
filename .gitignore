@@ -3,3 +3,10 @@ node_modules/
 __pycache__/
 .DS_Store
 incoming/
+# Ajan becerileri: Taste Skill büyük (~80 MB), scripts/restore-agent-skills.sh ile sabit commit'ten geri yüklenir
+.claude/skills/design-taste-frontend/
+.agents/skills/design-taste-frontend/
+# impeccable'ın kişisel kanca ayarı ve indirdiği motor
+.claude/settings.local.json
+.claude/skills/impeccable/scripts/bin/
+.taste-skill/

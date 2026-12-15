@@ -41,8 +41,10 @@
   .js .site-nav{position:fixed;inset:0;align-self:stretch;justify-self:stretch;z-index:-1;padding:120px var(--pad) 40px;background:radial-gradient(120% 80% at 50% 0%,#37050D,#100D0D);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
   .js .site-nav ul{flex-direction:column;align-items:center;gap:8px}
   .js .site-nav a{display:block;font-size:26px;padding:10px 0}
-  .js.menu-open .site-nav{opacity:1;visibility:visible}
+  .js.menu-open .site-nav{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
   .js.menu-open body{overflow:hidden}
 }
 @media (max-width:360px){.brand__name{font-size:14.5px;letter-spacing:.22em;margin-right:-.22em;white-space:nowrap}}
+/* 320–340 px: marka yazısı sağdaki yuvarlak Shopier düğmesine değmesin (ölçülen boşluk ≥12 px) */
+@media (max-width:340px){.brand__name{font-size:13px;letter-spacing:.18em;margin-right:-.18em}}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.js .site-nav{transition:none}}

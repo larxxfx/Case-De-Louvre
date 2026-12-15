@@ -16,7 +16,7 @@ export function seasonCampaignSection() {
     .join("\n    ");
   return `<section class="kis-kampanya" id="kis-koleksiyonu" aria-labelledby="kis-title">
   <div class="container">
-    <div class="kis-vitrin" role="group" aria-label="Kış koleksiyonu görselleri">
+    <div class="kis-vitrin" role="group" tabindex="0" aria-label="Kış koleksiyonu görselleri">
     ${panels}
     </div>
     <div class="kis-kampanya__copy">

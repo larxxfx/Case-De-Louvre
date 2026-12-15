@@ -163,9 +163,10 @@
   }
   function start() { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(frame); }
   function stop() { on = false; cancelAnimationFrame(raf); }
-  var io = new IntersectionObserver(function (e) { e[0].isIntersecting && !document.hidden ? start() : stop(); });
+  var gorunur = false; // sahne ekranda mı: sekmeye dönünce yalnızca görünürse yeniden başlar
+  var io = new IntersectionObserver(function (e) { gorunur = e[e.length - 1].isIntersecting; gorunur && !document.hidden ? start() : stop(); });
   function go() { layout(); io.observe(stage); }
   img.complete && img.naturalWidth ? go() : img.addEventListener("load", go, { once: true });
   addEventListener("resize", function () { layout(); });
-  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : io.takeRecords && start(); });
+  document.addEventListener("visibilitychange", function () { document.hidden || !gorunur ? stop() : start(); });
 })();

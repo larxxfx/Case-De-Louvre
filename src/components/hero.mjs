@@ -46,7 +46,8 @@ export function heroSection({ showcase: media } = {}) {
     name: k,
     widths: season.aktif ? [1536, 1200, 800] : [1920, 1600, 1200],
     size: season.aktif ? [1536, 1024] : [1920, 819],
-    sizes: "100vw",
+    // Kış masaüstünde sahne tam genişlik değil, yüksekliğe bağlı (ölçüm: 1024–3440 px'de genişliğin %48–70'i)
+    sizes: season.aktif ? "(min-width: 901px) 72vw, 100vw" : "100vw",
     alt: season.aktif ? "Karlı pencere önünde, fener ve hediye kutuları arasında boş krem mermer kaide" : hero.image.alt,
     cls: "stage__photo",
     eager: true,

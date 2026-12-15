@@ -1,4 +1,7 @@
-# Case De Louvre
+# CASE DE LUEVRA
+
+Depo adı tarihsel olarak `Case-De-Louvre`; marka adı CASE DE LUEVRA. Yeni logo dosyaları: `design/brand/` (SVG ve PNG).
+
 
 Case De Louvre premium IQOS İluma kılıfları için tanıtım sitesi. Satış ve ödeme sitede yoktur; her ürün ve düğme Shopier'e (<https://www.shopier.com/casedelouvre>) gider.
 
@@ -47,8 +50,11 @@ node tests/entrance.e2e.cjs     # giriş ekranı → /magaza/ akışı, geri tu�
 node tests/season.e2e.cjs       # kış teması: kampanya vitrini, kar ürün görsellerinin üstüne düşmüyor (önce node tools/build.mjs)
 node tests/carousel.e2e.cjs     # /urunler/ model vitrini: model ayrımı, sürükleme, klavye, Shopier bağlantıları (önce node tools/build.mjs)
 node tests/boutique.e2e.cjs     # /butik/ dijital butik: kamera hareketi, salonlar, ürüne yaklaşma, Shopier bağlantıları (önce node tools/build.mjs)
+node tests/quality.audit.cjs    # kalite kapısı: tüm sayfalar × 5 cihaz; taşma, kırık/bozuk görsel, konsol/ağ hatası, CLS, başlık–dekor çakışması, azaltılmış hareket (önce node tools/build.mjs)
+node tests/deneyim.e2e.cjs      # /deneyim/ kart teslimi prototipi: aynı ürün görseli hero'dan kendi kartına, metin çakışması yok, azaltılmış hareket (önce DENEYIM=1 node tools/build.mjs; yayına girmez)
+node tests/a11y.e2e.cjs          # erişilebilirlik: axe-core WCAG 2.2 AA, tüm sayfalar × iPhone 15 ve masaüstü (önce npm install --no-save playwright@1 axe-core@4.14.1 ve node tools/build.mjs)
 python3 tools/prepare_assets.py   # görselleri yeniden üretir (Pillow, numpy, opencv)
-python3 tools/prepare_entrance.py  # giriş ekranı (/) cephe görselleri: incoming/giris/ → src/assets/img/giris-*
+python3 tools/prepare_entrance.py  # giriş ekranı (/): incoming/giris/kapi-perde-dikey.png (referans) → yazıları temizlenmiş sahne src/assets/img/giris-kapi-*, paylaşım görseli giris-og-1200.jpg
 python3 tools/prepare_hero_kis.py  # hero kış sahnesi + kaideye CASE DE LOUVRE yazısı: incoming/giris/pencere-kaide.png → art-kaide-kis-*
 python3 tools/prepare_urunler_kis.py  # ana sayfa ÜRÜNLER köşe dekorları
 python3 tools/prepare_season.py   # kış kampanyası üçlü vitrini: incoming/kis/ → src/assets/img/kis-* (yalnızca kırpma/sıkıştırma)

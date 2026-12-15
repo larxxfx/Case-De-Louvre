@@ -15,6 +15,10 @@
   nav.addEventListener("click", function (e) {
     if (e.target.closest("a")) set(false);
   });
+  // Menü açıkken odak menüden ve düğmeden çıkarsa (Tab ile arkadaki sayfaya) menü kapanır: odak görünmeyen öğelere gitmez
+  document.addEventListener("focusin", function (e) {
+    if (d.classList.contains("menu-open") && !nav.contains(e.target) && e.target !== btn) set(false);
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && d.classList.contains("menu-open")) { set(false); btn.focus(); }
   });

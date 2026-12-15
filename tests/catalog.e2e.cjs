@@ -73,8 +73,42 @@ async function catalogTests(page, base) {
   ok((await page.locator("[data-group]:visible").count()) === 3, "varsayılan sırada 3 koleksiyon grubu");
   await page.goto(`${base}urunler/#iluma-i`);
   ok((await visible()) === 4, "adresle (#iluma-i) açılan filtre");
+  // Cihaz-önce akışı: üstteki model vitrini ile alttaki ızgara aynı cihaz seçimini paylaşır
+  await page.waitForTimeout(100);
+  ok((await page.getAttribute('[data-c3d-tab="iluma-i"]', "aria-selected")) === "true", "adresle açılınca vitrin de ILUMA i sekmesinde");
+  await page.click('[data-c3d-tab="iluma-i-prime"]');
+  ok((await visible()) === 4 && page.url().endsWith("#iluma-i-prime") && (await page.getAttribute('[data-filter="iluma-i-prime"]', "aria-pressed")) === "true", "vitrin sekmesi ızgarayı süzüyor ve adrese yazıyor (#iluma-i-prime)");
+  await page.click('[data-filter="iluma-i-one"]');
+  ok((await page.getAttribute('[data-c3d-tab="iluma-i-one"]', "aria-selected")) === "true", "ızgara çipi vitrin sekmesini değiştiriyor");
+  await page.click('[data-filter="all"]');
+  ok((await visible()) === 22 && (await page.getAttribute('[data-c3d-tab="iluma-i-one"]', "aria-selected")) === "true", "'Tümü' ızgarayı açar, vitrin son sekmede kalır");
   const out = page.locator('.pcard:has-text("Soft Purple Case")');
   ok((await out.locator(".stock--out").count()) === 1, "tükenen ürün katalogda görünüyor ve 'Tükendi' rozetli");
+}
+
+// Mobil menü (≤900 px): klavyeyle açılır, odak menüden çıkınca kapanır, Escape kapatıp odağı düğmeye döndürür
+async function menuTests(page, base) {
+  await page.goto(base + "magaza/", { waitUntil: "networkidle" });
+  const btn = page.locator(".site-header__menu-btn");
+  if (!(await btn.isVisible())) return; // masaüstünde menü düğmesi yok
+  const st = () => page.evaluate(() => ({ open: document.documentElement.classList.contains("menu-open"), exp: document.querySelector(".site-header__menu-btn").getAttribute("aria-expanded"), inNav: document.getElementById("site-nav").contains(document.activeElement), onBtn: document.activeElement.classList.contains("site-header__menu-btn") }));
+  await btn.focus();
+  await page.keyboard.press("Enter");
+  let s = await st();
+  ok(s.open && s.exp === "true", "menü klavyeyle açılıyor (aria-expanded=true)");
+  const n = await page.locator("#site-nav a").count();
+  for (let i = 0; i < n; i++) await page.keyboard.press("Tab");
+  s = await st();
+  ok(s.open && s.inNav, "açık menüde Tab menü bağlantılarında dolaşıyor");
+  await page.keyboard.press("Tab");
+  s = await st();
+  ok(!s.open && s.exp === "false", "odak menüden çıkınca menü kapanıyor (arkadaki görünmeyen öğelere gidilmiyor)");
+  await btn.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Escape");
+  s = await st();
+  ok(!s.open && s.onBtn, "Escape menüyü kapatıp odağı menü düğmesine döndürüyor");
 }
 
 async function productTests(page, base, mobile) {
@@ -180,6 +214,7 @@ server.listen(0, async () => {
       page.on("response", (r) => { if (r.status() >= 400) errs.push(`${r.status()} ${r.url()}`); });
       await catalogTests(page, base);
       await productTests(page, base, !!opts.hasTouch && opts.viewport.width < 600);
+      await menuTests(page, base);
       ok(errs.length === 0, `sayfa hatası ve 404 yok${errs.length ? ": " + errs.join("; ") : ""}`);
       await ctx.close();
     }

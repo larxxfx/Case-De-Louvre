@@ -1,0 +1,3159 @@
+{
+ "source": "IQASE Bayi Kataloğu, Aralık 2026 (5 PDF, 80 sayfa)",
+ "extracted": "2026-12-14, PyMuPDF metin + gömülü görsel konumu",
+ "notes": [
+  "A/B/C/D ürün serisidir, cihaz değildir.",
+  "Fiyatlar tedarikçi USD liste fiyatıdır; sitede gösterilmez.",
+  "Varyantlar katalogda yalnızca tek toplu görsel olarak var; varyant adı/kodu yok.",
+  "ip_risk_name yalnızca ada bakar; görsellerdeki desen/karakter riski IQASE_ANALIZ.md'de."
+ ],
+ "products": [
+  {
+   "code": "C-2",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 35,
+   "variant_count": 12,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "4,00",
+   "main_photo_px": [
+    357,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-3",
+   "name": "ILUMA One kılıf silikon",
+   "series": "C",
+   "catalog_page": 35,
+   "variant_count": 10,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "4,00",
+   "main_photo_px": [
+    388,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-4",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 36,
+   "variant_count": 16,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "6,50",
+   "main_photo_px": [
+    194,
+    615
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-5",
+   "name": "ILUMA One bag grid-gucci",
+   "series": "C",
+   "catalog_page": 36,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    397,
+    831
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "çanta",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": [
+    "gucci"
+   ]
+  },
+  {
+   "code": "C-6",
+   "name": "ILUMA One şeffaf esnek",
+   "series": "C",
+   "catalog_page": 37,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "4,25",
+   "main_photo_px": [
+    1240,
+    654
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-7",
+   "name": "ILUMA Prime kılıf",
+   "series": "C",
+   "catalog_page": 37,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "6,00",
+   "main_photo_px": [
+    1160,
+    1092
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-8",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 38,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "6,00",
+   "main_photo_px": [
+    362,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-9",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 38,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "5,00",
+   "main_photo_px": [
+    987,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-10",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 39,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    369,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-11",
+   "name": "IQOS i One kot kumaş",
+   "series": "C",
+   "catalog_page": 39,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    289,
+    742
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-12",
+   "name": "IQOS kılıf",
+   "series": "C",
+   "catalog_page": 40,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "4,00",
+   "main_photo_px": [
+    819,
+    693
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-13",
+   "name": "ILUMA One kılıf Etro",
+   "series": "C",
+   "catalog_page": 40,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    410,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": [
+    "Etro"
+   ]
+  },
+  {
+   "code": "C-14",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 41,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    974,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-15",
+   "name": "ILUMA i One LV-Gucci",
+   "series": "C",
+   "catalog_page": 41,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    979,
+    1043
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": [
+    "LV",
+    "Gucci"
+   ]
+  },
+  {
+   "code": "C-16",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 42,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    1200,
+    1200
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-17",
+   "name": "ILUMA i One Burberry",
+   "series": "C",
+   "catalog_page": 42,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    841,
+    951
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": [
+    "Burberry"
+   ]
+  },
+  {
+   "code": "C-18",
+   "name": "ILUMA i One dalmaçyalı",
+   "series": "C",
+   "catalog_page": 43,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    1200,
+    1200
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-19",
+   "name": "ILUMA One starry",
+   "series": "C",
+   "catalog_page": 43,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    831,
+    951
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-20",
+   "name": "ILUMA i One",
+   "series": "C",
+   "catalog_page": 44,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "4,50",
+   "main_photo_px": [
+    523,
+    900
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-21",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 44,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,25",
+   "main_photo_px": [
+    275,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-22",
+   "name": "ILUMA One case",
+   "series": "C",
+   "catalog_page": 45,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    836,
+    951
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-23",
+   "name": "ILUMA One tam set",
+   "series": "C",
+   "catalog_page": 45,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    712,
+    963
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "set",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-24",
+   "name": "IQOS deri çantalı set desenli",
+   "series": "C",
+   "catalog_page": 46,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    519,
+    928
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "çanta",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-25",
+   "name": "ILUMA One",
+   "series": "C",
+   "catalog_page": 46,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    1000,
+    1000
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-26",
+   "name": "ILUMA One kılıf baskılı",
+   "series": "C",
+   "catalog_page": 47,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,50",
+   "main_photo_px": [
+    283,
+    649
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-28",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 47,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    884,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-29",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 48,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    550,
+    889
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-30",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 48,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    983,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-31",
+   "name": "ILUMA One kılıf snake",
+   "series": "C",
+   "catalog_page": 49,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    983,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-32",
+   "name": "ILUMA One kılıf modelli",
+   "series": "C",
+   "catalog_page": 49,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    983,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-33",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 50,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    634,
+    609
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-34",
+   "name": "ILUMA One kılıf kumaş çizgili",
+   "series": "C",
+   "catalog_page": 50,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    428,
+    612
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-35",
+   "name": "ILUMA i One baskılı",
+   "series": "C",
+   "catalog_page": 51,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    979,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-36",
+   "name": "IQOS ILUMA i One leopar",
+   "series": "C",
+   "catalog_page": 51,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    900,
+    1015
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-37",
+   "name": "IQOS i One baskılı model",
+   "series": "C",
+   "catalog_page": 52,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    987,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-38",
+   "name": "IQOS i One bear",
+   "series": "C",
+   "catalog_page": 52,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,75",
+   "main_photo_px": [
+    979,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-39",
+   "name": "ILUMA One kılıf şeffaf sert",
+   "series": "C",
+   "catalog_page": 53,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "6,75",
+   "main_photo_px": [
+    992,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-40",
+   "name": "ILUMA One kılıf gökkuşağı",
+   "series": "C",
+   "catalog_page": 53,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "6,50",
+   "main_photo_px": [
+    206,
+    652
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-41",
+   "name": "ILUMA i One parlak",
+   "series": "C",
+   "catalog_page": 54,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,50",
+   "main_photo_px": [
+    381,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-42",
+   "name": "ILUMA One kılıf çizgili shine",
+   "series": "C",
+   "catalog_page": 54,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,25",
+   "main_photo_px": [
+    1103,
+    1066
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-43",
+   "name": "ILUMA One kılıf çizgili",
+   "series": "C",
+   "catalog_page": 55,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,50",
+   "main_photo_px": [
+    1240,
+    1033
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-44",
+   "name": "ILUMA One kılıf kot kumaş",
+   "series": "C",
+   "catalog_page": 55,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,50",
+   "main_photo_px": [
+    1240,
+    1033
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-45",
+   "name": "ILUMA One kılıf kumaş desenli",
+   "series": "C",
+   "catalog_page": 56,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,50",
+   "main_photo_px": [
+    387,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-46",
+   "name": "ILUMA One kılıf colorful",
+   "series": "C",
+   "catalog_page": 56,
+   "variant_count": 10,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,50",
+   "main_photo_px": [
+    382,
+    1231
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-47",
+   "name": "ILUMA One kılıf deri desenli",
+   "series": "C",
+   "catalog_page": 57,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,50",
+   "main_photo_px": [
+    1240,
+    1066
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-48",
+   "name": "IQOS i ILUMA One güderi",
+   "series": "C",
+   "catalog_page": 57,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    689,
+    1151
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-49",
+   "name": "ILUMA One kılıf shine",
+   "series": "C",
+   "catalog_page": 58,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    609,
+    529
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-50",
+   "name": "IQOS i One parlak new",
+   "series": "C",
+   "catalog_page": 58,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    979,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-51",
+   "name": "ILUMA One shine kılıf",
+   "series": "C",
+   "catalog_page": 59,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    836,
+    951
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-52",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 59,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    979,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-53",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 60,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    979,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-54",
+   "name": "IQOS i One Goyard",
+   "series": "C",
+   "catalog_page": 60,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,00",
+   "main_photo_px": [
+    983,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": [
+    "Goyard"
+   ]
+  },
+  {
+   "code": "C-55",
+   "name": "ILUMA One case",
+   "series": "C",
+   "catalog_page": 61,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    836,
+    951
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-56",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 61,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,50",
+   "main_photo_px": [
+    408,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-57",
+   "name": "ILUMA i One grafiti",
+   "series": "C",
+   "catalog_page": 62,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    987,
+    1043
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-58",
+   "name": "ILUMA One kılıf",
+   "series": "C",
+   "catalog_page": 62,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    836,
+    951
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-59",
+   "name": "ILUMA i One",
+   "series": "C",
+   "catalog_page": 63,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    831,
+    951
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-60",
+   "name": "ILUMA i One deri",
+   "series": "C",
+   "catalog_page": 63,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    983,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-61",
+   "name": "ILUMA i One deri color",
+   "series": "C",
+   "catalog_page": 64,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    979,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-62",
+   "name": "ILUMA i One deri modelli",
+   "series": "C",
+   "catalog_page": 64,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    900,
+    1015
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-63",
+   "name": "IQOS ILUMA i One kılıf",
+   "series": "C",
+   "catalog_page": 65,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    900,
+    1011
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-64",
+   "name": "IQOS ILUMA i One shıne desenli",
+   "series": "C",
+   "catalog_page": 65,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    983,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-65",
+   "name": "ILUMA i One bear",
+   "series": "C",
+   "catalog_page": 66,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    987,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "C-66",
+   "name": "IQOS ILUMA i One army",
+   "series": "C",
+   "catalog_page": 66,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    983,
+    1038
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-1",
+   "name": "IQOS TEREA box",
+   "series": "D",
+   "catalog_page": 68,
+   "variant_count": 12,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    1240,
+    848
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-2",
+   "name": "IQOS TEREA box",
+   "series": "D",
+   "catalog_page": 68,
+   "variant_count": 11,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    1240,
+    763
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-3",
+   "name": "IQOS leopar TEREA box",
+   "series": "D",
+   "catalog_page": 69,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,00",
+   "main_photo_px": [
+    1240,
+    775
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-4",
+   "name": "IQOS box new",
+   "series": "D",
+   "catalog_page": 69,
+   "variant_count": 3,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    784,
+    566
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-5",
+   "name": "IQOS box",
+   "series": "D",
+   "catalog_page": 70,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    996,
+    642
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-6",
+   "name": "IQOS LV box",
+   "series": "D",
+   "catalog_page": 70,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "14,00",
+   "main_photo_px": [
+    869,
+    960
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": [
+    "LV"
+   ]
+  },
+  {
+   "code": "D-7",
+   "name": "IQOS deri box",
+   "series": "D",
+   "catalog_page": 71,
+   "variant_count": 9,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    747,
+    573
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-8",
+   "name": "IQOS skate box",
+   "series": "D",
+   "catalog_page": 71,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    1000,
+    1000
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-9",
+   "name": "IQOS deri box",
+   "series": "D",
+   "catalog_page": 72,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    787,
+    553
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-10",
+   "name": "IQOS çizgili box",
+   "series": "D",
+   "catalog_page": 72,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    977,
+    654
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-11",
+   "name": "TEREA box",
+   "series": "D",
+   "catalog_page": 73,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    981,
+    1044
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-12",
+   "name": "IQOS TEREA box Etro",
+   "series": "D",
+   "catalog_page": 73,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    1240,
+    775
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": [
+    "Etro"
+   ]
+  },
+  {
+   "code": "D-13",
+   "name": "IQOS box Goyard",
+   "series": "D",
+   "catalog_page": 74,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    869,
+    968
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "TEREA/kutu",
+   "compat_status": "aksesuar",
+   "ip_risk_name": [
+    "Goyard"
+   ]
+  },
+  {
+   "code": "D-14",
+   "name": "IQOS bag",
+   "series": "D",
+   "catalog_page": 74,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    637,
+    696
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "cihaz belirtilmemiş",
+   "product_type": "çanta",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-15",
+   "name": "ILUMA bag deri",
+   "series": "D",
+   "catalog_page": 75,
+   "variant_count": 11,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    1240,
+    1143
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "çanta",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-16",
+   "name": "ILUMA i One kılıf",
+   "series": "D",
+   "catalog_page": 75,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    295,
+    607
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-17",
+   "name": "ILUMA One kılıf",
+   "series": "D",
+   "catalog_page": 76,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "10,00",
+   "main_photo_px": [
+    620,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-18",
+   "name": "IQOS ILUMA i One tam set Etro",
+   "series": "D",
+   "catalog_page": 76,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    585,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-one"
+   ],
+   "evidence": [
+    "adında 'i One'"
+   ],
+   "first_gen_name": null,
+   "product_type": "set",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": [
+    "Etro"
+   ]
+  },
+  {
+   "code": "D-19",
+   "name": "ILUMA çanta",
+   "series": "D",
+   "catalog_page": 77,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    800,
+    800
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "çanta",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "D-20",
+   "name": "ILUMA çanta tam set",
+   "series": "D",
+   "catalog_page": 77,
+   "variant_count": 9,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    1052,
+    837
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "çanta",
+   "compat_status": "aksesuar",
+   "ip_risk_name": []
+  },
+  {
+   "code": "29",
+   "name": "ILUMA Prime kılıf",
+   "series": "sayısal",
+   "catalog_page": 78,
+   "variant_count": 0,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "14,78",
+   "main_photo_px": [
+    488,
+    252
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "30",
+   "name": "ILUMA One kılıf",
+   "series": "sayısal",
+   "catalog_page": 78,
+   "variant_count": null,
+   "verification_pending": true,
+   "supplier_price_usd_not_for_site": "5,68",
+   "main_photo_px": [
+    576,
+    343
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "36",
+   "name": "ILUMA One kılıf",
+   "series": "sayısal",
+   "catalog_page": 78,
+   "variant_count": null,
+   "verification_pending": true,
+   "supplier_price_usd_not_for_site": "9,58",
+   "main_photo_px": [
+    237,
+    343
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "59",
+   "name": "ILUMA Prime kılıf",
+   "series": "sayısal",
+   "catalog_page": 79,
+   "variant_count": null,
+   "verification_pending": true,
+   "supplier_price_usd_not_for_site": "15,30",
+   "main_photo_px": [
+    391,
+    252
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "68",
+   "name": "ILUMA One kılıf",
+   "series": "sayısal",
+   "catalog_page": 79,
+   "variant_count": 0,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "9,58",
+   "main_photo_px": [
+    385,
+    231
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "70",
+   "name": "ILUMA One kılıf",
+   "series": "sayısal",
+   "catalog_page": 79,
+   "variant_count": null,
+   "verification_pending": true,
+   "supplier_price_usd_not_for_site": "9,58",
+   "main_photo_px": [
+    512,
+    325
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "75",
+   "name": "ILUMA Prime kılıf",
+   "series": "sayısal",
+   "catalog_page": 80,
+   "variant_count": null,
+   "verification_pending": true,
+   "supplier_price_usd_not_for_site": "14,78",
+   "main_photo_px": [
+    428,
+    252
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "76",
+   "name": "ILUMA Prime kılıf",
+   "series": "sayısal",
+   "catalog_page": 80,
+   "variant_count": null,
+   "verification_pending": true,
+   "supplier_price_usd_not_for_site": "14,78",
+   "main_photo_px": [
+    407,
+    252
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "82",
+   "name": "ILUMA One kılıf",
+   "series": "sayısal",
+   "catalog_page": 80,
+   "variant_count": null,
+   "verification_pending": true,
+   "supplier_price_usd_not_for_site": "9,06",
+   "main_photo_px": [
+    453,
+    299
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA One (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-1",
+   "name": "ILUMA Prime kılıf",
+   "series": "A",
+   "catalog_page": 4,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,00",
+   "main_photo_px": [
+    385,
+    881
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-2",
+   "name": "ILUMA Prime manyetik kapak",
+   "series": "A",
+   "catalog_page": 4,
+   "variant_count": 7,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    1240,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kapak",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A3",
+   "name": "ILUMA Prime çiçekli model",
+   "series": "A",
+   "catalog_page": 5,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    377,
+    885
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A4",
+   "name": "ILUMA Prime ve i Prime askeri desenli",
+   "series": "A",
+   "catalog_page": 5,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    747,
+    581
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-prime"
+   ],
+   "evidence": [
+    "adında 'i Prime'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-5",
+   "name": "Desenli renkli model Prime",
+   "series": "A",
+   "catalog_page": 6,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    339,
+    735
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-6",
+   "name": "ILUMA Prime kılıf",
+   "series": "A",
+   "catalog_page": 6,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,50",
+   "main_photo_px": [
+    607,
+    777
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-7",
+   "name": "Prime ve i Prime modelli kılıf",
+   "series": "A",
+   "catalog_page": 7,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,50",
+   "main_photo_px": [
+    339,
+    850
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-prime"
+   ],
+   "evidence": [
+    "adında 'i Prime'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-8",
+   "name": "ILUMA Prime ve i Prime köpek baskılı",
+   "series": "A",
+   "catalog_page": 7,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,50",
+   "main_photo_px": [
+    343,
+    854
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i-prime"
+   ],
+   "evidence": [
+    "adında 'i Prime'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-9",
+   "name": "ILUMA Prime LV",
+   "series": "A",
+   "catalog_page": 8,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,00",
+   "main_photo_px": [
+    942,
+    873
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": [
+    "LV"
+   ]
+  },
+  {
+   "code": "A-10",
+   "name": "ILUMA Prime deri",
+   "series": "A",
+   "catalog_page": 8,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    365,
+    869
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-11",
+   "name": "ILUMA Prime case",
+   "series": "A",
+   "catalog_page": 9,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    946,
+    873
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-12",
+   "name": "ILUMA Prime ayıcıklı",
+   "series": "A",
+   "catalog_page": 9,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    593,
+    750
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-13",
+   "name": "ILUMA Prime new case",
+   "series": "A",
+   "catalog_page": 10,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    946,
+    873
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-14",
+   "name": "ILUMA Prime new Goyard",
+   "series": "A",
+   "catalog_page": 10,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,50",
+   "main_photo_px": [
+    785,
+    623
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": [
+    "Goyard"
+   ]
+  },
+  {
+   "code": "A-15",
+   "name": "ILUMA Prime skate",
+   "series": "A",
+   "catalog_page": 11,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,50",
+   "main_photo_px": [
+    997,
+    753
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-16",
+   "name": "IQOS ILUMA Prime Tokyo",
+   "series": "A",
+   "catalog_page": 11,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    361,
+    869
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-17",
+   "name": "IQOS ILUMA Prime",
+   "series": "A",
+   "catalog_page": 12,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    789,
+    611
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-18",
+   "name": "IQOS ILUMA Prime leopar",
+   "series": "A",
+   "catalog_page": 12,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "14,00",
+   "main_photo_px": [
+    520,
+    642
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-19",
+   "name": "IQOS ILUMA Prime dikişli model",
+   "series": "A",
+   "catalog_page": 13,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "14,00",
+   "main_photo_px": [
+    747,
+    581
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-20",
+   "name": "ILUMA Prime Etro",
+   "series": "A",
+   "catalog_page": 13,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,00",
+   "main_photo_px": [
+    777,
+    611
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": [
+    "Etro"
+   ]
+  },
+  {
+   "code": "A-21",
+   "name": "ILUMA Prime kılıf",
+   "series": "A",
+   "catalog_page": 14,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    950,
+    869
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-22",
+   "name": "ILUMA Prime kılıf",
+   "series": "A",
+   "catalog_page": 14,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    343,
+    846
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-23",
+   "name": "IQOS Prime Goyard",
+   "series": "A",
+   "catalog_page": 15,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,00",
+   "main_photo_px": [
+    365,
+    885
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": [
+    "Goyard"
+   ]
+  },
+  {
+   "code": "A-24",
+   "name": "ILUMA Prime kılıf",
+   "series": "A",
+   "catalog_page": 15,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,00",
+   "main_photo_px": [
+    751,
+    593
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-25",
+   "name": "IQOS ILUMA Prime dog",
+   "series": "A",
+   "catalog_page": 16,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    623,
+    785
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "A-26",
+   "name": "ILUMA Prime zebra",
+   "series": "A",
+   "catalog_page": 16,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "15,00",
+   "main_photo_px": [
+    339,
+    854
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-1",
+   "name": "ILUMA kılıf",
+   "series": "B",
+   "catalog_page": 18,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    1088,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-2",
+   "name": "ILUMA kılıf",
+   "series": "B",
+   "catalog_page": 18,
+   "variant_count": 3,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    563,
+    683
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-3",
+   "name": "ILUMA deri kılıf ve kapak",
+   "series": "B",
+   "catalog_page": 19,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    1113,
+    1240
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kapak",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-4",
+   "name": "ILUMA deri yılan",
+   "series": "B",
+   "catalog_page": 19,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    724,
+    823
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-5",
+   "name": "IQOS ILUMA leopar",
+   "series": "B",
+   "catalog_page": 20,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,00",
+   "main_photo_px": [
+    631,
+    781
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-6",
+   "name": "ILUMA deri kılıf seti",
+   "series": "B",
+   "catalog_page": 20,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    750,
+    823
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "set",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-7",
+   "name": "IQOS ILUMA bear",
+   "series": "B",
+   "catalog_page": 21,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    731,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-8",
+   "name": "ILUMA new Goyard",
+   "series": "B",
+   "catalog_page": 21,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    731,
+    773
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": [
+    "Goyard"
+   ]
+  },
+  {
+   "code": "B-9",
+   "name": "ILUMA kılıf",
+   "series": "B",
+   "catalog_page": 22,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    746,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-10",
+   "name": "ILUMA color kılıf",
+   "series": "B",
+   "catalog_page": 22,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    719,
+    823
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-11",
+   "name": "IQOS ILUMA cat",
+   "series": "B",
+   "catalog_page": 23,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    730,
+    823
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-12",
+   "name": "ILUMA kılıf",
+   "series": "B",
+   "catalog_page": 23,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    735,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-13",
+   "name": "ILUMA Goyard çantalı tam set",
+   "series": "B",
+   "catalog_page": 24,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,50",
+   "main_photo_px": [
+    766,
+    774
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "çanta",
+   "compat_status": "aksesuar",
+   "ip_risk_name": [
+    "Goyard"
+   ]
+  },
+  {
+   "code": "B-14",
+   "name": "Ayıcıklı ILUMA ve i ILUMA kılıf",
+   "series": "B",
+   "catalog_page": 24,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,25",
+   "main_photo_px": [
+    339,
+    877
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i"
+   ],
+   "evidence": [
+    "adında 'i ILUMA'"
+   ],
+   "first_gen_name": null,
+   "product_type": "kılıf",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-15",
+   "name": "ILUMA deri dikişli",
+   "series": "B",
+   "catalog_page": 25,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,50",
+   "main_photo_px": [
+    723,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-16",
+   "name": "IQOS ILUMA color",
+   "series": "B",
+   "catalog_page": 25,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    884,
+    896
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-17",
+   "name": "ILUMA color deri",
+   "series": "B",
+   "catalog_page": 26,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,50",
+   "main_photo_px": [
+    739,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-18",
+   "name": "ILUMA Prime kılıf",
+   "series": "B",
+   "catalog_page": 26,
+   "variant_count": 6,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "14,00",
+   "main_photo_px": [
+    1240,
+    1043
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA Prime (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-19",
+   "name": "ILUMA ve i ILUMA çantalı deri modeller",
+   "series": "B",
+   "catalog_page": 27,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "16,50",
+   "main_photo_px": [
+    647,
+    903
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [
+    "iluma-i"
+   ],
+   "evidence": [
+    "adında 'i ILUMA'"
+   ],
+   "first_gen_name": null,
+   "product_type": "çanta",
+   "compat_status": "dogrulandi-ad",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-20",
+   "name": "ILUMA silikon 3’lü set",
+   "series": "B",
+   "catalog_page": 27,
+   "variant_count": 13,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "13,00",
+   "main_photo_px": [
+    760,
+    750
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "set",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-21",
+   "name": "IQOS ILUMA skate",
+   "series": "B",
+   "catalog_page": 28,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,00",
+   "main_photo_px": [
+    1000,
+    823
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-22",
+   "name": "IQOS ILUMA baskılı",
+   "series": "B",
+   "catalog_page": 28,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    731,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-23",
+   "name": "IQOS ILUMA dog",
+   "series": "B",
+   "catalog_page": 29,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    739,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-24",
+   "name": "IQOS ILUMA army",
+   "series": "B",
+   "catalog_page": 29,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    997,
+    816
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-25",
+   "name": "IQOS ILUMA zebra",
+   "series": "B",
+   "catalog_page": 30,
+   "variant_count": 8,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    654,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-27",
+   "name": "ILUMA colorful",
+   "series": "B",
+   "catalog_page": 30,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    692,
+    808
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-28",
+   "name": "IQOS ILUMA new style",
+   "series": "B",
+   "catalog_page": 31,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    743,
+    823
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-29",
+   "name": "IQOS ILUMA",
+   "series": "B",
+   "catalog_page": 31,
+   "variant_count": 5,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    747,
+    827
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-30",
+   "name": "IQOS ILUMA Tokyo kılıf",
+   "series": "B",
+   "catalog_page": 32,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    723,
+    861
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-31",
+   "name": "IQOS ILUMA cat",
+   "series": "B",
+   "catalog_page": 32,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "11,00",
+   "main_photo_px": [
+    504,
+    823
+   ],
+   "variant_photo": "toplu görsel",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  },
+  {
+   "code": "B-32",
+   "name": "IQOS ILUMA case",
+   "series": "B",
+   "catalog_page": 33,
+   "variant_count": 4,
+   "verification_pending": false,
+   "supplier_price_usd_not_for_site": "12,00",
+   "main_photo_px": [
+    714,
+    819
+   ],
+   "variant_photo": "yok",
+   "device_groups": [],
+   "evidence": [],
+   "first_gen_name": "ILUMA (1. nesil adı)",
+   "product_type": "kılıf",
+   "compat_status": "dogrulama-gerekli",
+   "ip_risk_name": []
+  }
+ ]
+}

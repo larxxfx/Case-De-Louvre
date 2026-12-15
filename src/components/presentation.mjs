@@ -38,12 +38,12 @@ export function presentationSection() {
     <source media="${DAR}" srcset="${set("sunum-kutu", kutu, "jpg")}" sizes="100vw" width="1135" height="723">
     <source type="image/avif" srcset="${set("sunum-genis", genis, "avif")}" sizes="100vw">
     <source type="image/webp" srcset="${set("sunum-genis", genis, "webp")}" sizes="100vw">
-    <img src="${IMG}/sunum-genis-1400.jpg" srcset="${set("sunum-genis", genis, "jpg")}" sizes="100vw" width="1774" height="723" alt="Case De Louvre ambalajı: bordo kadife kutu, Paris çizimli krem iç kapak, bordo kadife ürün yuvası ve mühürlü ürün sertifikası" loading="lazy" decoding="async">
+    <img src="${IMG}/sunum-genis-1400.jpg" srcset="${set("sunum-genis", genis, "jpg")}" sizes="100vw" width="1774" height="723" alt="CASE DE LUEVRA ambalajı: CL monogramlı bordo kadife kutu, CASE DE LUEVRA yazılı krem iç kapak, bordo kadife ürün yuvası ve mühürlü ürün sertifikası" loading="lazy" decoding="async">
   </picture>
   <div class="sunum__icerik">
     <h2 class="sunum__baslik" id="sunum-title">Her Sipariş,<br>Özel Bir Sunum</h2>
     <span class="sunum__ayrac" aria-hidden="true">${icon("fleur")}</span>
-    <p class="sunum__metin">Her CASE DE LOUVRE siparişi, detaylara gösterilen özenle hazırlanır. Ürününüz, markamıza özel tasarlanmış kutusunda ve özenli sunumuyla size ulaşır.</p>
+    <p class="sunum__metin">Her CASE DE LUEVRA siparişi, detaylara gösterilen özenle hazırlanır. Ürününüz, markamıza özel tasarlanmış kutusunda ve özenli sunumuyla size ulaşır.</p>
     <ul class="sunum__ozellikler">${OZELLIK.map(([k, a, b]) => `<li>${IKON[k]}<span>${a}<br>${b}</span></li>`).join("")}</ul>
   </div>
 </section>`;

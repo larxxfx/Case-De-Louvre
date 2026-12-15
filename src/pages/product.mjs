@@ -1,5 +1,6 @@
 import { collectionOf } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
+import { site } from "../data/site.mjs";
 import { esc } from "../components/util.mjs";
 import { icon } from "../components/icons.mjs";
 import { season } from "../data/season.mjs";
@@ -17,22 +18,27 @@ export function productPage({ css, js, product: p, products, media }) {
     p.materials ? ["Malzeme", p.materials] : null,
     ["Stok", p.stock === "in" ? "Stokta" : p.stock === "out" ? "Tükendi" : "Güncel stok Shopier’de"],
   ].filter(Boolean);
-  const desc = p.description || `${p.name}, ${c.device} için Case De Louvre ${c.label} koleksiyonundan bir kılıf.`;
+  const desc = p.description || `${p.name}, ${c.device} için CASE DE LUEVRA ${c.label} koleksiyonundan bir kılıf.`;
   const ogPhoto = m.photos[0];
+  const ogPath = ogPhoto ? `assets/products/${p.slug}/photos/${ogPhoto.name}-${ogPhoto.widths.at(-1)}.jpg` : null;
+  const absUrl = (x) => (site.url ? new URL(x, site.url).href : null);
   return layout({
     root: "../../",
     path: `urunler/${p.slug}/`,
     current: "urunler",
-    title: `${p.name} | ${c.label} | Case De Louvre`,
+    title: `${p.name} | ${c.label} | CASE DE LUEVRA`,
     description: desc.slice(0, 160),
     css,
     js,
-    ...(ogPhoto ? { ogImage: `assets/products/${p.slug}/photos/${ogPhoto.name}-${ogPhoto.widths.at(-1)}.jpg`, ogSize: ogPhoto.size } : {}),
+    ...(ogPath ? { ogImage: ogPath, ogSize: ogPhoto.size } : {}),
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Product",
       name: p.name,
-      brand: { "@type": "Brand", name: "Case De Louvre" },
+      // yalnızca doğrulanmış veriler: sayfa adresi ve sitedeki gerçek ürün fotoğrafı (fiyat yalnızca doğrulanınca, offers'ta)
+      ...(absUrl(`urunler/${p.slug}/`) ? { url: absUrl(`urunler/${p.slug}/`) } : {}),
+      ...(ogPath && absUrl(ogPath) ? { image: absUrl(ogPath) } : {}),
+      brand: { "@type": "Brand", name: "CASE DE LUEVRA" },
       category: `${c.device} kılıfı`,
       ...(p.description ? { description: p.description } : {}),
       ...(p.price != null && p.shopierUrl
@@ -40,7 +46,7 @@ export function productPage({ css, js, product: p, products, media }) {
         : {}),
     },
     main: `<div class="${season.aktif ? "kup-alan kup-alan--sayfa" : ""}">
-${kupDeko({ fener: false })}<div class="pdp container">
+${kupDeko({ fener: false, ilk: true })}<div class="pdp container">
   <nav class="crumbs" aria-label="Sayfa yolu"><ol><li><a href="../../magaza/">Ana Sayfa</a></li><li><a href="../">Ürünler</a></li><li><a href="../#${c.id}">${esc(c.label)}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
   <div class="pdp__grid">
     <div class="pdp__media">${gallery(p, m)}</div>

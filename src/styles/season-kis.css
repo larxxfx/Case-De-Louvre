@@ -21,7 +21,7 @@
 .kis-vitrin__panel--2 .kis-vitrin__img img{object-position:50% 40%}
 /* soğuk cam hissi: kenarlarda çok hafif buz, iç kenarda ince ışık */
 .kis-vitrin__panel::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(242,232,216,.08),inset 0 0 60px rgba(210,226,240,.10);background:linear-gradient(180deg,transparent 62%,rgba(16,3,6,.55))}
-.kis-vitrin__cap{position:absolute;left:18px;bottom:14px;z-index:1;font-family:var(--caps);font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream)}
+.kis-vitrin__cap{position:absolute;left:18px;bottom:14px;z-index:1;font-family:var(--caps);font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);text-shadow:0 1px 8px rgba(10,2,4,.85)}
 .kis-kampanya__copy{max-width:34em;margin:clamp(28px,4vw,48px) auto 0;text-align:center}
 .kis-kampanya__eyebrow{letter-spacing:.42em}
 .kis-kampanya__title{margin:12px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.05;color:var(--cream)}
@@ -65,6 +65,9 @@
   .brand__mono{width:46px}
   .brand__name{font-size:15px;letter-spacing:.3em}
 }
+/* Çok dar telefonlar: marka yazısı sağdaki yuvarlak Shopier düğmesine değmesin (header.css'teki dar kurallar bu katmanın altında kalır) */
+@media (max-width:360px){.brand__name{font-size:14px;letter-spacing:.22em;margin-right:-.22em}}
+@media (max-width:340px){.brand__name{font-size:13px;letter-spacing:.18em;margin-right:-.18em}}
 
 /* ── Tüm sayfalarda kış dekoru (/urunler/, ürün sayfaları): köşe dekorları üst bölümün altından başlar ── */
 .kup-alan{position:relative;isolation:isolate;overflow:hidden}
@@ -76,7 +79,12 @@
 .kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:clamp(96px,9vw,128px)}
 .kup-alan--sayfa .kup__fener{top:clamp(180px,17vw,250px)}
 .kup-alan--sayfa .kup__deko--kadife-sol,.kup-alan--sayfa .kup__deko--kadife-sag{opacity:.9}
-@media (max-width:600px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:84px}.kup-alan--sayfa .kup__fener{top:150px}}
+/* Telefon/tablette başlık tam genişlik: köşe dekorları başlığın altından başlar (kesik üst kenar başlığın içinde görünmez) */
+@media (min-width:601px) and (max-width:1023px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:calc(122px + env(safe-area-inset-top))}}
+@media (max-width:600px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:calc(106px + env(safe-area-inset-top))}.kup-alan--sayfa .kup__fener{top:172px}}
+/* /urunler/ başlığı ortada ve geniş: dar ekranlarda köşe dalları başlık metnine uzanmasın */
+@media (max-width:1023px){.kup-alan--ust .kup__deko--cam-sol{width:22%}.kup-alan--ust .kup__deko--cam-sag{width:20%}}
+@media (max-width:600px){.kup-alan--ust .kup__deko--cam-sol{width:26%}.kup-alan--ust .kup__deko--cam-sag{width:22%}}
 /* /urunler/ döner vitrini: ana sayfa kartlarıyla aynı kış kartları, bölüm arka planı ve boşluklar sayfanınki */
 .kup.kup--sayfa{overflow:visible;isolation:auto;padding:0;background:none}
 /* Ürün ızgarası ve ilgili ürünler: ince altın çerçeve; köşe dekoru yalnızca kart gövdesinde (ürün fotoğrafının dışında) */
