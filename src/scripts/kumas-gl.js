@@ -56,6 +56,20 @@
     return new Promise(function (res, rej) { var im = new Image(); im.decoding = "async"; im.onload = function () { res(im); }; im.onerror = rej; im.src = src; });
   }
 
+  // Sürükleme ya da dokunma sürerken kumaş çizilmez: ana iş parçacığı kullanıcının hareketine ayrılır (vitrin, galeri, kaydırma).
+  // Kumaş yavaş hareket ettiği için birkaç yüz milisaniyelik duraklama fark edilmez; parmak kalkınca kaldığı yerden sürer.
+  var basili = false, devam = [], bekle = 0;
+  var bas = function () { clearTimeout(bekle); basili = true; };
+  // parmak kalktıktan sonra vitrin/galeri kendi yerine otururken de bekler (momentum)
+  var birak = function () { if (!basili) return; clearTimeout(bekle); bekle = setTimeout(function () { basili = false; devam.forEach(function (f) { f(); }); }, 700); };
+  addEventListener("pointerdown", bas, { capture: true, passive: true });
+  ["pointerup", "pointercancel", "blur"].forEach(function (t) { addEventListener(t, birak, { capture: true, passive: true }); });
+  // Ağır kurulum (gölgelendirici derleme, doku yükleme) tarayıcı boşa çıkınca ve hareket yokken yapılır.
+  var bosta = function (f) {
+    var dene = function () { if (basili) return setTimeout(dene, 150); f(); };
+    "requestIdleCallback" in window ? requestIdleCallback(dene, { timeout: 1500 }) : setTimeout(dene, 60);
+  };
+
   function mount(el) {
     var P = PRESETS[el.dataset.kumas]; if (!P) return;
     var img = el.querySelector("img"); if (!img) return;
@@ -94,7 +108,7 @@
     };
     var frame = function (now) {
       raf = 0;
-      if (!on || !vis) return;
+      if (!on || !vis || basili) return;
       raf = requestAnimationFrame(frame);
       if (now - last < 1000 / maxFps - 2) return;
       last = now;
@@ -109,10 +123,13 @@
       if (!ready) { ready = true; el.classList.add("kumas-hazir"); cv.classList.add("is-hazir"); }
       el._kumasKare = (el._kumasKare || 0) + 1;
     };
-    var start = function () { if (!raf && on && vis) raf = requestAnimationFrame(frame); };
+    var start = function () { if (!raf && on && vis && !basili) raf = requestAnimationFrame(frame); };
+    devam.push(start);
     var kaynak = img.currentSrc || img.src;
     var maske = el.dataset.kumasMaske ? el.dataset.kumasMaske.replace("{kadraj}", /dikey/.test(kaynak) ? "dikey" : "yatay") : null;
     Promise.all([load(kaynak), maske ? load(maske) : Promise.resolve(null)]).then(function (r) {
+      return new Promise(function (ok) { bosta(function () { ok(r); }); });
+    }).then(function (r) {
       iw = r[0].naturalWidth; ih = r[0].naturalHeight;
       tex(0, r[0]); gl.uniform1i(U.T, 0);
       if (r[1]) { tex(1, r[1]); gl.uniform1i(U.M, 1); gl.uniform1f(U.maske, 1); } else gl.uniform1f(U.maske, 0);
@@ -120,7 +137,8 @@
       resize();
       addEventListener("resize", resize);
       // aynı anda birden çok kayıt gelirse en yenisi geçerlidir
-      new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; start(); }).observe(el);
+      // Sahnenin yalnızca ince bir şeridi görünürken (ör. sayfa aşağı kaydırılmış) kumaş durur; okunan içerikle yarışmaz.
+      new IntersectionObserver(function (es) { var e = es[es.length - 1]; on = e.isIntersecting && e.intersectionRatio >= 0.4; start(); }, { threshold: [0, 0.4, 1] }).observe(el);
       document.addEventListener("visibilitychange", function () { vis = !document.hidden; start(); });
       // kadraj değişirse (telefon çevrildi): fotoğraf yeniden seçilir, sahne yeniden kurulur
       var mq = matchMedia("(min-aspect-ratio: 1/1)");
@@ -134,7 +152,8 @@
   // Tembel kurulum: WebGL bağlamı yalnızca sahne ekrana yaklaşınca açılır (bir sayfada birden çok sahne olabilir)
   var kur = function (el) {
     var img = el.querySelector("img");
-    if (img && !img.complete) img.addEventListener("load", function () { mount(el); }, { once: true }); else mount(el);
+    var m = function () { bosta(function () { mount(el); }); };
+    if (img && !img.complete) img.addEventListener("load", m, { once: true }); else m();
   };
   var go = function () {
     var io = "IntersectionObserver" in window && new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); kur(e.target); } }); }, { rootMargin: "200px 0px" });
