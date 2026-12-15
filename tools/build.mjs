@@ -13,6 +13,7 @@ import { catalogPage } from "../src/pages/catalog.mjs";
 import { productPage } from "../src/pages/product.mjs";
 import { boutiquePage } from "../src/pages/boutique.mjs";
 import { showroomPage } from "../src/pages/showroom.mjs";
+import { kumasPage } from "../src/pages/kumas.mjs";
 import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
@@ -97,7 +98,7 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 const showcase = hero.showcase ? productMedia(PRODUCTS_DIR, hero.showcase.slug) : null;
-await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: await js(["giris"]) }));
+await out("", entrancePage({ css: await css(["tokens", "base", "entrance", "kumas-gl"]), js: await js(["giris", "kumas-gl"]) }));
 await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase"]), products: curated, media, showcase, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
 if (BUTIK) {
@@ -107,6 +108,10 @@ if (BUTIK) {
 }
 // Showroom (/showroom/): gerçek katalog ürünleri bordo saten üzerinde, seçilen ürün mermer kaidede. Her derlemede üretilir.
 await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
+await cp(join(SRC, "assets", "kumas"), join(DIST, "assets", "kumas"), { recursive: true });
+// Kumaş sahneleri önizlemesi (/kumas/): önizleme derlemesinde (Workers Builds, main dışı dal) ya da KUMAS=1 ile; canlıya girmez.
+const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
+if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: await css(["tokens", "base", "kumas-gl", "kumas-sahne"]), js: minifyJs(await read("scripts/kumas-gl.js")) }));
 await out("showroom", showroomPage({ css: await css([...BASE, "showroom"]), js: await js(["showroom"]), products }));
 if (DENEYIM) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);

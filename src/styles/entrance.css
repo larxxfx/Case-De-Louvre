@@ -7,7 +7,7 @@ html,body{height:100%}
 body{background:#140507}
 .giris{--ink:#efe2c8;--altin:#d3b98d;--cizgi:rgba(211,185,141,.62);position:relative;isolation:isolate;height:100vh;height:100svh;min-height:440px;overflow:hidden;background:#140507;color:var(--ink)}
 .giris__foto,.giris__foto img{position:absolute;inset:0;display:block;width:100%;height:100%}
-.giris__foto{z-index:-1}
+.giris__foto,.giris>.kumas-gl{z-index:-1}
 .giris__foto img{object-fit:cover;object-position:50% 46%}
 
 /* Üst çubuk: menü (sol), arama ve Shopier (sağ). Dokunma alanları 44px. */
@@ -77,3 +77,5 @@ body{background:#140507}
 @keyframes giris-yazi{from{opacity:0}to{opacity:1}}
 @keyframes giris-ok{0%,100%{transform:none}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.giris__btn,.giris__btn .icon,.giris__menu{transition:none}}
+/* Yaşayan kumaş: fotoğrafın açılış büyümesi (1,6 sn) bitince belirir; böylece iki katman hiç kayık görünmez */
+.giris>.kumas-gl{transition:opacity 1.2s cubic-bezier(.2,.7,.2,1) 1.6s}
