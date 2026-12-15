@@ -110,7 +110,10 @@ function build() {
   });
   const supplier = iqase.map((q) => {
     const slug = slugify(q.name);
-    return { slug, name: q.name, collection: q.collection, source: "iqase", code: q.code, ...(q.device ? { device: q.device } : {}), ...UNVERIFIED, ...(verified[slug] || {}) };
+    // Müşteriye görünen ad kodsuzdur ("ILUMA ONE Kılıf C-52" → "ILUMA ONE Kılıf"). Kod, özgün ad ve adres (slug)
+    // iç veride kalır: eşleştirme, görsel klasörü ve sayfa adresi değişmez.
+    const name = q.name.endsWith(` ${q.code}`) ? q.name.slice(0, -q.code.length - 1) : q.name;
+    return { slug, name, fullName: q.name, collection: q.collection, source: "iqase", code: q.code, ...(q.device ? { device: q.device } : {}), ...UNVERIFIED, ...(verified[slug] || {}) };
   });
   const seen = new Set();
   for (const p of [...own, ...supplier]) {

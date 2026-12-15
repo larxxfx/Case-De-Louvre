@@ -40,7 +40,7 @@
       list.forEach(function (c) { wrap.querySelector('[data-group="' + c.dataset.collection + '"] .pgrid').appendChild(c); });
     }
     list.forEach(function (c) {
-      var ok = (state.filter === "all" || c.dataset.collection === state.filter) && (!term || norm(c.dataset.name).indexOf(term) !== -1);
+      var ok = (state.filter === "all" || c.dataset.collection === state.filter) && (!term || norm(c.dataset.ara || c.dataset.name).indexOf(term) !== -1);
       c.hidden = !ok;
       if (ok) shown++;
     });

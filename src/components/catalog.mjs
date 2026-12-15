@@ -15,9 +15,8 @@ export function stockBadge(p) {
 }
 
 // Tedarikçi kataloğundan eklenen, Shopier'de henüz satışta olmayan ürün (fiyatı ve bağlantısı yok)
-/** Ürün adı: sondaki katalog kodu (ör. C-32) satır sonunda bölünmez. */
-export const nameHtml = (p) =>
-  p.code && p.name.endsWith(` ${p.code}`) ? `${esc(p.name.slice(0, -p.code.length - 1))} <span class="nowrap">${esc(p.code)}</span>` : esc(p.name);
+/** Ürün adı (müşteriye görünen ad; tedarikçi kodu içermez). */
+export const nameHtml = (p) => esc(p.name);
 
 export const notListed = (p) => p.source === "iqase" && !p.shopierUrl;
 
@@ -45,7 +44,7 @@ export function productImage(p, photo, { sizes, eager = false, cls = "" } = {}) 
 export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
   const c = collectionOf(p);
   const h = `h${headingLevel}`;
-  return `<li class="pcard${p.stock === "out" ? " pcard--out" : ""}${p.source === "iqase" ? " pcard--studio" : ""}" data-collection="${c.id}" data-name="${esc(p.name.toLocaleLowerCase("tr"))}" data-price="${p.price ?? ""}">
+  return `<li class="pcard${p.stock === "out" ? " pcard--out" : ""}${p.source === "iqase" ? " pcard--studio" : ""}" data-collection="${c.id}" data-name="${esc(p.name.toLocaleLowerCase("tr"))}"${p.code ? ` data-ara="${esc(`${p.name} ${p.code}`.toLocaleLowerCase("tr"))}"` : ""} data-price="${p.price ?? ""}">
   <a class="pcard__link" href="${base}${p.slug}/">
     <span class="pcard__media">${productImage(p, media.photos[0], { sizes: "(max-width: 340px) calc(100vw - 40px), (max-width: 560px) calc(50vw - 26px), (max-width: 1000px) 45vw, 300px" })}${stockBadge(p)}${media.spin ? `<span class="pcard__360">360°</span>` : ""}</span>
     <span class="pcard__body">
