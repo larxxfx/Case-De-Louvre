@@ -35,6 +35,7 @@ HOLD = {
     "29", "68",  # katalogda 0 varyant
     "D-16", "C-36",  # mevcut ürünlerle olası aynı ürün (Cognac Brown Leather Pouch, Wild Elegance Case)
     "C-12",  # adında cihaz modeli yok ("IQOS kılıf")
+    "C-23", "D-11",  # fotoğrafta ürünü tutan el ürünle iç içe: kumaş sunumu için ürün kesilmeden ayrılamıyor
 }
 MODEL = {
     "iluma-i-prime": "ILUMA i PRIME", "iluma-i-one": "ILUMA i ONE", "iluma-i": "ILUMA i",

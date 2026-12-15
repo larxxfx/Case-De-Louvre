@@ -104,14 +104,6 @@
   "variants": 4
  },
  {
-  "code": "C-23",
-  "collection": "iluma-one",
-  "name": "ILUMA ONE Tam Set C-23",
-  "supplierName": "ILUMA One tam set",
-  "type": "set",
-  "variants": 4
- },
- {
   "code": "C-24",
   "collection": "aksesuar",
   "name": "Desenli Deri Çantalı Set C-24",
@@ -438,14 +430,6 @@
   "supplierName": "IQOS çizgili box",
   "type": "TEREA/kutu",
   "variants": 6
- },
- {
-  "code": "D-11",
-  "collection": "aksesuar",
-  "name": "TEREA Kutusu D-11",
-  "supplierName": "TEREA box",
-  "type": "TEREA/kutu",
-  "variants": 4
  },
  {
   "code": "D-14",
