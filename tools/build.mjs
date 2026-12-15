@@ -12,7 +12,8 @@ import { homePage } from "../src/pages/home.mjs";
 import { catalogPage } from "../src/pages/catalog.mjs";
 import { productPage } from "../src/pages/product.mjs";
 import { boutiquePage } from "../src/pages/boutique.mjs";
-import { showroomPage } from "../src/pages/showroom.mjs";
+import { showroomPage, showroomData, showroomPages } from "../src/pages/showroom.mjs";
+import { kumasPage } from "../src/pages/kumas.mjs";
 import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
@@ -43,7 +44,7 @@ const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(
 const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique") || n === "showroom") ? [...names, "season-snow"] : names);
 const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
-const BASE = ["tokens", "base", "header", "footer"];
+const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
 const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);
@@ -88,8 +89,13 @@ const BUTIK = process.env.BUTIK === "1";
 const DENEYIM = process.env.DENEYIM === "1";
 
 const pages = [];
+// Yaşayan kumaş motoru tek harici dosyada (assets/kumas-gl.js?v=<özet>): kumaşlı her sayfa ondan yararlanır,
+// sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez. Yalnızca data-kumas içeren sayfalara eklenir.
+const KUMAS_JS = minifyJs(await read("scripts/kumas-gl.js"));
+const KUMAS_SRC = `assets/kumas-gl.js?v=${createHash("sha1").update(KUMAS_JS).digest("hex").slice(0, 10)}`;
 const out = async (path, html) => {
   await mkdir(join(DIST, path), { recursive: true });
+  if (html.includes("data-kumas=")) html = html.replace("</body>", `<script src="${"../".repeat(path.split("/").filter(Boolean).length)}${KUMAS_SRC}" defer></script>\n</body>`);
   html = surumle(html);
   await writeFile(join(DIST, path, "index.html"), html);
   pages.push({ path, kb: Buffer.byteLength(html) / 1024 });
@@ -97,7 +103,7 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 const showcase = hero.showcase ? productMedia(PRODUCTS_DIR, hero.showcase.slug) : null;
-await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: await js(["giris"]) }));
+await out("", entrancePage({ css: await css(["tokens", "base", "entrance", "kumas-gl"]), js: await js(["giris"]) }));
 await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase"]), products: curated, media, showcase, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
 if (BUTIK) {
@@ -105,9 +111,19 @@ if (BUTIK) {
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products: curated, media }));
 }
-// Showroom (/showroom/): gerçek katalog ürünleri bordo saten üzerinde, seçilen ürün mermer kaidede. Her derlemede üretilir.
+// Showroom (/showroom/): gerçek katalog ürünleri yaşayan bordo kadife üzerinde, seçilen ürün mermer kaidede. Her derlemede üretilir.
 await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
-await out("showroom", showroomPage({ css: await css([...BASE, "showroom"]), js: await js(["showroom"]), products }));
+await cp(join(SRC, "assets", "kumas"), join(DIST, "assets", "kumas"), { recursive: true });
+await writeFile(join(DIST, "assets", "kumas-gl.js"), KUMAS_JS);
+// Kumaş sahneleri önizlemesi (/kumas/): önizleme derlemesinde (Workers Builds, main dışı dal) ya da KUMAS=1 ile; canlıya girmez.
+const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
+if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: await css(["tokens", "base", "kumas-gl", "kumas-zemin", "kumas-sahne"]), js: "" }));
+// Showroom: bütün katalog; "Tümü" ve her koleksiyon için ayrı sayfa. Yeni ürün katalogda olduğu anda girer.
+const SR = showroomData(products, media);
+const SR_PAGES = showroomPages(SR.items);
+const SR_CSS = await css([...BASE, "showroom"]), SR_JS = await js(["showroom"]);
+for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), showroomPage({ css: SR_CSS, js: SR_JS, page: pg, pages: SR_PAGES }));
+if (SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
 if (DENEYIM) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
@@ -117,11 +133,12 @@ await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: awa
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", "showroom/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...SR_PAGES.map((pg) => pg.path), ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 
 const withPhotos = Object.values(media).filter((m) => m.photos.length).length;
 const withSpin = Object.values(media).filter((m) => m.spin).length;
+console.log(`Showroom: ${SR.items.length} ürün, ${SR_PAGES.length} sayfa · ${SR.rapor.kesim} kesim (${SR.rapor.cokAci} çok açılı), ${SR.rapor.foto} çerçeveli fotoğraf, ${SR.rapor.yok.length} fotoğrafsız`);
 console.log(`${pages.length} sayfa üretildi (en büyük ${Math.max(...pages.map((p) => p.kb)).toFixed(1)} KB). Fotoğraflı ürün: ${withPhotos}/${products.length}, 360°: ${withSpin}.`);
 for (const p of problems) console.warn(`UYARI: ${p}`);

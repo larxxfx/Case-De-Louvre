@@ -8,6 +8,7 @@ import { esc, ext } from "../components/util.mjs";
 // dikey sahneyi alır; ikisi de kapıyı ortada tutar. Üstte menü, arama (ürün kataloğu) ve Shopier; ortada zambak,
 // CASE DE LUEVRA, İSTANBUL; altta ZAMANSIZ AKSESUARLAR, KOLEKSİYONU KEŞFET (→ /magaza/) ve mağazaya geçiş işareti.
 // Görseller: tools/prepare_giris_sahne.py. Yerleşim: src/styles/entrance.css. Menü: src/scripts/giris.js.
+// Yaşayan kumaş: perdeler (yalnızca perde maskesi içinde) yavaşça dalgalanır, üzerlerinde ışık gezer (src/scripts/kumas-gl.js).
 const IMG = "assets/img";
 const set = (n, ws, e) => ws.map((w) => `${IMG}/${n}-${w}.${e} ${w}w`).join(", ");
 const YATAY = [1544, 1100, 772], DIKEY = [1216, 860, 608];
@@ -35,7 +36,7 @@ export function entrancePage({ css, js }) {
       sameAs: [site.instagram?.url, site.shopier.url].filter(Boolean),
       ...(site.url ? { url: site.url, logo: new URL("assets/favicon.svg", site.url).href } : {}),
     },
-    main: `<section class="giris" aria-labelledby="giris-title">
+    main: `<section class="giris" aria-labelledby="giris-title" data-kumas="giris" data-kumas-maske="assets/kumas/giris-{kadraj}-perde.png">
   <picture class="giris__foto">
       ${src("avif", "image/avif")}
       ${src("webp", "image/webp")}

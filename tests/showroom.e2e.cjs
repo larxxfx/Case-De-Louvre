@@ -20,7 +20,8 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
 (async () => {
   if (!fs.existsSync(path.join(DIST, "showroom", "index.html"))) { console.error("dist/showroom yok: node tools/build.mjs"); process.exit(1); }
   await new Promise((r) => server.listen(0, r));
-  const base = `http://localhost:${server.address().port}/showroom/`;
+  // Bir koleksiyon sayfası (dinamik showroom); ürün ve açı sayıları sayfanın kendi verisinden okunur
+  const base = `http://localhost:${server.address().port}/showroom/iluma-one/`;
   const b = await chromium.launch();
   const st = (p) => p.evaluate(() => { const x = document.querySelector("[data-sx]")._sx; const it = x.items[x.center()]; return { cur: x.S.cur, target: x.S.target, d: x.S.d, dT: x.S.dT, zoomT: x.S.zoomT, view: it.view, main: it.p.main, center: x.center(), n: x.items.length }; });
   const settle = (p) => p.waitForFunction(() => { const S = document.querySelector("[data-sx]")._sx.S; return Math.abs(S.cur - S.target) < 0.01 && Math.abs(S.d - S.dT) < 0.001 && !S.turning; }, null, { timeout: 15000 }).catch(() => {});
@@ -31,40 +32,43 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     p.on("response", (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url()}`));
     await p.goto(base, { waitUntil: "networkidle" }); await p.evaluate(() => document.fonts.ready); await settle(p);
     let s = await st(p);
-    ok(s.n === 7 && s.center === 3, `7 gerçek ürün, ortada C-53 (${s.center})`);
-    ok(await p.evaluate(() => [...document.querySelectorAll(".sx-item__img:not([data-off])")].every((i) => i.complete && i.naturalWidth > 0)), "ürün fotoğrafları yüklendi");
+    const start = await p.evaluate(() => +document.querySelector("[data-sx]").dataset.start);
+    // incelenecek ürün: başlangıca en yakın, 3 gerçek açısı olan ürün
+    const M = await p.evaluate((start) => { const P = document.querySelector("[data-sx]")._sx.items.map((x) => x.p.views.length); let best = -1; P.forEach((n, i) => { if (n === 3 && (best < 0 || Math.abs(i - start) < Math.abs(best - start))) best = i; }); return best; }, start);
+    ok(s.n > 7 && s.center === start && M >= 0, `koleksiyonun ${s.n} ürünü, ortada başlangıç ürünü (${s.center}); 3 açılı ürün #${M}`);
+    ok(await p.evaluate(() => { const x = document.querySelector("[data-sx]")._sx, c = x.center(); return x.items.filter((it, i) => Math.abs(i - c) <= 3).every((it) => { const im = it.imgs[it.view]; return im && im.complete && im.naturalWidth > 0; }); }), "görünen ürün fotoğrafları yüklendi");
     ok(await p.evaluate(() => getComputedStyle(document.querySelector("[data-sx-plinth]")).opacity === "0"), "koleksiyonda kaide görünmüyor");
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "yatay taşma yok");
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-1-dizi.png` });
     await p.click("[data-sx-next]"); await settle(p); s = await st(p);
-    ok(s.center === 4 && (await p.textContent("[data-sx-name]")) === (await p.evaluate(() => document.querySelector("[data-sx]")._sx.items[4].p.name)), "› sonraki ürünü ortaya getirdi, ad güncellendi");
+    ok(s.center === start + 1 && (await p.textContent("[data-sx-name]")) === (await p.evaluate((i) => document.querySelector("[data-sx]")._sx.items[i].p.name, start + 1)), "› sonraki ürünü ortaya getirdi, ad güncellendi");
     const box = await p.locator(".sx-stage").boundingBox(); const cx = box.x + box.width / 2, cy = box.y + box.height * 0.45;
     await p.mouse.move(cx - 40, cy); await p.mouse.down(); await p.mouse.move(cx + 200, cy, { steps: 10 }); await p.mouse.up(); await settle(p);
-    s = await st(p); ok(s.center < 4 && Number.isInteger(s.target), `sağa sürükleme önceki ürünlere geçti ve bir ürüne oturdu (${s.target})`);
+    s = await st(p); ok(s.center < start + 1 && Number.isInteger(s.target), `sağa sürükleme önceki ürünlere geçti ve bir ürüne oturdu (${s.target})`);
     const before = s.center;
     await p.mouse.move(cx, cy - 80); await p.mouse.down(); await p.mouse.move(cx + 10, cy + 140, { steps: 10 }); await p.mouse.up(); await settle(p);
     s = await st(p); ok(s.center === before, "dikey sürükleme ürünü değiştirmedi");
-    await p.evaluate(() => document.querySelector("[data-sx]")._sx.go(3)); await settle(p);
+    await p.evaluate((M) => document.querySelector("[data-sx]")._sx.go(M, true), M); await settle(p);
     await p.waitForTimeout(200); // sürüklemenin hemen ardından gelen tıklama bilerek yok sayılır (80 ms)
     // ortadaki ürüne dokun → detay
-    const r = await p.evaluate(() => { const e = document.querySelector("[data-sx-item='3']").getBoundingClientRect(); return { x: e.left + e.width / 2, y: e.top + e.height / 2 }; });
+    const r = await p.evaluate((M) => { const e = document.querySelector(`[data-sx-item='${M}']`).getBoundingClientRect(); return { x: e.left + e.width / 2, y: e.top + e.height / 2 }; }, M);
     await p.mouse.click(r.x, r.y); await p.waitForTimeout(450);
     const mid = await p.evaluate(() => ({ d: document.querySelector("[data-sx]")._sx.S.d, pl: +getComputedStyle(document.querySelector("[data-sx-plinth]")).opacity }));
     ok(mid.d > 0.1 && mid.d < 0.9, `geçiş zamana yayılıyor (orta karede ilerleme ${mid.d.toFixed(2)})`);
     await settle(p); await p.waitForTimeout(100); s = await st(p);
     ok(s.dT === 1 && s.d === 1, "ortadaki ürüne dokunmak detayı açtı");
     ok(await p.evaluate(() => getComputedStyle(document.querySelector("[data-sx-plinth]")).opacity === "1"), "mermer kaide sahnede");
-    const geo = await p.evaluate(() => {
-      const it = document.querySelector("[data-sx-item='3']").getBoundingClientRect(), pl = document.querySelector("[data-sx-plinth] img").getBoundingClientRect();
+    const geo = await p.evaluate((M) => {
+      const it = document.querySelector(`[data-sx-item='${M}']`).getBoundingClientRect(), pl = document.querySelector("[data-sx-plinth] img").getBoundingClientRect();
       const top = pl.top + pl.height * 0.125, panel = document.querySelector("[data-sx-panel]").getBoundingClientRect(), tools = document.querySelector("[data-sx-tools]").getBoundingClientRect();
       const ov = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
       return { gap: Math.abs(it.bottom - top), inPlinth: it.left > pl.left && it.right < pl.right, panelHit: ov(it, panel), toolsHit: ov(it, tools), topCut: it.top < 50 };
-    });
+    }, M);
     ok(geo.gap < 6 && geo.inPlinth, `ürün kaidenin üst yüzeyine oturuyor (fark ${geo.gap.toFixed(1)} px)`);
     ok(!geo.panelHit && !geo.toolsHit && !geo.topCut, "ürün bilgi paneli, araçlar ve başlıkla çakışmıyor");
-    ok(await p.evaluate(() => [...document.querySelectorAll("[data-sx-item='3'] .sx-item__img")].length === 3 && document.activeElement === document.querySelector("[data-sx-p-name]")), "3 gerçek açı yüklendi, odak ürün adında");
+    ok(await p.evaluate((M) => [...document.querySelectorAll(`[data-sx-item='${M}'] .sx-item__img`)].length === 3 && document.activeElement === document.querySelector("[data-sx-p-name]"), M), "3 gerçek açı yüklendi, odak ürün adında");
     ok(/360° çekim henüz yok/.test(await p.textContent(".sx-panel__note")), "gerçek 3D/360° olmadığı yazıyor");
-    ok(/^\.\.\/urunler\/[a-z0-9-]+\/$/.test(await p.getAttribute("[data-sx-p-page]", "href")), "ürün sayfası bağlantısı doğru");
+    ok(/^(\.\.\/)+urunler\/[a-z0-9-]+\/$/.test(await p.getAttribute("[data-sx-p-page]", "href")), "ürün sayfası bağlantısı doğru");
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-2-kaide.png` });
     await p.click("[data-sx-view='0']"); await p.waitForTimeout(200); s = await st(p); ok(s.view === 0, "düğme ile 1. açı");
     await p.mouse.move(cx + 120, cy); await p.mouse.down(); await p.mouse.move(cx - 200, cy, { steps: 10 }); await p.mouse.up(); await settle(p);
@@ -83,8 +87,9 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
   console.log("azaltilmis-hareket");
   { const ctx = await b.newContext({ ...devices["iPhone 15"], reducedMotion: "reduce" }); const p = await ctx.newPage();
     await p.goto(base, { waitUntil: "networkidle" }); await p.waitForTimeout(200);
+    const st0 = await p.evaluate(() => +document.querySelector("[data-sx]").dataset.start);
     await p.click("[data-sx-next]"); await p.waitForTimeout(80);
-    ok(await p.evaluate(() => document.querySelector("[data-sx]")._sx.S.cur) === 4, "ürün değişimi anında");
+    ok(await p.evaluate(() => document.querySelector("[data-sx]")._sx.S.cur) === st0 + 1, "ürün değişimi anında");
     await p.click("[data-sx-open]"); await p.waitForTimeout(80);
     ok(await p.evaluate(() => document.querySelector("[data-sx]")._sx.S.d) === 1, "detay anında açıldı");
     ok(!(await p.locator("[data-sx-tour]").count()), "otomatik açı turu yok");

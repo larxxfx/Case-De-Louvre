@@ -1,3 +1,4 @@
+import { fabricBg } from "../components/fabric.mjs";
 import { collectionOf } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
 import { site } from "../data/site.mjs";
@@ -52,7 +53,7 @@ export function productPage({ css, js, product: p, products, media }) {
         : {}),
     },
     main: `<div class="${season.aktif ? "kup-alan kup-alan--sayfa" : ""}">
-${kupDeko({ fener: false, ilk: true })}<div class="pdp container">
+${kupDeko({ fener: false, ilk: true })}<div class="pdp-sahne">${fabricBg("urun", { eager: true })}<div class="pdp container">
   <nav class="crumbs" aria-label="Sayfa yolu"><ol><li><a href="../../magaza/">Ana Sayfa</a></li><li><a href="../">Ürünler</a></li><li><a href="../#${c.id}">${esc(c.label)}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
   <div class="pdp__grid">
     <div class="pdp__media">${gallery(p, m)}</div>
@@ -68,6 +69,7 @@ ${kupDeko({ fener: false, ilk: true })}<div class="pdp container">
   </div>
   ${spinSection(p, m)}
   ${related.length ? `<section class="related" aria-labelledby="related-title"><h2 class="section-rule" id="related-title"><span>AYNI KOLEKSİYONDAN</span></h2><ul class="pgrid pgrid--related">${related.map((r) => productCard(r, media[r.slug], { base: "../" })).join("")}</ul></section>` : ""}
+</div>
 </div>
 </div>
 <dialog class="lightbox" data-lightbox aria-label="Büyük fotoğraf"><button class="lightbox__close" type="button" data-close aria-label="Kapat">${icon("close")}</button><div class="lightbox__frame" data-pan><img alt=""></div></dialog>`,

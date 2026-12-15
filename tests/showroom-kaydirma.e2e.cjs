@@ -16,7 +16,7 @@ let fails = 0;
 const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails++; };
 (async () => {
   await new Promise((r) => server.listen(0, r));
-  const url = `http://localhost:${server.address().port}/showroom/`;
+  const url = `http://localhost:${server.address().port}/showroom/iluma-one/`; // bir koleksiyon sayfası
   const b = await chromium.launch();
   const st = (p) => p.evaluate(() => { const x = document.querySelector("[data-sx]")._sx; return { cur: x.S.cur, target: x.S.target, c: x.center(), n: x.items.length, y: scrollY, step: Math.round(Math.max(260, innerHeight * 0.6)), name: document.querySelector("[data-sx-name]").textContent, dT: x.S.dT }; });
   // Dokunmatik kaydırma: CDP ham dokunma olayları (parmak aşağıdan yukarı)
@@ -39,10 +39,10 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(s.c === start && Math.abs(s.y - start * s.step) <= 2, `başlangıç: ortadaki ürün, kaydırma konumu onunla eşleşik (${s.c}, ${s.y})`);
     ok(await p.evaluate(() => document.documentElement.scrollHeight > innerHeight * 2), "kaydırma izi var (sayfa kaydırılabilir)");
     // doğal kaydırma: ara konum → ürünler arada (oturtma kapalıyken ölçülür); tam adım → o ürün merkezde
-    await p.evaluate((y) => { document.documentElement.style.scrollSnapType = "none"; scrollTo(0, y); }, Math.round(s.step * 2.5)); await p.waitForTimeout(150);
+    await p.evaluate((y) => { document.documentElement.style.scrollSnapType = "none"; document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, y); }, Math.round(s.step * 2.5)); await p.waitForTimeout(150);
     s = await st(p);
     ok(s.target > 2.3 && s.target < 2.7, `ara konumda ürünler arada (hedef ${s.target.toFixed(2)})`);
-    await p.evaluate((y) => { scrollTo(0, y); document.documentElement.style.scrollSnapType = ""; }, s.step * 3); await settle(p);
+    await p.evaluate((y) => { scrollTo(0, y); document.documentElement.style.scrollSnapType = ""; document.documentElement.style.scrollBehavior = ""; }, s.step * 3); await settle(p);
     s = await st(p);
     ok(s.c === 3 && Math.abs(s.cur - 3) < 0.01, `kaydırma → 4. ürün merkezde (${s.cur.toFixed(2)})`);
     if (name === "masaustu") {
