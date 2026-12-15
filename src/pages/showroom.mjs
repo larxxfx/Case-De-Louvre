@@ -1,8 +1,9 @@
-// Mermer showroom prototipi (/showroom/): yalnızca SHOWROOM=1 ile derlenir; yayına ve site haritasına girmez (noindex).
-// Bordo kadife duvar, krem mermer zemin, farklı yükseklikte mermer kaideler; ürünler kaidelerin üstünde durur.
-// Ürünler gerçek katalog fotoğraflarıdır (tools/prepare_showroom.py): her açı ayrı bir fotoğraf katmanı. Açılar arasında
-// kare üretilmez; bu bir 2.5D sunumdur, 360° çekim değildir. Fiyat ve stok verisi doğrulanmadığı için gösterilmez.
-// Mermer dokusu kodla üretilmiştir (tools/make_marble.py); gerçek mermer fotoğrafı gelince değiştirilecek.
+// Showroom prototipi (/showroom/): yalnızca SHOWROOM=1 ile derlenir; yayına ve site haritasına girmez (noindex).
+// Sahibin gönderdiği gerçek görsellerle: bordo saten arka plan, mevcut mermer kaide fotoğrafı (arka planı ayrılmış),
+// tedarikçi kataloğundaki gerçek ürün fotoğrafları. Ürünler yan yana yay şeklinde dizilir; seçilen ürün merkeze gelir,
+// mermer kaide sahneye girer ve ürün kaidenin üstüne oturur. Detayda katalogdaki gerçek açı fotoğrafları arasında geçilir;
+// açılar arasında kare üretilmez: gerçek 3D model yoktur, 360° çekim değildir (sayfada yazar).
+// Fiyat ve stok verisi doğrulanmadığı için gösterilmez. Bileşen bağımsızdır: ana sayfaya bölüm olarak eklenebilir.
 import fs from "node:fs";
 import { site } from "../data/site.mjs";
 import { collectionOf } from "../data/catalog.mjs";
@@ -10,97 +11,96 @@ import { layout } from "../layout.mjs";
 import { esc } from "../components/util.mjs";
 
 const nb = (t) => t.replace(/([A-Z])-(\d+)$/, "$1\u2011$2"); // model kodu (C-52) satır sonunda bölünmez
+const ORDER = ["iluma-one-kilif-c-52", "iluma-i-one-deri-kilif-c-60", "iluma-one-yilan-desenli-kilif-c-31", "iluma-one-kilif-c-53", "iluma-one-modelli-kilif-c-32", "iluma-i-one-renkli-deri-kilif-c-61", "iluma-one-kilif-c-55"];
 
 export function showroomPage({ css, js, products }) {
   const manifest = JSON.parse(fs.readFileSync(new URL("../assets/showroom/manifest.json", import.meta.url)));
-  const items = Object.keys(manifest).map((slug) => {
+  const items = ORDER.map((slug) => {
     const p = products.find((x) => x.slug === slug);
-    if (!p) throw new Error(`showroom: ${slug} katalogda yok`);
-    const views = manifest[slug].map((v) => ({ src: `showroom/${slug}/aci-${v.n}`, aspect: v.w / v.h, label: v.label }));
-    const main = views.findIndex((v) => /geniş yüz/i.test(v.label));
-    return { slug, name: p.name, device: collectionOf(p).device, href: `../urunler/${slug}/`, views, main: main < 0 ? views.length - 1 : main };
+    if (!p || !manifest[slug]) throw new Error(`showroom: ${slug} katalogda ya da görsellerde yok`);
+    const views = manifest[slug].map((v) => ({ src: `../assets/showroom/${slug}/aci-${v.n}`, aspect: +(v.w / v.h).toFixed(4), label: v.label }));
+    const main = views.findIndex((v) => /geniş yüz/i.test(v.label)); // ana görsel: geniş yüz
+    return { slug, name: p.name, code: p.code, device: collectionOf(p).device, href: `../urunler/${slug}/`, views, main: main < 0 ? views.length - 1 : main };
   });
-  const data = { three: "vendor/three.module.min.js", products: items, marble: "showroom/mermer/mermer", velvet: "img/velvet-a-1150.jpg" };
-  const first = items[Math.floor(items.length / 2)];
+  const start = items.findIndex((p) => p.slug === "iluma-one-kilif-c-53");
+  const first = items[start];
+  const product = (p, i) => {
+    const v = p.views[p.main];
+    return `<li class="sx-item" data-sx-item="${i}" style="--a:${v.aspect}">
+      <button type="button" class="sx-item__btn" aria-label="${esc(p.name)} — incele">
+        <span class="sx-item__shadow" aria-hidden="true"></span>
+        <img class="sx-item__img" src="${v.src}-560.webp" srcset="${v.src}-560.webp 152w, ${v.src}-960.webp 260w" sizes="(min-width: 900px) 160px, 110px" alt="" width="${Math.round(560 * v.aspect)}" height="560" draggable="false"${i === start ? "" : ' loading="lazy"'}>
+      </button>
+    </li>`;
+  };
 
   return layout({
     root: "../",
     path: "showroom/",
     title: `Showroom | ${site.brand}`,
-    description: "CASE DE LUEVRA IQOS ILUMA kılıflarını mermer kaideler üzerinde inceleyin.",
+    description: "CASE DE LUEVRA IQOS ILUMA kılıflarını mermer kaide üzerinde yakından inceleyin.",
     css,
     js,
     bare: true,
     noindex: true,
     preloadItalic: true,
-    main: `<div class="sr" data-sr data-src="assets/">
-  <script type="application/json" data-sr-data>${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
-  <header class="sr-top">
-    <a class="sr-top__back" href="../magaza/">‹ Mağaza</a>
-    <p class="sr-top__brand">${esc(site.brand)}<span>PARIS</span></p>
-    <a class="sr-top__all" href="../urunler/">Tüm ürünler</a>
+    main: `<div class="sx" data-sx data-start="${start}">
+  <script type="application/json" data-sx-data>${JSON.stringify(items).replace(/</g, "\\u003c")}</script>
+  <header class="sx-top">
+    <a href="../magaza/">‹ Mağaza</a>
+    <p class="sx-top__brand">${esc(site.brand)}<span>PARIS</span></p>
+    <a href="../urunler/">Tüm ürünler</a>
   </header>
 
-  <section class="sr-stage" data-sr-stage aria-label="Mermer showroom">
-    <div class="sr-sticky">
-      <div class="sr-canvas" data-sr-canvas></div>
-      <div class="sr-intro" data-sr-intro>
-        <p class="sr-intro__title"><span>Zamansız tasarım,</span> <span>seçkin dokunuş.</span></p>
-        <p class="sr-intro__kicker">IQOS ILUMA KILIF KOLEKSİYONU</p>
-        <a class="sr-intro__link" href="#modeller">Koleksiyonu keşfet <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="sr-loading" data-sr-loading><span>Showroom hazırlanıyor…</span></div>
+  <section class="sx-stage" aria-label="Showroom: IQOS ILUMA ONE kılıfları">
+    <picture class="sx-bg" aria-hidden="true">
+      <source type="image/webp" srcset="../assets/showroom/sahne/bordo-saten-900.webp 900w, ../assets/showroom/sahne/bordo-saten-1600.webp 1600w" sizes="100vw">
+      <img src="../assets/showroom/sahne/bordo-saten-1600.jpg" alt="" width="1600" height="900">
+    </picture>
 
-      <div class="sr-rail" data-sr-rail>
-        <button type="button" class="sr-arrow" data-sr-prev aria-label="Önceki ürün">‹</button>
-        <div class="sr-current" aria-live="polite">
-          <p class="sr-current__device" data-sr-device>${esc(first.device)}</p>
-          <h1 class="sr-current__name" data-sr-name>${esc(nb(first.name))}</h1>
-          <button type="button" class="sr-btn" data-sr-open>Yakından incele</button>
-        </div>
-        <button type="button" class="sr-arrow" data-sr-next aria-label="Sonraki ürün">›</button>
-      </div>
+    <div class="sx-head" data-sx-head>
+      <p class="sx-head__kicker">ILUMA ONE KOLEKSİYONU</p>
+      <p class="sx-head__title">Zamansız tasarım, <span>seçkin dokunuş.</span></p>
+    </div>
 
-      <aside class="sr-detail" data-sr-detail hidden aria-labelledby="sr-d-name">
-        <p class="sr-detail__device" data-sr-d-device></p>
-        <h2 class="sr-detail__name" id="sr-d-name" data-sr-d-name tabindex="-1"></h2>
-        <p class="sr-detail__price">Shopier’e yakında</p>
-        <div class="sr-views" role="group" aria-label="Gerçek açı fotoğrafları" data-sr-views></div>
-        <p class="sr-detail__note">Katalogdaki gerçek açı fotoğrafları: sürükleyerek açı değiştirin, iki parmakla ya da tekerlekle yakınlaştırın. Açılar arasında kare üretilmez; 360° çekim henüz yok.</p>
-        <div class="sr-detail__actions">
-          <a class="sr-btn sr-btn--solid" data-sr-d-page href="#">Ürün sayfası</a>
-          <a class="sr-btn" href="${esc(site.instagram.url)}" target="_blank" rel="noopener">Instagram’dan Bilgi Al<span class="sr-only"> (yeni sekmede açılır)</span></a>
-        </div>
-        <button type="button" class="sr-detail__back" data-sr-back>‹ Koleksiyona dön</button>
-      </aside>
-      <div class="sr-zoom" data-sr-zoombar hidden role="group" aria-label="Yakınlaştırma">
-        <button type="button" data-sr-zoom="-1" aria-label="Uzaklaştır">−</button>
-        <button type="button" data-sr-zoom="1" aria-label="Yakınlaştır">+</button>
+    <div class="sx-world" data-sx-world>
+      <ul class="sx-row" data-sx-row aria-label="Ürünler">
+        <li class="sx-plinth" data-sx-plinth aria-hidden="true"><img src="../assets/showroom/sahne/kaide-800.webp" srcset="../assets/showroom/sahne/kaide-800.webp 800w, ../assets/showroom/sahne/kaide-1400.webp 1400w" sizes="(min-width: 900px) 86vh, 88vw" alt="" width="800" height="322" draggable="false"></li>
+        ${items.map(product).join("")}</ul>
+    </div>
+
+    <div class="sx-rail" data-sx-rail>
+      <button type="button" class="sx-arrow" data-sx-prev aria-label="Önceki ürün">‹</button>
+      <div class="sx-name" aria-live="polite">
+        <p class="sx-name__device" data-sx-device>${esc(first.device)}</p>
+        <p class="sx-name__title" data-sx-name>${esc(nb(first.name))}</p>
+        <button type="button" class="sx-btn" data-sx-open>Kaidede incele</button>
       </div>
+      <button type="button" class="sx-arrow" data-sx-next aria-label="Sonraki ürün">›</button>
+    </div>
+
+    <aside class="sx-panel" data-sx-panel hidden aria-labelledby="sx-p-name">
+      <p class="sx-panel__device" data-sx-p-device></p>
+      <h1 class="sx-panel__name" id="sx-p-name" data-sx-p-name tabindex="-1"></h1>
+      <p class="sx-panel__price">Shopier’e yakında</p>
+      <p class="sx-panel__view"><span data-sx-p-view></span> · <span data-sx-p-count></span></p>
+      <p class="sx-panel__note">Katalogdaki gerçek açı fotoğrafları. Sürükleyerek ya da düğmelerle açı değiştirin; iki parmakla, tekerlekle veya + / − ile yakınlaştırın. Açılar arasında kare üretilmez: gerçek 3D model ve 360° çekim henüz yok.</p>
+      <div class="sx-panel__actions">
+        <a class="sx-btn sx-btn--solid" data-sx-p-page href="#">Ürün sayfası</a>
+        <a class="sx-btn" href="${esc(site.instagram.url)}" target="_blank" rel="noopener">Instagram’dan Bilgi Al<span class="sr-only"> (yeni sekmede açılır)</span></a>
+      </div>
+      <button type="button" class="sx-back" data-sx-back>‹ Koleksiyona dön</button>
+    </aside>
+
+    <div class="sx-tools" data-sx-tools hidden>
+      <div class="sx-views" role="group" aria-label="Gerçek açı fotoğrafları" data-sx-views></div>
+      <div class="sx-zoom" role="group" aria-label="Yakınlaştırma">
+        <button type="button" data-sx-zoom="-1" aria-label="Uzaklaştır">−</button>
+        <button type="button" data-sx-zoom="1" aria-label="Yakınlaştır">+</button>
+      </div>
+      <button type="button" class="sx-tour" data-sx-tour aria-pressed="true">Açı turu</button>
     </div>
   </section>
-
-  <section class="sr-models" id="modeller" aria-labelledby="sr-models-title">
-    <div class="sr-models__head">
-      <h2 id="sr-models-title">Öne Çıkan Modeller</h2>
-      <a href="../urunler/">Tüm koleksiyonu gör <span aria-hidden="true">→</span></a>
-    </div>
-    <ul class="sr-cards">${items
-      .map(
-        (p, i) => `<li class="sr-card">
-        <div class="sr-card__media"><img src="../assets/${p.views[p.main].src}-560.webp" alt="${esc(p.name)}, ${esc(p.views[p.main].label.toLowerCase())}" width="${Math.round(560 * p.views[p.main].aspect)}" height="560" loading="lazy"></div>
-        <p class="sr-card__device">${esc(p.device)}</p>
-        <h3 class="sr-card__name">${esc(nb(p.name))}</h3>
-        <p class="sr-card__price">Shopier’e yakında</p>
-        <button type="button" class="sr-btn" data-sr-show="${i}">Kaidede incele</button>
-      </li>`,
-      )
-      .join("")}</ul>
-    <p class="sr-models__note">Fotoğraflar tedarikçi kataloğundaki gerçek ürün fotoğraflarıdır; arka planları ayrılmış, ürünün kendisine dokunulmamıştır.</p>
-  </section>
-
-  <div class="sr-fail" data-sr-fail hidden><p>Bu cihazda 3D showroom açılamadı; ürünleri aşağıdaki listeden inceleyebilirsiniz.</p></div>
-  <noscript><div class="sr-fail"><p>3D showroom için JavaScript gerekir; ürünler aşağıda listelenmiştir.</p></div></noscript>
 </div>`,
   });
 }

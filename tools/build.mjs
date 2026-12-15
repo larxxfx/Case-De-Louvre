@@ -107,7 +107,6 @@ if (BUTIK) {
 }
 // 3D showroom prototipi (/showroom/): yalnızca SHOWROOM=1 ile üretilir; yayına ve site haritasına girmez.
 if (process.env.SHOWROOM === "1") {
-  await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
   await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
   await out("showroom", showroomPage({ css: await css([...BASE, "showroom"]), js: await js(["showroom"]), products }));
 }

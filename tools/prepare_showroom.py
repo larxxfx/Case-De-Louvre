@@ -17,7 +17,11 @@ OUT = ROOT / "src" / "assets" / "showroom"
 # Açılar fotoğrafta görünenle adlandırılır (ön/arka tanımı tedarikçiden doğrulanmadı); soldan sağa sırayla.
 LABELS = {
     "iluma-one-kilif-c-52": ["Ek yeri olan yüz", "Pencere tarafı", "Geniş yüz"],
+    "iluma-i-one-deri-kilif-c-60": ["Ek yeri olan yüz", "Pencere tarafı", "Geniş yüz"],
+    "iluma-one-yilan-desenli-kilif-c-31": ["Ek yeri olan yüz", "Pencere tarafı", "Desenli geniş yüz"],
     "iluma-one-kilif-c-53": ["Ek yeri olan yüz", "Pencere tarafı", "Baskılı geniş yüz"],
+    "iluma-one-modelli-kilif-c-32": ["Ek yeri olan yüz", "Pencere tarafı", "Baskılı geniş yüz"],
+    "iluma-i-one-renkli-deri-kilif-c-61": ["Ek yeri olan yüz", "Pencere tarafı", "Geniş yüz"],
     "iluma-one-kilif-c-55": ["Dar yan (delikler)", "Geniş yüz", "Dar yan (yuva)"],
 }
 SLUGS = list(LABELS)
