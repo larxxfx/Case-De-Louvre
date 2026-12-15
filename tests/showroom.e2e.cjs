@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// 3D showroom prototipi (/showroom/): WebGL sahnesi açılır; oklar, sürükleme ve dokunma ile ürün değişir;
+// Mermer showroom prototipi (/showroom/): WebGL sahnesi açılır; oklar, yatay sürükleme ve dokunma ile ürün değişir
+// (dikey sürükleme sayfayı kaydırır, ürünü değiştirmez); kartlardaki “Kaidede incele” ürünü orta kaideye getirir;
 // ortadaki ürüne dokununca detay açılır; detayda gerçek açı fotoğrafları arasında geçilir ve yakınlaştırılır;
-// Esc koleksiyona döner. Azaltılmış harekette süzülme yok. WebGL yoksa gerçek fotoğraflı liste görünür.
+// Esc koleksiyona döner. Azaltılmış harekette geçişler anında. WebGL yoksa sahne gizlenir, gerçek fotoğraflı kartlar kalır.
 // Ayrıca: konsol/ağ hatası yok, yatay taşma yok, kare hızı ölçülür (yazılım GPU'su: gerçek cihazdan yavaştır).
 // Önce: SHOWROOM=1 node tools/build.mjs
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
@@ -38,21 +39,23 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(s.n === 3 && s.center === 1, `3 ürün, ortadaki ürün seçili (${s.center})`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "yatay taşma yok");
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-1-acilis.png` });
-    // kare hızı (yazılım GPU)
-    const fps = await p.evaluate(() => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else res(Math.round(n / ((performance.now() - t0) / 1000))); }; requestAnimationFrame(f); }));
-    perf[name] = fps; console.log(`    kare hızı (swiftshader): ${fps} fps`);
+    // kare çizim süresi (yazılım GPU; gerçek cihazın GPU'su daha hızlıdır)
+    const ms = await p.evaluate(() => document.querySelector("[data-sr]")._sr.bench(20));
+    perf[name] = +ms.toFixed(1); console.log(`    kare çizim süresi (swiftshader): ${ms.toFixed(1)} ms (~${Math.round(1000 / ms)} fps)`);
     // ok düğmesi
     await p.click("[data-sr-next]"); await settle(p); s = await st(p);
     ok(s.center === 2 && Math.abs(s.cur - 2) < 0.05, "› düğmesi sonraki ürünü ortaya getirdi");
-    ok(await p.evaluate(() => document.querySelector("[data-sr-pick='2']").getAttribute("aria-current") === "true"), "alttaki dizin güncellendi");
+    ok(await p.evaluate(() => /C.55$/.test(document.querySelector("[data-sr-name]").textContent)), "ürün adı güncellendi (C-55)");
     ok(await p.locator("[data-sr-next]").isDisabled(), "son üründe › devre dışı");
     // sürükleme (dokunma/fare): sağa sürükle → önceki ürün
     const box = await p.locator("[data-sr-canvas] canvas").boundingBox();
     const cx = box.x + box.width / 2, cy = box.y + box.height * 0.45;
     await p.mouse.move(cx - 60, cy); await p.mouse.down(); await p.mouse.move(cx + 160, cy, { steps: 8 }); await p.mouse.up(); await settle(p);
     s = await st(p); ok(s.center === 1 && Number.isInteger(s.target), `sürükleme ürün değiştirdi ve bir ürüne oturdu (${s.target})`);
+    await p.mouse.move(cx, cy - 80); await p.mouse.down(); await p.mouse.move(cx + 10, cy + 120, { steps: 8 }); await p.mouse.up(); await settle(p);
+    s = await st(p); ok(s.center === 1, "dikey sürükleme ürünü değiştirmedi (sayfa kaydırmasına kalır)");
     // ortadaki ürüne dokun → detay
-    const pt = await p.evaluate(() => { const r = document.querySelector("[data-sr]")._sr, it = r.items[r.center()]; const v = it.g.position.clone(); v.y += 0.7 * it.g.scale.y; v.project(r.camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; });
+    const pt = await p.evaluate(() => { const r = document.querySelector("[data-sr]")._sr, it = r.items[r.center()]; const v = it.g.position.clone(); v.y += 0.75 * it.g.scale.y; v.project(r.camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; });
     await p.mouse.click(pt.x, pt.y); await settle(p); s = await st(p);
     ok(s.detail === 1, "ortadaki ürüne dokunmak detayı açtı");
     ok(await p.evaluate(() => !document.querySelector("[data-sr-detail]").hidden && document.activeElement === document.querySelector("[data-sr-d-name]")), "detay paneli göründü, odak ürün adında");
@@ -75,15 +78,21 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     await p.keyboard.press("Escape"); await settle(p); await p.waitForTimeout(600); s = await st(p);
     ok(s.detail === 0 && await p.evaluate(() => document.querySelector("[data-sr-detail]").hidden), "Esc koleksiyona döndü");
     ok(await p.evaluate(() => document.activeElement === document.querySelector("[data-sr-open]")), "odak İncele düğmesine döndü");
+    await p.click("[data-sr-show='0']"); await p.waitForTimeout(300); await settle(p); s = await st(p);
+    ok(s.center === 0 && await p.evaluate(() => scrollY < 5 || document.querySelector("[data-sr-stage]").getBoundingClientRect().top > -5), "“Kaidede incele” ürünü orta kaideye getirdi, sahneye döndü");
+    ok(await p.evaluate(() => [...document.querySelectorAll(".sr-card img")].every((i) => { i.scrollIntoView(); return true; })), "kartlar var");
+    await p.evaluate(() => scrollTo(0, innerHeight * 0.4)); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => +getComputedStyle(document.querySelector("[data-sr]")).getPropertyValue("--sp") > 0.3), "kaydırma sahneye bağlı (--sp)");
+    if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-4-kaydir.png` });
     ok(errs.length === 0, `konsol/ağ hatası yok ${errs.join(" | ")}`);
     await ctx.close();
   }
   console.log("azaltilmis-hareket");
   { const ctx = await b.newContext({ ...devices["iPhone 15"], reducedMotion: "reduce" }); const p = await ctx.newPage();
     await p.goto(base); await ready(p); await p.waitForTimeout(500);
-    const y1 = await p.evaluate(() => document.querySelector("[data-sr]")._sr.items[0].g.position.y); await p.waitForTimeout(700);
-    const y2 = await p.evaluate(() => document.querySelector("[data-sr]")._sr.items[0].g.position.y);
-    ok(y1 === y2, "süzülme hareketi yok");
+    await p.click("[data-sr-next]"); await p.waitForTimeout(120);
+    const c1 = await p.evaluate(() => document.querySelector("[data-sr]")._sr.S.cur);
+    ok(c1 === 2, "ürün değişimi anında (ara kare yok)");
     await p.click("[data-sr-open]"); await p.waitForTimeout(100); const s = await st(p);
     ok(s.detail === 1, "detay anında açıldı");
     await ctx.close(); }
@@ -92,10 +101,12 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t) { return /webgl/.test(t) ? null : g.apply(this, arguments); }; });
     await p.goto(base); await ready(p);
     ok(await p.evaluate(() => document.querySelector("[data-sr]").dataset.mode) === "fallback", "WebGL yoksa yedek liste");
-    ok(await p.evaluate(() => [...document.querySelectorAll(".sr-fail img")].every((i) => i.complete && i.naturalWidth > 0)) , "yedek listedeki gerçek fotoğraflar yüklendi");
+    ok(await p.evaluate(() => document.querySelector("[data-sr-stage]").hidden && !document.querySelector("[data-sr-fail]").hidden), "sahne gizlendi, açıklama göründü");
+    await p.evaluate(() => document.querySelectorAll(".sr-card img").forEach((i) => { i.loading = "eager"; })); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => [...document.querySelectorAll(".sr-card img")].every((i) => i.complete && i.naturalWidth > 0)), "gerçek fotoğraflı kartlar yüklendi");
     await ctx.close(); }
   await b.close(); server.close();
-  console.log("kare hızı:", JSON.stringify(perf));
+  console.log("kare çizim süresi ms:", JSON.stringify(perf));
   console.log(fails ? `${fails} kontrol başarısız.` : "Tüm testler geçti.");
   process.exit(fails ? 1 : 0);
 })();

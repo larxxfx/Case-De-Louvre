@@ -14,7 +14,13 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parent.parent
 CUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "incoming" / "cut"
 OUT = ROOT / "src" / "assets" / "showroom"
-SLUGS = ["iluma-i-one-deri-kilif-c-60", "iluma-one-yilan-desenli-kilif-c-31", "iluma-i-one-renkli-deri-kilif-c-61"]
+# Açılar fotoğrafta görünenle adlandırılır (ön/arka tanımı tedarikçiden doğrulanmadı); soldan sağa sırayla.
+LABELS = {
+    "iluma-one-kilif-c-52": ["Ek yeri olan yüz", "Pencere tarafı", "Geniş yüz"],
+    "iluma-one-kilif-c-53": ["Ek yeri olan yüz", "Pencere tarafı", "Baskılı geniş yüz"],
+    "iluma-one-kilif-c-55": ["Dar yan (delikler)", "Geniş yüz", "Dar yan (yuva)"],
+}
+SLUGS = list(LABELS)
 HEIGHTS = [960, 560]
 
 
@@ -44,7 +50,7 @@ for slug in SLUGS:
         for h in HEIGHTS:
             w = round(part.width * h / part.height)
             part.resize((w, h), Image.LANCZOS).save(d / f"aci-{n}-{h}.webp", quality=88, method=6)
-        out.append({"n": n, "w": int(x1 - x0), "h": int(y1 - y0)})
+        out.append({"n": n, "w": int(x1 - x0), "h": int(y1 - y0), "label": LABELS[slug][n - 1]})
     manifest[slug] = out
     print(slug, [(b[2] - b[0], b[3] - b[1]) for b in boxes])
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1))
