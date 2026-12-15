@@ -55,6 +55,7 @@ main>.catalog .cgroup+.cgroup::before{content:"";display:block;height:clamp(56px
 .pcard__media{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#1b0408}
 .pcard__media picture,.pcard__media img{width:100%;height:100%}
 .pcard__media img{object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pcard__media .sigdir img{object-fit:contain}
 .pcard__media .stock{position:absolute;left:12px;top:12px}
 .pcard__360{position:absolute;right:12px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(16,13,13,.7);border:1px solid var(--gold-soft);font-size:12px;letter-spacing:.08em;color:var(--gold)}
 .pcard__body{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;flex:1}

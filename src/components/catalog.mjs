@@ -36,6 +36,9 @@ export function productImage(p, photo, { sizes, eager = false, cls = "" } = {}) 
   const base = `${PRODUCTS}/${p.slug}/photos/${photo.name}`;
   const set = (e) => photo.widths.map((w) => `${base}-${w}.${e} ${w}w`).join(", ");
   const fallback = photo.widths[Math.floor(photo.widths.length / 2)];
+  // Kare olmayan fotoğraf (ör. yeni çekimler) kare kartta kırpılmaz: "sigdir" sınıfı ile bütünüyle sığdırılır.
+  const kare = Math.abs(photo.size[0] / photo.size[1] - 1) <= 0.02;
+  cls = [cls, kare ? "" : "sigdir"].filter(Boolean).join(" ");
   return `<picture class="${cls}">${photo.noAvif ? "" : `<source type="image/avif" srcset="${set("avif")}" sizes="${sizes}">`}<source type="image/webp" srcset="${set("webp")}" sizes="${sizes}"><img src="${base}-${fallback}.jpg" srcset="${set("jpg")}" sizes="${sizes}" width="${photo.size[0]}" height="${photo.size[1]}" alt="${esc(p.name)}${photo.alt ? `, ${esc(photo.alt)}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 }
 
