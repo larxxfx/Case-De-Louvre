@@ -106,7 +106,10 @@ if (BUTIK) {
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products: curated, media }));
 }
 // 3D showroom prototipi (/showroom/): yalnızca SHOWROOM=1 ile üretilir; yayına ve site haritasına girmez.
-if (process.env.SHOWROOM === "1") {
+// Cloudflare Workers Builds önizlemesi (main dışındaki dallar) sahibin iPad'den deneyebilmesi için showroom'u da içerir;
+// main (canlı site) derlemesinde yer almaz. WORKERS_CI_BRANCH, Workers Builds'in derlemeye eklediği dal adıdır.
+const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
+if (process.env.SHOWROOM === "1" || ONIZLEME) {
   await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
   await out("showroom", showroomPage({ css: await css([...BASE, "showroom"]), js: await js(["showroom"]), products }));
 }
