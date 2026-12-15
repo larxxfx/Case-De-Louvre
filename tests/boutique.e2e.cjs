@@ -38,7 +38,8 @@ async function drag(p, dx, dy, steps = 10) {
 }
 
 (async () => {
-  const { products, collections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
+  // Butik yalnızca sahibin seçkisini (curated) sunar; tedarikçi ürünleri kataloğa aittir.
+  const { curated: products, collections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
   const base = `http://localhost:${srv.address().port}/butik/`;
   const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 
