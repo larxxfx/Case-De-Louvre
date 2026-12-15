@@ -64,3 +64,4 @@ collide, read `EXAMPLES.md` in the scroll-craft repository. Treat it as
 illustration only: those rows are somebody else's builds and they do **not**
 constrain yours.
 | luevra-urun-yolculugu (plan) | gallery/catalog + taşıyıcı nesne | mevcut üst bölüm | katmanlı kaide hero | hero→pin→FLIP→flow→reveal→in | Shopier bağlantısı | kart teslimi (FLIP) |
+| luevra-kumas | malzeme/atmosfer girişi | mevcut üst bölüm (bordo şerit) | WebGL saten yüzeyi | hero(sticky)→hikâye→giriş→vitrin→editoryal→alt bilgi | alt bilgi | kadifenin saten kıvrım çukurlarından yükselmesi |

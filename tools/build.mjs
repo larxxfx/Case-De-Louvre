@@ -16,6 +16,7 @@ import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
 import { experiencePage } from "../src/pages/experience.mjs";
+import { fabricPage } from "../src/pages/fabric.mjs";
 import { products } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
 import { productMedia } from "../src/lib/media.mjs";
@@ -104,6 +105,8 @@ if (BUTIK) {
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products, media }));
 }
+// Hareketli kumaş deneyimi prototipi (/kumas/): yalnızca KUMAS=1 ile üretilir; yayına ve site haritasına girmez.
+if (process.env.KUMAS === "1") await out("kumas", fabricPage({ css: await css([...BASE, "kumas", "about", "collections", "catalog", "carousel", "home-products", "presentation"]), js: await js(["menu", "kumas", "carousel"]), products, media }));
 if (DENEYIM) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
