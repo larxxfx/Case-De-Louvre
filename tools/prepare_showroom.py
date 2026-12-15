@@ -33,7 +33,10 @@ for q in json.loads((ROOT / "src" / "data" / "iqase.json").read_text()):
         s = s.replace(a, b)
     import re as _re
     IQASE[_re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")] = q
-SLUGS = sorted(p.stem for p in CUT.glob("*.png"))
+# Sahibin onayladığı yeni ürün fotoğrafı olan ürünler showroom'da da o fotoğrafla görünür; eski kesim üretilmez
+# (src/data/gorsel-kaynaklari.json, eski ve yeni görsel karışmasın diye).
+YENI = set(json.loads((ROOT / "src" / "data" / "gorsel-kaynaklari.json").read_text()))
+SLUGS = sorted(p.stem for p in CUT.glob("*.png") if p.stem not in YENI)
 
 
 def views(im):
