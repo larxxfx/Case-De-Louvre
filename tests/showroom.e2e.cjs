@@ -24,6 +24,8 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
   const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   const ready = (p) => p.waitForFunction(() => { const r = document.querySelector("[data-sr]"); return r.dataset.mode === "fallback" || document.querySelector("[data-sr-loading]").classList.contains("is-done"); }, null, { timeout: 40000 });
   const st = (p) => p.evaluate(() => { const r = document.querySelector("[data-sr]")._sr; return { cur: r.S.cur, target: r.S.target, detail: r.S.detail, zoomT: r.S.zoomT, view: r.items[r.center()].view, center: r.center(), n: r.items.length }; });
+  // Yazılım GPU'sunda (CI) kare hızı düşük olabilir: sabit bekleme yerine hareketin oturmasını bekle.
+  const settle = (p) => p.waitForFunction(() => { const S = document.querySelector("[data-sr]")._sr.S; return Math.abs(S.cur - S.target) < 0.02 && Math.abs(S.detailT - S.detail) < 0.02; }, null, { timeout: 15000 }).catch(() => {});
   const perf = {};
   for (const [name, opts] of [["iphone-15", devices["iPhone 15"]], ["iphone-se", devices["iPhone SE"]], ["ipad-dikey", devices["iPad (gen 7)"]], ["ipad-yatay", devices["iPad (gen 7) landscape"]], ["masaustu", { viewport: { width: 1440, height: 900 } }]]) {
     console.log(name);
@@ -40,18 +42,18 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     const fps = await p.evaluate(() => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 2000) requestAnimationFrame(f); else res(Math.round(n / ((performance.now() - t0) / 1000))); }; requestAnimationFrame(f); }));
     perf[name] = fps; console.log(`    kare hızı (swiftshader): ${fps} fps`);
     // ok düğmesi
-    await p.click("[data-sr-next]"); await p.waitForTimeout(900); s = await st(p);
+    await p.click("[data-sr-next]"); await settle(p); s = await st(p);
     ok(s.center === 2 && Math.abs(s.cur - 2) < 0.05, "› düğmesi sonraki ürünü ortaya getirdi");
     ok(await p.evaluate(() => document.querySelector("[data-sr-pick='2']").getAttribute("aria-current") === "true"), "alttaki dizin güncellendi");
     ok(await p.locator("[data-sr-next]").isDisabled(), "son üründe › devre dışı");
     // sürükleme (dokunma/fare): sağa sürükle → önceki ürün
     const box = await p.locator("[data-sr-canvas] canvas").boundingBox();
     const cx = box.x + box.width / 2, cy = box.y + box.height * 0.45;
-    await p.mouse.move(cx - 60, cy); await p.mouse.down(); await p.mouse.move(cx + 160, cy, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(900);
+    await p.mouse.move(cx - 60, cy); await p.mouse.down(); await p.mouse.move(cx + 160, cy, { steps: 8 }); await p.mouse.up(); await settle(p);
     s = await st(p); ok(s.center === 1 && Number.isInteger(s.target), `sürükleme ürün değiştirdi ve bir ürüne oturdu (${s.target})`);
     // ortadaki ürüne dokun → detay
     const pt = await p.evaluate(() => { const r = document.querySelector("[data-sr]")._sr, it = r.items[r.center()]; const v = it.g.position.clone(); v.y += 0.7 * it.g.scale.y; v.project(r.camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; });
-    await p.mouse.click(pt.x, pt.y); await p.waitForTimeout(1600); s = await st(p);
+    await p.mouse.click(pt.x, pt.y); await settle(p); s = await st(p);
     ok(s.detail === 1, "ortadaki ürüne dokunmak detayı açtı");
     ok(await p.evaluate(() => !document.querySelector("[data-sr-detail]").hidden && document.activeElement === document.querySelector("[data-sr-d-name]")), "detay paneli göründü, odak ürün adında");
     ok(await p.evaluate(() => document.querySelectorAll("[data-sr-view]").length) === 3, "3 gerçek açı düğmesi");
@@ -70,7 +72,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     await p.click("[data-sr-zoom='1']"); await p.click("[data-sr-zoom='1']"); s = await st(p); ok(s.zoomT > 1.7, `+ ile yakınlaştı (${s.zoomT.toFixed(2)})`);
     await p.keyboard.press("-"); s = await st(p); ok(s.zoomT < 1.7, "− ile uzaklaştı");
     if (SHOTS) { await p.waitForTimeout(700); await p.screenshot({ path: `${SHOTS}/${name}-3-zoom.png` }); }
-    await p.keyboard.press("Escape"); await p.waitForTimeout(900); s = await st(p);
+    await p.keyboard.press("Escape"); await settle(p); await p.waitForTimeout(600); s = await st(p);
     ok(s.detail === 0 && await p.evaluate(() => document.querySelector("[data-sr-detail]").hidden), "Esc koleksiyona döndü");
     ok(await p.evaluate(() => document.activeElement === document.querySelector("[data-sr-open]")), "odak İncele düğmesine döndü");
     ok(errs.length === 0, `konsol/ağ hatası yok ${errs.join(" | ")}`);
