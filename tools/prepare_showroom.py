@@ -24,8 +24,16 @@ LABELS = {
     "iluma-i-one-renkli-deri-kilif-c-61": ["Ek yeri olan yüz", "Pencere tarafı", "Geniş yüz"],
     "iluma-one-kilif-c-55": ["Dar yan (delikler)", "Geniş yüz", "Dar yan (yuva)"],
 }
-SLUGS = list(LABELS)
 HEIGHTS = [960, 560]
+# Bütün tedarikçi ürünleri: kesimi (incoming/cut/<slug>.png) olan her ürün showroom'a girer (elle liste yok).
+IQASE = {}
+for q in json.loads((ROOT / "src" / "data" / "iqase.json").read_text()):
+    s = q["name"]
+    for a, b in (("ç", "c"), ("ğ", "g"), ("ı", "i"), ("ö", "o"), ("ş", "s"), ("ü", "u"), ("İ", "i")):
+        s = s.replace(a, b)
+    import re as _re
+    IQASE[_re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")] = q
+SLUGS = sorted(p.stem for p in CUT.glob("*.png"))
 
 
 def views(im):
@@ -42,10 +50,28 @@ def views(im):
     return sorted(parts)
 
 
-manifest = {}
-for slug in SLUGS:
+def bolunur(slug, boxes):
+    """Parçalar aynı ürünün açıları mı? Yalnızca kılıf türü, 2–4 parça, boyları denk ve hepsi dik (kılıf gövdesi).
+    Aksesuar ve setlerde fotoğraftaki ayrı parçalar farklı ürünler olabilir: bölünmez, tek görünüm."""
+    q = IQASE.get(slug, {})
+    if "kılıf" not in (q.get("type") or "") or not 2 <= len(boxes) <= 4:
+        return False
+    # 1. nesil ILUMA kılıfları iki parçalı settir (tutucu kılıfı + şarj kutusu kılıfı): parçalar açı değildir
+    if q.get("collection") == "iluma":
+        return False
+    hs = [b[3] - b[1] for b in boxes]
+    if min(hs) / max(hs) < 0.85:
+        return False
+    return all((b[3] - b[1]) / (b[2] - b[0]) >= 1.6 for b in boxes)
+
+
+def isle(slug):
     im = Image.open(CUT / f"{slug}.png").convert("RGBA")
     boxes = views(im)
+    if not boxes:
+        return slug, None
+    if slug not in LABELS and not bolunur(slug, boxes):  # tek görünüm: bütün parçalar birlikte, tek kare
+        boxes = [(min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))]
     d = OUT / slug
     d.mkdir(parents=True, exist_ok=True)
     out = []
@@ -53,8 +79,21 @@ for slug in SLUGS:
         part = im.crop((x0, y0, x1, y1))
         for h in HEIGHTS:
             w = round(part.width * h / part.height)
-            part.resize((w, h), Image.LANCZOS).save(d / f"aci-{n}-{h}.webp", quality=88, method=6)
-        out.append({"n": n, "w": int(x1 - x0), "h": int(y1 - y0), "label": LABELS[slug][n - 1]})
-    manifest[slug] = out
-    print(slug, [(b[2] - b[0], b[3] - b[1]) for b in boxes])
-(OUT / "manifest.json").write_text(json.dumps(manifest, indent=1))
+            part.resize((w, h), Image.LANCZOS).save(d / f"aci-{n}-{h}.webp", quality=78, method=6)
+        etiket = LABELS[slug][n - 1] if slug in LABELS else (f"Açı {n}" if len(boxes) > 1 else "Ürün")
+        out.append({"n": n, "w": int(x1 - x0), "h": int(y1 - y0), "label": etiket})
+    return slug, out
+
+
+from multiprocessing import Pool
+with Pool() as pool:
+    sonuc = dict(pool.map(isle, SLUGS))
+manifest = {}
+for slug in SLUGS:
+    if sonuc[slug] is None:
+        print("UYARI: kesimde ürün bulunamadı:", slug)
+    else:
+        manifest[slug] = sonuc[slug]
+rapor = {"aci": [s for s, v in manifest.items() if len(v) > 1], "tek": [s for s, v in manifest.items() if len(v) == 1]}
+(OUT / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+print(f"{len(manifest)} ürün: {len(rapor['aci'])} çok açılı, {len(rapor['tek'])} tek görünüm")

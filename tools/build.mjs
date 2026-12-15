@@ -12,7 +12,7 @@ import { homePage } from "../src/pages/home.mjs";
 import { catalogPage } from "../src/pages/catalog.mjs";
 import { productPage } from "../src/pages/product.mjs";
 import { boutiquePage } from "../src/pages/boutique.mjs";
-import { showroomPage } from "../src/pages/showroom.mjs";
+import { showroomPage, showroomData, showroomPages } from "../src/pages/showroom.mjs";
 import { kumasPage } from "../src/pages/kumas.mjs";
 import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
@@ -118,7 +118,12 @@ await writeFile(join(DIST, "assets", "kumas-gl.js"), KUMAS_JS);
 // Kumaş sahneleri önizlemesi (/kumas/): önizleme derlemesinde (Workers Builds, main dışı dal) ya da KUMAS=1 ile; canlıya girmez.
 const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
 if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: await css(["tokens", "base", "kumas-gl", "kumas-zemin", "kumas-sahne"]), js: "" }));
-await out("showroom", showroomPage({ css: await css([...BASE, "showroom"]), js: await js(["showroom"]), products }));
+// Showroom: bütün katalog; "Tümü" ve her koleksiyon için ayrı sayfa. Yeni ürün katalogda olduğu anda girer.
+const SR = showroomData(products, media);
+const SR_PAGES = showroomPages(SR.items);
+const SR_CSS = await css([...BASE, "showroom"]), SR_JS = await js(["showroom"]);
+for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), showroomPage({ css: SR_CSS, js: SR_JS, page: pg, pages: SR_PAGES }));
+if (SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
 if (DENEYIM) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
@@ -128,11 +133,12 @@ await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: awa
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", "showroom/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...SR_PAGES.map((pg) => pg.path), ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 
 const withPhotos = Object.values(media).filter((m) => m.photos.length).length;
 const withSpin = Object.values(media).filter((m) => m.spin).length;
+console.log(`Showroom: ${SR.items.length} ürün, ${SR_PAGES.length} sayfa · ${SR.rapor.kesim} kesim (${SR.rapor.cokAci} çok açılı), ${SR.rapor.foto} çerçeveli fotoğraf, ${SR.rapor.yok.length} fotoğrafsız`);
 console.log(`${pages.length} sayfa üretildi (en büyük ${Math.max(...pages.map((p) => p.kb)).toFixed(1)} KB). Fotoğraflı ürün: ${withPhotos}/${products.length}, 360°: ${withSpin}.`);
 for (const p of problems) console.warn(`UYARI: ${p}`);

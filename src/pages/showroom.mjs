@@ -1,46 +1,91 @@
-import { fabricBg } from "../components/fabric.mjs";
-// Showroom (/showroom/): canlı sitede yayında, site haritasında.
-// Sahibin gönderdiği gerçek görsellerle: bordo saten arka plan, mevcut mermer kaide fotoğrafı (arka planı ayrılmış),
-// tedarikçi kataloğundaki gerçek ürün fotoğrafları. Ürünler yan yana yay şeklinde dizilir; seçilen ürün merkeze gelir,
-// mermer kaide sahneye girer ve ürün kaidenin üstüne oturur. Detayda katalogdaki gerçek açı fotoğrafları arasında geçilir;
-// açılar arasında kare üretilmez: gerçek 3D model yoktur, 360° çekim değildir (sayfada yazar). Otomatik açı turu yoktur:
-// açı yalnızca kullanıcı sürükleyince, düğmeyle ya da ok tuşuyla değişir (çok açılı görüntüleyici).
-// Fiyat ve stok verisi doğrulanmadığı için gösterilmez. Bileşen bağımsızdır: ana sayfaya bölüm olarak eklenebilir.
 import fs from "node:fs";
+import { fabricBg } from "../components/fabric.mjs";
 import { site } from "../data/site.mjs";
-import { collectionOf } from "../data/catalog.mjs";
+import { collections, collectionOf } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
 import { esc } from "../components/util.mjs";
+import { priceHtml, stockBadge } from "../components/catalog.mjs";
 
-const nb = (t) => t.replace(/([A-Z])-(\d+)$/, "$1\u2011$2"); // model kodu (C-52) satır sonunda bölünmez
-const ORDER = ["iluma-one-kilif-c-52", "iluma-i-one-deri-kilif-c-60", "iluma-one-yilan-desenli-kilif-c-31", "iluma-one-kilif-c-53", "iluma-one-modelli-kilif-c-32", "iluma-i-one-renkli-deri-kilif-c-61", "iluma-one-kilif-c-55"];
+// Showroom (/showroom/ ve /showroom/<koleksiyon>/): bütün katalog, elle liste yok. Katalogdaki her ürün kendi koleksiyon
+// sayfasına ve "Tümü"ne kendiliğinden girer. Ürünler yay şeklinde dizilir; seçilen ürün merkeze gelir, diğerleri kenara
+// çekilir, mermer kaide sahneye girer ve ürün kaidenin üstüne oturur. Görsel kaynağı ürüne göre:
+//   kesim  tedarikçi fotoğrafından çıkarılmış gerçek açılar (tools/prepare_showroom.py, src/assets/showroom/manifest.json);
+//          birden çok açı varsa sürükleyerek gerçek açılar arasında geçilir (kare üretilmez, 360° değildir)
+//   foto   ürün klasöründeki gerçek fotoğraflar (src/assets/products/<slug>/photos), çerçeveli kadrajda; kesilmez
+//   yok    fotoğrafı olmayan ürün: yer tutucu; derlemede raporlanır
+// 360° yalnızca ürünün doğrulanmış 36/72 karelik çekimi varsa ürün sayfasında açılır (burada döndürme üretilmez).
+// Fiyat, stok ve Shopier bağlantısı yalnızca doğrulanmış katalog verisinden; eksik veri tahmin edilmez.
+const KOK = "showroom";
 
-export function showroomPage({ css, js, products }) {
+function gorunumler(p, manifest, media) {
+  const kesim = manifest[p.slug];
+  if (kesim && kesim.length) {
+    const views = kesim.map((v) => ({ s560: `assets/showroom/${p.slug}/aci-${v.n}-560.webp`, s960: `assets/showroom/${p.slug}/aci-${v.n}-960.webp`, aspect: +(v.w / v.h).toFixed(4), label: v.label }));
+    let main = views.findIndex((v) => /geniş yüz/i.test(v.label));
+    if (main < 0) main = views.reduce((b, v, i) => (v.aspect > views[b].aspect ? i : b), 0); // ana görünüm: en geniş yüz
+    return { kind: "kesim", views, main };
+  }
+  const photos = media[p.slug]?.photos || [];
+  if (photos.length) {
+    const views = photos.map((ph, i) => {
+      const ws = [...ph.widths].sort((a, b) => a - b), kucuk = ws.find((w) => w >= 500) || ws.at(-1);
+      const yol = (w) => `assets/products/${p.slug}/photos/${ph.name}-${w}.webp`;
+      return { s560: yol(kucuk), s960: yol(ws.at(-1)), aspect: +(ph.size[0] / ph.size[1]).toFixed(4), label: photos.length > 1 ? `Fotoğraf ${i + 1}` : "Ürün fotoğrafı" };
+    });
+    return { kind: "foto", views, main: 0 };
+  }
+  return { kind: "yok", views: [], main: 0 };
+}
+
+/** Bütün katalog için showroom verisi ve eksik görsel raporu. Yeni ürün katalogda olduğu anda buradadır. */
+export function showroomData(products, media) {
   const manifest = JSON.parse(fs.readFileSync(new URL("../assets/showroom/manifest.json", import.meta.url)));
-  const items = ORDER.map((slug) => {
-    const p = products.find((x) => x.slug === slug);
-    if (!p || !manifest[slug]) throw new Error(`showroom: ${slug} katalogda ya da görsellerde yok`);
-    const views = manifest[slug].map((v) => ({ src: `../assets/showroom/${slug}/aci-${v.n}`, aspect: +(v.w / v.h).toFixed(4), label: v.label }));
-    const main = views.findIndex((v) => /geniş yüz/i.test(v.label)); // ana görsel: geniş yüz
-    return { slug, name: p.name, device: collectionOf(p).device, href: `../urunler/${slug}/`, views, main: main < 0 ? views.length - 1 : main };
+  const items = products.map((p) => {
+    const c = collectionOf(p), g = gorunumler(p, manifest, media);
+    return {
+      slug: p.slug, name: p.name, collection: c.id, device: p.device || c.device, href: `urunler/${p.slug}/`,
+      kind: g.kind, views: g.views, main: g.main,
+      price: priceHtml(p, "sx-panel__price"), stock: stockBadge(p), shopier: p.shopierUrl || null,
+    };
   });
-  const start = items.findIndex((p) => p.slug === "iluma-one-kilif-c-53");
+  const rapor = { kesim: items.filter((i) => i.kind === "kesim").length, foto: items.filter((i) => i.kind === "foto").length, yok: items.filter((i) => i.kind === "yok").map((i) => i.slug), cokAci: items.filter((i) => i.views.length > 1).length };
+  return { items, rapor };
+}
+
+/** Koleksiyon sayfaları: "Tümü" (/showroom/) ve ürünü olan her koleksiyon (/showroom/<id>/). */
+export function showroomPages(items) {
+  const say = (id) => items.filter((i) => i.collection === id).length;
+  return [{ id: "tumu", path: `${KOK}/`, label: "Tümü", items }, ...collections.filter((c) => say(c.id)).map((c) => ({ id: c.id, path: `${KOK}/${c.id}/`, label: c.label, items: items.filter((i) => i.collection === c.id) }))];
+}
+
+export function showroomPage({ css, js, page, pages }) {
+  const root = "../".repeat(page.path.split("/").filter(Boolean).length);
+  const items = page.items.map((i) => ({ ...i, href: root + i.href }));
+  const start = Math.floor((items.length - 1) / 2);
   const first = items[start];
+  const baslik = page.id === "tumu" ? "TÜM KOLEKSİYONLAR" : page.id === "aksesuar" ? "AKSESUARLAR" : `${page.label} KOLEKSİYONU`;
   const product = (p, i) => {
     const v = p.views[p.main];
-    return `<li class="sx-item" data-sx-item="${i}" style="--a:${v.aspect}">
+    const lazy = Math.abs(i - start) > 3 ? ' loading="lazy"' : "";
+    const img = v
+      ? `<img class="sx-item__img" src="${v.s560}" srcset="${v.s560} ${Math.round(560 * v.aspect)}w, ${v.s960} ${Math.round(960 * v.aspect)}w" sizes="(min-width: 900px) 200px, 140px" alt="" width="${Math.round(560 * v.aspect)}" height="560" draggable="false"${lazy}>`
+      : `<span class="sx-item__ph" aria-hidden="true">CASE DE LUEVRA<small>Fotoğraf yakında</small></span>`;
+    return `<li class="sx-item sx-item--${p.kind}" data-sx-item="${i}" style="--a:${v ? v.aspect : 0.62}">
       <button type="button" class="sx-item__btn" aria-label="${esc(p.name)} — incele">
         <span class="sx-item__shadow" aria-hidden="true"></span>
-        <img class="sx-item__img" src="${v.src}-560.webp" srcset="${v.src}-560.webp 152w, ${v.src}-960.webp 260w" sizes="(min-width: 900px) 160px, 110px" alt="" width="${Math.round(560 * v.aspect)}" height="560" draggable="false"${i === start ? "" : ' loading="lazy"'}>
+        ${img}
       </button>
     </li>`;
   };
+  const filtre = pages
+    .map((pg) => `<li><a href="${root}${pg.path}"${pg.id === page.id ? ' aria-current="page"' : ""}>${esc(pg.label)} <span>${pg.items.length}</span></a></li>`)
+    .join("");
 
   return layout({
-    root: "../",
-    path: "showroom/",
-    title: `Showroom | ${site.brand}`,
-    description: "CASE DE LUEVRA IQOS ILUMA kılıflarını mermer kaide üzerinde yakından inceleyin.",
+    root,
+    path: page.path,
+    title: page.id === "tumu" ? `Showroom | ${site.brand}` : `${page.label} · Showroom | ${site.brand}`,
+    description: page.id === "tumu" ? "CASE DE LUEVRA IQOS ILUMA kılıf ve aksesuarlarını mermer kaide üzerinde yakından inceleyin." : `CASE DE LUEVRA ${page.label} koleksiyonunu mermer kaide üzerinde yakından inceleyin.`,
     css,
     js,
     bare: true,
@@ -48,22 +93,23 @@ export function showroomPage({ css, js, products }) {
     main: `<div class="sx" data-sx data-start="${start}">
   <script type="application/json" data-sx-data>${JSON.stringify(items).replace(/</g, "\\u003c")}</script>
   <header class="sx-top">
-    <a href="../magaza/">‹ Mağaza</a>
+    <a href="${root}magaza/">‹ Mağaza</a>
     <p class="sx-top__brand">${esc(site.brand)}<span>PARIS</span></p>
-    <a href="../urunler/">Tüm ürünler</a>
+    <a href="${root}urunler/">Tüm ürünler</a>
   </header>
+  <nav class="sx-filtre" aria-label="Koleksiyon"><ul>${filtre}</ul></nav>
 
-  <section class="sx-stage" aria-label="Showroom: IQOS ILUMA ONE kılıfları">
+  <section class="sx-stage" aria-label="Showroom: ${esc(page.id === "tumu" ? "tüm koleksiyonlar" : page.label)}">
     ${fabricBg("showroom", { eager: true, cls: "sx-bg" })}
 
     <div class="sx-head" data-sx-head>
-      <p class="sx-head__kicker">ILUMA ONE KOLEKSİYONU</p>
+      <p class="sx-head__kicker">${esc(baslik)}</p>
       <p class="sx-head__title">Zamansız tasarım, <span>seçkin dokunuş.</span></p>
     </div>
 
     <div class="sx-world" data-sx-world>
       <ul class="sx-row" data-sx-row aria-label="Ürünler">
-        <li class="sx-plinth" data-sx-plinth aria-hidden="true"><img src="../assets/showroom/sahne/kaide-800.webp" srcset="../assets/showroom/sahne/kaide-800.webp 800w, ../assets/showroom/sahne/kaide-1400.webp 1400w" sizes="(min-width: 900px) 86vh, 88vw" alt="" width="800" height="322" draggable="false"></li>
+        <li class="sx-plinth" data-sx-plinth aria-hidden="true"><img src="assets/showroom/sahne/kaide-800.webp" srcset="assets/showroom/sahne/kaide-800.webp 800w, assets/showroom/sahne/kaide-1400.webp 1400w" sizes="(min-width: 900px) 86vh, 88vw" alt="" width="800" height="322" draggable="false"></li>
         ${items.map(product).join("")}</ul>
     </div>
 
@@ -71,7 +117,7 @@ export function showroomPage({ css, js, products }) {
       <button type="button" class="sx-arrow" data-sx-prev aria-label="Önceki ürün">‹</button>
       <div class="sx-name" aria-live="polite">
         <p class="sx-name__device" data-sx-device>${esc(first.device)}</p>
-        <p class="sx-name__title" data-sx-name>${esc(nb(first.name))}</p>
+        <p class="sx-name__title" data-sx-name>${esc(first.name)}</p>
         <button type="button" class="sx-btn" data-sx-open>Kaidede incele</button>
       </div>
       <button type="button" class="sx-arrow" data-sx-next aria-label="Sonraki ürün">›</button>
@@ -80,12 +126,12 @@ export function showroomPage({ css, js, products }) {
     <aside class="sx-panel" data-sx-panel hidden aria-labelledby="sx-p-name">
       <p class="sx-panel__device" data-sx-p-device></p>
       <h1 class="sx-panel__name" id="sx-p-name" data-sx-p-name tabindex="-1"></h1>
-      <p class="sx-panel__price">Shopier’e yakında</p>
-      <p class="sx-panel__view"><span data-sx-p-view></span> · <span data-sx-p-count></span></p>
-      <p class="sx-panel__note"><strong>Çok açılı görüntüleyici:</strong> katalogdaki gerçek açı fotoğrafları. Yatay sürükleyerek ya da düğmelerle açı değiştirin; iki parmakla, tekerlekle veya + / − ile yakınlaştırın. Açılar arasında kare üretilmez: gerçek 3D model ve 360° çekim henüz yok.</p>
+      <div class="sx-panel__fiyat" data-sx-p-price></div>
+      <p class="sx-panel__view" data-sx-p-viewrow><span data-sx-p-view></span> · <span data-sx-p-count></span></p>
+      <p class="sx-panel__note" data-sx-p-note></p>
       <div class="sx-panel__actions">
         <a class="sx-btn sx-btn--solid" data-sx-p-page href="#">Ürün sayfası</a>
-        <a class="sx-btn" href="${esc(site.instagram.url)}" target="_blank" rel="noopener">Instagram’dan Bilgi Al<span class="sr-only"> (yeni sekmede açılır)</span></a>
+        <a class="sx-btn" data-sx-p-shop href="${esc(site.instagram.url)}" target="_blank" rel="noopener"><span data-sx-p-shop-text>Instagram’dan Bilgi Al</span><span class="sr-only"> (yeni sekmede açılır)</span></a>
       </div>
       <button type="button" class="sx-back" data-sx-back>‹ Koleksiyona dön</button>
     </aside>
