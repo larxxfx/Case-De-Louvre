@@ -4,6 +4,7 @@ import { heroSection } from "../components/hero.mjs";
 import { aboutSection } from "../components/about.mjs";
 import { season } from "../data/season.mjs";
 import { seasonCampaignSection } from "../components/season-campaign.mjs";
+import { seasonGiftSection } from "../components/season-gift.mjs";
 import { presentationSection } from "../components/presentation.mjs";
 import { kupDeko, kupCarousel } from "../components/season-deco.mjs";
 import { collectionsSection } from "../components/collections.mjs";
@@ -51,6 +52,7 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
     <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyon sayfası ${icon("arrowRight")}</a></p>
   </div>
 </section>
+${seasonGiftSection(products)}
 ${seasonCampaignSection()}
 ${collectionsSection()}
 ${aboutSection()}

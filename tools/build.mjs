@@ -76,7 +76,7 @@ const surumle = (text) =>
   text.replace(/assets\/((?:img|products)\/[^\s"'(),?]+\.(?:avif|webp|jpg|png|svg))(?![?\w])/g, (m, rel) => (surum(rel) ? `${m}?v=${surum(rel)}` : m));
 
 if (season.aktif) {
-  const kis = surumle((await css([`season-${season.id}`, "home-products-kis"])).replace(/url\(assets\//g, "url(assets/")).replace(/url\(assets\//g, "url(");
+  const kis = surumle((await css([`season-${season.id}`, "home-products-kis", "season-gift"])).replace(/url\(assets\//g, "url(assets/")).replace(/url\(assets\//g, "url(");
   await writeFile(join(DIST, "assets", "kis.css"), kis);
   process.env.CDL_KIS_CSS = `assets/kis.css?v=${createHash("sha1").update(kis).digest("hex").slice(0, 10)}`;
 }
