@@ -40,7 +40,9 @@ async function drag(p, box, from, to, steps, dy = 0) {
 }
 
 (async () => {
-  const { products, collections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
+  // Vitrin yalnızca sahibin seçkisini gösterir (curated); tedarikçi kataloğu ürünleri yalnızca /urunler/ ızgarasında
+  const { curated: products, collections: allCollections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
+  const collections = allCollections.filter((c) => products.some((x) => x.collection === c.id));
   const url = `http://localhost:${srv.address().port}/urunler/`;
   const b = await chromium.launch();
 
@@ -54,7 +56,9 @@ async function drag(p, box, from, to, steps, dy = 0) {
     await p.waitForTimeout(600);
 
     if (name === "masaustu") {
-      // Model ayrımı: her sekmede yalnızca o koleksiyonun ürünleri, sayı katalogla aynı
+      // Model ayrımı: her sekmede yalnızca o koleksiyonun ürünleri, sayı seçkiyle aynı; ürünü olmayan model sekmesi yok
+      const tabIds = await p.$$eval("[data-c3d-tab]", (ts) => ts.map((t) => t.dataset.c3dTab).sort());
+      ok(JSON.stringify(tabIds) === JSON.stringify(collections.map((c) => c.id).sort()), `vitrin sekmeleri yalnızca seçkideki modeller (${tabIds.join(", ")})`);
       for (const col of collections) {
         await p.click(`[data-c3d-tab="${col.id}"]`);
         await p.waitForTimeout(300);

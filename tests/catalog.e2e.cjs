@@ -41,47 +41,58 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
+// Tedarikçi (IQASE) ürünleri src/data/iqase.json'dan; sahibin seçkisi: i PRIME 4, i ONE 14, i 4
+const IQASE = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "data", "iqase.json"), "utf8"));
+const OWN = { "iluma-i-prime": 4, "iluma-i-one": 14, "iluma-i": 4 };
+const N = (id) => (OWN[id] || 0) + IQASE.filter((q) => q.collection === id).length;
+const TOTAL = 22 + IQASE.length;
+const GROUPS = new Set([...Object.keys(OWN), ...IQASE.map((q) => q.collection)]).size;
+
 let failures = 0;
 const ok = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else { failures++; console.error(`  ✗ ${msg}`); } };
 
 async function catalogTests(page, base) {
   await page.goto(`${base}urunler/`);
   const visible = () => page.locator(".pcard:visible").count();
-  ok((await visible()) === 22, "22 ürün kartı görünüyor");
+  ok((await visible()) === TOTAL, `${TOTAL} ürün kartı görünüyor`);
   ok(await page.locator("[data-toolbar]").isVisible(), "araç çubuğu açık");
   await page.click('[data-filter="iluma-i-prime"]');
-  ok((await visible()) === 4 && page.url().endsWith("#iluma-i-prime"), "ILUMA i PRIME filtresi: 4 ürün, adres #iluma-i-prime");
+  ok((await visible()) === N("iluma-i-prime") && page.url().endsWith("#iluma-i-prime"), `ILUMA i PRIME filtresi: ${N("iluma-i-prime")} ürün, adres #iluma-i-prime`);
   await page.click('[data-filter="iluma-i-one"]');
-  ok((await visible()) === 14, "ILUMA i ONE filtresi: 14 ürün");
+  ok((await visible()) === N("iluma-i-one"), `ILUMA i ONE filtresi: ${N("iluma-i-one")} ürün`);
   await page.click('[data-filter="iluma-i"]');
-  ok((await visible()) === 4, "ILUMA i filtresi: 4 ürün");
+  ok((await visible()) === N("iluma-i"), `ILUMA i filtresi: ${N("iluma-i")} ürün`);
   await page.click('[data-filter="all"]');
   await page.fill('input[name="q"]', "python");
   ok((await visible()) === 2, "arama 'python': 2 ürün");
   await page.fill('input[name="q"]', "TAUPE");
   ok((await visible()) === 2, "arama büyük harf duyarsız: 'TAUPE' 2 ürün");
+  await page.fill('input[name="q"]', "c-32");
+  ok((await visible()) === 1, "arama katalog koduyla: 'c-32' 1 ürün");
+  await page.fill('input[name="q"]', "iluma one kılıf c-33");
+  ok((await visible()) === 1, "Türkçe büyük İ/ı farkı aramayı bozmuyor ('iluma one kılıf c-33')");
   await page.fill('input[name="q"]', "zzzz");
   ok((await visible()) === 0 && (await page.locator("[data-empty]").isVisible()), "sonuçsuz aramada boş mesajı");
   await page.fill('input[name="q"]', "");
   await page.selectOption('select[name="sort"]', "price-asc");
   let names = await page.locator(".pcard:visible .pcard__name").allTextContents();
-  ok(names[0] === "Soft Purple Case" && names[1] === "Cognac Brown Leather Pouch" && names[2] === "Midnight Black Case" && names.length === 22, "fiyat artan: 990, 1450, 2100, fiyatsızlar sonda");
+  ok(names[0] === "Soft Purple Case" && names[1] === "Cognac Brown Leather Pouch" && names[2] === "Midnight Black Case" && names.length === TOTAL, "fiyat artan: 990, 1450, 2100, fiyatsızlar sonda");
   await page.selectOption('select[name="sort"]', "price-desc");
   names = await page.locator(".pcard:visible .pcard__name").allTextContents();
   ok(names[0] === "Midnight Black Case" && names[2] === "Soft Purple Case", "fiyat azalan");
   await page.selectOption('select[name="sort"]', "default");
-  ok((await page.locator("[data-group]:visible").count()) === 3, "varsayılan sırada 3 koleksiyon grubu");
+  ok((await page.locator("[data-group]:visible").count()) === GROUPS, `varsayılan sırada ${GROUPS} model grubu`);
   await page.goto(`${base}urunler/#iluma-i`);
-  ok((await visible()) === 4, "adresle (#iluma-i) açılan filtre");
+  ok((await visible()) === N("iluma-i"), "adresle (#iluma-i) açılan filtre");
   // Cihaz-önce akışı: üstteki model vitrini ile alttaki ızgara aynı cihaz seçimini paylaşır
   await page.waitForTimeout(100);
   ok((await page.getAttribute('[data-c3d-tab="iluma-i"]', "aria-selected")) === "true", "adresle açılınca vitrin de ILUMA i sekmesinde");
   await page.click('[data-c3d-tab="iluma-i-prime"]');
-  ok((await visible()) === 4 && page.url().endsWith("#iluma-i-prime") && (await page.getAttribute('[data-filter="iluma-i-prime"]', "aria-pressed")) === "true", "vitrin sekmesi ızgarayı süzüyor ve adrese yazıyor (#iluma-i-prime)");
+  ok((await visible()) === N("iluma-i-prime") && page.url().endsWith("#iluma-i-prime") && (await page.getAttribute('[data-filter="iluma-i-prime"]', "aria-pressed")) === "true", "vitrin sekmesi ızgarayı süzüyor ve adrese yazıyor (#iluma-i-prime)");
   await page.click('[data-filter="iluma-i-one"]');
   ok((await page.getAttribute('[data-c3d-tab="iluma-i-one"]', "aria-selected")) === "true", "ızgara çipi vitrin sekmesini değiştiriyor");
   await page.click('[data-filter="all"]');
-  ok((await visible()) === 22 && (await page.getAttribute('[data-c3d-tab="iluma-i-one"]', "aria-selected")) === "true", "'Tümü' ızgarayı açar, vitrin son sekmede kalır");
+  ok((await visible()) === TOTAL && (await page.getAttribute('[data-c3d-tab="iluma-i-one"]', "aria-selected")) === "true", "'Tümü' ızgarayı açar, vitrin son sekmede kalır");
   const out = page.locator('.pcard:has-text("Soft Purple Case")');
   ok((await out.locator(".stock--out").count()) === 1, "tükenen ürün katalogda görünüyor ve 'Tükendi' rozetli");
 }
@@ -109,6 +120,18 @@ async function menuTests(page, base) {
   await page.keyboard.press("Escape");
   s = await st();
   ok(!s.open && s.onBtn, "Escape menüyü kapatıp odağı menü düğmesine döndürüyor");
+}
+
+// Tedarikçi ürünü (Shopier'de değil): fiyat/sipariş uydurulmaz, Instagram'a yönlenir, fotoğraf kırpılmaz
+async function supplierTests(page, base) {
+  await page.goto(`${base}urunler/iluma-one-yilan-desenli-kilif-c-31/`);
+  const btn = page.locator(".order-btn");
+  ok((await btn.getAttribute("href")) === "https://www.instagram.com/casedelouvre/" && !(await page.locator("text=Shopier’de Sipariş Ver").count()), "Shopier'de olmayan ürün: düğme Instagram'a, 'Sipariş Ver' yok");
+  ok(await page.locator(".pdp__price", { hasText: "Shopier’e yakında" }).isVisible(), "fiyat uydurulmuyor ('Shopier’e yakında')");
+  ok((await page.locator(".pdp__facts", { hasText: "C-31" }).count()) === 1, "model kodu ürün bilgilerinde");
+  // Örnek derlemede bu ürünün fotoğrafı yok (yer tutucu); gerçek fotoğraflı derlemede galeri "studio" ve contain olur
+  const g = await page.$eval("[data-gallery], .gallery--empty", (el) => ({ cls: el.className, fit: el.querySelector(".gallery__zoom img") ? getComputedStyle(el.querySelector(".gallery__zoom img")).objectFit : null }));
+  ok(/gallery--empty/.test(g.cls) || (/gallery--studio/.test(g.cls) && g.fit === "contain"), "ürün fotoğrafı kırpılmadan sığdırılıyor (ya da yer tutucu)");
 }
 
 async function productTests(page, base, mobile) {
@@ -215,6 +238,7 @@ server.listen(0, async () => {
       await catalogTests(page, base);
       await productTests(page, base, !!opts.hasTouch && opts.viewport.width < 600);
       await menuTests(page, base);
+      await supplierTests(page, base);
       ok(errs.length === 0, `sayfa hatası ve 404 yok${errs.length ? ": " + errs.join("; ") : ""}`);
       await ctx.close();
     }

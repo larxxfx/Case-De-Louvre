@@ -1,6 +1,7 @@
 import { layout } from "../layout.mjs";
 import { catalogBlock } from "../components/catalog.mjs";
 import { modelCarousel } from "../components/carousel.mjs";
+import { collections } from "../data/catalog.mjs";
 import { season } from "../data/season.mjs";
 import { kupDeko, kupCarousel } from "../components/season-deco.mjs";
 
@@ -11,7 +12,7 @@ export function catalogPage({ css, js, products, media, butik = false }) {
     path: "urunler/",
     current: "urunler",
     title: "Our Collection | CASE DE LUEVRA Premium IQOS Kılıfları",
-    description: `CASE DE LUEVRA koleksiyonu: IQOS cihazları için ${products.length} premium kılıf; ILUMA i PRIME, ILUMA i ONE ve ILUMA i modelleriyle uyumlu. Ürünleri inceleyin, siparişinizi Shopier üzerinden verin.`,
+    description: `CASE DE LUEVRA koleksiyonu: IQOS ILUMA cihazları için ${products.length} kılıf ve aksesuar, ${collections.filter((c) => products.some((p) => p.collection === c.id)).length} model grubunda. Modelinizi seçin, ürünleri inceleyin.`,
     css,
     js,
     jsonLd: {
@@ -31,7 +32,7 @@ ${kupDeko({ ilk: true })}<section class="page-hero" aria-labelledby="page-title"
   <p class="page-hero__sub">Her detayda zarafet.</p>
 </section>
 <div class="catalog container">
-  ${season.aktif ? `<div class="kup kup--sayfa">${kupCarousel(modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" }))}</div>` : modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" })}
+  ${season.aktif ? `<div class="kup kup--sayfa">${kupCarousel(modelCarousel(products.filter((p) => p.source === "owner"), media, { boutiqueHref: butik ? "../butik/" : "" }))}</div>` : modelCarousel(products.filter((p) => p.source === "owner"), media, { boutiqueHref: butik ? "../butik/" : "" })}
   ${catalogBlock(products, media)}
 </div>
 </div>`,

@@ -1,0 +1,748 @@
+[
+ {
+  "code": "C-2",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-2",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 12
+ },
+ {
+  "code": "C-3",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Silikon Kılıf C-3",
+  "supplierName": "ILUMA One kılıf silikon",
+  "type": "kılıf",
+  "variants": 10
+ },
+ {
+  "code": "C-6",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Şeffaf Esnek Kılıf C-6",
+  "supplierName": "ILUMA One şeffaf esnek",
+  "type": "kılıf",
+  "variants": 7
+ },
+ {
+  "code": "C-7",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Kılıf C-7",
+  "supplierName": "ILUMA Prime kılıf",
+  "type": "kılıf",
+  "variants": 7
+ },
+ {
+  "code": "C-8",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-8",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 7
+ },
+ {
+  "code": "C-9",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-9",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "C-10",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-10",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 7
+ },
+ {
+  "code": "C-11",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Kot Kumaş Kılıf C-11",
+  "supplierName": "IQOS i One kot kumaş",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-16",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-16",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "C-18",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Dalmaçyalı Desenli Kılıf C-18",
+  "supplierName": "ILUMA i One dalmaçyalı",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "C-20",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Kılıf C-20",
+  "supplierName": "ILUMA i One",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-21",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-21",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-22",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-22",
+  "supplierName": "ILUMA One case",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-23",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Tam Set C-23",
+  "supplierName": "ILUMA One tam set",
+  "type": "set",
+  "variants": 4
+ },
+ {
+  "code": "C-24",
+  "collection": "aksesuar",
+  "name": "Desenli Deri Çantalı Set C-24",
+  "supplierName": "IQOS deri çantalı set desenli",
+  "type": "çanta",
+  "variants": 4
+ },
+ {
+  "code": "C-25",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-25",
+  "supplierName": "ILUMA One",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-26",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Baskılı Kılıf C-26",
+  "supplierName": "ILUMA One kılıf baskılı",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-31",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Yılan Desenli Kılıf C-31",
+  "supplierName": "ILUMA One kılıf snake",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-32",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Modelli Kılıf C-32",
+  "supplierName": "ILUMA One kılıf modelli",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "C-33",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-33",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-34",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Çizgili Kumaş Kılıf C-34",
+  "supplierName": "ILUMA One kılıf kumaş çizgili",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-35",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Baskılı Kılıf C-35",
+  "supplierName": "ILUMA i One baskılı",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-37",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Baskılı Kılıf C-37",
+  "supplierName": "IQOS i One baskılı model",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "C-39",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Şeffaf Sert Kılıf C-39",
+  "supplierName": "ILUMA One kılıf şeffaf sert",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-40",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Gökkuşağı Kılıf C-40",
+  "supplierName": "ILUMA One kılıf gökkuşağı",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "C-41",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Parlak Kılıf C-41",
+  "supplierName": "ILUMA i One parlak",
+  "type": "kılıf",
+  "variants": 7
+ },
+ {
+  "code": "C-42",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Parlak Çizgili Kılıf C-42",
+  "supplierName": "ILUMA One kılıf çizgili shine",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-43",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Çizgili Kılıf C-43",
+  "supplierName": "ILUMA One kılıf çizgili",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-44",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kot Kumaş Kılıf C-44",
+  "supplierName": "ILUMA One kılıf kot kumaş",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-45",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Desenli Kumaş Kılıf C-45",
+  "supplierName": "ILUMA One kılıf kumaş desenli",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-46",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Renkli Kılıf C-46",
+  "supplierName": "ILUMA One kılıf colorful",
+  "type": "kılıf",
+  "variants": 10
+ },
+ {
+  "code": "C-47",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Desenli Deri Kılıf C-47",
+  "supplierName": "ILUMA One kılıf deri desenli",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-48",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Güderi Kılıf C-48",
+  "supplierName": "IQOS i ILUMA One güderi",
+  "type": "kılıf",
+  "variants": 7
+ },
+ {
+  "code": "C-49",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Parlak Kılıf C-49",
+  "supplierName": "ILUMA One kılıf shine",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "C-50",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Parlak Kılıf C-50",
+  "supplierName": "IQOS i One parlak new",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "C-51",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Parlak Kılıf C-51",
+  "supplierName": "ILUMA One shine kılıf",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "C-52",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-52",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "C-53",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-53",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "C-55",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-55",
+  "supplierName": "ILUMA One case",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-56",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-56",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-58",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-58",
+  "supplierName": "ILUMA One kılıf",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-59",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Kılıf C-59",
+  "supplierName": "ILUMA i One",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-60",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Deri Kılıf C-60",
+  "supplierName": "ILUMA i One deri",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-61",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Renkli Deri Kılıf C-61",
+  "supplierName": "ILUMA i One deri color",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "C-62",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Modelli Deri Kılıf C-62",
+  "supplierName": "ILUMA i One deri modelli",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "C-63",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Kılıf C-63",
+  "supplierName": "IQOS ILUMA i One kılıf",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-64",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Parlak Desenli Kılıf C-64",
+  "supplierName": "IQOS ILUMA i One shıne desenli",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "C-65",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Ayıcık Baskılı Kılıf C-65",
+  "supplierName": "ILUMA i One bear",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "C-66",
+  "collection": "iluma-i-one",
+  "name": "ILUMA i ONE Askeri Desenli Kılıf C-66",
+  "supplierName": "IQOS ILUMA i One army",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "D-2",
+  "collection": "aksesuar",
+  "name": "IQOS TEREA Kutusu D-2",
+  "supplierName": "IQOS TEREA box",
+  "type": "TEREA/kutu",
+  "variants": 11
+ },
+ {
+  "code": "D-3",
+  "collection": "aksesuar",
+  "name": "Leopar Desenli TEREA Kutusu D-3",
+  "supplierName": "IQOS leopar TEREA box",
+  "type": "TEREA/kutu",
+  "variants": 4
+ },
+ {
+  "code": "D-4",
+  "collection": "aksesuar",
+  "name": "IQOS Kutu D-4",
+  "supplierName": "IQOS box new",
+  "type": "TEREA/kutu",
+  "variants": 3
+ },
+ {
+  "code": "D-7",
+  "collection": "aksesuar",
+  "name": "IQOS Deri Kutu D-7",
+  "supplierName": "IQOS deri box",
+  "type": "TEREA/kutu",
+  "variants": 9
+ },
+ {
+  "code": "D-9",
+  "collection": "aksesuar",
+  "name": "IQOS Deri Kutu D-9",
+  "supplierName": "IQOS deri box",
+  "type": "TEREA/kutu",
+  "variants": 4
+ },
+ {
+  "code": "D-10",
+  "collection": "aksesuar",
+  "name": "IQOS Çizgili Kutu D-10",
+  "supplierName": "IQOS çizgili box",
+  "type": "TEREA/kutu",
+  "variants": 6
+ },
+ {
+  "code": "D-11",
+  "collection": "aksesuar",
+  "name": "TEREA Kutusu D-11",
+  "supplierName": "TEREA box",
+  "type": "TEREA/kutu",
+  "variants": 4
+ },
+ {
+  "code": "D-14",
+  "collection": "aksesuar",
+  "name": "IQOS Çanta D-14",
+  "supplierName": "IQOS bag",
+  "type": "çanta",
+  "variants": 4
+ },
+ {
+  "code": "D-15",
+  "collection": "aksesuar",
+  "name": "ILUMA Deri Çanta D-15",
+  "supplierName": "ILUMA bag deri",
+  "type": "çanta",
+  "variants": 11
+ },
+ {
+  "code": "D-19",
+  "collection": "aksesuar",
+  "name": "ILUMA Çanta D-19",
+  "supplierName": "ILUMA çanta",
+  "type": "çanta",
+  "variants": 5
+ },
+ {
+  "code": "A3",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Çiçek Desenli Kılıf A3",
+  "supplierName": "ILUMA Prime çiçekli model",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "A4",
+  "collection": "iluma-i-prime",
+  "name": "ILUMA i PRIME Askeri Desenli Kılıf A4",
+  "supplierName": "ILUMA Prime ve i Prime askeri desenli",
+  "type": "kılıf",
+  "variants": 4,
+  "device": "IQOS ILUMA PRIME ve ILUMA i PRIME"
+ },
+ {
+  "code": "A-5",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Renkli Desenli Kılıf A-5",
+  "supplierName": "Desenli renkli model Prime",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "A-10",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Deri Kılıf A-10",
+  "supplierName": "ILUMA Prime deri",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "A-11",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Kılıf A-11",
+  "supplierName": "ILUMA Prime case",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "A-13",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Kılıf A-13",
+  "supplierName": "ILUMA Prime new case",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "A-17",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Kılıf A-17",
+  "supplierName": "IQOS ILUMA Prime",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "A-18",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Leopar Desenli Kılıf A-18",
+  "supplierName": "IQOS ILUMA Prime leopar",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "A-19",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Dikişli Kılıf A-19",
+  "supplierName": "IQOS ILUMA Prime dikişli model",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "A-21",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Kılıf A-21",
+  "supplierName": "ILUMA Prime kılıf",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "A-26",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Zebra Desenli Kılıf A-26",
+  "supplierName": "ILUMA Prime zebra",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-1",
+  "collection": "iluma",
+  "name": "ILUMA Kılıf B-1",
+  "supplierName": "ILUMA kılıf",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-2",
+  "collection": "iluma",
+  "name": "ILUMA Kılıf B-2",
+  "supplierName": "ILUMA kılıf",
+  "type": "kılıf",
+  "variants": 3
+ },
+ {
+  "code": "B-3",
+  "collection": "iluma",
+  "name": "ILUMA Deri Kılıf ve Kapak B-3",
+  "supplierName": "ILUMA deri kılıf ve kapak",
+  "type": "kapak",
+  "variants": 4
+ },
+ {
+  "code": "B-4",
+  "collection": "iluma",
+  "name": "ILUMA Yılan Desenli Deri Kılıf B-4",
+  "supplierName": "ILUMA deri yılan",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-5",
+  "collection": "iluma",
+  "name": "ILUMA Leopar Desenli Kılıf B-5",
+  "supplierName": "IQOS ILUMA leopar",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-6",
+  "collection": "iluma",
+  "name": "ILUMA Deri Kılıf Seti B-6",
+  "supplierName": "ILUMA deri kılıf seti",
+  "type": "set",
+  "variants": 5
+ },
+ {
+  "code": "B-7",
+  "collection": "iluma",
+  "name": "ILUMA Ayıcık Baskılı Kılıf B-7",
+  "supplierName": "IQOS ILUMA bear",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-9",
+  "collection": "iluma",
+  "name": "ILUMA Kılıf B-9",
+  "supplierName": "ILUMA kılıf",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-10",
+  "collection": "iluma",
+  "name": "ILUMA Renkli Kılıf B-10",
+  "supplierName": "ILUMA color kılıf",
+  "type": "kılıf",
+  "variants": 6
+ },
+ {
+  "code": "B-11",
+  "collection": "iluma",
+  "name": "ILUMA Kedi Baskılı Kılıf B-11",
+  "supplierName": "IQOS ILUMA cat",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-15",
+  "collection": "iluma",
+  "name": "ILUMA Dikişli Deri Kılıf B-15",
+  "supplierName": "ILUMA deri dikişli",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "B-16",
+  "collection": "iluma",
+  "name": "ILUMA Renkli Kılıf B-16",
+  "supplierName": "IQOS ILUMA color",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "B-17",
+  "collection": "iluma",
+  "name": "ILUMA Renkli Deri Kılıf B-17",
+  "supplierName": "ILUMA color deri",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "B-19",
+  "collection": "iluma-i",
+  "name": "ILUMA i Çantalı Deri Kılıf B-19",
+  "supplierName": "ILUMA ve i ILUMA çantalı deri modeller",
+  "type": "çanta",
+  "variants": 5,
+  "device": "IQOS ILUMA ve ILUMA i"
+ },
+ {
+  "code": "B-20",
+  "collection": "iluma",
+  "name": "ILUMA 3’lü Silikon Set B-20",
+  "supplierName": "ILUMA silikon 3’lü set",
+  "type": "set",
+  "variants": 13
+ },
+ {
+  "code": "B-21",
+  "collection": "iluma",
+  "name": "ILUMA Kaykay Baskılı Kılıf B-21",
+  "supplierName": "IQOS ILUMA skate",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-23",
+  "collection": "iluma",
+  "name": "ILUMA Köpek Baskılı Kılıf B-23",
+  "supplierName": "IQOS ILUMA dog",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-24",
+  "collection": "iluma",
+  "name": "ILUMA Askeri Desenli Kılıf B-24",
+  "supplierName": "IQOS ILUMA army",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-25",
+  "collection": "iluma",
+  "name": "ILUMA Zebra Desenli Kılıf B-25",
+  "supplierName": "IQOS ILUMA zebra",
+  "type": "kılıf",
+  "variants": 8
+ },
+ {
+  "code": "B-27",
+  "collection": "iluma",
+  "name": "ILUMA Renkli Kılıf B-27",
+  "supplierName": "ILUMA colorful",
+  "type": "kılıf",
+  "variants": 5
+ },
+ {
+  "code": "B-28",
+  "collection": "iluma",
+  "name": "ILUMA Kılıf B-28",
+  "supplierName": "IQOS ILUMA new style",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-30",
+  "collection": "iluma",
+  "name": "ILUMA Tokyo Baskılı Kılıf B-30",
+  "supplierName": "IQOS ILUMA Tokyo kılıf",
+  "type": "kılıf",
+  "variants": 4
+ },
+ {
+  "code": "B-31",
+  "collection": "iluma",
+  "name": "ILUMA Kedi Baskılı Kılıf B-31",
+  "supplierName": "IQOS ILUMA cat",
+  "type": "kılıf",
+  "variants": 4
+ }
+]

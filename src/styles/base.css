@@ -8,6 +8,7 @@ ul,ol{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nowrap{white-space:nowrap}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--cream);color:var(--wine-deep);padding:10px 16px;border-radius:8px}
 .skip-link:focus{top:12px}
 .container{width:100%;max-width:calc(var(--container) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}

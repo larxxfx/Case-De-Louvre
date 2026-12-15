@@ -49,6 +49,8 @@ main:has(>.pdp){background:linear-gradient(180deg,rgba(25,3,7,.25) 0,rgba(25,3,7
 .gallery__thumbs button{display:block;width:76px;height:76px;border:1px solid var(--gold-line);border-radius:10px;overflow:hidden;opacity:.65;transition:opacity .2s,border-color .2s}
 .gallery__thumbs button[aria-current="true"],.gallery__thumbs button:hover{opacity:1;border-color:var(--gold)}
 .gallery__thumbs img{width:100%;height:100%;object-fit:cover}
+.gallery--studio .gallery__track,.gallery--studio .gallery__thumbs button{background:#fff}
+.gallery--studio .gallery__thumbs img{object-fit:contain}
 
 /* Büyük fotoğraf penceresi */
 .lightbox{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(12,3,5,.97);color:var(--cream)}

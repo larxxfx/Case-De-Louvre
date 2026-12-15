@@ -5,20 +5,27 @@ import { esc } from "../components/util.mjs";
 import { icon } from "../components/icons.mjs";
 import { season } from "../data/season.mjs";
 import { kupDeko } from "../components/season-deco.mjs";
-import { gallery, orderButton, priceHtml, productCard, spinSection, stockBadge } from "../components/catalog.mjs";
+import { gallery, nameHtml, notListed, orderButton, priceHtml, productCard, spinSection, stockBadge } from "../components/catalog.mjs";
 
 // /urunler/<slug>/ — ürün detayı. Yalnızca doğrulanmış bilgi gösterilir.
 export function productPage({ css, js, product: p, products, media }) {
   const c = collectionOf(p);
   const m = media[p.slug];
   const related = products.filter((x) => x.collection === p.collection && x.slug !== p.slug).slice(0, 4);
+  const first = ["iluma-prime", "iluma-one", "iluma"].includes(c.id);
   const facts = [
     ["Koleksiyon", c.label],
-    ["Uyumlu cihaz", c.device],
+    ["Uyumlu cihaz", p.device || c.device],
+    p.code ? ["Model kodu", p.code] : null,
+    p.source === "iqase" ? ["Uyumluluk", first ? "Tedarikçi ürün adına göre 1. nesil ILUMA içindir; ILUMA i modellerine uyumu doğrulanmadı." : "Tedarikçi ürün adına göre."] : null,
     p.materials ? ["Malzeme", p.materials] : null,
-    ["Stok", p.stock === "in" ? "Stokta" : p.stock === "out" ? "Tükendi" : "Güncel stok Shopier’de"],
+    ["Stok", p.stock === "in" ? "Stokta" : p.stock === "out" ? "Tükendi" : notListed(p) ? "Shopier’e henüz eklenmedi" : "Güncel stok Shopier’de"],
   ].filter(Boolean);
-  const desc = p.description || `${p.name}, ${c.device} için CASE DE LUEVRA ${c.label} koleksiyonundan bir kılıf.`;
+  const desc =
+    p.description ||
+    (p.source === "iqase"
+      ? `${p.name}${c.id === "aksesuar" ? "" : `: ${p.device || c.device} için`}. Fiyat ve renk seçenekleri için bize ulaşın.`
+      : `${p.name}, ${c.device} için CASE DE LUEVRA ${c.label} koleksiyonundan bir kılıf.`);
   const ogPhoto = m.photos[0];
   const ogPath = ogPhoto ? `assets/products/${p.slug}/photos/${ogPhoto.name}-${ogPhoto.widths.at(-1)}.jpg` : null;
   const absUrl = (x) => (site.url ? new URL(x, site.url).href : null);
@@ -52,7 +59,7 @@ ${kupDeko({ fener: false, ilk: true })}<div class="pdp container">
     <div class="pdp__media">${gallery(p, m)}</div>
     <div class="pdp__info">
       <p class="eyebrow pdp__collection">${esc(c.label)}</p>
-      <h1 class="pdp__name">${esc(p.name)}</h1>
+      <h1 class="pdp__name">${nameHtml(p)}</h1>
       <div class="pdp__price-row">${priceHtml(p, "pdp__price")}${stockBadge(p)}</div>
       <p class="pdp__desc">${esc(desc)}</p>
       <dl class="pdp__facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>

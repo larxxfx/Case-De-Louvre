@@ -1,5 +1,5 @@
 // Katalog ve ürün detay sayfası bileşenleri.
-import { SHOPIER_STORE } from "../data/site.mjs";
+import { SHOPIER_STORE, site } from "../data/site.mjs";
 import { collections, collectionOf } from "../data/catalog.mjs";
 import { esc, ext } from "./util.mjs";
 import { icon } from "./icons.mjs";
@@ -14,7 +14,15 @@ export function stockBadge(p) {
   return "";
 }
 
+// Tedarikçi kataloğundan eklenen, Shopier'de henüz satışta olmayan ürün (fiyatı ve bağlantısı yok)
+/** Ürün adı: sondaki katalog kodu (ör. C-32) satır sonunda bölünmez. */
+export const nameHtml = (p) =>
+  p.code && p.name.endsWith(` ${p.code}`) ? `${esc(p.name.slice(0, -p.code.length - 1))} <span class="nowrap">${esc(p.code)}</span>` : esc(p.name);
+
+export const notListed = (p) => p.source === "iqase" && !p.shopierUrl;
+
 export function priceHtml(p, cls = "") {
+  if (p.price == null && notListed(p)) return `<p class="price price--unknown ${cls}">Shopier’e yakında</p>`;
   if (p.price == null) return `<p class="price price--unknown ${cls}">Fiyat Shopier’de</p>`;
   const old = p.oldPrice != null ? `<s class="price__old"><span class="sr-only">Eski fiyat: </span>${tl(p.oldPrice)}</s> ` : "";
   return `<p class="price ${cls}">${old}<span class="price__now">${tl(p.price)}</span></p>`;
@@ -34,12 +42,12 @@ export function productImage(p, photo, { sizes, eager = false, cls = "" } = {}) 
 export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
   const c = collectionOf(p);
   const h = `h${headingLevel}`;
-  return `<li class="pcard${p.stock === "out" ? " pcard--out" : ""}" data-collection="${c.id}" data-name="${esc(p.name.toLocaleLowerCase("tr"))}" data-price="${p.price ?? ""}">
+  return `<li class="pcard${p.stock === "out" ? " pcard--out" : ""}${p.source === "iqase" ? " pcard--studio" : ""}" data-collection="${c.id}" data-name="${esc(p.name.toLocaleLowerCase("tr"))}" data-price="${p.price ?? ""}">
   <a class="pcard__link" href="${base}${p.slug}/">
     <span class="pcard__media">${productImage(p, media.photos[0], { sizes: "(max-width: 340px) calc(100vw - 40px), (max-width: 560px) calc(50vw - 26px), (max-width: 1000px) 45vw, 300px" })}${stockBadge(p)}${media.spin ? `<span class="pcard__360">360°</span>` : ""}</span>
     <span class="pcard__body">
       <span class="pcard__collection">${esc(c.label)}</span>
-      <${h} class="pcard__name">${esc(p.name)}</${h}>
+      <${h} class="pcard__name">${nameHtml(p)}</${h}>
       ${priceHtml(p, "pcard__price").replace(/<p /, "<span ").replace(/<\/p>$/, "</span>")}
       <span class="pcard__cta">Detayları incele ${icon("arrowRight")}</span>
     </span>
@@ -50,7 +58,7 @@ export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
 export function catalogToolbar(products) {
   const count = (id) => products.filter((p) => p.collection === id).length;
   const anyPrice = products.some((p) => p.price != null);
-  const chips = [{ id: "all", label: "Tümü", n: products.length }, ...collections.map((c) => ({ id: c.id, label: c.label, n: count(c.id) }))]
+  const chips = [{ id: "all", label: "Tümü", n: products.length }, ...collections.filter((c) => count(c.id)).map((c) => ({ id: c.id, label: c.label, n: count(c.id) }))]
     .map((c, i) => `<button type="button" class="chip" data-filter="${c.id}" aria-pressed="${i === 0}">${esc(c.label)} <span class="chip__n">${c.n}</span></button>`)
     .join("");
   return `<div class="toolbar" data-toolbar hidden>
@@ -73,6 +81,8 @@ export function catalogToolbar(products) {
 export function orderButton(p) {
   if (p.stock === "out")
     return `<button class="btn btn--cream order-btn" type="button" disabled>${icon("bag")}<span>Tükendi</span></button><p class="order-note">Bu ürün şu anda stokta yok.</p>`;
+  if (notListed(p))
+    return `<a class="btn btn--outline order-btn" ${ext(site.instagram.url)}>${icon("bag")}<span>Instagram’dan Bilgi Al</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Bu model henüz Shopier mağazamıza eklenmedi; fiyat ve renk seçenekleri için Instagram’dan ya da <a href="mailto:${site.email}">${site.email}</a> adresinden bize yazın.</p>`;
   if (p.shopierUrl)
     return `<a class="btn btn--cream order-btn" ${ext(p.shopierUrl)}>${icon("bag")}<span>Shopier’de Sipariş Ver</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Ödeme ve teslimat Shopier üzerinden güvenle yapılır.</p>`;
   return `<a class="btn btn--outline order-btn" ${ext(SHOPIER_STORE)}>${icon("bag")}<span>Shopier Mağazasında İncele</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Bu ürünün Shopier bağlantısı yakında eklenecek; şimdilik mağaza sayfasında bulabilirsiniz.</p>`;
@@ -90,7 +100,7 @@ export function gallery(p, media) {
           .map((ph, i) => `<li><button type="button" data-go="${i}" aria-label="Fotoğraf ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}>${productImage(p, { ...ph, alt: "" }, { sizes: "88px" })}</button></li>`)
           .join("")}</ol>`
       : "";
-  return `<div class="gallery" data-gallery>
+  return `<div class="gallery${p.source === "iqase" ? " gallery--studio" : ""}" data-gallery>
   <div class="gallery__frame"><ol class="gallery__track" tabindex="0" aria-label="${esc(p.name)} fotoğrafları">${slides}</ol></div>
   ${photos.length > 1 ? `<div class="gallery__nav"><button type="button" data-step="-1" aria-label="Önceki fotoğraf">${icon("arrowRight", "flip")}</button><span class="gallery__count" aria-hidden="true"><span data-index>1</span> / ${photos.length}</span><button type="button" data-step="1" aria-label="Sonraki fotoğraf">${icon("arrowRight")}</button></div>` : ""}
   ${thumbs}
@@ -131,6 +141,7 @@ export function spinSection(p, media) {
 export function catalogBlock(products, media, { base = "", headingLevel = 2 } = {}) {
   const h = `h${headingLevel}`;
   const groups = collections
+    .filter((c) => products.some((p) => p.collection === c.id))
     .map((c) => {
       const items = products.filter((p) => p.collection === c.id);
       return `<section class="cgroup" data-group="${c.id}" aria-labelledby="g-${c.id}">
