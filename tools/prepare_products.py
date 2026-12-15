@@ -14,6 +14,7 @@ Kullanım:
   python3 tools/prepare_products.py                 # incoming/products altındaki tüm ürünler
   python3 tools/prepare_products.py <slug> ...      # yalnızca seçilenler
   python3 tools/prepare_products.py --src D --out O # farklı klasörler (testler için)
+  python3 tools/prepare_products.py --widths 1000,600 # farklı genişlikler (ör. tedarikçi katalog görselleri)
 
 Görseller yalnızca yeniden boyutlandırılır ve sıkıştırılır; içerik değiştirilmez.
 Gerekli: Pillow (AVIF desteğiyle: Pillow 11.3+ ya da pillow-avif-plugin).
@@ -57,7 +58,7 @@ def fit(im, long_edge):
     return im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
 
 
-def photos(src, out, slug):
+def photos(src, out, slug, widths_opt=PHOTO_WIDTHS):
     files = sorted(p for p in src.iterdir() if p.is_file() and p.suffix.lower() in IMG_EXT)
     if not files:
         return 0
@@ -69,7 +70,7 @@ def photos(src, out, slug):
         im = load(f)
         name = f"{i:02d}"
         # Küçük fotoğraf büyütülmez: genişlik fotoğrafın kendisini aşamaz.
-        widths = sorted({min(w, im.width) for w in PHOTO_WIDTHS})
+        widths = sorted({min(w, im.width) for w in widths_opt})
         for w in widths:
             r = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
             r.save(dest / f"{name}-{w}.webp", "WEBP", quality=82, method=6)
@@ -114,6 +115,7 @@ def main():
     ap.add_argument("slugs", nargs="*")
     ap.add_argument("--src", default=str(ROOT / "incoming" / "products"))
     ap.add_argument("--out", default=str(ROOT / "src" / "assets" / "products"))
+    ap.add_argument("--widths", default=",".join(map(str, PHOTO_WIDTHS)), help="fotoğraf genişlikleri, ör. 1000,600")
     a = ap.parse_args()
     src_root, out_root = Path(a.src), Path(a.out)
     if not src_root.is_dir():
@@ -124,7 +126,7 @@ def main():
         if not src.is_dir():
             raise SystemExit(f"Ürün klasörü yok: {src}")
         out = out_root / slug
-        n_ph = photos(src, out, slug)
+        n_ph = photos(src, out, slug, tuple(int(w) for w in a.widths.split(",")))
         n_sp = spin(src / "360", out, slug)
         print(f"{slug}: {n_ph} fotoğraf, {n_sp or 'yok'} 360° kare")
 

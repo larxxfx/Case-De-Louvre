@@ -20,6 +20,11 @@ export const collections = [
   { id: "iluma-i-prime", label: "ILUMA i PRIME", device: "IQOS ILUMA i PRIME" },
   { id: "iluma-i-one", label: "ILUMA i ONE", device: "IQOS ILUMA i ONE" },
   { id: "iluma-i", label: "ILUMA i", device: "IQOS ILUMA i" },
+  // 1. nesil ILUMA adlı tedarikçi ürünleri (IQASE): i modellerine uyumlu diye gösterilmez
+  { id: "iluma-prime", label: "ILUMA PRIME", device: "IQOS ILUMA PRIME" },
+  { id: "iluma-one", label: "ILUMA ONE", device: "IQOS ILUMA ONE" },
+  { id: "iluma", label: "ILUMA", device: "IQOS ILUMA" },
+  { id: "aksesuar", label: "Aksesuarlar", device: "IQOS aksesuarı (kutu, çanta)" },
 ];
 
 const UNVERIFIED = { price: null, oldPrice: null, stock: null, shopierUrl: null, description: null, materials: null };
@@ -81,23 +86,41 @@ if (process.env.CDL_VERIFIED_FILE) {
   Object.assign(verified, JSON.parse(readFileSync(process.env.CDL_VERIFIED_FILE, "utf8")));
 }
 
+const TR = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", "’": "" };
 const slugify = (s) =>
   s
-    .toLocaleLowerCase("en")
+    .toLocaleLowerCase("tr")
+    .replace(/[çğıöşü’]/g, (ch) => TR[ch])
     .replace(/&/g, " ")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+// IQASE tedarikçi kataloğundan eklenen ürünler (tools/iqase_catalog.py üretir). Sahip seçimi değildir:
+// ana sayfa vitrininde yer almaz; fiyat ve Shopier bağlantısı yoktur ("Shopier'e henüz eklenmedi").
+import iqase from "./iqase.json" with { type: "json" };
+
 function build() {
   const all = [];
-  for (const c of collections) for (const name of list[c.id]) all.push({ name, collection: c.id, base: slugify(name) });
+  for (const c of collections) for (const name of list[c.id] || []) all.push({ name, collection: c.id, base: slugify(name) });
   // Aynı ad iki koleksiyonda varsa (ör. Tan Leather Case) adrese koleksiyon eklenir.
   const count = all.reduce((m, p) => m.set(p.base, (m.get(p.base) || 0) + 1), new Map());
-  return all.map(({ name, collection, base }) => {
+  const own = all.map(({ name, collection, base }) => {
     const slug = count.get(base) > 1 ? `${base}-${collection}` : base;
-    return { slug, name, collection, ...UNVERIFIED, ...(verified[slug] || {}) };
+    return { slug, name, collection, source: "owner", ...UNVERIFIED, ...(verified[slug] || {}) };
   });
+  const supplier = iqase.map((q) => {
+    const slug = slugify(q.name);
+    return { slug, name: q.name, collection: q.collection, source: "iqase", code: q.code, ...(q.device ? { device: q.device } : {}), ...UNVERIFIED, ...(verified[slug] || {}) };
+  });
+  const seen = new Set();
+  for (const p of [...own, ...supplier]) {
+    if (seen.has(p.slug)) throw new Error(`Aynı ürün adresi iki kez: ${p.slug}`);
+    seen.add(p.slug);
+  }
+  return [...own, ...supplier];
 }
 
 export const products = build();
+/** Sahibin seçtiği ürünler (ana sayfa vitrini, döner vitrin). */
+export const curated = products.filter((p) => p.source === "owner");
 export const collectionOf = (p) => collections.find((c) => c.id === p.collection);

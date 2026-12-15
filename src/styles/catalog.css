@@ -67,6 +67,8 @@ main>.catalog .cgroup+.cgroup::before{content:"";display:block;height:clamp(56px
 .pcard__link:hover{border-color:var(--gold-soft);box-shadow:0 22px 48px rgba(0,0,0,.45);transform:translateY(-2px)}
 .pcard__link:hover .pcard__media img{transform:scale(1.04)}
 .pcard__link:hover .pcard__cta .icon{transform:translateX(4px)}
+/* Tedarikçi ürünleri şampanya saten üzerinde (tools/prepare_studio.py, kare kompozisyon); görsel yüklenirken aynı saten */
+.pcard--studio .pcard__media{background:#b88f68 url(assets/img/saten-960.jpg) center/cover no-repeat;background-image:image-set(url(assets/img/saten-960.webp) type("image/webp"),url(assets/img/saten-960.jpg) type("image/jpeg"))}
 .pcard--out .pcard__media img{filter:saturate(.55) brightness(.8)}
 
 .price{font-size:18px;color:var(--cream)}

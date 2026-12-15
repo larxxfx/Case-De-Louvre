@@ -25,7 +25,8 @@ function card(p, photo, c, base) {
 /** first: başta açık model (ör. "iluma-i-one"). base: ürün bağlantılarının öneki. */
 export function modelCarousel(products, media, { first = "iluma-i-one", base = "", boutiqueHref = "" } = {}) {
   const order = [first, ...collections.map((c) => c.id).filter((id) => id !== first)];
-  const cols = order.map((id) => collections.find((c) => c.id === id));
+  // yalnızca ürünü olan modeller (vitrin sahibin seçkisini gösterir; boş sekme olmaz)
+  const cols = order.map((id) => collections.find((c) => c.id === id)).filter((c) => products.some((p) => p.collection === c.id));
   const tabs = cols
     .map((c) => {
       const n = products.filter((p) => p.collection === c.id).length;
