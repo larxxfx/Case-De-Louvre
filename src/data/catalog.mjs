@@ -98,6 +98,8 @@ const slugify = (s) =>
 // IQASE tedarikçi kataloğundan eklenen ürünler (tools/iqase_catalog.py üretir). Sahip seçimi değildir:
 // ana sayfa vitrininde yer almaz; fiyat ve Shopier bağlantısı yoktur ("Shopier'e henüz eklenmedi").
 import iqase from "./iqase.json" with { type: "json" };
+// Sahibin onayladığı yeni ürün fotoğrafları (kod, orijinal dosya, SHA-256): bunlar saten stüdyo görseli değildir
+import gorselKaynaklari from "./gorsel-kaynaklari.json" with { type: "json" };
 
 function build() {
   const all = [];
@@ -113,7 +115,7 @@ function build() {
     // Müşteriye görünen ad kodsuzdur ("ILUMA ONE Kılıf C-52" → "ILUMA ONE Kılıf"). Kod, özgün ad ve adres (slug)
     // iç veride kalır: eşleştirme, görsel klasörü ve sayfa adresi değişmez.
     const name = q.name.endsWith(` ${q.code}`) ? q.name.slice(0, -q.code.length - 1) : q.name;
-    return { slug, name, fullName: q.name, collection: q.collection, source: "iqase", code: q.code, ...(q.device ? { device: q.device } : {}), ...UNVERIFIED, ...(verified[slug] || {}) };
+    return { slug, name, fullName: q.name, collection: q.collection, source: "iqase", code: q.code, ...(gorselKaynaklari[slug] ? { yeniFoto: true } : {}), ...(q.device ? { device: q.device } : {}), ...UNVERIFIED, ...(verified[slug] || {}) };
   });
   const seen = new Set();
   for (const p of [...own, ...supplier]) {
