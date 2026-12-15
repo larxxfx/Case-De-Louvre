@@ -26,19 +26,21 @@ body{background:#160407}
 .giris__icerik{position:absolute;inset:0;color:#efe0c4;text-align:center}
 .giris__icerik>*{position:absolute;left:50%;margin:0;transform:translate(-50%,-50%)}
 .giris__logo{top:22.03%;width:7.6cqw;height:auto;aspect-ratio:285/280;filter:drop-shadow(0 .2cqw .8cqw rgba(0,0,0,.45))}
-.giris__marka{top:28.42%;width:max-content;font-family:var(--caps);font-weight:500;font-size:max(5.05cqw,19px);line-height:1;letter-spacing:.073em;margin-right:-.073em;color:#efe0c4;text-shadow:0 .15cqw .9cqw rgba(0,0,0,.55)}
-.giris__paris{position:absolute;left:50%;top:calc(50% + 5.11cqw);transform:translate(-50%,-50%);display:flex;align-items:center;gap:3.1cqw;font-family:var(--caps);font-weight:500;font-size:max(2.2cqw,10px);letter-spacing:.42em;margin-right:-.42em;color:#dcc6a0;white-space:nowrap}
-.giris__paris::before,.giris__paris::after{content:"";width:10.2cqw;height:max(1px,.12cqw);background:#b8935c;opacity:.85}
+/* Tipografi (marka sanat yönetimi): marka adı EB Garamond 500 büyük harf, optik olarak ölçülü aralık; PARIS ve düğme Jost
+   (sade, küçük, abartısız aralık); slogan EB Garamond Italic. Metin gölgesi yok: koyu iç mekân yeterli kontrast veriyor. */
+.giris__marka{top:28.42%;width:max-content;font-family:var(--serif);font-weight:500;font-size:max(4.62cqw,19px);line-height:1;letter-spacing:.085em;margin-right:-.085em;color:#efe0c4;font-kerning:normal;font-feature-settings:"kern","liga"}
+.giris__paris{position:absolute;left:50%;top:calc(50% + max(4.95cqw,23px));transform:translate(-50%,-50%);display:flex;align-items:center;gap:2.6cqw;font-family:var(--sans);font-weight:400;font-size:max(1.58cqw,10px);line-height:1;letter-spacing:.32em;margin-right:-.32em;color:#d6bf98;white-space:nowrap}
+.giris__paris::before,.giris__paris::after{content:"";width:8.6cqw;height:1px;background:#b8935c;opacity:.6}
 .giris__fleur{top:36.78%;width:4cqw;height:4cqw;min-width:20px;min-height:20px;color:#cfaa6c}
 .giris__fleur .icon{width:100%;height:100%;stroke-width:2.1}
-.giris__slogan{top:42.25%;width:max-content;font-family:var(--serif);font-style:italic;font-weight:400;font-size:max(2.95cqw,15px);line-height:1.15;color:#e8d5b2;text-shadow:0 .1cqw .7cqw rgba(0,0,0,.6)}
+.giris__slogan{top:42.25%;width:max-content;font-family:var(--serif);font-style:italic;font-weight:400;font-size:max(3.05cqw,15px);line-height:1.2;letter-spacing:.005em;color:#ead9b8}
 .giris__slogan span{display:block}
 
 /* Düğme: köşeleri kesik ince altın çerçeve, koyu bordo dolgu (referanstaki gibi) */
-.giris__btn{--kose:max(1.5cqw,7px);top:50.28%;display:inline-flex;align-items:center;justify-content:center;gap:1.9cqw;width:36.56cqw;min-width:220px;height:7.37cqw;min-height:48px;padding:0 2cqw;color:#ead8b6;font-family:var(--caps);font-weight:500;font-size:max(2.45cqw,14px);letter-spacing:.16em;text-decoration:none;white-space:nowrap;background:#c6a36b;clip-path:polygon(var(--kose) 0,calc(100% - var(--kose)) 0,100% var(--kose),100% calc(100% - var(--kose)),calc(100% - var(--kose)) 100%,var(--kose) 100%,0 calc(100% - var(--kose)),0 var(--kose));transition:background-color .3s,color .3s}
+.giris__btn{--kose:max(1.5cqw,7px);top:50.28%;display:inline-flex;align-items:center;justify-content:center;gap:1.9cqw;width:36.56cqw;min-width:220px;height:7.37cqw;min-height:48px;padding:0 2cqw;color:#ead8b6;font-family:var(--sans);font-weight:500;font-size:max(1.95cqw,13px);letter-spacing:.12em;text-decoration:none;white-space:nowrap;background:#c6a36b;clip-path:polygon(var(--kose) 0,calc(100% - var(--kose)) 0,100% var(--kose),100% calc(100% - var(--kose)),calc(100% - var(--kose)) 100%,var(--kose) 100%,0 calc(100% - var(--kose)),0 var(--kose));transition:background-color .3s,color .3s}
 .giris__btn::before{content:"";position:absolute;inset:max(1.5px,.2cqw);z-index:-1;background:#30080e;clip-path:inherit;transition:background-color .3s}
 .giris__btn{isolation:isolate}
-.giris__btn>span{margin-right:-.16em}
+.giris__btn>span{margin-right:-.12em}
 .giris__btn .icon{width:max(2.6cqw,16px);height:max(2.6cqw,16px);stroke-width:1.3;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .giris__btn:hover,.giris__btn:focus-visible{background:#e0c28c;color:#f6ead3}
 .giris__btn:hover::before,.giris__btn:focus-visible::before{background:#3a0b12}
