@@ -3,7 +3,7 @@
 // (dikey sürükleme ürünü değiştirmez); ortadaki ürüne dokununca diğerleri kenara çekilir, mermer kaide girer, ürün kaidenin
 // üstüne oturur; detayda gerçek açılar arasında dönüş geçişi (düğme, sürükleme, ok tuşu), yakınlaştırma; Esc/geri ile dönüş.
 // Ayrıca: ürünün tabanı kaidenin üst yüzeyinde; bilgi paneli ürünü kapatmıyor; konsol/ağ hatası ve taşma yok;
-// azaltılmış harekette geçişler anında ve açı turu kapalı. Önce: SHOWROOM=1 node tools/build.mjs
+// azaltılmış harekette geçişler anında ve açı turu kapalı. Önce: node tools/build.mjs
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium, devices } = require("playwright");
 const DIST = path.join(__dirname, "..", "dist");
@@ -18,7 +18,7 @@ const server = http.createServer((q, r) => {
 let fails = 0;
 const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails++; };
 (async () => {
-  if (!fs.existsSync(path.join(DIST, "showroom", "index.html"))) { console.error("dist/showroom yok: SHOWROOM=1 node tools/build.mjs"); process.exit(1); }
+  if (!fs.existsSync(path.join(DIST, "showroom", "index.html"))) { console.error("dist/showroom yok: node tools/build.mjs"); process.exit(1); }
   await new Promise((r) => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/showroom/`;
   const b = await chromium.launch();

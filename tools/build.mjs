@@ -105,14 +105,9 @@ if (BUTIK) {
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products: curated, media }));
 }
-// 3D showroom prototipi (/showroom/): yalnızca SHOWROOM=1 ile üretilir; yayına ve site haritasına girmez.
-// Cloudflare Workers Builds önizlemesi (main dışındaki dallar) sahibin iPad'den deneyebilmesi için showroom'u da içerir;
-// main (canlı site) derlemesinde yer almaz. WORKERS_CI_BRANCH, Workers Builds'in derlemeye eklediği dal adıdır.
-const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
-if (process.env.SHOWROOM === "1" || ONIZLEME) {
-  await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
-  await out("showroom", showroomPage({ css: await css([...BASE, "showroom"]), js: await js(["showroom"]), products }));
-}
+// Showroom (/showroom/): gerçek katalog ürünleri bordo saten üzerinde, seçilen ürün mermer kaidede. Her derlemede üretilir.
+await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
+await out("showroom", showroomPage({ css: await css([...BASE, "showroom"]), js: await js(["showroom"]), products }));
 if (DENEYIM) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
@@ -122,7 +117,7 @@ await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: awa
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", "showroom/", ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 

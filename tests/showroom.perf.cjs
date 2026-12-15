@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Showroom performans ölçümü: geçişler sırasında kare süreleri (CPU 4 kat yavaşlatılmış: orta seviye telefon benzetimi)
-// ve aktarılan bayt. Gerçek cihaz ölçümü değildir. Önce: SHOWROOM=1 node tools/build.mjs
+// ve aktarılan bayt. Gerçek cihaz ölçümü değildir. Önce: node tools/build.mjs
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium, devices } = require("playwright");
 const DIST = path.join(__dirname, "..", "dist");

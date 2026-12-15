@@ -1,4 +1,4 @@
-// Showroom prototipi (/showroom/): yalnızca SHOWROOM=1 ile derlenir; yayına ve site haritasına girmez (noindex).
+// Showroom (/showroom/): canlı sitede yayında, site haritasında.
 // Sahibin gönderdiği gerçek görsellerle: bordo saten arka plan, mevcut mermer kaide fotoğrafı (arka planı ayrılmış),
 // tedarikçi kataloğundaki gerçek ürün fotoğrafları. Ürünler yan yana yay şeklinde dizilir; seçilen ürün merkeze gelir,
 // mermer kaide sahneye girer ve ürün kaidenin üstüne oturur. Detayda katalogdaki gerçek açı fotoğrafları arasında geçilir;
@@ -42,7 +42,6 @@ export function showroomPage({ css, js, products }) {
     css,
     js,
     bare: true,
-    noindex: true,
     preloadItalic: true,
     main: `<div class="sx" data-sx data-start="${start}">
   <script type="application/json" data-sx-data>${JSON.stringify(items).replace(/</g, "\\u003c")}</script>
