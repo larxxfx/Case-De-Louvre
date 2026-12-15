@@ -1,58 +1,79 @@
-/* Mağaza giriş ekranı (/), referans tasarım: kadife perdeli kemer, ortada logo · CASE DE LUEVRA · PARIS · zambak ·
-   slogan · köşeleri kesik altın çerçeveli düğme. Sahne (.giris__sahne) görselin oranını (1086×1448) korur; yazılar
-   sahnenin içinde referanstaki merkez noktalarına (%) ve sahne genişliğine bağlı boyutlarla (cqw) yerleşir, böylece her
-   ekranda kapıyla aynı hizada kalır.
-   Dikey ve kareye yakın ekranlar: sahne ekranı doldurur (yalnızca kenarlardaki taş duvar kırpılır, yazılar ortada).
-   Yatay ekranlar: sahne tam yükseklikte ortada, iki yanda bordo kadife. Kısa yatay ekranlarda (telefon yatay) sahne
-   en az 520px yüksekliğindedir; düğme ilk ekranda kalır, halı aşağı kaydırılınca görünür. */
+/* Mağaza giriş ekranı (/): traverten kemer ve bordo kadife perdeler (referans: marka sahibinin cihaz maketi).
+   Sahne cihaza göre ayrı kadrajdır: yatay ekranlarda yatay sahne, dikey ekranlarda dikey sahne; ikisi de ekranı doldurur
+   (object-fit:cover) ve kapıyı ortada tutar, böylece hiçbir ekranda sahne sıkışmaz ya da yanlarda boşluk kalmaz.
+   Yazılar sahneye değil ekrana göre yerleşir: marka bloğu üstte (perdelerin ve tavanın koyu bölgesi), düğme bloğu altta
+   (zemin). Boyutlar ekran genişliği ve yüksekliğiyle ölçeklenir; en dar telefonda bile marka adı tek satıra sığar. */
 html,body{height:100%}
-body{background:#160407}
-.giris{position:relative;isolation:isolate;height:100vh;height:100svh;overflow:hidden;background:#160407}
-.giris__sahne{position:absolute;left:50%;top:50%;width:max(100vw,75vh);width:max(100vw,75svh);aspect-ratio:1086/1448;transform:translate(-50%,-50%);container-type:inline-size}
+body{background:#140507}
+.giris{--ink:#efe2c8;--altin:#d3b98d;--cizgi:rgba(211,185,141,.62);position:relative;isolation:isolate;height:100vh;height:100svh;min-height:440px;overflow:hidden;background:#140507;color:var(--ink)}
 .giris__foto,.giris__foto img{position:absolute;inset:0;display:block;width:100%;height:100%}
-.giris__foto img{object-fit:cover}
+.giris__foto{z-index:-1}
+.giris__foto img{object-fit:cover;object-position:50% 46%}
 
-/* Yatay: sahne ortada tam yükseklikte, yanlarda kadife; sahnenin kenarları kadifeye yumuşakça karışır */
-@media (min-aspect-ratio:1001/1000){
-  .giris{height:max(100vh,520px);height:max(100svh,520px);background:#160407 image-set(url(assets/img/art-katalog-1000.avif) type("image/avif"),url(assets/img/art-katalog-1000.webp) type("image/webp"),url(assets/img/art-katalog-1000.jpg) type("image/jpeg")) center/cover no-repeat}
-  .giris::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,3,5,.38)}
-  .giris__sahne{width:auto;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-}
-@media (min-aspect-ratio:1001/1000) and (min-width:1101px){
-  .giris{background-image:image-set(url(assets/img/art-katalog-1672.avif) type("image/avif"),url(assets/img/art-katalog-1672.webp) type("image/webp"),url(assets/img/art-katalog-1672.jpg) type("image/jpeg"))}
-}
+/* Üst çubuk: menü (sol), arama ve Shopier (sağ). Dokunma alanları 44px. */
+.giris__ust{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+.giris__ust-sag{display:flex;gap:4px}
+.giris__ikon{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:2px;background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.giris__ikon .icon{width:22px;height:22px;stroke-width:1.4}
+.giris__ikon:focus-visible,.giris__btn:focus-visible,.giris__menu a:focus-visible{outline:2px solid #f4e6cc;outline-offset:3px}
+.giris__menu-btn .i-close{display:none}
+.menu-open .giris__menu-btn .i-open{display:none}
+.menu-open .giris__menu-btn .i-close{display:inline-grid}
 
-/* İçerik: her öğe kendi merkez noktasında (sahne yüksekliğinin yüzdesi), boyutlar sahne genişliğinin yüzdesi (cqw) */
-.giris__icerik{position:absolute;inset:0;color:#efe0c4;text-align:center}
-.giris__icerik>*{position:absolute;left:50%;margin:0;transform:translate(-50%,-50%)}
-.giris__logo{top:22.03%;width:7.6cqw;height:auto;aspect-ratio:285/280;filter:drop-shadow(0 .2cqw .8cqw rgba(0,0,0,.45))}
-/* Tipografi (marka sanat yönetimi): marka adı EB Garamond 500 büyük harf, optik olarak ölçülü aralık; PARIS ve düğme Jost
-   (sade, küçük, abartısız aralık); slogan EB Garamond Italic. Metin gölgesi yok: koyu iç mekân yeterli kontrast veriyor. */
-.giris__marka{top:28.42%;width:max-content;font-family:var(--serif);font-weight:500;font-size:max(4.62cqw,19px);line-height:1;letter-spacing:.085em;margin-right:-.085em;color:#efe0c4;font-kerning:normal;font-feature-settings:"kern","liga"}
-.giris__paris{position:absolute;left:50%;top:calc(50% + max(4.95cqw,23px));transform:translate(-50%,-50%);display:flex;align-items:center;gap:2.6cqw;font-family:var(--sans);font-weight:400;font-size:max(1.58cqw,10px);line-height:1;letter-spacing:.32em;margin-right:-.32em;color:#d6bf98;white-space:nowrap}
-.giris__paris::before,.giris__paris::after{content:"";width:8.6cqw;height:1px;background:#b8935c;opacity:.6}
-.giris__fleur{top:36.78%;width:4cqw;height:4cqw;min-width:20px;min-height:20px;color:#cfaa6c}
-.giris__fleur .icon{width:100%;height:100%;stroke-width:2.1}
-.giris__slogan{top:42.25%;width:max-content;font-family:var(--serif);font-style:italic;font-weight:400;font-size:max(3.05cqw,15px);line-height:1.2;letter-spacing:.005em;color:#ead9b8}
-.giris__slogan span{display:block}
+/* Menü: tam ekran koyu bordo katman, ortada serif bağlantılar */
+.giris__menu{position:fixed;z-index:2;inset:0;display:grid;place-items:center;background:rgba(22,5,8,.96);visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.menu-open .giris__menu{visibility:visible;opacity:1;transition:opacity .3s}
+.giris__menu ul{list-style:none;margin:0;padding:0;text-align:center}
+.giris__menu a{display:inline-block;padding:.45em 1em;font-family:var(--serif);font-weight:400;font-size:clamp(24px,4.2vw,40px);line-height:1.2;color:var(--ink);text-decoration:none}
+.giris__menu a:hover{color:#fff4dd}
 
-/* Düğme: köşeleri kesik ince altın çerçeve, koyu bordo dolgu (referanstaki gibi) */
-.giris__btn{--kose:max(1.5cqw,7px);top:50.28%;display:inline-flex;align-items:center;justify-content:center;gap:1.9cqw;width:36.56cqw;min-width:220px;height:7.37cqw;min-height:48px;padding:0 2cqw;color:#ead8b6;font-family:var(--sans);font-weight:500;font-size:max(1.95cqw,13px);letter-spacing:.12em;text-decoration:none;white-space:nowrap;background:#c6a36b;clip-path:polygon(var(--kose) 0,calc(100% - var(--kose)) 0,100% var(--kose),100% calc(100% - var(--kose)),calc(100% - var(--kose)) 100%,var(--kose) 100%,0 calc(100% - var(--kose)),0 var(--kose));transition:background-color .3s,color .3s}
-.giris__btn::before{content:"";position:absolute;inset:max(1.5px,.2cqw);z-index:-1;background:#30080e;clip-path:inherit;transition:background-color .3s}
-.giris__btn{isolation:isolate}
-.giris__btn>span{margin-right:-.12em}
-.giris__btn .icon{width:max(2.6cqw,16px);height:max(2.6cqw,16px);stroke-width:1.3;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.giris__btn:hover,.giris__btn:focus-visible{background:#e0c28c;color:#f6ead3}
-.giris__btn:hover::before,.giris__btn:focus-visible::before{background:#3a0b12}
+/* İçerik: üstte marka, altta slogan + düğme */
+.giris__icerik{--ad:min(2.6vw + 20px,8.4vw);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:calc(max(12px,env(safe-area-inset-top)) + 44px + 2.2vh) 20px calc(max(14px,env(safe-area-inset-bottom)) + 3vh);pointer-events:none}
+.giris__icerik a{pointer-events:auto}
+.giris__marka-blok,.giris__alt-blok{display:flex;flex-direction:column;align-items:center}
+.giris__fleur{display:block;width:calc(var(--ad)*1.12);height:calc(var(--ad)*1.12);color:var(--altin)}
+.giris__fleur .icon{width:100%;height:100%;stroke-width:1.7}
+.giris__marka{margin:calc(var(--ad)*.36) 0 0;font-family:var(--serif);font-weight:500;font-size:var(--ad);line-height:1.05;letter-spacing:.085em;margin-right:-.085em;color:var(--ink);white-space:nowrap;font-kerning:normal}
+.giris__sehir{display:flex;align-items:center;justify-content:center;gap:1.1em;margin-top:.95em;font-family:var(--sans);font-weight:400;font-size:max(11px,calc(var(--ad)*.31));line-height:1;letter-spacing:.3em;color:var(--altin)}
+.giris__sehir::before,.giris__sehir::after{content:"";width:3.4em;height:1px;background:var(--cizgi)}
+.giris__slogan{display:flex;flex-direction:column;align-items:center;margin:0;font-family:var(--sans);font-weight:400;font-size:max(11px,calc(var(--ad)*.33));line-height:1;letter-spacing:.3em;margin-right:-.3em;color:var(--ink)}
+.giris__slogan::before{content:"";display:block;width:min(64vw,calc(var(--ad)*7.4));height:1px;margin:0 0 calc(var(--ad)*.7);background:var(--cizgi)}
+.giris__btn{display:inline-flex;align-items:center;justify-content:center;gap:.9em;min-height:48px;margin-top:calc(var(--ad)*.95);padding:.95em 1.7em;border:1px solid rgba(214,191,152,.78);background:rgba(18,5,8,.34);color:var(--ink);font-family:var(--sans);font-weight:500;font-size:max(12px,calc(var(--ad)*.33));line-height:1;letter-spacing:.14em;text-decoration:none;white-space:nowrap;transition:background-color .3s,border-color .3s}
+.giris__btn>span{margin-right:-.14em}
+.giris__btn .icon{width:1.25em;height:1.25em;stroke-width:1.4;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.giris__btn:hover,.giris__btn:focus-visible{background:rgba(48,11,17,.62);border-color:#e6cf9f}
 .giris__btn:hover .icon,.giris__btn:focus-visible .icon{transform:translateX(4px)}
-.giris__btn:focus-visible{outline:2px solid #f4e6cc;outline-offset:4px}
+/* Mağazaya geçiş işareti: ince fare çizimi ve ok; kısa ekranlarda gizli */
+.giris__ipucu{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:calc(var(--ad)*1.1);color:var(--altin);opacity:.85;text-decoration:none}
+.giris__fare{width:15px;height:25px;border:1px solid currentColor;border-radius:8px;position:relative}
+.giris__fare::after{content:"";position:absolute;left:50%;top:5px;width:1px;height:5px;background:currentColor;transform:translateX(-50%)}
+.giris__ipucu .icon{width:14px;height:14px;stroke-width:1.4}
 
-/* Açılış: sahne yavaşça netleşir, yazılar hafifçe belirir. Düğme her an tıklanabilir. */
+/* Yatay ekranlar: boyut ekran genişliğinin ve yüksekliğinin küçüğüne bağlı */
+@media (min-aspect-ratio:1/1){
+  .giris__icerik{--ad:clamp(20px,min(3.2vw,5.4vh),72px);padding-top:calc(max(12px,env(safe-area-inset-top)) + 44px + 1vh)}
+  .giris__slogan::before{width:min(42vw,calc(var(--ad)*8.6))}
+}
+/* Kısa yatay ekranlar (telefon yatay): sıkı aralıklar, işaret gizli */
+@media (max-height:520px){
+  .giris{min-height:300px}
+  .giris__icerik{padding-top:calc(max(8px,env(safe-area-inset-top)) + 40px);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .giris__ust{padding-top:max(4px,env(safe-area-inset-top))}
+  .giris__fleur{width:calc(var(--ad)*.9);height:calc(var(--ad)*.9)}
+  .giris__marka{margin-top:calc(var(--ad)*.2)}
+  .giris__slogan::before{margin-bottom:calc(var(--ad)*.45)}
+  .giris__btn{margin-top:calc(var(--ad)*.55)}
+  .giris__ipucu{display:none}
+}
+
+/* Açılış: sahne yavaşça belirir, yazılar sırayla. Düğme her an tıklanabilir. */
 @media (prefers-reduced-motion:no-preference){
   .giris__foto img{animation:giris-foto 1.6s cubic-bezier(.2,.7,.2,1) both}
-  .giris__icerik>*{animation:giris-yazi .9s cubic-bezier(.2,.7,.2,1) both}
-  .giris__icerik>:nth-child(2){animation-delay:.1s}.giris__icerik>:nth-child(3){animation-delay:.2s}.giris__icerik>:nth-child(4){animation-delay:.3s}.giris__icerik>:nth-child(5){animation-delay:.4s}
+  .giris__marka-blok,.giris__alt-blok,.giris__ust{animation:giris-yazi 1s cubic-bezier(.2,.7,.2,1) both}
+  .giris__marka-blok{animation-delay:.15s}.giris__alt-blok{animation-delay:.35s}.giris__ust{animation-delay:.5s}
+  .giris__ipucu .icon{animation:giris-ok 2.4s ease-in-out 1.6s infinite}
 }
 @keyframes giris-foto{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 @keyframes giris-yazi{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.giris__btn,.giris__btn::before,.giris__btn .icon{transition:none}}
+@keyframes giris-ok{0%,100%{transform:none}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.giris__btn,.giris__btn .icon,.giris__menu{transition:none}}

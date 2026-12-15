@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Giriş ekranı (/) ve mağaza yönlendirmesi: Mağazaya Gir → /magaza/, geri tuşu, derin bağlantılar,
-// menü/logo bağlantıları, telefon/tablet/masaüstünde düğme görünür ve taşma yok. Önce: node tools/build.mjs
+// Giriş ekranı (/) ve mağaza yönlendirmesi: Koleksiyonu Keşfet → /magaza/, geri tuşu, derin bağlantılar, giriş menüsü,
+// cihaza göre ayrı sahne kadrajı (yatay/dikey), telefon/tablet/masaüstünde öğeler ilk ekranda, üst üste binmiyor,
+// taşma yok. Önce: node tools/build.mjs
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium, devices } = require("playwright");
 const DIST = path.join(__dirname, "..", "dist");
@@ -24,38 +25,42 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
     await p.goto(base, { waitUntil: "networkidle" });
-    const g = await p.evaluate(() => {
-      const btn = document.querySelector(".giris__btn").getBoundingClientRect(), img = document.querySelector(".giris__foto img");
-      return { inView: btn.top >= 0 && btn.bottom <= innerHeight && btn.left >= 0 && btn.right <= innerWidth, overflow: document.documentElement.scrollWidth > innerWidth, img: img.complete && img.naturalWidth > 0, nav: !!document.querySelector(".site-nav, .pcard, .c3d") };
-    });
-    ok(g.img, "cephe görseli yüklendi");
-    ok(g.inView, "Mağazaya Gir düğmesi ilk ekranda tamamen görünür");
-    ok(!g.overflow, "yatay taşma yok");
-    ok(!g.nav, "giriş ekranında menü ve ürün kartı yok");
-    // Referans tasarım: logo, marka, PARIS, zambak, slogan ve düğme ilk ekranda, birbirine değmeden ve sahne oranı korunarak
     const k = await p.evaluate(async () => {
       await document.fonts.ready;
-      const box = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+      const g = (s) => document.querySelector(s).getBoundingClientRect();
       const h1 = document.querySelector(".giris__marka"), ad = document.createRange();
       ad.setStart(h1.firstChild, 0); ad.setEnd(h1.firstChild, h1.firstChild.textContent.trimEnd().length);
-      const els = { logo: document.querySelector(".giris__logo").getBoundingClientRect(), marka: ad.getBoundingClientRect(), paris: box(document.querySelector(".giris__paris")), zambak: document.querySelector(".giris__fleur").getBoundingClientRect(), slogan: box(document.querySelector(".giris__slogan")), dugme: document.querySelector(".giris__btn").getBoundingClientRect() };
+      const els = { ust: g(".giris__ust"), zambak: g(".giris__fleur"), marka: ad.getBoundingClientRect(), sehir: g(".giris__sehir"), slogan: g(".giris__slogan"), dugme: g(".giris__btn") };
       const names = Object.keys(els), cak = [];
       for (let i = 0; i < names.length - 1; i++) { const a = els[names[i]], b = els[names[i + 1]]; if (a.bottom > b.top + 1) cak.push(`${names[i]}/${names[i + 1]}`); }
-      const st = document.querySelector(".giris__sahne").getBoundingClientRect();
+      const img = document.querySelector(".giris__foto img"), ir = img.getBoundingClientRect();
       return {
+        img: img.complete && img.naturalWidth > 0, kadraj: /giris-(yatay|dikey)-/.exec(img.currentSrc)?.[1], yatayEkran: innerWidth >= innerHeight,
+        dolu: ir.left <= 0 && ir.top <= 0 && ir.right >= innerWidth && ir.bottom >= innerHeight && getComputedStyle(img).objectFit === "cover",
         ekranda: Object.values(els).every((r) => r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight),
-        cak, oran: st.width / st.height, dugme: [els.dugme.width, els.dugme.height], ad: h1.textContent.replace(/\s+/g, " ").trim(),
+        cak, dugme: [els.dugme.width, els.dugme.height], ad: h1.textContent.replace(/\s+/g, " ").trim(), overflow: document.documentElement.scrollWidth > innerWidth,
+        ikonlar: [...document.querySelectorAll(".giris__ikon")].map((e) => e.getBoundingClientRect()).every((r) => r.width >= 44 && r.height >= 44),
       };
     });
-    ok(k.ad === "CASE DE LUEVRA PARIS", `marka adı: ${k.ad}`);
-    ok(k.ekranda, "logo, marka, slogan ve düğme ilk ekranda tamamen görünür");
+    ok(k.img, "sahne görseli yüklendi");
+    ok(k.kadraj === (k.yatayEkran ? "yatay" : "dikey"), `ekrana uygun kadraj (${k.kadraj})`);
+    ok(k.dolu, "sahne ekranı oranı bozulmadan dolduruyor (cover, boşluk yok)");
+    ok(k.ad === "CASE DE LUEVRA İSTANBUL", `marka adı: ${k.ad}`);
+    ok(k.ekranda, "menü, marka, slogan ve düğme ilk ekranda tamamen görünür");
     ok(!k.cak.length, `öğeler üst üste binmiyor${k.cak.length ? ": " + k.cak.join(", ") : ""}`);
-    ok(Math.abs(k.oran - 1086 / 1448) < 0.005, `sahne görsel oranı korunuyor (${k.oran.toFixed(3)})`);
-    ok(k.dugme[0] >= 44 && k.dugme[1] >= 44, `düğme dokunmaya uygun (${Math.round(k.dugme[0])}×${Math.round(k.dugme[1])})`);
+    ok(!k.overflow, "yatay taşma yok");
+    ok(k.dugme[0] >= 44 && k.dugme[1] >= 44 && k.ikonlar, `düğme ve simgeler dokunmaya uygun (${Math.round(k.dugme[0])}×${Math.round(k.dugme[1])})`);
+    if (name === "ipad-dikey") {
+      await p.click(".giris__menu-btn");
+      ok(await p.locator(".giris__menu a").first().isVisible(), "menü açılıyor");
+      ok(await p.evaluate(() => document.activeElement.closest(".giris__menu") !== null), "odak menüye geçiyor");
+      await p.keyboard.press("Escape"); await p.waitForTimeout(400);
+      ok(!(await p.locator(".giris__menu a").first().isVisible()) && await p.evaluate(() => document.activeElement.matches(".giris__menu-btn")), "Escape menüyü kapatır, odak düğmeye döner");
+    }
     if (name === "iphone-15") {
       await p.click(".giris__btn");
       await p.waitForURL(/\/magaza\/$/);
-      ok(await p.locator("#home-products-title").count() === 1, "Mağazaya Gir → /magaza/ (ürünler bölümü var)");
+      ok(await p.locator("#home-products-title").count() === 1, "Koleksiyonu Keşfet → /magaza/ (ürünler bölümü var)");
       await p.goBack(); await p.waitForURL(base);
       ok(await p.locator(".giris__btn").count() === 1, "geri tuşu giriş ekranına döner");
     }
