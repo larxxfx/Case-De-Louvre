@@ -19,6 +19,7 @@ html.sx-kilit{overflow:hidden;scroll-snap-type:none}
 .sx.is-detail .sx-stage{touch-action:none}
 .sx-bg{position:absolute;left:-2%;top:-2%;width:104%;height:104%;max-width:none;transform:scale(var(--bgs,1));transform-origin:50% 60%}
 .sx-bg img{width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+.sx-bg.kz{z-index:0;inset:auto}
 
 .sx-head{position:absolute;z-index:2;left:0;right:0;top:clamp(72px,11vh,120px);text-align:center;opacity:calc(1 - var(--d,0) * 1.6);pointer-events:none}
 .sx-head__kicker{margin:0 0 8px;font-size:11px;letter-spacing:.38em;color:var(--gold)}

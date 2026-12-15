@@ -1,3 +1,4 @@
+import { fabricBg } from "../components/fabric.mjs";
 // Showroom (/showroom/): canlı sitede yayında, site haritasında.
 // Sahibin gönderdiği gerçek görsellerle: bordo saten arka plan, mevcut mermer kaide fotoğrafı (arka planı ayrılmış),
 // tedarikçi kataloğundaki gerçek ürün fotoğrafları. Ürünler yan yana yay şeklinde dizilir; seçilen ürün merkeze gelir,
@@ -53,10 +54,7 @@ export function showroomPage({ css, js, products }) {
   </header>
 
   <section class="sx-stage" aria-label="Showroom: IQOS ILUMA ONE kılıfları">
-    <picture class="sx-bg" aria-hidden="true">
-      <source type="image/webp" srcset="../assets/showroom/sahne/bordo-saten-900.webp 900w, ../assets/showroom/sahne/bordo-saten-1600.webp 1600w" sizes="100vw">
-      <img src="../assets/showroom/sahne/bordo-saten-1600.jpg" alt="" width="1600" height="900">
-    </picture>
+    ${fabricBg("showroom", { eager: true, cls: "sx-bg" })}
 
     <div class="sx-head" data-sx-head>
       <p class="sx-head__kicker">ILUMA ONE KOLEKSİYONU</p>
