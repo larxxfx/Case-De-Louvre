@@ -48,7 +48,6 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     await p.waitForTimeout(200); // sürüklemenin hemen ardından gelen tıklama bilerek yok sayılır (80 ms)
     // ortadaki ürüne dokun → detay
     const r = await p.evaluate(() => { const e = document.querySelector("[data-sx-item='3']").getBoundingClientRect(); return { x: e.left + e.width / 2, y: e.top + e.height / 2 }; });
-    await p.evaluate(() => document.querySelector("[data-sx]")._sx.setTour(false));
     await p.mouse.click(r.x, r.y); await p.waitForTimeout(450);
     const mid = await p.evaluate(() => ({ d: document.querySelector("[data-sx]")._sx.S.d, pl: +getComputedStyle(document.querySelector("[data-sx-plinth]")).opacity }));
     ok(mid.d > 0.1 && mid.d < 0.9, `geçiş zamana yayılıyor (orta karede ilerleme ${mid.d.toFixed(2)})`);
@@ -88,7 +87,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(await p.evaluate(() => document.querySelector("[data-sx]")._sx.S.cur) === 4, "ürün değişimi anında");
     await p.click("[data-sx-open]"); await p.waitForTimeout(80);
     ok(await p.evaluate(() => document.querySelector("[data-sx]")._sx.S.d) === 1, "detay anında açıldı");
-    ok(await p.evaluate(() => document.querySelector("[data-sx-tour]").hidden), "açı turu kapalı");
+    ok(!(await p.locator("[data-sx-tour]").count()), "otomatik açı turu yok");
     await ctx.close(); }
   await b.close(); server.close();
   console.log(fails ? `${fails} kontrol başarısız.` : "Tüm testler geçti.");

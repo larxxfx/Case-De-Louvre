@@ -2,7 +2,8 @@
 // Sahibin gönderdiği gerçek görsellerle: bordo saten arka plan, mevcut mermer kaide fotoğrafı (arka planı ayrılmış),
 // tedarikçi kataloğundaki gerçek ürün fotoğrafları. Ürünler yan yana yay şeklinde dizilir; seçilen ürün merkeze gelir,
 // mermer kaide sahneye girer ve ürün kaidenin üstüne oturur. Detayda katalogdaki gerçek açı fotoğrafları arasında geçilir;
-// açılar arasında kare üretilmez: gerçek 3D model yoktur, 360° çekim değildir (sayfada yazar).
+// açılar arasında kare üretilmez: gerçek 3D model yoktur, 360° çekim değildir (sayfada yazar). Otomatik açı turu yoktur:
+// açı yalnızca kullanıcı sürükleyince, düğmeyle ya da ok tuşuyla değişir (çok açılı görüntüleyici).
 // Fiyat ve stok verisi doğrulanmadığı için gösterilmez. Bileşen bağımsızdır: ana sayfaya bölüm olarak eklenebilir.
 import fs from "node:fs";
 import { site } from "../data/site.mjs";
@@ -83,7 +84,7 @@ export function showroomPage({ css, js, products }) {
       <h1 class="sx-panel__name" id="sx-p-name" data-sx-p-name tabindex="-1"></h1>
       <p class="sx-panel__price">Shopier’e yakında</p>
       <p class="sx-panel__view"><span data-sx-p-view></span> · <span data-sx-p-count></span></p>
-      <p class="sx-panel__note">Katalogdaki gerçek açı fotoğrafları. Sürükleyerek ya da düğmelerle açı değiştirin; iki parmakla, tekerlekle veya + / − ile yakınlaştırın. Açılar arasında kare üretilmez: gerçek 3D model ve 360° çekim henüz yok.</p>
+      <p class="sx-panel__note"><strong>Çok açılı görüntüleyici:</strong> katalogdaki gerçek açı fotoğrafları. Yatay sürükleyerek ya da düğmelerle açı değiştirin; iki parmakla, tekerlekle veya + / − ile yakınlaştırın. Açılar arasında kare üretilmez: gerçek 3D model ve 360° çekim henüz yok.</p>
       <div class="sx-panel__actions">
         <a class="sx-btn sx-btn--solid" data-sx-p-page href="#">Ürün sayfası</a>
         <a class="sx-btn" href="${esc(site.instagram.url)}" target="_blank" rel="noopener">Instagram’dan Bilgi Al<span class="sr-only"> (yeni sekmede açılır)</span></a>
@@ -92,14 +93,14 @@ export function showroomPage({ css, js, products }) {
     </aside>
 
     <div class="sx-tools" data-sx-tools hidden>
-      <div class="sx-views" role="group" aria-label="Gerçek açı fotoğrafları" data-sx-views></div>
+      <div class="sx-views" role="group" aria-label="Çok açılı görüntüleyici: gerçek açı fotoğrafları" data-sx-views></div>
       <div class="sx-zoom" role="group" aria-label="Yakınlaştırma">
         <button type="button" data-sx-zoom="-1" aria-label="Uzaklaştır">−</button>
         <button type="button" data-sx-zoom="1" aria-label="Yakınlaştır">+</button>
       </div>
-      <button type="button" class="sx-tour" data-sx-tour aria-pressed="true">Açı turu</button>
     </div>
   </section>
-</div>`,
+</div>
+<div class="sx-iz" data-sx-iz aria-hidden="true">${items.map(() => "<span></span>").join("")}</div>`,
   });
 }

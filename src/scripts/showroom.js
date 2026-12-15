@@ -62,11 +62,37 @@
     $("[data-sx-next]").disabled = center() === P.length - 1;
     els.forEach(function (el, i) { el.querySelector("button").tabIndex = i === center() ? 0 : -1; });
   };
-  var go = function (i) { if (S.dT) return; S.target = Math.max(0, Math.min(P.length - 1, i)); syncRail(); kick(); };
+  // Kaydırma izi: her ürün bir adım (ekran yüksekliğinin %60'ı); sayfanın doğal kaydırması hedef konumu belirler.
+  var iz = document.querySelector("[data-sx-iz]"), izSpans = iz ? Array.prototype.slice.call(iz.children) : [];
+  var STEP = function () { return Math.round(Math.max(260, innerHeight * 0.6)); };
+  var sizeIz = function () {
+    if (!iz) return;
+    iz.style.height = (innerHeight + (P.length - 1) * STEP()) + "px";
+    izSpans.forEach(function (sp, i) { sp.style.top = (i * STEP()) + "px"; });
+  };
+  var lastC = -1, hedef = null, hedefT = 0;
+  var fromScroll = function () {
+    if (!iz || S.dT || drag) return;
+    // go() ile başlayan yumuşak kaydırma sürerken hedef ürün sabit kalır (ara konumlar seçimi geri almaz)
+    if (hedef !== null) { if (Math.abs(scrollY - hedef) < 2 || performance.now() > hedefT) hedef = null; else return; }
+    var t = scrollY / STEP();
+    if (Math.abs(t - Math.round(t)) < 0.02) t = Math.round(t); // piksel yuvarlaması / oturtma payı
+    S.target = Math.max(0, Math.min(P.length - 1, t));
+    if (center() !== lastC) { lastC = center(); syncRail(); }
+    kick();
+  };
+  // Ürüne git: kaydırma konumu ürünün adımına taşınır (oklar, klavye ve seçimde yumuşak; sürüklemeden sonra anında)
+  var go = function (i, anında) {
+    if (S.dT) return;
+    i = Math.max(0, Math.min(P.length - 1, i));
+    if (!iz) { S.target = i; syncRail(); kick(); return; }
+    S.target = i; lastC = center(); syncRail(); kick();
+    hedef = i * STEP(); hedefT = performance.now() + 1500;
+    scrollTo({ top: hedef, behavior: reduce || anında ? "auto" : "smooth" });
+  };
 
   // ---------- Detay: aç / kapat ----------
   var panel = $("[data-sx-panel]"), tools = $("[data-sx-tools]"), viewsEl = $("[data-sx-views]");
-  var tour = !reduce, tourAt = 0;
   var syncView = function () {
     var it = items[center()], v = it.p.views[it.view];
     $("[data-sx-p-view]").textContent = v.label;
@@ -90,6 +116,7 @@
     if (S.dT) return;
     var it = items[center()], p = it.p;
     S.target = S.cur = center(); S.dT = 1; S.zoomT = 1; S.panX = S.panY = 0; S.t0 = performance.now();
+    if (iz) { scrollTo({ top: center() * STEP(), behavior: "auto" }); document.documentElement.classList.add("sx-kilit"); } // detayda sayfa kaymaz
     loadViews(it);
     $("[data-sx-p-device]").textContent = p.device;
     $("[data-sx-p-name]").textContent = nb(p.name);
@@ -97,7 +124,6 @@
     viewsEl.innerHTML = p.views.map(function (v, vi) { return '<button type="button" data-sx-view="' + vi + '" aria-pressed="false" aria-label="' + v.label + '">' + (vi + 1) + "</button>"; }).join("");
     syncView();
     panel.hidden = false; tools.hidden = false; root.classList.add("is-detail");
-    tourAt = performance.now() + 2600;
     setTimeout(function () { $("[data-sx-p-name]").focus({ preventScroll: true }); }, reduce ? 0 : 700);
     kick();
   };
@@ -107,6 +133,7 @@
     S.dT = 0; S.zoomT = 1; S.panX = S.panY = 0; S.t0 = performance.now(); S.turning = false;
     setView(it.p.main);
     root.classList.remove("is-detail");
+    document.documentElement.classList.remove("sx-kilit");
     setTimeout(function () { if (!S.dT) { panel.hidden = true; tools.hidden = true; } }, reduce ? 0 : 900);
     $("[data-sx-open]").focus({ preventScroll: true });
     kick();
@@ -117,16 +144,12 @@
   $("[data-sx-next]").addEventListener("click", function () { go(center() + 1); });
   $("[data-sx-open]").addEventListener("click", open);
   $("[data-sx-back]").addEventListener("click", close);
-  viewsEl.addEventListener("click", function (e) { var b = e.target.closest("[data-sx-view]"); if (b) { tour = false; syncTour(); setView(+b.dataset.sxView); } });
+  viewsEl.addEventListener("click", function (e) { var b = e.target.closest("[data-sx-view]"); if (b) setView(+b.dataset.sxView); });
   $$("[data-sx-zoom]").forEach(function (b) { b.addEventListener("click", function () { zoomBy(+b.dataset.sxZoom > 0 ? 1.35 : 1 / 1.35); }); });
-  var tourBtn = $("[data-sx-tour]");
-  var syncTour = function () { tourBtn.setAttribute("aria-pressed", tour ? "true" : "false"); tourBtn.hidden = reduce; };
-  tourBtn.addEventListener("click", function () { tour = !tour; tourAt = performance.now() + 600; syncTour(); kick(); });
-  syncTour();
   addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest("a,input,textarea")) return;
-    if (e.key === "ArrowLeft") { if (S.dT) { tour = false; syncTour(); turnTo(-1); } else go(center() - 1); e.preventDefault(); }
-    else if (e.key === "ArrowRight") { if (S.dT) { tour = false; syncTour(); turnTo(1); } else go(center() + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { if (S.dT) turnTo(-1); else go(center() - 1); e.preventDefault(); }
+    else if (e.key === "ArrowRight") { if (S.dT) turnTo(1); else go(center() + 1); e.preventDefault(); }
     else if (e.key === "Escape" && S.dT) close();
     else if ((e.key === "+" || e.key === "=") && S.dT) zoomBy(1.35);
     else if (e.key === "-" && S.dT) zoomBy(1 / 1.35);
@@ -154,7 +177,7 @@
     if (drag.axis === "y" && !S.dT) return; // dikey hareket sayfanın
     if (!S.dT) { S.target = S.cur = Math.max(-0.4, Math.min(P.length - 0.6, drag.cur - dx / V.gap)); }
     else if (S.zoomT > 1.02) { S.panX = drag.panX + dx; S.panY = drag.panY + dy; }
-    else { tour = false; syncTour(); S.dragTurn = Math.max(-1, Math.min(1, dx / (V.w * 0.28))); }
+    else { S.dragTurn = Math.max(-1, Math.min(1, dx / (V.w * 0.28))); }
     kick();
   });
   var up = function (e) {
@@ -164,7 +187,7 @@
     if (!drag) return;
     var d = drag; drag = null;
     if (d.moved > 8) suppressUntil = performance.now() + 80;
-    if (!S.dT) { if (d.axis === "x") { S.target = Math.max(0, Math.min(P.length - 1, Math.round(S.cur))); syncRail(); } }
+    if (!S.dT) { if (d.axis === "x") go(Math.round(S.cur), true); }
     else if (S.dragTurn) { var t = S.dragTurn; S.dragTurn = 0; if (Math.abs(t) > 0.35) turnTo(t < 0 ? 1 : -1); }
     kick();
   };
@@ -177,14 +200,11 @@
       if (i === center()) open(); else go(i);
     });
   });
+  // Tekerlek: detayda yakınlaştırma; koleksiyonda sayfanın doğal kaydırması (ele geçirilmez, kaydırma izi ürünleri taşır)
   stage.addEventListener("wheel", function (e) {
-    if (S.dT) { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1); return; }
-    var dmain = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(dmain) < 18) return;
-    e.preventDefault();
-    var now = performance.now();
-    if (!S.wheelAt || now - S.wheelAt > 450) { S.wheelAt = now; go(center() + (dmain > 0 ? 1 : -1)); }
+    if (S.dT) { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1); }
   }, { passive: false });
+  addEventListener("scroll", fromScroll, { passive: true });
 
   // ---------- Yerleşim (her karede) ----------
   var ease = function (t) { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }; // easeInOutCubic
@@ -220,7 +240,6 @@
     } else if (S.dragTurn) {
       turnSX = Math.max(0.12, Math.cos(Math.abs(S.dragTurn) * Math.PI / 2 * 0.9));
     }
-    if (S.dT && tour && !S.turning && !drag && S.zoomT <= 1.02 && D > 0.99 && now > tourAt) { tourAt = now + 3400; turnTo(1); }
 
     var c = center();
     var detBottom = V.plinthTop + V.ph * PL.top; // ürünün kaide üstündeki taban noktası
@@ -266,13 +285,16 @@
     root.style.setProperty("--zoy", oy.toFixed(1) + "px");
     world.style.transform = S.zoom > 1.001 || S.panX || S.panY ? "translate3d(" + (S.panX * (S.zoom > 1.02 ? 1 : 0)).toFixed(1) + "px," + (S.panY * (S.zoom > 1.02 ? 1 : 0)).toFixed(1) + "px,0) scale(" + S.zoom.toFixed(4) + ")" : "";
 
-    var moving = Math.abs(S.cur - S.target) > 1e-3 || now - S.t0 < DUR + 50 || Math.abs(S.zoom - S.zoomT) > 1e-3 || S.turning || (S.dT && tour);
+    var moving = Math.abs(S.cur - S.target) > 1e-3 || now - S.t0 < DUR + 50 || Math.abs(S.zoom - S.zoomT) > 1e-3 || S.turning;
     if (moving) raf = requestAnimationFrame(frame);
   }
 
-  addEventListener("resize", measure);
+  addEventListener("resize", function () { var c = center(); measure(); sizeIz(); if (iz && !S.dT) scrollTo({ top: c * STEP(), behavior: "auto" }); });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual"; // yenilemede tarayıcı eski konumu geri yüklemesin
   measure();
+  sizeIz();
+  if (iz) { hedef = S.target * STEP(); hedefT = performance.now() + 600; scrollTo({ top: hedef, behavior: "auto" }); lastC = center(); }
   syncRail();
   root.dataset.ready = "1";
-  root._sx = { S: S, items: items, open: open, close: close, go: go, setView: setView, turnTo: turnTo, center: center, V: V, setTour: function (v) { tour = v; syncTour(); } };
+  root._sx = { S: S, items: items, open: open, close: close, go: go, setView: setView, turnTo: turnTo, center: center, V: V };
 })();
