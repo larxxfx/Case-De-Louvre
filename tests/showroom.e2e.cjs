@@ -37,7 +37,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "yatay taşma yok");
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-1-dizi.png` });
     await p.click("[data-sx-next]"); await settle(p); s = await st(p);
-    ok(s.center === 4 && /C.32$/.test(await p.textContent("[data-sx-name]")), "› sonraki ürünü ortaya getirdi, ad güncellendi");
+    ok(s.center === 4 && (await p.textContent("[data-sx-name]")) === (await p.evaluate(() => document.querySelector("[data-sx]")._sx.items[4].p.name)), "› sonraki ürünü ortaya getirdi, ad güncellendi");
     const box = await p.locator(".sx-stage").boundingBox(); const cx = box.x + box.width / 2, cy = box.y + box.height * 0.45;
     await p.mouse.move(cx - 40, cy); await p.mouse.down(); await p.mouse.move(cx + 200, cy, { steps: 10 }); await p.mouse.up(); await settle(p);
     s = await st(p); ok(s.center < 4 && Number.isInteger(s.target), `sağa sürükleme önceki ürünlere geçti ve bir ürüne oturdu (${s.target})`);

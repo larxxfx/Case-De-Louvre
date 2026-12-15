@@ -128,7 +128,7 @@ async function supplierTests(page, base) {
   const btn = page.locator(".order-btn");
   ok((await btn.getAttribute("href")) === "https://www.instagram.com/casedelouvre/" && !(await page.locator("text=Shopier’de Sipariş Ver").count()), "Shopier'de olmayan ürün: düğme Instagram'a, 'Sipariş Ver' yok");
   ok(await page.locator(".pdp__price", { hasText: "Shopier’e yakında" }).isVisible(), "fiyat uydurulmuyor ('Shopier’e yakında')");
-  ok((await page.locator(".pdp__facts", { hasText: "C-31" }).count()) === 1, "model kodu ürün bilgilerinde");
+  ok(!(await page.locator("main", { hasText: "C-31" }).count()) && !(await page.title()).includes("C-31"), "tedarikçi kodu (C-31) müşteriye gösterilmiyor");
   // Örnek derlemede bu ürünün fotoğrafı yok (yer tutucu); gerçek fotoğraflı derlemede galeri "studio" ve contain olur
   const g = await page.$eval("[data-gallery], .gallery--empty", (el) => ({ cls: el.className, fit: el.querySelector(".gallery__zoom img") ? getComputedStyle(el.querySelector(".gallery__zoom img")).objectFit : null }));
   ok(/gallery--empty/.test(g.cls) || (/gallery--studio/.test(g.cls) && g.fit === "contain"), "ürün fotoğrafı kırpılmadan sığdırılıyor (ya da yer tutucu)");
