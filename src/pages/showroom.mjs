@@ -21,7 +21,7 @@ export function showroomPage({ css, js, products }) {
     if (!p || !manifest[slug]) throw new Error(`showroom: ${slug} katalogda ya da görsellerde yok`);
     const views = manifest[slug].map((v) => ({ src: `../assets/showroom/${slug}/aci-${v.n}`, aspect: +(v.w / v.h).toFixed(4), label: v.label }));
     const main = views.findIndex((v) => /geniş yüz/i.test(v.label)); // ana görsel: geniş yüz
-    return { slug, name: p.name, code: p.code, device: collectionOf(p).device, href: `../urunler/${slug}/`, views, main: main < 0 ? views.length - 1 : main };
+    return { slug, name: p.name, device: collectionOf(p).device, href: `../urunler/${slug}/`, views, main: main < 0 ? views.length - 1 : main };
   });
   const start = items.findIndex((p) => p.slug === "iluma-one-kilif-c-53");
   const first = items[start];

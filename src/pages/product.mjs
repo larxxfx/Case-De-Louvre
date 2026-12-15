@@ -16,7 +16,6 @@ export function productPage({ css, js, product: p, products, media }) {
   const facts = [
     ["Koleksiyon", c.label],
     ["Uyumlu cihaz", p.device || c.device],
-    p.code ? ["Model kodu", p.code] : null,
     p.source === "iqase" ? ["Uyumluluk", first ? "Tedarikçi ürün adına göre 1. nesil ILUMA içindir; ILUMA i modellerine uyumu doğrulanmadı." : "Tedarikçi ürün adına göre."] : null,
     p.materials ? ["Malzeme", p.materials] : null,
     ["Stok", p.stock === "in" ? "Stokta" : p.stock === "out" ? "Tükendi" : notListed(p) ? "Shopier’e henüz eklenmedi" : "Güncel stok Shopier’de"],
