@@ -13,13 +13,15 @@ const AILELER = [
 
 export function collectionsSection({ products, media }) {
   const cards = AILELER.map((a) => {
-    const p = products.find((x) => x.slug === a.foto);
-    const ph = p && media[p.slug]?.photos[0];
-    const n = products.filter((x) => a.uyeler.includes(x.collection)).length;
-    if (!p || !ph || !n) return "";
+    const aile = products.filter((x) => a.uyeler.includes(x.collection));
+    // seçilen çekim yoksa ailenin fotoğraflı ilk ürünü (başka ailenin görseli asla kullanılmaz)
+    const p = [aile.find((x) => x.slug === a.foto), ...aile].find((x) => x && media[x.slug]?.photos[0]);
+    const ph = p && media[p.slug].photos[0];
+    const n = aile.length;
+    if (!n) return "";
     return `<li class="card">
-      <a class="card__link" href="urunler/#${a.id}" aria-label="${esc(a.label)} kılıfları: ${n} ürün">
-        <span class="card__media">${productImage(p, { ...ph, alt: "" }, { sizes: "(max-width: 700px) calc(100vw - 40px), 33vw" })}</span>
+      <a class="card__link" href="urunler/#${a.id}">
+        <span class="card__media">${productImage(p || aile[0], ph ? { ...ph, alt: "" } : null, { sizes: "(max-width: 700px) calc(100vw - 40px), 33vw" })}</span>
         <span class="card__body">
           <span class="card__title" lang="en">${esc(a.label)}</span>
           <span class="card__series">${n} ürün</span>
