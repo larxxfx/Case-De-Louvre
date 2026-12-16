@@ -25,11 +25,12 @@
  },
  {
   "code": "C-7",
-  "collection": "iluma-prime",
-  "name": "ILUMA PRIME Kılıf C-7",
+  "collection": "iluma-one",
+  "name": "ILUMA ONE Kılıf C-7",
   "supplierName": "ILUMA Prime kılıf",
   "type": "kılıf",
-  "variants": 7
+  "variants": 7,
+  "gorselDuzeltme": "Tedarikçi adı PRIME diyor; görseldeki ürün ILUMA ONE biçiminde (tek çubuk, orta düğme). 16 Aralık 2026."
  },
  {
   "code": "C-8",

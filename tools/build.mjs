@@ -18,7 +18,7 @@ import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
 import { experiencePage, EXPERIENCE_SLUG } from "../src/pages/experience.mjs";
-import { products, curated, gizli } from "../src/data/catalog.mjs";
+import { products, curated, gizli, tasinan } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
 import { productMedia } from "../src/lib/media.mjs";
 import { monogramFavicon } from "../src/components/monogram.mjs";
@@ -134,7 +134,10 @@ for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PROD
 await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) }));
 // Fotoğrafı beklenen (şimdilik gösterilmeyen) ürünlerin eski adresleri 404 yerine katalog sayfasına gider.
 // Geçici (302): ürün yeni fotoğrafıyla döndüğünde adres yeniden kendi sayfasını açar.
-await writeFile(join(DIST, "_redirects"), gizli.flatMap((p) => [`/urunler/${p.slug}/ /urunler/ 302`, `/urunler/${p.slug} /urunler/ 302`]).join("\n") + "\n");
+await writeFile(join(DIST, "_redirects"), [
+  ...Object.entries(tasinan).flatMap(([eski, yeni]) => [`/urunler/${eski}/ /urunler/${yeni}/ 301`, `/urunler/${eski} /urunler/${yeni}/ 301`]),
+  ...gizli.flatMap((p) => [`/urunler/${p.slug}/ /urunler/ 302`, `/urunler/${p.slug} /urunler/ 302`]),
+].join("\n") + "\n");
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);

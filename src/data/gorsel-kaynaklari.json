@@ -307,17 +307,6 @@
   "source": "CASE DE LUEVRA katalog paketleri (15 Aralık 2026)",
   "status": "yayinda"
  },
- "iluma-prime-kilif-c-7": {
-  "productCode": "C-7",
-  "series": "C",
-  "collection": "iluma-prime",
-  "originalFile": "C/C-7.png",
-  "originalWidth": 1536,
-  "originalHeight": 1024,
-  "sha256": "f08b6a64f434253b6bec5dc15ae2185e011f7e9241f21c0a5123b7e5c1fbe60c",
-  "source": "CASE DE LUEVRA katalog paketleri (15 Aralık 2026)",
-  "status": "yayinda"
- },
  "iluma-one-kilif-c-8": {
   "productCode": "C-8",
   "series": "C",
@@ -1033,5 +1022,16 @@
   "source": "CASE DE LUEVRA katalog paketleri (16 Aralık 2026)",
   "status": "yayinda",
   "not": "Paketteki dosya adı C-65; görsel karşılaştırmasıyla C-66 ürününe ait olduğu doğrulandı (paket numaralarında kayma)."
+ },
+ "iluma-one-kilif-c-7": {
+  "productCode": "C-7",
+  "series": "C",
+  "collection": "iluma-one",
+  "originalFile": "C/C-7.png",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "sha256": "f08b6a64f434253b6bec5dc15ae2185e011f7e9241f21c0a5123b7e5c1fbe60c",
+  "source": "CASE DE LUEVRA katalog paketleri (15 Aralık 2026)",
+  "status": "yayinda"
  }
 }
