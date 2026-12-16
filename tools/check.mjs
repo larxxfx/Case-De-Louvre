@@ -88,15 +88,17 @@ const required = [
   site.brand, site.established, hero.note,
   ...(season.aktif ? [...season.titleLines, season.sub, season.cta.label] : [site.slogan, ...hero.titleLines, hero.cta.label]),
   about.text,
-  ...homeCards.flatMap((p) => [p.name, p.series]),
+  // Koleksiyonlar: üç cihaz ailesi kartı (components/collections.mjs), katalogda ilgili modeli açar
+  "ILUMA PRIME", "ILUMA ONE", "Her Sipariş,", "Özel Bir Sunum",
   order.title, order.text, ...order.steps.flatMap((s) => [s.no, s.text]),
   banner.title, banner.text, banner.cta.label, "KOLEKSİYONLAR",
 ];
 for (const t of required) if (!homeText.includes(t)) fail(`Ana sayfa metni eksik: "${t}"`);
-for (const p of homeCards) {
-  if (!p.shopierUrl?.startsWith("https://www.shopier.com/")) fail(`${p.name}: Shopier adresi geçersiz`);
-  if (!home.includes(`href="${p.shopierUrl}"`)) fail(`${p.name}: ana sayfa kart bağlantısı yok`);
-}
+for (const id of ["iluma-prime", "iluma", "iluma-one"]) if (!home.includes(`href="../urunler/#${id}"`)) fail(`Koleksiyon kartı bağlantısı yok: ${id}`);
+// Sertifika gösterilmez (16 Aralık 2026 kararı); eski gri kumaşlı kart görselleri ve mermer kaideli vitrin kullanılmaz
+if (/sertifika/i.test(homeText)) fail("Ana sayfada sertifika ifadesi var");
+if (/card-iluma|art-kaide|class="showcase/.test(home)) fail("Ana sayfada eski gri kumaş kartı ya da mermer kaide vitrini var");
+for (const p of homeCards) if (!p.shopierUrl?.startsWith("https://www.shopier.com/")) fail(`${p.name}: Shopier adresi geçersiz`);
 if (!home.includes('href="../urunler/"')) fail("Ana sayfada Ürünler bağlantısı yok");
 
 // 2) Katalog: ürünler, başlıklar, filtreler

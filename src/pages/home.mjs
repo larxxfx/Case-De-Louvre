@@ -1,6 +1,8 @@
 import { site, products as homeCards } from "../data/site.mjs";
 import { layout } from "../layout.mjs";
-import { heroSection } from "../components/hero.mjs";
+import { heroVitrin } from "../components/hero.mjs";
+// Giriş vitrinindeki gerçek ürün çekimi: ILUMA PRIME kırmızı deri kılıf (A-13), bordo kadife önünde taş zemin
+const HERO_URUN = "iluma-prime-kilif-a-13";
 import { aboutSection } from "../components/about.mjs";
 import { season } from "../data/season.mjs";
 import { seasonCampaignSection } from "../components/season-campaign.mjs";
@@ -14,7 +16,8 @@ import { icon } from "../components/icons.mjs";
 
 // Sıra (12 Aralık 2026 talimatı): hero → ürünler → Yılbaşı'na Özel → koleksiyonlar ve Hakkımızda → nasıl sipariş → Shopier → alt bilgi.
 // Ana sayfa (onaylı tasarım; yapısı değiştirilmez). Ürünler bölümü: model bazlı 3D vitrin (9 Aralık 2026 talimatı).
-export function homePage({ css, js, products, media, showcase, butik = false }) {
+export function homePage({ css, js, products, media, butik = false }) {
+  const heroProduct = products.find((p) => p.slug === HERO_URUN);
   // Mağaza ana sayfası /magaza/ adresinde (kök adres: mağaza giriş ekranı, src/pages/entrance.mjs).
   const html = layout({
     root: "../",
@@ -40,9 +43,7 @@ export function homePage({ css, js, products, media, showcase, butik = false }) 
         },
       ],
     },
-    main: `<div class="stage${season.aktif ? ` stage--${season.id}` : ""}">
-${heroSection({ showcase })}
-</div>
+    main: `${heroVitrin({ product: heroProduct, media: heroProduct ? media[heroProduct.slug] : null })}
 <section class="home-products${season.aktif ? " kup" : ""}" id="tum-urunler" aria-labelledby="home-products-title">
 ${season.aktif ? kupDeko() : ""}  <div class="container">
     ${season.aktif ? `<span class="kup__fleur" aria-hidden="true">${icon("fleur")}</span>` : ""}<h2 class="section-rule" id="home-products-title"><span>ÜRÜNLER</span></h2>
@@ -52,7 +53,7 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
   </div>
 </section>
 ${seasonCampaignSection()}
-${collectionsSection()}
+${collectionsSection({ products, media })}
 ${aboutSection()}
 ${presentationSection()}
 ${orderStepsSection()}

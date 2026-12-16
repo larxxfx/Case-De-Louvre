@@ -1,0 +1,17 @@
+/* Ana sayfa tek akış (16 Aralık 2026): bölümler kutu kutu değil, ortak koyu şarap zemin üzerinde. Kadife katmanların üst ve
+   alt kenarı zemine yumuşakça karışır (maske; görünür bir renk geçişi değil), bölüm arası çizgiler kaldırıldı. */
+main{background:var(--wine-deep)}
+.home-products,.promo-wrap{background:transparent}
+.collections,.order{background:transparent}
+.sunum{border-top:0;border-bottom:0}
+.hv>.kz{-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.kis-kampanya>.kz,.about>.kz,.site-footer>.kz{-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)}
+.site-footer>.kz{-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+/* Kaydırınca bölüm içerikleri sakin biçimde belirir (yalnızca opacity/transform; yerleşim kaymaz). Azaltılmış harekette yok. */
+.akis-hazir .akis-gir{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.akis-hazir .akis-gir.is-gorunur{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.akis-hazir .akis-gir{opacity:1;transform:none;transition:none}}
+/* Ürünler (kış) bölümü: kendi renk geçişi yok, ortak zemin üzerinde; köşe süslerinin dış kenarı zemine karışır */
+main .kup{background:transparent}
+main .kup__deko--cam-sol,main .kup__deko--cam-sag{-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}
+main .kup__deko--kadife-sol,main .kup__deko--kadife-sag{-webkit-mask-image:linear-gradient(0deg,transparent,#000 30%);mask-image:linear-gradient(0deg,transparent,#000 30%)}

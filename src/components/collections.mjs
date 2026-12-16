@@ -1,23 +1,33 @@
-import { products } from "../data/site.mjs";
-import { esc, ext, picture } from "./util.mjs";
+import { esc } from "./util.mjs";
 import { icon } from "./icons.mjs";
+import { productImage } from "./catalog.mjs";
 
-// Üç koleksiyon kartı; her kart kendi Shopier ürün sayfasına gider.
-export function collectionsSection() {
-  const cards = products
-    .map(
-      (p) => `<li class="card">
-      <a class="card__link" ${ext(p.shopierUrl)} aria-label="${esc(p.name)}, ${esc(p.series)}: Shopier’de incele (yeni sekmede açılır)">
-        ${picture({ name: p.image, widths: [646, 420], size: [646, 376], sizes: "(max-width: 700px) calc(100vw - 40px), 33vw", alt: p.alt, cls: "card__media" })}
+// Üç cihaz ailesi (16 Aralık 2026): ILUMA PRIME (geniş dikdörtgen tutucu), ILUMA (oval kapaklı tutucu), ILUMA ONE (tek
+// parça çubuk). Her kartın görseli o aileden gerçek bir ürün çekimi (kırpılmaz, oranı 3:2); kart katalogda ilgili modeli açar.
+// Sayılar katalogdan hesaplanır (i serisi kendi ailesine dahil).
+const AILELER = [
+  { id: "iluma-prime", label: "ILUMA PRIME", uyeler: ["iluma-prime", "iluma-i-prime"], foto: "iluma-prime-kilif-a-17" },
+  { id: "iluma", label: "ILUMA", uyeler: ["iluma", "iluma-i"], foto: "iluma-yilan-desenli-deri-kilif-b-4" },
+  { id: "iluma-one", label: "ILUMA ONE", uyeler: ["iluma-one", "iluma-i-one"], foto: "iluma-one-cizgili-kumas-kilif-c-34" },
+];
+
+export function collectionsSection({ products, media }) {
+  const cards = AILELER.map((a) => {
+    const p = products.find((x) => x.slug === a.foto);
+    const ph = p && media[p.slug]?.photos[0];
+    const n = products.filter((x) => a.uyeler.includes(x.collection)).length;
+    if (!p || !ph || !n) return "";
+    return `<li class="card">
+      <a class="card__link" href="urunler/#${a.id}" aria-label="${esc(a.label)} kılıfları: ${n} ürün">
+        <span class="card__media">${productImage(p, { ...ph, alt: "" }, { sizes: "(max-width: 700px) calc(100vw - 40px), 33vw" })}</span>
         <span class="card__body">
-          <span class="card__title">${esc(p.name)}</span>
-          <span class="card__series">${esc(p.series)}</span>
+          <span class="card__title" lang="en">${esc(a.label)}</span>
+          <span class="card__series">${n} ürün</span>
         </span>
         ${icon("arrowRight", "card__arrow")}
       </a>
-    </li>`,
-    )
-    .join("\n    ");
+    </li>`;
+  }).join("\n    ");
   return `<section class="collections" id="koleksiyonlar" aria-labelledby="collections-title">
   <div class="container">
     <h2 class="section-rule" id="collections-title"><span>KOLEKSİYONLAR</span></h2>

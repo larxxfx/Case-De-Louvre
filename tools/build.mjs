@@ -47,7 +47,7 @@ const js = async (names) => (await Promise.all(withSeason(names).map((n) => read
 const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
-const HOME_CSS = await css([...BASE, "hero", "collections", "catalog", "carousel", "home-products", "about", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);
+const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "akis", "collections", "catalog", "carousel", "home-products", "about", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
@@ -103,9 +103,8 @@ const out = async (path, html) => {
 };
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
-const showcase = hero.showcase ? productMedia(PRODUCTS_DIR, hero.showcase.slug) : null;
 await out("", entrancePage({ css: await css(["tokens", "base", "entrance", "kumas-gl"]), js: await js(["giris"]) }));
-await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase"]), products, media, showcase, butik: BUTIK }));
+await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "akis"]), products, media, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
 if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
