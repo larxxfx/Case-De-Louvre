@@ -3,7 +3,6 @@ import { layout } from "../layout.mjs";
 import { heroVitrin } from "../components/hero.mjs";
 // Giriş vitrinindeki gerçek ürün çekimi: ILUMA PRIME kırmızı deri kılıf (A-13), bordo kadife önünde taş zemin
 const HERO_URUN = "iluma-prime-kilif-a-13";
-import { aboutSection } from "../components/about.mjs";
 import { season } from "../data/season.mjs";
 import { seasonCampaignSection } from "../components/season-campaign.mjs";
 import { presentationSection } from "../components/presentation.mjs";
@@ -54,7 +53,6 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
 </section>
 ${seasonCampaignSection()}
 ${collectionsSection({ products, media })}
-${aboutSection()}
 ${presentationSection()}
 ${orderStepsSection()}
 ${shopierBannerSection()}`,
