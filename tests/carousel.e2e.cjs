@@ -40,7 +40,7 @@ async function drag(p, box, from, to, steps, dy = 0) {
 }
 
 (async () => {
-  // Vitrin bütün kataloğu 7 model kartıyla gösterir (16 Aralık 2026 kararı)
+  // Vitrin ürünü olan her model için bir kart gösterir; tek ürünlü modeller ayrı durmaz (16 Aralık 2026 kararı)
   const { products, collections: allCollections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
   const collections = allCollections.filter((c) => products.some((x) => x.collection === c.id));
   const url = `http://localhost:${srv.address().port}/urunler/`;
@@ -58,7 +58,9 @@ async function drag(p, box, from, to, steps, dy = 0) {
     if (name === "masaustu") {
       // Model ayrımı: her sekmede yalnızca o koleksiyonun ürünleri, sayı seçkiyle aynı; ürünü olmayan model sekmesi yok
       const tabIds = await p.$$eval("[data-c3d-tab]", (ts) => ts.map((t) => t.dataset.c3dTab).sort());
-      ok(tabIds.length === 7 && JSON.stringify(tabIds) === JSON.stringify(collections.map((c) => c.id).sort()), `7 model kartı, ürünü olan bütün modeller (${tabIds.join(", ")})`);
+      ok(tabIds.length === collections.length && JSON.stringify(tabIds) === JSON.stringify(collections.map((c) => c.id).sort()), `${collections.length} model kartı, ürünü olan bütün modeller (${tabIds.join(", ")})`);
+      const tekli = collections.filter((c) => products.filter((x) => x.collection === c.id).length < 2).map((c) => c.id);
+      ok(!tekli.length, `tek ürünlü ayrı model kartı yok (${tekli.join(", ") || "yok"})`);
       for (const col of collections) {
         await p.click(`[data-c3d-tab="${col.id}"]`);
         await p.waitForTimeout(300);
@@ -81,14 +83,15 @@ async function drag(p, box, from, to, steps, dy = 0) {
       const part = ts.filter((t) => { const b = t.getBoundingClientRect(); return b.right > r.left && b.left < r.right && (b.left < r.left || b.right > r.right); }).length;
       return { rows: tops.size, off: Math.abs(sel.left + sel.width / 2 - (r.left + r.width / 2)), part, counts: ts.map((t) => [t.dataset.c3dTab, parseInt(t.querySelector(".c3d__count").textContent)]) };
     });
-    ok(strip.rows === 1, "7 model tek satırda (alt alta dizilmiyor)");
+    ok(strip.rows === 1, "modeller tek satırda (alt alta dizilmiyor)");
     ok(strip.off < 4, `seçili model kartı şeridin ortasında (fark ${strip.off.toFixed(1)} px)`);
     ok(strip.part >= 1, "kenardaki model kartları kısmen görünüyor (kaydırılabilir olduğu belli)");
     ok(strip.counts.every(([id, n]) => n === products.filter((x) => x.collection === id).length), "model kartlarındaki ürün sayıları katalogla aynı");
     if (name === "masaustu") {
       await p.click("[data-c3d-mnext]"); await p.waitForTimeout(700);
       const sel = await p.$eval("[data-c3d-tab][aria-selected=true]", (t) => t.dataset.c3dTab);
-      ok(sel === "iluma-i-prime", `sonraki model oku bir sonraki modeli seçiyor (${sel})`);
+      const sira = await p.$$eval("[data-c3d-tab]", (ts) => ts.map((t) => t.dataset.c3dTab));
+      ok(sel === sira[1], `sonraki model oku bir sonraki modeli seçiyor (${sel})`);
       await p.click("[data-c3d-mprev]"); await p.waitForTimeout(700);
     } else {
       // dokunmatik: şeridi kaydırınca ortaya gelen model seçilir
