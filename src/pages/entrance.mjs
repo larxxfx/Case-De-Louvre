@@ -6,7 +6,7 @@ import { esc, ext } from "../components/util.mjs";
 // Mağaza giriş ekranı (/): traverten kemer, püsküllü bordo kadife perdeler, içeride butik (referans: marka sahibinin cihaz
 // maketi, 15 Aralık 2026). Sahne cihaza göre ayrı kadrajdır (art direction): yatay ekranlar yatay sahneyi, dikey ekranlar
 // dikey sahneyi alır; ikisi de kapıyı ortada tutar. Üstte menü, arama (ürün kataloğu) ve Shopier; ortada zambak,
-// CASE DE LUEVRA, İSTANBUL; altta ZAMANSIZ AKSESUARLAR, KOLEKSİYONU KEŞFET (→ /magaza/) ve mağazaya geçiş işareti.
+// CASE DE LUEVRA, İSTANBUL; altta ZAMANSIZ AKSESUARLAR, KOLEKSİYONU KEŞFET (→ /magaza/). Kaydırma (fare) işareti yok (16 Aralık 2026).
 // Görseller: tools/prepare_giris_sahne.py. Yerleşim: src/styles/entrance.css. Menü: src/scripts/giris.js.
 // Yaşayan kumaş: perdeler (yalnızca perde maskesi içinde) yavaşça dalgalanır, üzerlerinde ışık gezer (src/scripts/kumas-gl.js).
 const IMG = "assets/img";
@@ -60,7 +60,6 @@ export function entrancePage({ css, js }) {
     <div class="giris__alt-blok">
       <p class="giris__slogan">ZAMANSIZ AKSESUARLAR</p>
       <a class="giris__btn" href="magaza/"><span>KOLEKSİYONU KEŞFET</span>${icon("arrowRight")}</a>
-      <a class="giris__ipucu" href="magaza/" tabindex="-1" aria-hidden="true"><span class="giris__fare"></span>${icon("chevronDown")}</a>
     </div>
   </div>
 </section>

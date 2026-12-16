@@ -44,11 +44,6 @@ body{background:#140507}
 .giris__btn .icon{width:1.25em;height:1.25em;stroke-width:1.4;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .giris__btn:hover,.giris__btn:focus-visible{background:rgba(48,11,17,.62);border-color:#e6cf9f}
 .giris__btn:hover .icon,.giris__btn:focus-visible .icon{transform:translateX(4px)}
-/* Mağazaya geçiş işareti: ince fare çizimi ve ok; kısa ekranlarda gizli */
-.giris__ipucu{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:calc(var(--ad)*1.1);color:var(--altin);opacity:.85;text-decoration:none}
-.giris__fare{width:15px;height:25px;border:1px solid currentColor;border-radius:8px;position:relative}
-.giris__fare::after{content:"";position:absolute;left:50%;top:5px;width:1px;height:5px;background:currentColor;transform:translateX(-50%)}
-.giris__ipucu .icon{width:14px;height:14px;stroke-width:1.4}
 
 /* Yatay ekranlar: boyut ekran genişliğinin ve yüksekliğinin küçüğüne bağlı */
 @media (min-aspect-ratio:1/1){
@@ -64,7 +59,6 @@ body{background:#140507}
   .giris__marka{margin-top:calc(var(--ad)*.2)}
   .giris__slogan::before{margin-bottom:calc(var(--ad)*.45)}
   .giris__btn{margin-top:calc(var(--ad)*.55)}
-  .giris__ipucu{display:none}
 }
 
 /* Açılış: sahne yavaşça belirir, yazılar sırayla. Düğme her an tıklanabilir. */
@@ -72,11 +66,9 @@ body{background:#140507}
   .giris__foto img{animation:giris-foto 1.6s cubic-bezier(.2,.7,.2,1) both}
   .giris__marka-blok,.giris__alt-blok,.giris__ust{animation:giris-yazi 1s cubic-bezier(.2,.7,.2,1) both}
   .giris__marka-blok{animation-delay:.15s}.giris__alt-blok{animation-delay:.35s}.giris__ust{animation-delay:.5s}
-  .giris__ipucu .icon{animation:giris-ok 2.4s ease-in-out 1.6s infinite}
 }
 @keyframes giris-foto{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 @keyframes giris-yazi{from{opacity:0}to{opacity:1}}
-@keyframes giris-ok{0%,100%{transform:none}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.giris__btn,.giris__btn .icon,.giris__menu{transition:none}}
 /* Yaşayan kumaş: fotoğrafın açılış büyümesi (1,6 sn) bitince belirir; böylece iki katman hiç kayık görünmez */
 .giris>.kumas-gl{transition:opacity 1.2s cubic-bezier(.2,.7,.2,1) 1.6s}
