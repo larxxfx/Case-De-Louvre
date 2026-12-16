@@ -18,6 +18,13 @@
 6. Never expose, commit, print, or overwrite secrets, tokens, credentials, or private environment files. Do not add credentials to GitHub workflows or MCP config.
 7. Do not merge PRs, change production DNS/domains, publish a production deployment, alter Cloudflare production settings, or spend money without explicit user approval.
 
+## Cinematic motion design system
+- Before implementing visual motion work, read `docs/cinematic-motion-system.md` in full.
+- Treat its reference-video analysis, fabric/lighting direction, product-orbit behavior, editorial section transitions, performance constraints, and staged acceptance criteria as project requirements.
+- Start from the latest `main`; do not build on stale feature branches without comparing them to `main`.
+- Build and review the three-product prototype before expanding the experience to all 22 products.
+- Do not report completion without actual screenshots and test output.
+
 ## Verified project commands
 - Build and static checks: `npm run check` (runs the build and `tools/check.mjs`).
 - Main browser test: `npm test` (runs `tests/catalog.e2e.cjs`; confirm required local dependencies are available).
