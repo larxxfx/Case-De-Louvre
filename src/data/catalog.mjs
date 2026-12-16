@@ -125,7 +125,17 @@ function build() {
   return [...own, ...supplier];
 }
 
-export const products = build();
+const all = build();
+// Gri/krem kumaşlı eski fotoğrafı olan ve yeni (onaylı) fotoğrafı gelmemiş ürünler sitede gösterilmez
+// (16 Aralık 2026 kararı). Veri ve dosyalar silinmez; yeni fotoğraf gelip gorsel-kaynaklari.json'a
+// girince ürün kendiliğinden geri döner.
+// CDL_TUM_URUNLER=1 yalnızca örnek görsellerle derleyen testler içindir (tests/catalog.e2e.cjs); yayında kullanılmaz.
+const gosterilir = (p) => process.env.CDL_TUM_URUNLER === "1" || p.source !== "owner" || Boolean(gorselKaynaklari[p.slug]);
+export const products = all.filter(gosterilir);
+/** Modeli görsele göre düzeltilince adresi değişen ürünler: eski adres → yeni adres (kalıcı yönlendirme) */
+export const tasinan = { "iluma-prime-kilif-c-7": "iluma-one-kilif-c-7" };
+/** Fotoğrafı beklenen, şimdilik gösterilmeyen ürünler (adresleri katalog sayfasına yönlendirilir). */
+export const gizli = all.filter((p) => !gosterilir(p));
 /** Sahibin seçtiği ürünler (ana sayfa vitrini, döner vitrin). */
-export const curated = products.filter((p) => p.source === "owner");
+export const curated = all.filter((p) => p.source === "owner" && gosterilir(p));
 export const collectionOf = (p) => collections.find((c) => c.id === p.collection);

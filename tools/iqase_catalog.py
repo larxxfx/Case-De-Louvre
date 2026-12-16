@@ -86,6 +86,13 @@ def group(p):
     return None
 
 
+# Görsele göre model düzeltmesi: tedarikçi adı yanlış modeli söylüyor, ürün fotoğrafındaki biçim belirleyicidir
+# (PRIME: geniş dikdörtgen tutucu; ILUMA: oval kapaklı tutucu; ONE: tek parça çubuk). 16 Aralık 2026.
+GORSEL_MODEL = {
+    "C-7": ("iluma-one", "Tedarikçi adı PRIME diyor; görseldeki ürün ILUMA ONE biçiminde (tek çubuk, orta düğme). 16 Aralık 2026."),
+}
+
+
 def main():
     src = json.loads((ROOT / "docs" / "katalog" / "iqase-urunler.json").read_text())["products"]
     out = []
@@ -94,6 +101,9 @@ def main():
         if code in EXCLUDE_RISK or code in HOLD:
             continue
         g = group(p)
+        duzeltme = GORSEL_MODEL.get(code)
+        if duzeltme:
+            g = duzeltme[0]
         if g is None:
             raise SystemExit(f"{code}: model grubu bulunamadı; HOLD'a ekleyin")
         if code not in DESC:
@@ -101,7 +111,8 @@ def main():
         model = MODEL[g]
         name = f"{model} {DESC[code]} {code}".strip()
         out.append({"code": code, "collection": g, "name": name, "supplierName": p["name"], "type": p["product_type"],
-                    "variants": p["variant_count"], **({"device": BOTH[code]} if code in BOTH else {})})
+                    "variants": p["variant_count"], **({"device": BOTH[code]} if code in BOTH else {}),
+                    **({"gorselDuzeltme": duzeltme[1]} if duzeltme else {})})
     (ROOT / "src" / "data" / "iqase.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     print(f"{len(out)} ürün → src/data/iqase.json (dışarıda: {len(EXCLUDE_RISK)} riskli, {len(HOLD)} bekletilen)")
 

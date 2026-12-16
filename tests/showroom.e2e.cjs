@@ -33,9 +33,10 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     await p.goto(base, { waitUntil: "networkidle" }); await p.evaluate(() => document.fonts.ready); await settle(p);
     let s = await st(p);
     const start = await p.evaluate(() => +document.querySelector("[data-sx]").dataset.start);
-    // incelenecek ürün: başlangıca en yakın, 3 gerçek açısı olan ürün
-    const M = await p.evaluate((start) => { const P = document.querySelector("[data-sx]")._sx.items.map((x) => x.p.views.length); let best = -1; P.forEach((n, i) => { if (n === 3 && (best < 0 || Math.abs(i - start) < Math.abs(best - start))) best = i; }); return best; }, start);
-    ok(s.n > 7 && s.center === start && M >= 0, `koleksiyonun ${s.n} ürünü, ortada başlangıç ürünü (${s.center}); 3 açılı ürün #${M}`);
+    // incelenecek ürün: başlangıca en yakın, 3 gerçek açısı olan ürün; yoksa (yeni fotoğraflar tek açı) başlangıç ürünü
+    const M3 = await p.evaluate((start) => { const P = document.querySelector("[data-sx]")._sx.items.map((x) => x.p.views.length); let best = -1; P.forEach((n, i) => { if (n === 3 && (best < 0 || Math.abs(i - start) < Math.abs(best - start))) best = i; }); return best; }, start);
+    const COK = M3 >= 0, M = COK ? M3 : start;
+    ok(s.n > 7 && s.center === start, `koleksiyonun ${s.n} ürünü, ortada başlangıç ürünü (${s.center}); ${COK ? `3 açılı ürün #${M}` : "çok açılı gerçek fotoğraf yok: tek açı davranışı sınanıyor"}`);
     ok(await p.evaluate(() => { const x = document.querySelector("[data-sx]")._sx, c = x.center(); return x.items.filter((it, i) => Math.abs(i - c) <= 3).every((it) => { const im = it.imgs[it.view]; return im && im.complete && im.naturalWidth > 0; }); }), "görünen ürün fotoğrafları yüklendi");
     ok(await p.evaluate(() => getComputedStyle(document.querySelector("[data-sx-plinth]")).opacity === "0"), "koleksiyonda kaide görünmüyor");
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "yatay taşma yok");
@@ -65,15 +66,18 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
       return { gap: Math.abs(it.bottom - top), inPlinth: it.left > pl.left && it.right < pl.right, panelHit: ov(it, panel), toolsHit: ov(it, tools), topCut: it.top < 50 };
     }, M);
     ok(geo.gap < 6 && geo.inPlinth, `ürün kaidenin üst yüzeyine oturuyor (fark ${geo.gap.toFixed(1)} px)`);
-    ok(!geo.panelHit && !geo.toolsHit && !geo.topCut, "ürün bilgi paneli, araçlar ve başlıkla çakışmıyor");
-    ok(await p.evaluate((M) => [...document.querySelectorAll(`[data-sx-item='${M}'] .sx-item__img`)].length === 3 && document.activeElement === document.querySelector("[data-sx-p-name]"), M), "3 gerçek açı yüklendi, odak ürün adında");
+    ok(!geo.panelHit && !geo.toolsHit && !geo.topCut, `ürün bilgi paneli, araçlar ve başlıkla çakışmıyor${geo.panelHit || geo.toolsHit || geo.topCut ? " " + JSON.stringify(geo) : ""}`);
+    if (COK) ok(await p.evaluate((M) => [...document.querySelectorAll(`[data-sx-item='${M}'] .sx-item__img`)].length === 3 && document.activeElement === document.querySelector("[data-sx-p-name]"), M), "3 gerçek açı yüklendi, odak ürün adında");
+    else ok(await p.evaluate(() => getComputedStyle(document.querySelector(".sx-views")).display === "none" && document.activeElement === document.querySelector("[data-sx-p-name]")), "tek fotoğraflı üründe açı düğmeleri gizli, sahte açı yok; odak ürün adında");
     ok(/360° çekim henüz yok/.test(await p.textContent(".sx-panel__note")), "gerçek 3D/360° olmadığı yazıyor");
     ok(/^(\.\.\/)+urunler\/[a-z0-9-]+\/$/.test(await p.getAttribute("[data-sx-p-page]", "href")), "ürün sayfası bağlantısı doğru");
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-2-kaide.png` });
-    await p.click("[data-sx-view='0']"); await p.waitForTimeout(200); s = await st(p); ok(s.view === 0, "düğme ile 1. açı");
-    await p.mouse.move(cx + 120, cy); await p.mouse.down(); await p.mouse.move(cx - 200, cy, { steps: 10 }); await p.mouse.up(); await settle(p);
-    s = await st(p); ok(s.view === 1, `sola sürükleme bir sonraki gerçek açıya döndü (${s.view})`);
-    await p.keyboard.press("ArrowRight"); await settle(p); s = await st(p); ok(s.view === 2, "→ tuşu sonraki açı");
+    if (COK) {
+      await p.click("[data-sx-view='0']"); await p.waitForTimeout(200); s = await st(p); ok(s.view === 0, "düğme ile 1. açı");
+      await p.mouse.move(cx + 120, cy); await p.mouse.down(); await p.mouse.move(cx - 200, cy, { steps: 10 }); await p.mouse.up(); await settle(p);
+      s = await st(p); ok(s.view === 1, `sola sürükleme bir sonraki gerçek açıya döndü (${s.view})`);
+      await p.keyboard.press("ArrowRight"); await settle(p); s = await st(p); ok(s.view === 2, "→ tuşu sonraki açı");
+    }
     await p.click("[data-sx-zoom='1']"); await p.click("[data-sx-zoom='1']"); s = await st(p); ok(s.zoomT > 1.7, `+ ile yakınlaştı (${s.zoomT.toFixed(2)})`);
     if (SHOTS) { await p.waitForTimeout(600); await p.screenshot({ path: `${SHOTS}/${name}-3-zoom.png` }); }
     await p.keyboard.press("-"); await p.keyboard.press("-"); s = await st(p); ok(s.zoomT < 1.01, "− ile uzaklaştı");

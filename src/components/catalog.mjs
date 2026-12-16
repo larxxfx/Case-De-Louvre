@@ -5,7 +5,7 @@ import { esc, ext } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { monogram } from "./monogram.mjs";
 
-const PRODUCTS = "assets/products";
+export const PRODUCTS = "assets/products";
 export const tl = (n) => `${new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)} TL`;
 
 export function stockBadge(p) {

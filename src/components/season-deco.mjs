@@ -15,6 +15,5 @@ export function kupDeko({ alt = true, fener = true, ilk = false } = {}) {
 export function kupCarousel(html) {
   if (!season.aktif) return html;
   return html
-    .replace(/(<button type="button" class="c3d__tab"[^>]*>)/g, `$1<span class="kup__tab-kar" aria-hidden="true">${icon("snowflake")}</span>`)
     .replace(/(<p class="c3d__status"[^>]*><\/p>)/g, `<span class="kup__sayac">$1<span class="kup__sayac-kar" aria-hidden="true">${icon("snowflake")}</span></span>`);
 }

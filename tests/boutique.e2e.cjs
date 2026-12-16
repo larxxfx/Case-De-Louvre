@@ -40,6 +40,13 @@ async function drag(p, dx, dy, steps = 10) {
 (async () => {
   // Butik yalnızca sahibin seçkisini (curated) sunar; tedarikçi ürünleri kataloğa aittir.
   const { curated: products, collections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
+  if (!products.length) {
+    // Sahibin seçkisi fotoğraf bekliyor: butik üretilmemeli ve hiçbir sayfa butiğe bağlanmamalı
+    const D = path.join(__dirname, "..", "dist");
+    ok(!fs.existsSync(path.join(D, "butik")), "seçki fotoğraf beklerken butik sayfası üretilmiyor");
+    ok(!["magaza", "urunler"].some((pg) => fs.readFileSync(path.join(D, pg, "index.html"), "utf8").includes('butik/"')), "ana sayfa ve katalogda butiğe bağlantı yok");
+    srv.close(); console.log(fail ? `${fail} kontrol başarısız.` : "Tüm testler geçti."); process.exit(fail ? 1 : 0);
+  }
   const base = `http://localhost:${srv.address().port}/butik/`;
   const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 

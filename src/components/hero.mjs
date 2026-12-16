@@ -3,6 +3,8 @@ import { season } from "../data/season.mjs";
 import { site } from "../data/site.mjs";
 import { esc, ext, picture } from "./util.mjs";
 import { icon } from "./icons.mjs";
+import { fabricBg } from "./fabric.mjs";
+import { productImage } from "./catalog.mjs";
 
 // Hero: sol metin; sağda bordo kumaş önünde boş mermer kaide (arka plan katmanı) ve üstünde,
 // ayrı katman olarak, kaideden hafifçe yukarıda duran GERÇEK ürün (showcase).
@@ -67,6 +69,30 @@ ${season.aktif ? seasonCopy() : `    <p class="eyebrow hero__eyebrow">${esc(hero
     <p class="hero__slogan">“${esc(site.slogan)}”</p>
     <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a>`}
     <p class="hero__note">${esc(hero.note)}</p>
+  </div>
+</section>`;
+}
+
+// Vitrin hero (16 Aralık 2026): mermer kaide ve havada duran ürün yok. Zemin: sahibin bordo kadife fotoğrafı (yaşayan
+// kumaş, fabric.mjs). Sağda gerçek bir ürün çekimi (ürün kendi sahnesinde, kesilmez, yeniden çizilmez) ince şampanya
+// altın çerçevede; metinler ve logo ürünün üstüne binmez. Telefon/dikey tablette metin üstte, fotoğraf altta.
+export function heroVitrin({ product, media }) {
+  const photo = media?.photos?.[0];
+  const copy = season.aktif ? seasonCopy() : `    <p class="eyebrow hero__eyebrow">${esc(hero.eyebrow)}</p>
+    <h1 class="hero__title" id="hero-title">${hero.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h1>
+    <p class="hero__slogan">“${esc(site.slogan)}”</p>
+    <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a>`;
+  return `<section class="hv" aria-labelledby="hero-title">
+  ${fabricBg("anagiris", { eager: true })}
+  <div class="hv__icerik">
+    <div class="hv__metin hero__content">
+${copy}
+      <p class="hero__note">${esc(hero.note)}</p>
+    </div>
+    ${photo ? `<figure class="hv__foto">
+      <a class="hv__cerceve" href="urunler/${product.slug}/">${productImage(product, photo, { sizes: "(max-width: 900px) min(84vw, 520px), min(36vw, 560px)", eager: true })}</a>
+      <figcaption class="hv__ad">${esc(product.name)}</figcaption>
+    </figure>` : ""}
   </div>
 </section>`;
 }
