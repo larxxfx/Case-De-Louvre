@@ -17,7 +17,7 @@ import { kumasPage } from "../src/pages/kumas.mjs";
 import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
-import { experiencePage } from "../src/pages/experience.mjs";
+import { experiencePage, EXPERIENCE_SLUG } from "../src/pages/experience.mjs";
 import { products, curated, gizli } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
 import { productMedia } from "../src/lib/media.mjs";
@@ -84,7 +84,8 @@ if (season.aktif) {
 }
 
 // 3D dijital butik kullanıcı kararıyla şimdilik yayında değil: yalnızca BUTIK=1 ile üretilir (testler ve önizleme için).
-const BUTIK = process.env.BUTIK === "1";
+// Butik yalnızca sahibin seçkisini sunar; seçkideki ürünler fotoğraf beklerken (curated boş) butik üretilmez.
+const BUTIK = process.env.BUTIK === "1" && curated.length > 0;
 // Kart teslimi prototipi (/deneyim/): yalnızca DENEYIM=1 ile üretilir; yayına ve site haritasına girmez.
 const DENEYIM = process.env.DENEYIM === "1";
 
@@ -124,7 +125,8 @@ const SR_PAGES = showroomPages(SR.items);
 const SR_CSS = await css([...BASE, "showroom"]), SR_JS = await js(["showroom"]);
 for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), showroomPage({ css: SR_CSS, js: SR_JS, page: pg, pages: SR_PAGES }));
 if (SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
-if (DENEYIM) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
+// Deneyim prototipi sahibin ürününe (EXPERIENCE_SLUG) göre kurulu; ürün fotoğraf beklerken üretilmez
+if (DENEYIM && curated.some((p) => p.slug === EXPERIENCE_SLUG)) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 

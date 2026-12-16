@@ -17,6 +17,13 @@ let fails = 0;
 const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails++; };
 const near = (a, b, tol) => Math.abs(a.x - b.x) <= tol && Math.abs(a.y - b.y) <= tol && Math.abs(a.w - b.w) <= tol;
 (async () => {
+  const { curated } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
+  if (!curated.some((p) => p.slug === "cognac-brown-leather-pouch")) {
+    // Prototipin ürünü (sahibin Cognac Pouch'u) fotoğraf beklerken gizli: sayfa üretilmemeli
+    const yok = !fs.existsSync(path.join(DIST, "deneyim"));
+    console.log(`  ${yok ? "✓" : "✗"} ürünü fotoğraf beklerken deneyim sayfası üretilmiyor`);
+    process.exit(yok ? 0 : 1);
+  }
   if (!fs.existsSync(path.join(DIST, "deneyim", "index.html"))) { console.error("dist/deneyim yok: DENEYIM=1 node tools/build.mjs"); process.exit(1); }
   await new Promise((r) => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/deneyim/`;
