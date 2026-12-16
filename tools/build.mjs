@@ -47,7 +47,7 @@ const js = async (names) => (await Promise.all(withSeason(names).map((n) => read
 const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
-const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "akis", "collections", "catalog", "carousel", "home-products", "showroom-giris", "about", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);
+const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "akis", "collections", "catalog", "carousel", "home-products", "about", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
@@ -103,7 +103,7 @@ const out = async (path, html) => {
 };
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
-await out("", entrancePage({ css: await css(["tokens", "base", "entrance", "kumas-gl"]), js: await js(["giris"]) }));
+await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: "" }));
 await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "akis"]), products, media, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
 if (BUTIK) {
@@ -111,8 +111,10 @@ if (BUTIK) {
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
   await out("butik", boutiquePage({ css: BOUTIQUE_CSS, js: await js(["menu", "boutique"]), products: curated, media }));
 }
-// Showroom (/showroom/): gerçek katalog ürünleri yaşayan bordo kadife üzerinde, seçilen ürün mermer kaidede. Her derlemede üretilir.
-await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
+// Showroom (/showroom/): 16 Aralık 2026 kararıyla sitede yok; yalnızca SHOWROOM=1 ile (test/önizleme) üretilir.
+// Yokken /showroom/ adresleri mağazaya gider (_redirects).
+const SHOWROOM = process.env.SHOWROOM === "1";
+if (SHOWROOM) await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
 await cp(join(SRC, "assets", "kumas"), join(DIST, "assets", "kumas"), { recursive: true });
 await writeFile(join(DIST, "assets", "kumas-gl.js"), KUMAS_JS);
 // Kumaş sahneleri önizlemesi (/kumas/): önizleme derlemesinde (Workers Builds, main dışı dal) ya da KUMAS=1 ile; canlıya girmez.
@@ -122,8 +124,8 @@ if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: a
 const SR = showroomData(products, media);
 const SR_PAGES = showroomPages(SR.items);
 const SR_CSS = await css([...BASE, "showroom"]), SR_JS = await js(["showroom"]);
-for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), showroomPage({ css: SR_CSS, js: SR_JS, page: pg, pages: SR_PAGES }));
-if (SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
+if (SHOWROOM) for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), showroomPage({ css: SR_CSS, js: SR_JS, page: pg, pages: SR_PAGES }));
+if (SHOWROOM && SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
 // Deneyim prototipi sahibin ürününe (EXPERIENCE_SLUG) göre kurulu; ürün fotoğraf beklerken üretilmez
 if (DENEYIM && curated.some((p) => p.slug === EXPERIENCE_SLUG)) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
@@ -136,11 +138,12 @@ await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: awa
 await writeFile(join(DIST, "_redirects"), [
   ...Object.entries(tasinan).flatMap(([eski, yeni]) => [`/urunler/${eski}/ /urunler/${yeni}/ 301`, `/urunler/${eski} /urunler/${yeni}/ 301`]),
   ...gizli.flatMap((p) => [`/urunler/${p.slug}/ /urunler/ 302`, `/urunler/${p.slug} /urunler/ 302`]),
+  ...(SHOWROOM ? [] : ["/showroom /magaza/ 302", "/showroom/* /magaza/ 302"]),
 ].join("\n") + "\n");
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...SR_PAGES.map((pg) => pg.path), ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...(SHOWROOM ? SR_PAGES.map((pg) => pg.path) : []), ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 
