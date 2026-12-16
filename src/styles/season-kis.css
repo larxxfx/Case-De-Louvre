@@ -76,12 +76,13 @@
 /* /urunler/: üst köşe dekorları ve fener başlık alanının üstünde (orada yalnızca ortada metin var); alt kadife içeriğin arkasında */
 .kup-alan--ust .kup__deko--cam-sol,.kup-alan--ust .kup__deko--cam-sag,.kup-alan--ust .kup__fener{z-index:2}
 .kup-alan>*:not(.kup__deko-katman){position:relative;z-index:1}
-.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:clamp(96px,9vw,128px)}
-.kup-alan--sayfa .kup__fener{top:clamp(180px,17vw,250px)}
+.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:214px} /* menü yüzeyinin (211 px) altında */
+.kup-alan--sayfa .kup__fener{top:clamp(250px,20vw,300px)}
+@media (min-width:1024px) and (max-width:1100px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:196px}}
 .kup-alan--sayfa .kup__deko--kadife-sol,.kup-alan--sayfa .kup__deko--kadife-sag{opacity:.9}
 /* Telefon/tablette başlık tam genişlik: köşe dekorları başlığın altından başlar (kesik üst kenar başlığın içinde görünmez) */
-@media (min-width:601px) and (max-width:1023px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:calc(122px + env(safe-area-inset-top))}}
-@media (max-width:600px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:calc(106px + env(safe-area-inset-top))}.kup-alan--sayfa .kup__fener{top:172px}}
+@media (min-width:601px) and (max-width:1023px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:calc(138px + env(safe-area-inset-top))}}
+@media (max-width:600px){.kup-alan--sayfa .kup__deko--cam-sol,.kup-alan--sayfa .kup__deko--cam-sag{top:calc(122px + env(safe-area-inset-top))}.kup-alan--sayfa .kup__fener{top:188px}}
 /* /urunler/ başlığı ortada ve geniş: dar ekranlarda köşe dalları başlık metnine uzanmasın */
 @media (max-width:1023px){.kup-alan--ust .kup__deko--cam-sol{width:22%}.kup-alan--ust .kup__deko--cam-sag{width:20%}}
 @media (max-width:600px){.kup-alan--ust .kup__deko--cam-sol{width:26%}.kup-alan--ust .kup__deko--cam-sag{width:22%}}

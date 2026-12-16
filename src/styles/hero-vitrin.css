@@ -1,10 +1,10 @@
 /* Giriş vitrini (components/hero.mjs heroVitrin): bordo kadife zemin, sağda gerçek ürün çekimi ince şampanya çerçevede.
    Ürün fotoğrafı kırpılmaz (oranı korunur); logo ve metin fotoğrafın üstüne binmez. */
-.hv{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(100svh,1000px);padding:clamp(150px,12.5vw,196px) 0 clamp(64px,6vw,104px)}
-.hv>.kz{--ortu:.38}
+.hv{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(100svh,1000px);padding:calc(211px + clamp(32px,3.2vw,60px)) 0 clamp(64px,6vw,104px)} /* menü yüzeyi 211 px (header.css) */
+.hv>.kz{--ortu:.46}
 .hv__icerik{width:100%;max-width:calc(var(--container) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(36px,6vw,112px)}
 .hv__metin{max-width:560px}
-.hv__foto{margin:0;justify-self:end;width:min(34vw,500px,calc((100svh - 300px) * .62))}
+.hv__foto{margin:0;justify-self:end;width:min(34vw,500px,max(260px,calc((100svh - 360px) * .62)))}
 .hv__cerceve{display:block;padding:clamp(8px,.8vw,12px);border:1px solid rgba(210,174,121,.6);border-radius:4px;background:rgba(18,3,6,.62);box-shadow:0 46px 90px -44px rgba(0,0,0,.92);transition:border-color .4s ease}
 .hv__cerceve:hover{border-color:rgba(226,192,140,.9)}
 .hv__cerceve:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
@@ -13,7 +13,7 @@
 .hv__ad{margin-top:14px;text-align:center;font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.02em;color:var(--cream-muted)}
 /* Telefon ve dikey tablet: metin üstte ortalı, fotoğraf altında tam görünür */
 @media (max-width:900px),(orientation:portrait) and (max-width:1100px){
-  .hv{min-height:0;padding:clamp(128px,24vw,176px) 0 clamp(44px,8vw,72px)}
+  .hv{min-height:0;padding:calc(136px + clamp(24px,6vw,44px)) 0 clamp(44px,8vw,72px)} /* menü yüzeyi 118–136 px */
   .hv__icerik{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(28px,6vw,48px)}
   .hv__metin{max-width:620px}
   .hv .hero__note{padding-left:0}

@@ -48,3 +48,12 @@
 /* 320–340 px: marka yazısı sağdaki yuvarlak Shopier düğmesine değmesin (ölçülen boşluk ≥12 px) */
 @media (max-width:340px){.brand__name{font-size:13px;letter-spacing:.18em;margin-right:-.18em}}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.js .site-nav{transition:none}}
+/* Menü yüzeyi (16 Aralık 2026): kadife zeminin üstünde şeffaf kalıp dağınık görünmesin; sitenin koyu bordosu (--wine-deep),
+   altta ince şampanya çizgi. Bulanıklık, saydamlık ya da renk geçişi yok; menü metinleri krem, yüksek kontrastlı. */
+.site-header{background:var(--wine-deep);border-bottom:1px solid rgba(210,174,121,.24)}
+.site-header__inner{padding-bottom:14px}
+.brand__mono{filter:none}
+/* Menü yüzeyi düz olduğu için sayfa başlıkları onun altında, nefes payıyla başlar (masaüstü 211 px, telefon/dikey tablet 118–136 px) */
+body .page-hero{padding-top:calc(211px + clamp(28px,2.6vw,44px))}
+body .pdp{padding-top:calc(211px + clamp(24px,2.2vw,36px))}
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){body .page-hero,body .pdp{padding-top:calc(136px + 28px)}}
