@@ -1,32 +1,8 @@
-/* "Her Sipariş, Özel Bir Sunum": solda özel kutunun gerçek fotoğrafı (açık kutu kesiti), sağda başlık, metin ve iki özellik.
-   Zemin ana sayfanın ortak koyu şarap akışıdır (akis.css); fotoğrafın kenarları zemine yumuşakça karışır.
-   Telefon/dikey tablette kutu üstte, metin altta. */
-.sunum{position:relative;padding:clamp(56px,7vw,112px) 0}
-.sunum__duzen{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,88px)}
-.sunum__foto{display:block;justify-self:end;width:min(100%,500px);padding:clamp(8px,.8vw,12px);border:1px solid rgba(210,174,121,.6);border-radius:4px;background:rgba(18,3,6,.62);box-shadow:0 46px 90px -44px rgba(0,0,0,.92)}
-.sunum__foto img{display:block;width:100%;height:auto}
-.sunum__icerik{display:flex;flex-direction:column;align-items:center;text-align:center;color:#efe2cc;max-width:560px}
-.sunum__baslik{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32px,3.6vw,64px);line-height:1.1;letter-spacing:.005em;color:#d8aa7b}
-.sunum__ayrac{display:flex;align-items:center;gap:clamp(12px,1.3vw,22px);margin-top:clamp(12px,1.4vw,24px);color:#c9985f}
-.sunum__ayrac .icon{width:clamp(22px,2vw,34px);height:clamp(22px,2vw,34px);stroke-width:1.4}
-.sunum__ayrac::before,.sunum__ayrac::after{content:"";width:clamp(60px,7vw,130px);height:1px;background:rgba(198,163,107,.7)}
-.sunum__metin{max-width:27.5em;margin:clamp(14px,1.4vw,24px) 0 0;font-family:var(--serif);font-size:clamp(16px,1.25vw,21px);line-height:1.6;text-wrap:balance;color:#efe2cc}
-.sunum__ozellikler{display:grid;grid-template-columns:repeat(2,1fr);width:100%;max-width:420px;margin:clamp(20px,2.4vw,40px) 0 0;padding:0;list-style:none}
-.sunum__ozellikler li{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,.9vw,14px);padding:4px clamp(8px,1vw,18px)}
-.sunum__ozellikler li+li{border-left:1px solid rgba(198,163,107,.55)}
-.sunum__ikon{width:clamp(40px,3.6vw,62px);height:clamp(40px,3.6vw,62px);color:#cf9f68}
-.sunum__ozellikler span{font-family:var(--serif);font-size:clamp(15px,1.2vw,20px);line-height:1.3;color:#efe2cc}
-@media (max-width:900px),(orientation:portrait) and (max-width:1100px){
-  .sunum{padding:clamp(40px,8vw,72px) 0}
-  .sunum__duzen{grid-template-columns:1fr;justify-items:center}
-  .sunum__foto{justify-self:center;width:min(86vw,520px)}
-  .sunum__baslik{font-size:clamp(32px,8.4vw,56px)}
-  .sunum__metin{font-size:clamp(16px,4vw,21px)}
-}
-
-/* Kutu + sertifika seti (16 Aralık 2026): geniş görsel solda, metin sağda; üç özellik */
-.sunum__duzen{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
-.sunum__foto{width:min(100%,700px)}
-.sunum__ozellikler{grid-template-columns:repeat(3,1fr);max-width:520px}
-@media (max-width:900px){.sunum__duzen{grid-template-columns:1fr}.sunum__foto{width:min(92vw,640px)}}
-@media (max-width:420px){.sunum__ozellikler li{padding:4px 6px}.sunum__ozellikler span{font-size:14px}}
+/* Hakkımızda + ambalaj sunumu: tek görsel, bütün cihazlarda aynı ve eksiksiz (kırpma yok, oran korunur) */
+.ambalaj{position:relative;padding:clamp(16px,2.4vw,40px) 0;background:var(--wine-deep)}
+.ambalaj__gorsel{margin:0 auto;max-width:1600px}
+.ambalaj__gorsel a{display:block;cursor:zoom-in}
+.ambalaj__gorsel a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.ambalaj__gorsel picture,.ambalaj__gorsel img{display:block;width:100%;height:auto;max-width:100%}
+.ambalaj__gorsel img{object-fit:contain;aspect-ratio:2172/724}
+@media (min-width:1601px){.ambalaj__gorsel img{border-radius:6px}}
