@@ -13,6 +13,7 @@ import { orderStepsSection } from "../components/order-steps.mjs";
 import { shopierBannerSection } from "../components/shopier-banner.mjs";
 import { modelCarousel } from "../components/carousel.mjs";
 import { icon } from "../components/icons.mjs";
+import { showroomGirisSection } from "../components/showroom-giris.mjs";
 
 // Sıra (12 Aralık 2026 talimatı): hero → ürünler → Yılbaşı'na Özel → koleksiyonlar ve Hakkımızda → nasıl sipariş → Shopier → alt bilgi.
 // Ana sayfa (onaylı tasarım; yapısı değiştirilmez). Ürünler bölümü: model bazlı 3D vitrin (9 Aralık 2026 talimatı).
@@ -54,11 +55,12 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
 </section>
 ${seasonCampaignSection()}
 ${collectionsSection({ products, media })}
+${showroomGirisSection({ products, media })}
 ${aboutSection()}
 ${presentationSection()}
 ${orderStepsSection()}
 ${shopierBannerSection()}`,
   });
   // Sayfa /magaza/ altında: ürün ve butik bağlantıları köke göre (../urunler/...)
-  return html.replace(/href="(urunler\/|butik\/)/g, 'href="../$1');
+  return html.replace(/href="(urunler\/|butik\/|showroom\/)/g, 'href="../$1');
 }

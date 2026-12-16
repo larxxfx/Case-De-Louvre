@@ -111,7 +111,7 @@ function build() {
     return { slug, name, collection, source: "owner", ...UNVERIFIED, ...(verified[slug] || {}) };
   });
   const supplier = iqase.map((q) => {
-    const slug = slugify(q.name);
+    const slug = q.slug || slugify(q.name);
     // Müşteriye görünen ad kodsuzdur ("ILUMA ONE Kılıf C-52" → "ILUMA ONE Kılıf"). Kod, özgün ad ve adres (slug)
     // iç veride kalır: eşleştirme, görsel klasörü ve sayfa adresi değişmez.
     const name = q.name.endsWith(` ${q.code}`) ? q.name.slice(0, -q.code.length - 1) : q.name;

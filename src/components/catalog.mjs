@@ -102,7 +102,9 @@ export function gallery(p, media) {
           .map((ph, i) => `<li><button type="button" data-go="${i}" aria-label="Fotoğraf ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}>${productImage(p, { ...ph, alt: "" }, { sizes: "88px" })}</button></li>`)
           .join("")}</ol>`
       : "";
-  return `<div class="gallery${p.source === "iqase" && !p.yeniFoto ? " gallery--studio" : ""}" data-gallery>
+  // Çerçeve ilk fotoğrafın kendi oranını alır: dikey/yatay fotoğrafın üstünde-altında boş bant kalmaz (kırpma/esnetme yok)
+  const [w0, h0] = photos[0].size;
+  return `<div class="gallery${p.source === "iqase" && !p.yeniFoto ? " gallery--studio" : ""}" data-gallery style="--ar:${w0}/${h0};--arn:${(w0 / h0).toFixed(4)}">
   <div class="gallery__frame"><ol class="gallery__track" tabindex="0" aria-label="${esc(p.name)} fotoğrafları">${slides}</ol></div>
   ${photos.length > 1 ? `<div class="gallery__nav"><button type="button" data-step="-1" aria-label="Önceki fotoğraf">${icon("arrowRight", "flip")}</button><span class="gallery__count" aria-hidden="true"><span data-index>1</span> / ${photos.length}</span><button type="button" data-step="1" aria-label="Sonraki fotoğraf">${icon("arrowRight")}</button></div>` : ""}
   ${thumbs}

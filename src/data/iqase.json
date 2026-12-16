@@ -466,12 +466,13 @@
  },
  {
   "code": "A4",
-  "collection": "iluma-i-prime",
-  "name": "ILUMA i PRIME Askeri Desenli Kılıf A4",
+  "collection": "iluma-prime",
+  "name": "ILUMA PRIME Askeri Desenli Kılıf A4",
   "supplierName": "ILUMA Prime ve i Prime askeri desenli",
   "type": "kılıf",
   "variants": 4,
-  "device": "IQOS ILUMA PRIME ve ILUMA i PRIME"
+  "device": "IQOS ILUMA PRIME ve ILUMA i PRIME",
+  "slug": "iluma-i-prime-askeri-desenli-kilif-a4"
  },
  {
   "code": "A-5",
@@ -651,12 +652,13 @@
  },
  {
   "code": "B-19",
-  "collection": "iluma-i",
-  "name": "ILUMA i Çantalı Deri Kılıf B-19",
+  "collection": "aksesuar",
+  "name": "Çantalı Deri Kılıf B-19",
   "supplierName": "ILUMA ve i ILUMA çantalı deri modeller",
   "type": "çanta",
   "variants": 5,
-  "device": "IQOS ILUMA ve ILUMA i"
+  "device": "IQOS ILUMA ve ILUMA i",
+  "slug": "iluma-i-cantali-deri-kilif-b-19"
  },
  {
   "code": "B-20",

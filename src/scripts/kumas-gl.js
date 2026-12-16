@@ -70,6 +70,81 @@
     "requestIdleCallback" in window ? requestIdleCallback(dene, { timeout: 1500 }) : setTimeout(dene, 60);
   };
 
+  // ── Dolaşan kadife kurdele (16 Aralık 2026) ─────────────────────────────────────────────────────────────────────
+  // Geniş bordo kadife bir kurdele SAYFA koordinatlarında, sayfanın tamamı boyunca çapraz dolaşır: bir kenardan girer,
+  // ekranı çaprazlama geçip öbür kenardan çıkar, ekran dışında döner ve aşağıda yeniden girer. Kumaş zemin katmanında
+  // çizildiği için daima kartların, metinlerin ve menünün ARKASINDADIR; tıklamayı engellemez. Kıvrımlar ve doku kurdele
+  // boyunca akar (bir uçtan çekiliyormuş gibi); yol çok yavaş salınır. Bütün sahneler aynı saati kullanır: iki bölümün
+  // sınırında kurdele kesintisiz devam eder. Giriş perdesinde (giris) çizilmez. Azaltılmış harekette hiç kurulmaz.
+  var KVS = "attribute vec2 p;attribute vec3 d;uniform vec2 E,S;varying vec3 q;void main(){q=d;vec2 c=(p-E)/S;gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0.,1.);}";
+  var KFS = [
+    "precision mediump float;varying vec3 q;uniform sampler2D T;uniform float g,ak;",
+    // q.x: kurdele boyunca konum (px), q.y: enine (-1..1), q.z: yüz eğimi cos(θ) (işaret: ön/arka yüz)
+    "void main(){float v=q.y,cz=q.z,ac=abs(cz);",
+    " float hw=max(ac*ak,.001);float aa=clamp((1.-abs(v))*hw/1.3,0.,1.);",
+    " if(g>.5){gl_FragColor=vec4(.02,0.,.005,.55*aa*(1.-v*v*.6));return;}",
+    " float x=q.x/760.;vec2 u=vec2(abs(fract(x*.5)*2.-1.),.32+(v*.5+.5)*.36);",
+    " vec3 c=texture2D(T,u).rgb;float l=dot(c,vec3(.3,.55,.15));",
+    // bordo kadife rengi: dokunun ışığı korunur, renk zeminden biraz daha dolgun
+    " c=mix(vec3(.36,.04,.08),vec3(.78,.14,.20),smoothstep(.04,.42,l))*(.85+.7*l);",
+    " float lam=.38+.72*ac;float sheen=pow(1.-ac,2.)*.7;float kenar=.86+.14*(1.-v*v);",
+    " c=c*lam*kenar+vec3(.55,.30,.26)*sheen*(.6+.4*(1.-v*v));if(cz<0.)c*=.78;",
+    " gl_FragColor=vec4(c,aa);}",
+  ].join("\n");
+  var kurdeleV = 0, kurdeleW = 0;
+  function kurdele(gl, sh) {
+    var pr = gl.createProgram();
+    try { gl.attachShader(pr, sh(gl.VERTEX_SHADER, KVS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, KFS)); } catch (e) { return null; }
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    var U = {}; ["E", "S", "T", "g", "ak"].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    var ap = gl.getAttribLocation(pr, "p"), ad = gl.getAttribLocation(pr, "d"), buf = gl.createBuffer();
+    var N = 220, arr = new Float32Array((N + 1) * 2 * 5);
+    // Katmull-Rom: yol noktaları arasında yumuşak geçiş
+    var cr = function (a, b, c, d, t) { var t2 = t * t, t3 = t2 * t; return 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3); };
+    return function (cvW, cvH, el, kucuk) {
+      var W = document.documentElement.clientWidth;
+      if (W !== kurdeleW || !kurdeleV) { kurdeleW = W; kurdeleV = Math.max(560, innerHeight); }
+      var V = kurdeleV, r = el.getBoundingClientRect(), ex = r.left + scrollX, ey = r.top + scrollY;
+      var t = window._kurdeleT != null ? window._kurdeleT : performance.now() / 1000;
+      // yalnızca bu sahnenin düşey aralığına yakın yol parçası hesaplanır
+      var adim = V * 0.92, k0 = Math.floor((ey - V) / adim) - 1, k1 = Math.ceil((ey + r.height + V) / adim) + 1;
+      var X = [], Y = [];
+      for (var k = k0; k <= k1; k++) {
+        var yan = ((k % 2) + 2) % 2 ? -0.16 : 1.16;
+        X.push(W * (yan + 0.05 * Math.sin(t * 0.21 + k * 1.7))); Y.push(k * adim + V * 0.05 * Math.cos(t * 0.17 + k * 1.3));
+        X.push(W * (0.5 + 0.16 * Math.sin(k * 2.3 + t * 0.13))); Y.push((k + 0.5) * adim + V * 0.08 * Math.sin(t * 0.19 + k));
+      }
+      var w = Math.min(190, Math.max(84, Math.min(W, V) * 0.13 + 30)), m = X.length - 3, sayi = 0, sOnce = 0, px = 0, py = 0;
+      var akis = t * 46;
+      for (var i = 0; i <= N; i++) {
+        var f = (i / N) * m, j = Math.min(m - 1, Math.floor(f)), tt = f - j;
+        var x = cr(X[j], X[j + 1], X[j + 2], X[j + 3], tt), y = cr(Y[j], Y[j + 1], Y[j + 2], Y[j + 3], tt);
+        var x2 = cr(X[j], X[j + 1], X[j + 2], X[j + 3], Math.min(1, tt + 0.01)), y2 = cr(Y[j], Y[j + 1], Y[j + 2], Y[j + 3], Math.min(1, tt + 0.01));
+        if (tt + 0.01 > 1) { x2 = x + (x - px); y2 = y + (y - py); }
+        var dx = x2 - x, dy = y2 - y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+        if (i) sOnce += Math.hypot(x - px, y - py); px = x; py = y;
+        // mutlak yay uzunluğu yaklaşık: yol noktası indeksinden (sahneler arasında aynı kalsın diye)
+        var s = (k0 * 2 + f) * adim * 0.62 - akis;
+        var th = 0.95 * Math.sin(s / 430) + 0.55 * Math.sin(s / 173 + 1.1);
+        var cz = Math.cos(th), hw = (w / 2) * cz;
+        for (var e = -1; e <= 1; e += 2) {
+          var o = sayi * 5; arr[o] = x + nx * hw * e; arr[o + 1] = y + ny * hw * e; arr[o + 2] = s + akis * 2; arr[o + 3] = e; arr[o + 4] = cz; sayi++;
+        }
+      }
+      gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 20, 0);
+      gl.enableVertexAttribArray(ad); gl.vertexAttribPointer(ad, 3, gl.FLOAT, false, 20, 8);
+      gl.uniform1i(U.T, 0); gl.uniform1f(U.ak, w / 2);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      // önce gölge (aşağı-sağa kaydırılmış), sonra kurdele
+      gl.uniform2f(U.S, r.width, r.height);
+      gl.uniform2f(U.E, ex - 10, ey - 18); gl.uniform1f(U.g, 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, sayi);
+      gl.uniform2f(U.E, ex, ey); gl.uniform1f(U.g, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, sayi);
+      gl.disable(gl.BLEND); gl.disableVertexAttribArray(ad);
+      return pr;
+    };
+  }
+
   function mount(el) {
     var P = PRESETS[el.dataset.kumas]; if (!P) return;
     var img = el.querySelector("img"); if (!img) return;
@@ -88,6 +163,7 @@
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var al = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+    var RB = el.dataset.kumas !== "giris" && el.dataset.kurdele !== "yok" ? kurdele(gl, sh) : null;
     var U = {}; ["T", "M", "R", "I", "O", "K", "ph", "amp", "frek", "isik", "kis", "dokuma", "kar", "yon", "maske", "ayna", "olcek", "zoom"].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     var tex = function (unit, im) {
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -120,6 +196,7 @@
       gl.uniform1f(U.kis, P.kis); gl.uniform1f(U.dokuma, P.dokuma || 0); gl.uniform1f(U.kar, P.kar || 0); gl.uniform1f(U.yon, P.yon || 1);
       gl.uniform1f(U.ayna, P.ayna || 0); gl.uniform1f(U.olcek, P.olcek || 1); gl.uniform1f(U.zoom, P.zoom || 0); gl.uniform2f(U.K, P.kx || 0, P.ky || 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (RB) { RB(cv.width, cv.height, el, kucuk); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0); }
       if (!ready) { ready = true; el.classList.add("kumas-hazir"); cv.classList.add("is-hazir"); }
       el._kumasKare = (el._kumasKare || 0) + 1;
     };
@@ -136,9 +213,11 @@
       (img.closest("picture") || img).insertAdjacentElement("afterend", cv);
       resize();
       addEventListener("resize", resize);
+      // bölüm sonradan uzarsa (yazı tipi, görseller) tuval de uzar: altta sert kesik kalmaz
+      if ("ResizeObserver" in window) { var rh = 0; new ResizeObserver(function () { var h = Math.round(el.getBoundingClientRect().height); if (h !== rh) { rh = h; resize(); start(); } }).observe(el); }
       // aynı anda birden çok kayıt gelirse en yenisi geçerlidir
       // Sahnenin yalnızca ince bir şeridi görünürken (ör. sayfa aşağı kaydırılmış) kumaş durur; okunan içerikle yarışmaz.
-      new IntersectionObserver(function (es) { var e = es[es.length - 1]; on = e.isIntersecting && e.intersectionRatio >= 0.4; start(); }, { threshold: [0, 0.4, 1] }).observe(el);
+      new IntersectionObserver(function (es) { var e = es[es.length - 1]; on = e.isIntersecting && (RB ? true : e.intersectionRatio >= 0.4); start(); }, { threshold: [0, 0.4, 1] }).observe(el);
       document.addEventListener("visibilitychange", function () { vis = !document.hidden; start(); });
       // kadraj değişirse (telefon çevrildi): fotoğraf yeniden seçilir, sahne yeniden kurulur
       var mq = matchMedia("(min-aspect-ratio: 1/1)");

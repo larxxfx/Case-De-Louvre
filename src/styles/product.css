@@ -141,3 +141,10 @@ main:has(>.pdp){background:linear-gradient(180deg,rgba(25,3,7,.25) 0,rgba(25,3,7
   .product-reveal{opacity:1!important}
 }
 @media (min-width:641px) and (max-width:1200px){.spin-soon{justify-content:flex-start;padding-top:clamp(28px,4vw,48px)}.spin-soon__text{max-width:min(24em,52%)}}
+
+/* Galeri: fotoğrafın gerçek oranı (16 Aralık 2026). Çerçeve fotoğrafı sarar, boş bordo bant kalmaz.
+   Dikey fotoğraf ekran yüksekliğini aşmasın diye çerçeve genişliği yüksekliğe göre sınırlanır. */
+.gallery__slide{aspect-ratio:var(--ar,1/1)}
+.gallery__track{background:transparent}
+.gallery__frame{max-width:min(100%,calc((100svh - 230px) * var(--arn,1) + 2 * clamp(10px,1.6vw,18px) + 2px));margin-inline:auto}
+@media (max-width:900px){.gallery__frame{max-width:min(100%,calc(78svh * var(--arn,1) + 2 * clamp(10px,1.6vw,18px) + 2px))}}
