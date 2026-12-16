@@ -93,6 +93,13 @@ GORSEL_MODEL = {
 }
 
 
+# Kullanıcı kararı (16 Aralık 2026): tek ürünlü model kartları ayrı durmasın. Ürün adresi (slug) korunur.
+KOLEKSIYON_TASIMA = {
+    "B-19": ("aksesuar", "iluma-i-cantali-deri-kilif-b-19"),
+    "A4": ("iluma-prime", "iluma-i-prime-askeri-desenli-kilif-a4"),
+}
+
+
 def main():
     src = json.loads((ROOT / "docs" / "katalog" / "iqase-urunler.json").read_text())["products"]
     out = []
@@ -104,6 +111,9 @@ def main():
         duzeltme = GORSEL_MODEL.get(code)
         if duzeltme:
             g = duzeltme[0]
+        tasima = KOLEKSIYON_TASIMA.get(code)
+        if tasima:
+            g = tasima[0]
         if g is None:
             raise SystemExit(f"{code}: model grubu bulunamadı; HOLD'a ekleyin")
         if code not in DESC:
@@ -112,7 +122,8 @@ def main():
         name = f"{model} {DESC[code]} {code}".strip()
         out.append({"code": code, "collection": g, "name": name, "supplierName": p["name"], "type": p["product_type"],
                     "variants": p["variant_count"], **({"device": BOTH[code]} if code in BOTH else {}),
-                    **({"gorselDuzeltme": duzeltme[1]} if duzeltme else {})})
+                    **({"gorselDuzeltme": duzeltme[1]} if duzeltme else {}),
+                    **({"slug": tasima[1]} if tasima else {})})
     (ROOT / "src" / "data" / "iqase.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     print(f"{len(out)} ürün → src/data/iqase.json (dışarıda: {len(EXCLUDE_RISK)} riskli, {len(HOLD)} bekletilen)")
 

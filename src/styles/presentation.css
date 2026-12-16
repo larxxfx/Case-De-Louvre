@@ -23,3 +23,10 @@
   .sunum__baslik{font-size:clamp(32px,8.4vw,56px)}
   .sunum__metin{font-size:clamp(16px,4vw,21px)}
 }
+
+/* Kutu + sertifika seti (16 Aralık 2026): geniş görsel solda, metin sağda; üç özellik */
+.sunum__duzen{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.sunum__foto{width:min(100%,700px)}
+.sunum__ozellikler{grid-template-columns:repeat(3,1fr);max-width:520px}
+@media (max-width:900px){.sunum__duzen{grid-template-columns:1fr}.sunum__foto{width:min(92vw,640px)}}
+@media (max-width:420px){.sunum__ozellikler li{padding:4px 6px}.sunum__ozellikler span{font-size:14px}}

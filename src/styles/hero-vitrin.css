@@ -19,3 +19,8 @@
   .hv .hero__note{padding-left:0}
   .hv__foto{justify-self:center;width:min(80vw,480px)}
 }
+/* Teşhir kaidesi (16 Aralık 2026): marka sahibinin vitrin görseli; kenarları kadife zemine yumuşakça karışır */
+.hv__kaide{margin:0;justify-self:end;width:min(44vw,640px,max(300px,calc((100svh - 300px) * 1.03)))}
+.hv__kaide picture,.hv__kaide img{display:block;width:100%;height:auto}
+.hv__kaide img{-webkit-mask-image:radial-gradient(ellipse 70% 68% at 50% 52%,#000 55%,transparent 98%);mask-image:radial-gradient(ellipse 70% 68% at 50% 52%,#000 55%,transparent 98%)}
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){.hv__kaide{justify-self:center;width:min(88vw,560px)}}

@@ -4,6 +4,7 @@ import { site } from "../data/site.mjs";
 import { collections, collectionOf } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
 import { esc } from "../components/util.mjs";
+import { monogram } from "../components/monogram.mjs";
 import { priceHtml, stockBadge } from "../components/catalog.mjs";
 
 // Showroom (/showroom/ ve /showroom/<koleksiyon>/): bütün katalog, elle liste yok. Katalogdaki her ürün kendi koleksiyon
@@ -108,6 +109,10 @@ export function showroomPage({ css, js, page, pages }) {
     </div>
 
     <div class="sx-world" data-sx-world>
+      <div class="sx-pod" aria-hidden="true">
+        <div class="sx-pod__side"><span>360° · Koleksiyonu döndürerek inceleyin</span></div>
+        <div class="sx-pod__top"><div class="sx-pod__disk">${monogram("sx-pod__mono")}<span class="sx-pod__ad">CASE DE LUEVRA</span></div></div>
+      </div>
       <ul class="sx-row" data-sx-row aria-label="Ürünler">
         <li class="sx-plinth" data-sx-plinth aria-hidden="true"><img src="assets/showroom/sahne/kaide-800.webp" srcset="assets/showroom/sahne/kaide-800.webp 800w, assets/showroom/sahne/kaide-1400.webp 1400w" sizes="(min-width: 900px) 86vh, 88vw" alt="" width="800" height="322" draggable="false"></li>
         ${items.map(product).join("")}</ul>

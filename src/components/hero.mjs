@@ -77,7 +77,6 @@ ${season.aktif ? seasonCopy() : `    <p class="eyebrow hero__eyebrow">${esc(hero
 // kumaş, fabric.mjs). Sağda gerçek bir ürün çekimi (ürün kendi sahnesinde, kesilmez, yeniden çizilmez) ince şampanya
 // altın çerçevede; metinler ve logo ürünün üstüne binmez. Telefon/dikey tablette metin üstte, fotoğraf altta.
 export function heroVitrin({ product, media }) {
-  const photo = media?.photos?.[0];
   const copy = season.aktif ? seasonCopy() : `    <p class="eyebrow hero__eyebrow">${esc(hero.eyebrow)}</p>
     <h1 class="hero__title" id="hero-title">${hero.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h1>
     <p class="hero__slogan">“${esc(site.slogan)}”</p>
@@ -89,10 +88,13 @@ export function heroVitrin({ product, media }) {
 ${copy}
       <p class="hero__note">${esc(hero.note)}</p>
     </div>
-    ${photo ? `<figure class="hv__foto">
-      <a class="hv__cerceve" href="urunler/${product.slug}/">${productImage(product, photo, { sizes: "(max-width: 900px) min(84vw, 520px), min(36vw, 560px)", eager: true })}</a>
-      <figcaption class="hv__ad">${esc(product.name)}</figcaption>
-    </figure>` : ""}
+    <figure class="hv__kaide">
+      <picture>
+        <source type="image/avif" srcset="assets/img/vitrin-kaide-820.avif 820w, assets/img/vitrin-kaide-600.avif 600w" sizes="(max-width: 900px) min(88vw, 560px), min(44vw, 640px)">
+        <source type="image/webp" srcset="assets/img/vitrin-kaide-820.webp 820w, assets/img/vitrin-kaide-600.webp 600w" sizes="(max-width: 900px) min(88vw, 560px), min(44vw, 640px)">
+        <img src="assets/img/vitrin-kaide-820.jpg" srcset="assets/img/vitrin-kaide-820.jpg 820w, assets/img/vitrin-kaide-600.jpg 600w" sizes="(max-width: 900px) min(88vw, 560px), min(44vw, 640px)" width="820" height="795" alt="Teşhir: bordo kadife önünde, CL monogramlı bordo mermer kaide ve ince altın kemer altında kılıf" fetchpriority="high">
+      </picture>
+    </figure>
   </div>
 </section>`;
 }

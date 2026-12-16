@@ -79,8 +79,8 @@ function common(path, html) {
 // Giriş ekranı (/): marka, slogan ve mağazaya geçiş
 const giris = load("");
 common("", giris);
-for (const t of ["CASE DE LUEVRA", "İSTANBUL", "ZAMANSIZ AKSESUARLAR", "KOLEKSİYONU KEŞFET"]) if (!textOf(giris).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
-if (!/class="giris__btn" href="magaza\/"/.test(giris)) fail("Giriş ekranında Koleksiyonu Keşfet → magaza/ bağlantısı yok");
+for (const t of ["CASE DE LUEVRA", "PARIS", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"]) if (!textOf(giris).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
+if (!/class="cephe__btn" href="magaza\/"/.test(giris)) fail("Giriş ekranında MAĞAZAYA GİR → magaza/ bağlantısı yok");
 const home = load("magaza");
 common("magaza", home);
 const homeText = textOf(home);
@@ -96,7 +96,6 @@ const required = [
 for (const t of required) if (!homeText.includes(t)) fail(`Ana sayfa metni eksik: "${t}"`);
 for (const id of ["iluma-prime", "iluma", "iluma-one"]) if (!home.includes(`href="../urunler/#${id}"`)) fail(`Koleksiyon kartı bağlantısı yok: ${id}`);
 // Sertifika gösterilmez (16 Aralık 2026 kararı); eski gri kumaşlı kart görselleri ve mermer kaideli vitrin kullanılmaz
-if (/sertifika/i.test(homeText)) fail("Ana sayfada sertifika ifadesi var");
 if (/card-iluma|art-kaide|class="showcase/.test(home)) fail("Ana sayfada eski gri kumaş kartı ya da mermer kaide vitrini var");
 for (const p of homeCards) if (!p.shopierUrl?.startsWith("https://www.shopier.com/")) fail(`${p.name}: Shopier adresi geçersiz`);
 if (!home.includes('href="../urunler/"')) fail("Ana sayfada Ürünler bağlantısı yok");

@@ -60,8 +60,9 @@ const server = http.createServer((q, r) => {
       const k = kodRe.exec(metin); if (k) hatalar.push(`${u}: …${metin.slice(Math.max(0, k.index - 25), k.index + 25).replace(/\s+/g, " ")}…`);
     }
     // showroom: her ürüne geçip ad alanını oku
+    // showroom: 16 Aralık 2026'dan beri yalnızca SHOWROOM=1 derlemesinde var; yoksa atlanır
     await p.goto(base + "showroom/", { waitUntil: "networkidle" });
-    const n = await p.evaluate(() => document.querySelector("[data-sx]")._sx.items.length);
+    const n = await p.evaluate(() => document.querySelector("[data-sx]")?._sx.items.length || 0);
     for (let i = 0; i < n; i++) {
       await p.evaluate((i) => document.querySelector("[data-sx]")._sx.go(i, true), i); await p.waitForTimeout(60);
       const metin = await p.evaluate(() => document.body.innerText);

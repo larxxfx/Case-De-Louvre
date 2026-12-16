@@ -42,6 +42,7 @@
     V.rowH = Math.round(Math.min(V.h * (V.portrait ? 0.36 : 0.5), V.portrait ? V.w * 0.9 : 560));
     V.gap = Math.max(V.portrait ? 92 : 128, V.w * (V.portrait ? 0.25 : 0.125));
     V.baseY = V.h * (V.portrait ? 0.64 : 0.74); // ürünlerin taban çizgisi
+    root.style.setProperty("--pody", Math.round(V.baseY) + "px"); // mermer platform ürün tabanının altında
     // detay: kaide genişliği ve ürün yüksekliği; masaüstünde sahne sağa kayar (bilgi solda), telefonda üstte (bilgi altta)
     V.pw = Math.min(V.portrait ? V.w * 0.88 : V.h * 0.86, V.portrait ? 560 : 820);
     V.ph = V.pw * PL.ratio;
@@ -180,6 +181,10 @@
 
   // ---------- İşaretçi ----------
   var ptrs = new Map(), drag = null, pinch = null, suppressUntil = 0; // sürüklemeden hemen sonra gelen tıklama seçim sayılmaz
+  // platform: kullanıcı ürünleri sürüklerken yavaşlar, bırakınca kendi hızına döner
+  var podHiz = function (r) { root.querySelectorAll(".sx-pod__disk,.sx-pod__side").forEach(function (el) { (el.getAnimations ? el.getAnimations() : []).forEach(function (a) { a.playbackRate = r; }); }); };
+  stage.addEventListener("pointerdown", function () { podHiz(0.25); }, { passive: true });
+  addEventListener("pointerup", function () { podHiz(1); }, { passive: true });
   stage.addEventListener("pointerdown", function (e) {
     if (e.target.closest(".sx-panel,.sx-tools,.sx-rail,.sx-top")) return;
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });

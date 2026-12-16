@@ -1,74 +1,17 @@
-/* Mağaza giriş ekranı (/): traverten kemer ve bordo kadife perdeler (referans: marka sahibinin cihaz maketi).
-   Sahne cihaza göre ayrı kadrajdır: yatay ekranlarda yatay sahne, dikey ekranlarda dikey sahne; ikisi de ekranı doldurur
-   (object-fit:cover) ve kapıyı ortada tutar, böylece hiçbir ekranda sahne sıkışmaz ya da yanlarda boşluk kalmaz.
-   Yazılar sahneye değil ekrana göre yerleşir: marka bloğu üstte (perdelerin ve tavanın koyu bölgesi), düğme bloğu altta
-   (zemin). Boyutlar ekran genişliği ve yüksekliğiyle ölçeklenir; en dar telefonda bile marka adı tek satıra sığar. */
-html,body{height:100%}
-body{background:#140507}
-.giris{--ink:#efe2c8;--altin:#d3b98d;--cizgi:rgba(211,185,141,.62);position:relative;isolation:isolate;height:100vh;height:100svh;min-height:440px;overflow:hidden;background:#140507;color:var(--ink)}
-.giris__foto,.giris__foto img{position:absolute;inset:0;display:block;width:100%;height:100%}
-.giris__foto,.giris>.kumas-gl{z-index:-1}
-.giris__foto img{object-fit:cover;object-position:50% 46%}
-
-/* Üst çubuk: menü (sol), arama ve Shopier (sağ). Dokunma alanları 44px. */
-.giris__ust{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
-.giris__ust-sag{display:flex;gap:4px}
-.giris__ikon{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:2px;background:none;color:var(--ink);cursor:pointer;text-decoration:none}
-.giris__ikon .icon{width:22px;height:22px;stroke-width:1.4}
-.giris__ikon:focus-visible,.giris__btn:focus-visible,.giris__menu a:focus-visible{outline:2px solid #f4e6cc;outline-offset:3px}
-.giris__menu-btn .i-close{display:none}
-.menu-open .giris__menu-btn .i-open{display:none}
-.menu-open .giris__menu-btn .i-close{display:inline-grid}
-
-/* Menü: tam ekran koyu bordo katman, ortada serif bağlantılar */
-.giris__menu{position:fixed;z-index:2;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(22,5,8,.8),rgba(22,5,8,.8)),#1d0409 image-set(url(assets/kumas/kadife-800.avif) type("image/avif"),url(assets/kumas/kadife-800.webp) type("image/webp"),url(assets/kumas/kadife-800.jpg) type("image/jpeg")) 30% 60%/cover no-repeat;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
-.menu-open .giris__menu{visibility:visible;opacity:1;transition:opacity .3s}
-.giris__menu ul{list-style:none;margin:0;padding:0;text-align:center;transform:scale(.97);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.menu-open .giris__menu ul{transform:none}
-.giris__menu a{display:inline-block;padding:.45em 1em;font-family:var(--serif);font-weight:400;font-size:clamp(24px,4.2vw,40px);line-height:1.2;color:var(--ink);text-decoration:none}
-.giris__menu a:hover{color:#fff4dd}
-
-/* İçerik: üstte marka, altta slogan + düğme */
-.giris__icerik{--ad:min(2.6vw + 20px,8.4vw);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:calc(max(12px,env(safe-area-inset-top)) + 44px + 2.2vh) 20px calc(max(14px,env(safe-area-inset-bottom)) + 3vh);pointer-events:none}
-.giris__icerik a{pointer-events:auto}
-.giris__marka-blok,.giris__alt-blok{display:flex;flex-direction:column;align-items:center}
-.giris__fleur{display:block;width:calc(var(--ad)*1.12);height:calc(var(--ad)*1.12);color:var(--altin)}
-.giris__fleur .icon{width:100%;height:100%;stroke-width:1.7}
-.giris__marka{margin:calc(var(--ad)*.36) 0 0;font-family:var(--serif);font-weight:500;font-size:var(--ad);line-height:1.05;letter-spacing:.085em;margin-right:-.085em;color:var(--ink);white-space:nowrap;font-kerning:normal}
-.giris__sehir{display:flex;align-items:center;justify-content:center;gap:1.1em;margin-top:.95em;font-family:var(--sans);font-weight:400;font-size:max(11px,calc(var(--ad)*.31));line-height:1;letter-spacing:.3em;color:var(--altin)}
-.giris__sehir::before,.giris__sehir::after{content:"";width:3.4em;height:1px;background:var(--cizgi)}
-.giris__slogan{display:flex;flex-direction:column;align-items:center;margin:0;font-family:var(--sans);font-weight:400;font-size:max(11px,calc(var(--ad)*.33));line-height:1;letter-spacing:.3em;margin-right:-.3em;color:var(--ink)}
-.giris__slogan::before{content:"";display:block;width:min(64vw,calc(var(--ad)*7.4));height:1px;margin:0 0 calc(var(--ad)*.7);background:var(--cizgi)}
-.giris__btn{display:inline-flex;align-items:center;justify-content:center;gap:.9em;min-height:48px;margin-top:calc(var(--ad)*.95);padding:.95em 1.7em;border:1px solid rgba(214,191,152,.78);background:rgba(18,5,8,.34);color:var(--ink);font-family:var(--sans);font-weight:500;font-size:max(12px,calc(var(--ad)*.33));line-height:1;letter-spacing:.14em;text-decoration:none;white-space:nowrap;transition:background-color .3s,border-color .3s}
-.giris__btn>span{margin-right:-.14em}
-.giris__btn .icon{width:1.25em;height:1.25em;stroke-width:1.4;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.giris__btn:hover,.giris__btn:focus-visible{background:rgba(48,11,17,.62);border-color:#e6cf9f}
-.giris__btn:hover .icon,.giris__btn:focus-visible .icon{transform:translateX(4px)}
-
-/* Yatay ekranlar: boyut ekran genişliğinin ve yüksekliğinin küçüğüne bağlı */
-@media (min-aspect-ratio:1/1){
-  .giris__icerik{--ad:clamp(20px,min(3.2vw,5.4vh),72px);padding-top:calc(max(12px,env(safe-area-inset-top)) + 44px + 1vh)}
-  .giris__slogan::before{width:min(42vw,calc(var(--ad)*8.6))}
-}
-/* Kısa yatay ekranlar (telefon yatay): sıkı aralıklar, işaret gizli */
-@media (max-height:520px){
-  .giris{min-height:300px}
-  .giris__icerik{padding-top:calc(max(8px,env(safe-area-inset-top)) + 40px);padding-bottom:max(12px,env(safe-area-inset-bottom))}
-  .giris__ust{padding-top:max(4px,env(safe-area-inset-top))}
-  .giris__fleur{width:calc(var(--ad)*.9);height:calc(var(--ad)*.9)}
-  .giris__marka{margin-top:calc(var(--ad)*.2)}
-  .giris__slogan::before{margin-bottom:calc(var(--ad)*.45)}
-  .giris__btn{margin-top:calc(var(--ad)*.55)}
-}
-
-/* Açılış: sahne yavaşça belirir, yazılar sırayla. Düğme her an tıklanabilir. */
-@media (prefers-reduced-motion:no-preference){
-  .giris__foto img{animation:giris-foto 1.6s cubic-bezier(.2,.7,.2,1) both}
-  .giris__marka-blok,.giris__alt-blok,.giris__ust{animation:giris-yazi 1s cubic-bezier(.2,.7,.2,1) both}
-  .giris__marka-blok{animation-delay:.15s}.giris__alt-blok{animation-delay:.35s}.giris__ust{animation-delay:.5s}
-}
-@keyframes giris-foto{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
-@keyframes giris-yazi{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.giris__btn,.giris__btn .icon,.giris__menu{transition:none}}
-/* Yaşayan kumaş: fotoğrafın açılış büyümesi (1,6 sn) bitince belirir; böylece iki katman hiç kayık görünmez */
-.giris>.kumas-gl{transition:opacity 1.2s cubic-bezier(.2,.7,.2,1) 1.6s}
+/* Giriş ekranı (/): mağaza cephesi görseli (1086x1448, 3:4). Görsel daima ekran yüksekliğinde:
+   dikey ve dar ekranda yanlardan kırpılır (kapı, yazılar, düğme ortada kalır); yatay ekranda ortada, iki yan bordo kadife. */
+html,body{height:100%;background:#1a0507}
+.cephe{position:relative;height:100vh;height:100svh;overflow:hidden;background:#1a0507 url(assets/img/velvet-a-1150.jpg) center/cover}
+.cephe::before{content:"";position:absolute;inset:0;background:rgba(14,2,5,.55)}
+.cephe__sahne{position:absolute;left:50%;top:0;height:100%;aspect-ratio:1086/1448;transform:translateX(-50%);background:#2a0c0e}
+.cephe__foto,.cephe__foto img{display:block;width:100%;height:100%}
+.cephe__foto img{object-fit:cover}
+/* yatay ekranda görselin kenarı kadifeye karışır (sert dikey çizgi kalmaz) */
+@media (min-aspect-ratio:3/4){.cephe__sahne{box-shadow:0 0 0 1px rgba(201,160,102,.35),0 40px 120px rgba(0,0,0,.7)}}
+/* Görseldeki "MAĞAZAYA GİR" düğmesinin tam üstünde gerçek bağlantı (görsel oranına göre) */
+.cephe__btn{position:absolute;left:31.6%;top:70.1%;width:36.8%;height:max(5.2%,44px);transform:translateY(-50%);border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease,background-color .25s ease}
+.cephe__btn:hover{background:rgba(255,236,200,.08);box-shadow:0 0 0 1px rgba(201,160,102,.7)}
+.cephe__btn:focus-visible{outline:2px solid #f4dfb4;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cephe__btn{transition:none}}
+/* yatay ekranda cephe biraz büyür (alttaki basamaklar ve üstteki çelenk hafif kırpılır), tente ve düğme görünür kalır */
+@media (min-aspect-ratio:3/4){.cephe__sahne{height:116%;top:-4%}}
