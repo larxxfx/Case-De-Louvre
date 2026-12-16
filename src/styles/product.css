@@ -148,3 +148,7 @@ main:has(>.pdp){background:linear-gradient(180deg,rgba(25,3,7,.25) 0,rgba(25,3,7
 .gallery__track{background:transparent}
 .gallery__frame{max-width:min(100%,calc((100svh - 230px) * var(--arn,1) + 2 * clamp(10px,1.6vw,18px) + 2px));margin-inline:auto}
 @media (max-width:900px){.gallery__frame{max-width:min(100%,calc(78svh * var(--arn,1) + 2 * clamp(10px,1.6vw,18px) + 2px))}}
+
+/* Ücretsiz kargo notu: fiyatın altında, küçük ve sade */
+.pdp__kargo{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-family:var(--serif);font-size:15px;color:var(--cream-muted)}
+.pdp__kargo .icon{flex:none;width:19px;height:19px;stroke-width:1.4;color:var(--gold)}

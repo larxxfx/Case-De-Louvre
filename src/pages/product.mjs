@@ -1,3 +1,4 @@
+import { urunNotu } from "../data/kargo.mjs";
 import { fabricBg } from "../components/fabric.mjs";
 import { collectionOf } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
@@ -61,6 +62,7 @@ ${kupDeko({ fener: false, ilk: true })}<div class="pdp-sahne">${fabricBg("urun",
       <p class="eyebrow pdp__collection">${esc(c.label)}</p>
       <h1 class="pdp__name">${nameHtml(p)}</h1>
       <div class="pdp__price-row">${priceHtml(p, "pdp__price")}${stockBadge(p)}</div>
+      <p class="pdp__kargo">${icon("truck")}<span>${urunNotu()}</span></p>
       <p class="pdp__desc">${esc(desc)}</p>
       <dl class="pdp__facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       <div class="pdp__order">${orderButton(p)}</div>
