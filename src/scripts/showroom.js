@@ -50,6 +50,11 @@
     V.plinthTop = V.portrait ? V.h * 0.6 - 62 - V.ph : V.h * 0.93 - V.ph; // kaidenin üst kenarı
     var room = V.plinthTop + V.ph * PL.top - (V.portrait ? 78 : 96); // başlık çubuğunun altına kadar kalan yükseklik
     V.detH = Math.min(V.portrait ? V.h * 0.36 : V.h * 0.54, V.pw * 0.78, room);
+    // yatayda bilgi paneli solda: kaidedeki ürün panelin sağ kenarını aşmasın (geniş fotoğraflarda)
+    var pad = parseFloat(getComputedStyle(root).getPropertyValue("--pad")) || 24;
+    V.panelR = V.portrait ? -1e9 : pad + Math.min(380, window.innerWidth * 0.32) + 18;
+    // çerçeveli fotoğrafın paspartusu (~%15) da hesaba katılır
+    V.maxW = V.portrait ? 1e9 : 2 * (V.cx + (PL.cx - 0.5) * V.pw - V.panelR) * 0.85;
     var need = V.detH * V.dpr > 600 || V.rowH * V.dpr > 600 ? 960 : 560;
     if (need !== RES) { RES = need; items.forEach(function (it) { it.imgs.forEach(function (im, vi) { if (!im.dataset.src || vi === it.view) { im.removeAttribute("srcset"); im.src = vs(it.p.views[vi]); } }); }); }
     root.style.setProperty("--pw", V.pw + "px");
@@ -137,7 +142,7 @@
     $("[data-sx-p-shop-text]").textContent = p.shopier ? "Shopier’de İncele" : "Instagram’dan Bilgi Al";
     $("[data-sx-p-note]").innerHTML = p.kind === "kesim" && p.views.length > 1
       ? "<strong>Çok açılı görüntüleyici:</strong> katalogdaki gerçek açı fotoğrafları. Yatay sürükleyerek ya da düğmelerle açı değiştirin; iki parmakla, tekerlekle veya + / − ile yakınlaştırın. Açılar arasında kare üretilmez: gerçek 3D model ve 360° çekim henüz yok."
-      : p.kind === "yok" ? "Bu ürünün fotoğrafı henüz eklenmedi." : "Bu ürünün tek gerçek görünümü var; açı üretilmez. İki parmakla, tekerlekle veya + / − ile yakınlaştırın.";
+      : p.kind === "yok" ? "Bu ürünün fotoğrafı henüz eklenmedi." : "Bu ürünün tek gerçek görünümü var; açı üretilmez, 360° çekim henüz yok. İki parmakla, tekerlekle veya + / − ile yakınlaştırın.";
     $(".sx-views").hidden = p.views.length < 2;
     viewsEl.innerHTML = p.views.map(function (v, vi) { return '<button type="button" data-sx-view="' + vi + '" aria-pressed="false" aria-label="' + v.label + '">' + (vi + 1) + "</button>"; }).join("");
     syncView();
@@ -273,7 +278,7 @@
       var s = Math.max(0.5, 1 - 0.15 * ak), rz = Math.max(-1, Math.min(1, k)) * 4 + k * 1.5, ry = -Math.max(-3, Math.min(3, k)) * 9;
       var op = Math.max(0, Math.min(1, 1.9 - ak * 0.38)), br = 1 - Math.min(0.32, ak * 0.16), sh = 0.32;
       if (i === c) {
-        var tH = Math.min(V.detH, V.pw * 0.82 / it.aspect), tx = V.cx + (PL.cx - 0.5) * V.pw - V.w / 2, ty = detBottom;
+        var tH = Math.min(V.detH, V.pw * 0.82 / it.aspect, V.maxW / it.aspect), tx = V.cx + (PL.cx - 0.5) * V.pw - V.w / 2, ty = detBottom;
         x += (tx - x) * aMove; y += (ty - y - (1 - aLand) * V.h * 0.05 * aMove) * aMove;
         h += (tH - h) * aMove; s += (1 - s) * aMove; rz *= 1 - aMove; ry *= 1 - aMove; br += (1 - br) * aMove; op += (1 - op) * aMove;
         sh = 0.32 + 0.45 * aLand;

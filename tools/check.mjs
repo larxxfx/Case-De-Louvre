@@ -7,7 +7,7 @@ import { join, dirname, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { season } from "../src/data/season.mjs";
 import { products as homeCards, about, order, banner, hero, site, SHOPIER_STORE } from "../src/data/site.mjs";
-import { products, curated, collections as allCollections } from "../src/data/catalog.mjs";
+import { products, curated, gizli, collections as allCollections } from "../src/data/catalog.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = process.env.CDL_DIST || join(ROOT, "dist");
@@ -67,8 +67,9 @@ function common(path, html) {
     try { JSON.parse(m[1]); } catch { fail(`${where}: JSON-LD geçersiz`); }
   }
   const kb = Buffer.byteLength(html) / 1024; // sıkıştırılmamış; sunucu gzip/brotli ile ~1/5 gönderir
-  if (where.replace(/^\//, "") === "urunler") {
-    // Tüm katalog tek sayfada (115 kart): sınır aktarılan (gzip) boyuta göre
+  if (["urunler", "magaza"].includes(where.replace(/^\//, ""))) {
+    // Tüm katalog tek sayfada (urunler: ızgara; magaza: 7 modelin bütün ürünleriyle model vitrini):
+    // sınır aktarılan (gzip) boyuta göre
     const gz = gzipSync(html).length / 1024;
     if (gz > 60) fail(`${where}: sayfa çok büyük: ${gz.toFixed(1)} KB gzip (${kb.toFixed(1)} KB)`);
   } else if (kb > 130) fail(`${where}: sayfa çok büyük: ${kb.toFixed(1)} KB`);
@@ -98,12 +99,15 @@ for (const p of homeCards) {
 }
 if (!home.includes('href="../urunler/"')) fail("Ana sayfada Ürünler bağlantısı yok");
 
-// 2) Katalog: 22 ürün, başlıklar, filtreler
-// Sahibin seçkisi 22 ürün; tedarikçi (IQASE) ürünleri src/data/iqase.json'daki kadar ve hepsinin model kodu var
+// 2) Katalog: ürünler, başlıklar, filtreler
+// Sahibin 22 ürünü (yeni fotoğrafı gelmeyenler gizli); tedarikçi (IQASE) ürünleri src/data/iqase.json'daki kadar ve hepsinin model kodu var
 const collections = allCollections.filter((c) => products.some((p) => p.collection === c.id));
 const iqaseList = JSON.parse(readFileSync(join(ROOT, "src", "data", "iqase.json"), "utf8"));
-if (curated.length !== 22) fail(`Seçkideki ürün sayısı 22 değil: ${curated.length}`);
-if (products.length !== 22 + iqaseList.length) fail(`Ürün sayısı ${22 + iqaseList.length} değil: ${products.length}`);
+// Sahibin 22 ürünü: gösterilen (yeni fotoğraflı) + fotoğrafı beklenen (gizli) toplamı hep 22; hiçbiri kaybolmaz
+if (curated.length + gizli.length !== 22) fail(`Sahibin ürünleri 22 değil: ${curated.length} gösterilen + ${gizli.length} gizli`);
+if (products.length !== curated.length + iqaseList.length) fail(`Ürün sayısı ${curated.length + iqaseList.length} değil: ${products.length}`);
+// Gizli ürünler hiçbir sayfada listelenmez, adresleri yönlendirilir
+for (const p of gizli) if (existsSync(join(DIST, "urunler", p.slug))) fail(`${p.slug}: fotoğrafı beklenen ürünün sayfası üretilmiş`);
 for (const p of products) if (p.source === "iqase" && (!p.code || p.price != null || p.shopierUrl)) fail(`${p.name}: tedarikçi ürününde kod yok ya da doğrulanmamış fiyat/bağlantı var`);
 if (new Set(products.map((p) => p.slug)).size !== products.length) fail("Aynı adres (slug) iki üründe var");
 const cat = load("urunler");

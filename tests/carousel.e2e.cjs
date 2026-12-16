@@ -40,8 +40,8 @@ async function drag(p, box, from, to, steps, dy = 0) {
 }
 
 (async () => {
-  // Vitrin yalnızca sahibin seçkisini gösterir (curated); tedarikçi kataloğu ürünleri yalnızca /urunler/ ızgarasında
-  const { curated: products, collections: allCollections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
+  // Vitrin bütün kataloğu 7 model kartıyla gösterir (16 Aralık 2026 kararı)
+  const { products, collections: allCollections } = await import(path.join(__dirname, "..", "src", "data", "catalog.mjs"));
   const collections = allCollections.filter((c) => products.some((x) => x.collection === c.id));
   const url = `http://localhost:${srv.address().port}/urunler/`;
   const b = await chromium.launch();
@@ -58,7 +58,7 @@ async function drag(p, box, from, to, steps, dy = 0) {
     if (name === "masaustu") {
       // Model ayrımı: her sekmede yalnızca o koleksiyonun ürünleri, sayı seçkiyle aynı; ürünü olmayan model sekmesi yok
       const tabIds = await p.$$eval("[data-c3d-tab]", (ts) => ts.map((t) => t.dataset.c3dTab).sort());
-      ok(JSON.stringify(tabIds) === JSON.stringify(collections.map((c) => c.id).sort()), `vitrin sekmeleri yalnızca seçkideki modeller (${tabIds.join(", ")})`);
+      ok(tabIds.length === 7 && JSON.stringify(tabIds) === JSON.stringify(collections.map((c) => c.id).sort()), `7 model kartı, ürünü olan bütün modeller (${tabIds.join(", ")})`);
       for (const col of collections) {
         await p.click(`[data-c3d-tab="${col.id}"]`);
         await p.waitForTimeout(300);
@@ -73,12 +73,41 @@ async function drag(p, box, from, to, steps, dy = 0) {
       await p.waitForTimeout(300);
     }
 
+    // Model şeridi: tek satır, seçili model ortada, komşuların bir kısmı görünür, sayılar katalogla aynı
+    const strip = await p.evaluate(() => {
+      const s = document.querySelector("[data-c3d-tabs]"), r = s.getBoundingClientRect(), ts = [...s.querySelectorAll("[data-c3d-tab]")];
+      const sel = ts.find((t) => t.getAttribute("aria-selected") === "true").getBoundingClientRect();
+      const tops = new Set(ts.map((t) => t.offsetTop));
+      const part = ts.filter((t) => { const b = t.getBoundingClientRect(); return b.right > r.left && b.left < r.right && (b.left < r.left || b.right > r.right); }).length;
+      return { rows: tops.size, off: Math.abs(sel.left + sel.width / 2 - (r.left + r.width / 2)), part, counts: ts.map((t) => [t.dataset.c3dTab, parseInt(t.querySelector(".c3d__count").textContent)]) };
+    });
+    ok(strip.rows === 1, "7 model tek satırda (alt alta dizilmiyor)");
+    ok(strip.off < 4, `seçili model kartı şeridin ortasında (fark ${strip.off.toFixed(1)} px)`);
+    ok(strip.part >= 1, "kenardaki model kartları kısmen görünüyor (kaydırılabilir olduğu belli)");
+    ok(strip.counts.every(([id, n]) => n === products.filter((x) => x.collection === id).length), "model kartlarındaki ürün sayıları katalogla aynı");
+    if (name === "masaustu") {
+      await p.click("[data-c3d-mnext]"); await p.waitForTimeout(700);
+      const sel = await p.$eval("[data-c3d-tab][aria-selected=true]", (t) => t.dataset.c3dTab);
+      ok(sel === "iluma-i-prime", `sonraki model oku bir sonraki modeli seçiyor (${sel})`);
+      await p.click("[data-c3d-mprev]"); await p.waitForTimeout(700);
+    } else {
+      // dokunmatik: şeridi kaydırınca ortaya gelen model seçilir
+      await p.$eval("[data-c3d-tabs]", (s) => { const t = s.querySelector('[data-c3d-tab="iluma"]'); s.scrollTo({ left: t.offsetLeft - (s.clientWidth - t.offsetWidth) / 2, behavior: "instant" }); });
+      await p.waitForTimeout(1100);
+      const sel = await p.$eval("[data-c3d-tab][aria-selected=true]", (t) => t.dataset.c3dTab);
+      ok(sel === "iluma", `şerit kaydırılınca ortadaki model seçiliyor (${sel})`);
+      ok((await p.$$eval("#c3d-iluma .c3d__link", (a) => a.length)) === products.filter((x) => x.collection === "iluma").length, "seçilen modelin yalnızca kendi ürünleri gösteriliyor");
+      await p.click('[data-c3d-tab="iluma-i-one"]'); await p.waitForTimeout(900);
+    }
     const first = products.filter((x) => x.collection === "iluma-i-one").map((x) => x.slug);
+    const N1 = first.length;
     const warm = await p.$$eval("[data-c3d-panel]:not([hidden]) .c3d__card img[src]", (a) => a.length);
-    ok(warm >= 3 && warm <= 7, `açılışta yalnızca öndeki ve yakın kartların görseli yüklendi (${warm}/14 kart)`);
-    ok((await status(p)).startsWith("1 / 14"), "ILUMA i ONE açık, 14 ürün, ilk kart önde");
+    ok(warm >= 3 && warm <= 7, `açılışta yalnızca öndeki ve yakın kartların görseli yüklendi (${warm}/${N1} kart)`);
+    ok((await status(p)).startsWith(`1 / ${N1}`), `ILUMA i ONE açık, ${N1} ürün, ilk kart önde`);
 
     const stage = p.locator("[data-c3d-panel]:not([hidden]) [data-c3d]");
+    // tek ürünlü model seçilince katalog ızgarası kısalır ve sayfa yukarı kayar: sürüklemeden önce vitrin görünür olsun
+    await stage.scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
     const box = await stage.boundingBox();
     const ow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok(ow <= 0, "yatay taşma yok");
@@ -133,7 +162,7 @@ async function drag(p, box, from, to, steps, dy = 0) {
 
     // Yan karta dokununca öne gelir, sayfa değişmez
     const k = (await idx(p)) - 1;
-    const side = p.locator("[data-c3d-panel]:not([hidden]) .c3d__card").nth((k + 1) % 14);
+    const side = p.locator("[data-c3d-panel]:not([hidden]) .c3d__card").nth((k + 1) % N1);
     const sb = await side.boundingBox();
     await p.mouse.click(Math.min(sb.x + sb.width * 0.8, box.x + box.width - 4), sb.y + sb.height * 0.5);
     await settle(p);

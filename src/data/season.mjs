@@ -10,16 +10,6 @@ export const season = {
   cta: { label: "Koleksiyonu Keşfet", href: "urunler/" },
   // Kış kampanyası bölümü (hero'nun hemen altı): üçlü görsel + kısa metin. Görseller marka sahibinin verdiği
   // kampanya fotoğraflarıdır (tools/prepare_season.py). İndirim, stok ya da "sınırlı üretim" iddiası yazılmaz.
-  // Hediye seçkisi (ürünler bölümünün altı): krem saten fotoğrafı (marka sahibinin verdiği gerçek kumaş) üzerinde
-  // sahibin ilk 22 ürününden üçü, kendi gri kumaşlı orijinal fotoğraflarıyla (kesilmez, değiştirilmez).
-  // Metin, sunum bölümündeki doğrulanmış bilgiye dayanır (özel kutu ve özenli sunum); fiyat/indirim yazılmaz.
-  hediye: {
-    eyebrow: "HEDİYE SEÇKİSİ",
-    title: "Sevdiklerinize zarif bir hediye",
-    text: "Her sipariş, markamıza özel tasarlanmış kutusunda ve özenli sunumuyla ulaşır.",
-    cta: { label: "Hediye seçkisini keşfet", href: "urunler/" },
-    urunler: ["cognac-brown-leather-pouch", "wild-elegance-case", "pink-crystal-case"],
-  },
   kampanya: {
     eyebrow: "KIŞ KOLEKSİYONU",
     title: "Yılbaşı’na Özel",

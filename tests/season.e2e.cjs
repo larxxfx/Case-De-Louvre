@@ -40,17 +40,11 @@ const painted = (page, sel) => page.evaluate((sel) => {
     await page.waitForFunction(() => [...document.querySelectorAll(".kis-vitrin img")].slice(0, 2).every((i) => i.complete && i.naturalWidth > 0));
     ok(true, "vitrin görselleri yüklendi");
     ok(await page.locator(".kis-kampanya__title").innerText() === "Yılbaşı’na Özel", "kampanya başlığı");
-    // Hediye seçkisi bandı: sahibin 3 ürünü, kendi orijinal fotoğraflarıyla; bağlantılar ürün sayfalarına
-    await page.locator("#hediye-seckisi").scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll("#hediye-seckisi img")].every((i) => i.complete && i.naturalWidth > 0));
-    ok((await page.locator(".hediye__urun").count()) === 3, "hediye seçkisinde 3 ürün");
-    ok(await page.evaluate(() => [...document.querySelectorAll(".hediye__urun img")].every((i) => /\/photos\/01-458\.(avif|webp|jpg)$/.test(i.currentSrc.split("?")[0]))), "ürünlerin orijinal katalog fotoğrafları kullanılıyor");
-    ok(await page.evaluate(() => [...document.querySelectorAll(".hediye__link")].every((a) => /\/urunler\/[a-z0-9-]+\/$/.test(new URL(a.href).pathname))), "hediye ürünleri kendi sayfalarına bağlı");
-    ok(await page.evaluate(() => { const b = document.querySelector(".hediye__bant").getBoundingClientRect(); return [...document.querySelectorAll(".hediye__metin, .hediye__urunler")].every((e) => { const r = e.getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1; }); }), "hediye bandında taşma yok (telefonda ürünler bant içinde yatay kayar)");
-    ok((await painted(page, ".hediye__bant")) === 0 || (await page.waitForTimeout(1500), (await painted(page, ".hediye__bant")) === 0), "kar hediye bandının üstüne çizilmiyor");
+    // Hediye Seçkisi bölümü kaldırıldı (16 Aralık 2026 kararı): sayfada iz kalmamalı
+    ok((await page.locator("#hediye-seckisi, .hediye").count()) === 0 && !(await page.content()).includes("hediye-seckisi"), "Hediye Seçkisi bölümü ve bağlantısı yok");
     ok(!(await page.locator("body").innerText()).match(/sınırlı üretim/i), "doğrulanmamış 'sınırlı üretim' iddiası yok");
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "yatay taşma yok");
-    await page.locator(".kis-vitrin").scrollIntoViewIfNeeded(); // hediye kontrolleri sayfayı kaydırdı
+    await page.locator(".kis-vitrin").scrollIntoViewIfNeeded();
     await page.waitForTimeout(1500);
     ok((await painted(page, ".kis-vitrin")) === 0, "kar vitrin görsellerinin üstüne çizilmiyor");
     await page.goto(base + "urunler/");

@@ -154,6 +154,15 @@
     made[panel.id] = Carousel(panel.querySelector("[data-c3d]"), panel.querySelector("[data-c3d-status]"));
   }
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-c3d-tab]"));
+  var strip = root.querySelector("[data-c3d-tabs]");
+  // Model şeridi: seçilen model kartı şeridin ortasına kayar (sayfa dikeyde kımıldamaz)
+  var programmatic = 0;
+  function center(tab) {
+    if (!strip) return;
+    var left = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+    programmatic = Date.now();
+    strip.scrollTo({ left: left, behavior: reduce.matches ? "auto" : "smooth" });
+  }
   function select(tab, focus) {
     tabs.forEach(function (t) {
       var on = t === tab, p = document.getElementById(t.getAttribute("aria-controls"));
@@ -162,7 +171,8 @@
       p.hidden = !on;
       if (on) init(p);
     });
-    if (focus) tab.focus();
+    if (focus) tab.focus({ preventScroll: true });
+    center(tab);
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { select(t); });
@@ -174,4 +184,54 @@
     });
   });
   init(root.querySelector("[data-c3d-panel]:not([hidden])"));
+
+  if (strip) {
+    var cur = function () { return tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0]; };
+    var step = function (k) { var i = tabs.indexOf(cur()); var t = tabs[(i + k + tabs.length) % tabs.length]; t.click(); };
+    var mp = root.querySelector("[data-c3d-mprev]"), mn = root.querySelector("[data-c3d-mnext]");
+    if (mp) mp.addEventListener("click", function () { step(-1); });
+    if (mn) mn.addEventListener("click", function () { step(1); });
+    // Parmakla/fareyle kaydırma bitince ortadaki model seçilir (seçim tıklamayla aynı yoldan: katalog ızgarası da eşlenir)
+    var settle = 0;
+    strip.addEventListener("scroll", function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        if (Date.now() - programmatic < 700 || strip.classList.contains("is-dragging")) return;
+        var mid = strip.scrollLeft + strip.clientWidth / 2, best = null, bd = 1e9;
+        tabs.forEach(function (t) { var d = Math.abs(t.offsetLeft + t.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = t; } });
+        if (best && best.getAttribute("aria-selected") !== "true") best.click();
+      }, 160);
+    }, { passive: true });
+    // Masaüstünde fareyle sürükleme (dokunmatikte tarayıcının kendi kaydırması kullanılır)
+    var drag = null, dragged = false;
+    strip.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button) return;
+      drag = { x: e.clientX, left: strip.scrollLeft, id: e.pointerId }; dragged = false;
+    });
+    strip.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (!dragged && Math.abs(dx) < 6) return;
+      if (!dragged) { dragged = true; strip.classList.add("is-dragging"); strip.setPointerCapture(e.pointerId); }
+      strip.scrollLeft = drag.left - dx;
+    });
+    var end = function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      if (!dragged) return;
+      strip.classList.remove("is-dragging");
+      // bırakınca en yakın model ortaya oturur ve seçilir
+      var mid = strip.scrollLeft + strip.clientWidth / 2, best = tabs[0], bd = 1e9;
+      tabs.forEach(function (t) { var d = Math.abs(t.offsetLeft + t.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = t; } });
+      if (best.getAttribute("aria-selected") === "true") center(best); else best.click();
+    };
+    strip.addEventListener("pointerup", end);
+    strip.addEventListener("pointercancel", end);
+    // sürükleme sonrası tıklama sayılmasın
+    strip.addEventListener("click", function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+    // açılışta seçili model ortada (yumuşak kaydırma olmadan)
+    var first = cur();
+    if (first) strip.scrollLeft = first.offsetLeft - (strip.clientWidth - first.offsetWidth) / 2;
+    if ("ResizeObserver" in window) new ResizeObserver(function () { var t = cur(); if (t) strip.scrollLeft = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2; }).observe(strip);
+  }
 })();

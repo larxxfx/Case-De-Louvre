@@ -50,7 +50,7 @@
   }
   // Kar, hero sahnesinin (orada pencere dışında ayrı katman yağar), ürün görsellerinin ve vitrinin üstüne düşmez: bu alanlar çizimden çıkarılır (kesme yolu).
   // Menü ya da büyütülmüş görsel açıkken hiç çizilmez.
-  var HOLES = ".giris__icerik,.stage,.btn,.c3d__btn,.c3d__tab,.c3d__status,.section-rule,.home-products__sub,.kis-kampanya__copy,.about__text,.site-header,.pcard__media,.c3d__media,.gallery__frame,.pdp__media,.showcase,.kis-vitrin,.hediye__bant,.spin";
+  var HOLES = ".giris__icerik,.stage,.btn,.c3d__btn,.c3d__tab,.c3d__status,.section-rule,.home-products__sub,.kis-kampanya__copy,.about__text,.site-header,.pcard__media,.c3d__media,.gallery__frame,.pdp__media,.showcase,.kis-vitrin,.spin";
   var holes = [], holesAt = -1;
   function measure(t) {
     holesAt = t; holes = [];

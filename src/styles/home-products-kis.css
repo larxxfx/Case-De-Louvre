@@ -23,13 +23,11 @@
 .kup .section-rule::before,.kup .section-rule::after{background:linear-gradient(90deg,transparent,#c6a36b 30%,#c6a36b 70%,transparent)}
 .kup .home-products__sub{color:rgba(242,232,216,.86);max-width:42em;font-size:clamp(16px,1.45vw,21px);margin-top:20px}
 
-/* Kategori düğmeleri: sol tarafta küçük kar tanesi */
-.kup .c3d__tabs{gap:clamp(10px,1.4vw,20px);margin:clamp(18px,2vw,28px) auto 8px}
-.kup .c3d__tab{position:relative;min-width:clamp(150px,14.6vw,220px);min-height:clamp(56px,4.8vw,72px);padding:8px 22px 8px 54px;border-radius:12px;border-color:rgba(198,163,107,.55);background:rgba(28,5,9,.7);font-family:var(--serif);font-size:clamp(14px,1.25vw,19px);letter-spacing:.06em;color:var(--cream)}
-.kup .c3d__tab[aria-selected="true"]{background:linear-gradient(180deg,#5a0f1a,#3e0911);border-color:#d2ae79;box-shadow:0 0 0 1px rgba(210,174,121,.25),0 8px 22px -10px rgba(0,0,0,.8)}
-.kup .c3d__count{font-size:clamp(12px,1vw,15px);color:rgba(242,232,216,.8)}
-.kup__tab-kar{position:absolute;left:clamp(14px,1.6vw,24px);top:50%;width:clamp(18px,1.6vw,24px);height:clamp(18px,1.6vw,24px);transform:translateY(-50%);color:#e9d6b4}
-.kup__tab-kar .icon{width:100%;height:100%;stroke-width:1.4}
+/* Model kartları: kış çerçevesi */
+.kup .c3d__models{margin-top:clamp(18px,2vw,28px)}
+.kup .c3d__tab{border-color:rgba(198,163,107,.55);background:rgba(28,5,9,.75)}
+.kup .c3d__tab[aria-selected="true"]{background:#4a0d16;border-color:#d2ae79}
+.kup .c3d__model>span:first-child{font-family:var(--serif);letter-spacing:.06em}
 
 /* Vitrin: öndeki kart daha büyük ve önde; yan kartlar daha az döner */
 .kup .c3d__stage{--w:var(--kup-w);--c3d-rot:18;--c3d-gap:.78;--c3d-depth:.36;height:calc(var(--w) * .9 + 185px);perspective:1600px}
@@ -72,8 +70,6 @@
   .kup__fener{width:12%;top:150px;opacity:.6}
   .kup .home-products__sub{position:relative;z-index:1}
   .kup__deko--kadife-sol{width:48%}.kup__deko--kadife-sag{width:52%}
-  .kup .c3d__tab{min-width:0;padding:8px 4px 8px 26px;font-size:11.5px;letter-spacing:0}
-  .kup__tab-kar{left:8px;width:15px;height:15px}
   .kup .c3d__stage{--c3d-gap:.7}
 }
 @media (prefers-reduced-motion:reduce){.kup__isik{animation:none}}

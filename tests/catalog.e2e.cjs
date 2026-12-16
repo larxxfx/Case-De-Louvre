@@ -20,7 +20,7 @@ const VERIFIED = {
   "midnight-black-case": { price: 2100, oldPrice: 2400, stock: "in" },
   "urban-texture-case": { shopierUrl: null },
 };
-const env = { ...process.env, CDL_DIST: DIST, CDL_PRODUCTS_DIR: path.join(TMP, "products"), CDL_VERIFIED_FILE: path.join(TMP, "verified.json") };
+const env = { ...process.env, CDL_TUM_URUNLER: "1", CDL_DIST: DIST, CDL_PRODUCTS_DIR: path.join(TMP, "products"), CDL_VERIFIED_FILE: path.join(TMP, "verified.json") };
 fs.writeFileSync(env.CDL_VERIFIED_FILE, JSON.stringify(VERIFIED));
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, env, stdio: ["ignore", "pipe", "inherit"] }).toString();
 run("python3", ["tests/make_fixtures.py", path.join(TMP, "in")]);

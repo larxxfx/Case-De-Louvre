@@ -18,7 +18,7 @@ import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
 import { experiencePage } from "../src/pages/experience.mjs";
-import { products, curated } from "../src/data/catalog.mjs";
+import { products, curated, gizli } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
 import { productMedia } from "../src/lib/media.mjs";
 import { monogramFavicon } from "../src/components/monogram.mjs";
@@ -78,7 +78,7 @@ const surumle = (text) =>
   text.replace(/assets\/((?:img|products)\/[^\s"'(),?]+\.(?:avif|webp|jpg|png|svg))(?![?\w])/g, (m, rel) => (surum(rel) ? `${m}?v=${surum(rel)}` : m));
 
 if (season.aktif) {
-  const kis = surumle((await css([`season-${season.id}`, "home-products-kis", "season-gift"])).replace(/url\(assets\//g, "url(assets/")).replace(/url\(assets\//g, "url(");
+  const kis = surumle((await css([`season-${season.id}`, "home-products-kis"])).replace(/url\(assets\//g, "url(assets/")).replace(/url\(assets\//g, "url(");
   await writeFile(join(DIST, "assets", "kis.css"), kis);
   process.env.CDL_KIS_CSS = `assets/kis.css?v=${createHash("sha1").update(kis).digest("hex").slice(0, 10)}`;
 }
@@ -104,7 +104,7 @@ const out = async (path, html) => {
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 const showcase = hero.showcase ? productMedia(PRODUCTS_DIR, hero.showcase.slug) : null;
 await out("", entrancePage({ css: await css(["tokens", "base", "entrance", "kumas-gl"]), js: await js(["giris"]) }));
-await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase"]), products: curated, media, showcase, butik: BUTIK }));
+await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "showcase"]), products, media, showcase, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
 if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
@@ -130,6 +130,9 @@ for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PROD
 
 // Cloudflare Pages: 404.html varsa bilinmeyen adresler 404 döner (yoksa ana sayfa 200 ile sunulur).
 await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) }));
+// Fotoğrafı beklenen (şimdilik gösterilmeyen) ürünlerin eski adresleri 404 yerine katalog sayfasına gider.
+// Geçici (302): ürün yeni fotoğrafıyla döndüğünde adres yeniden kendi sayfasını açar.
+await writeFile(join(DIST, "_redirects"), gizli.flatMap((p) => [`/urunler/${p.slug}/ /urunler/ 302`, `/urunler/${p.slug} /urunler/ 302`]).join("\n") + "\n");
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);

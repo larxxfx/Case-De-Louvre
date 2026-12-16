@@ -34,7 +34,7 @@ ${kupDeko({ ilk: true })}<section class="page-hero page-hero--kumas" aria-labell
   <p class="page-hero__sub">Her detayda zarafet.</p>
 </section>
 <div class="catalog container">
-  ${season.aktif ? `<div class="kup kup--sayfa">${kupCarousel(modelCarousel(products.filter((p) => p.source === "owner"), media, { boutiqueHref: butik ? "../butik/" : "" }))}</div>` : modelCarousel(products.filter((p) => p.source === "owner"), media, { boutiqueHref: butik ? "../butik/" : "" })}
+  ${season.aktif ? `<div class="kup kup--sayfa">${kupCarousel(modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" }))}</div>` : modelCarousel(products, media, { boutiqueHref: butik ? "../butik/" : "" })}
   ${catalogBlock(products, media)}
 </div>
 </div>`,

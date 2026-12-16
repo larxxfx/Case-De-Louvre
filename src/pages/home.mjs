@@ -4,7 +4,6 @@ import { heroSection } from "../components/hero.mjs";
 import { aboutSection } from "../components/about.mjs";
 import { season } from "../data/season.mjs";
 import { seasonCampaignSection } from "../components/season-campaign.mjs";
-import { seasonGiftSection } from "../components/season-gift.mjs";
 import { presentationSection } from "../components/presentation.mjs";
 import { kupDeko, kupCarousel } from "../components/season-deco.mjs";
 import { collectionsSection } from "../components/collections.mjs";
@@ -47,12 +46,11 @@ ${heroSection({ showcase })}
 <section class="home-products${season.aktif ? " kup" : ""}" id="tum-urunler" aria-labelledby="home-products-title">
 ${season.aktif ? kupDeko() : ""}  <div class="container">
     ${season.aktif ? `<span class="kup__fleur" aria-hidden="true">${icon("fleur")}</span>` : ""}<h2 class="section-rule" id="home-products-title"><span>ÜRÜNLER</span></h2>
-    <p class="home-products__sub">Seçkimiz: ${products.length} kılıf. Modelinizi seçin, ürünleri çevirerek gezin, öndeki ürüne dokunup detayları ve Shopier bağlantısını görün.</p>
+    <p class="home-products__sub">Koleksiyonumuz: ${products.length} ürün. Modelinizi seçin, ürünleri çevirerek gezin, öndeki ürüne dokunup detayları ve Shopier bağlantısını görün.</p>
     ${kupCarousel(modelCarousel(products, media, { base: "urunler/", boutiqueHref: butik ? "butik/" : "" }).replace('<h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>', "").replace('aria-labelledby="c3d-title"', 'aria-labelledby="home-products-title"'))}
     <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyon sayfası ${icon("arrowRight")}</a></p>
   </div>
 </section>
-${seasonGiftSection(products, media)}
 ${seasonCampaignSection()}
 ${collectionsSection()}
 ${aboutSection()}
