@@ -81,6 +81,13 @@ VB = "59 14 182 251"  # içerik sınırları (çizgi kalınlığı dahil)
 govde = (f'<g fill="none" stroke="url(#GRAD)" stroke-linecap="round"><path d="{kemer}" stroke-width="2.4"/><path d="{kemer_ic}" stroke-width=".9"/>'
          f'<path d="{sap_sol}" stroke-width="1.6"/><path d="{sap_sag}" stroke-width="1.6"/></g>'
          f'<g fill="url(#GRAD)"><path d="{c}"/><path d="{l}"/><path d="{z}"/>{yap_sol}{yap_sag}</g>')
+# Sayılar bir ondalığa yuvarlanır: logo her sayfada satır içi durduğundan sayfa ağırlığı küçük kalsın
+import re
+def kisalt(m):
+    v = round(float(m.group(0)), 1)
+    t = ("%.1f" % v).rstrip("0").rstrip(".")
+    return "0" if t in ("-0", "") else t
+govde = re.sub(r'(?<=[dM ,LCQHVZ-])-?\d+\.\d+', kisalt, govde) if False else re.sub(r'-?\d+\.\d{2,}', kisalt, govde)
 (KOK / "src/data/logo.json").write_text(json.dumps({"viewBox": VB, "govde": govde}, ensure_ascii=False))
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VB}">{GRAD.format(id="g")}{govde.replace("url(#GRAD)", "url(#g)")}</svg>'
 (OUT / "kemer-armasi.svg").write_text(svg)
