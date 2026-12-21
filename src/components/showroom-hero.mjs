@@ -3,6 +3,7 @@ import { esc, urunLink } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { fabricBg } from "./fabric.mjs";
 import { site } from "../data/site.mjs";
+import { season } from "../data/season.mjs";
 
 // Koleksiyon Showroom'u (21 Aralık 2026, sahibin örnek görseline göre): sitenin ilk bölümü.
 // Solda başlık ve düğme, ortada mermer kaide ve üstünde, mermerin üzerinde duran ve yavaşça dönen o modelin gerçek ürünleri, sağda (telefonda
@@ -21,6 +22,13 @@ const MODELLER = [
   { id: "aksesuar", label: "AKSESUAR", urunler: ["siyah-karbon-box", "gumus-desenli-box", "yesil-noktali-box", "pembe-leopar-box", "sari-leopar-box"] },
 ];
 const ILK = "iluma-i-prime";
+
+// Kış dekorları (21 Aralık 2026, Emir: "bu sayfaya kış teması, kış ağaç, kar detayları", "showroom asla bozma"):
+// köşelerde karlı çam dalları, kaidenin iki yanında fener ve hediye kümeleri (tools/prepare_showroom_kis.py).
+// Yalnızca süs: ekran okuyuculardan gizli, tıklamayı geçirir, Showroom'un düzenine ve çalışmasına dokunmaz.
+const kisImg = (ad, w, h, lazy) => `<img class="sr__kis sr__kis--${ad}" src="assets/img/kis-sr-${ad}.webp" width="${w}" height="${h}" alt=""${lazy ? ' loading="lazy"' : ""} decoding="async" draggable="false">`;
+const kisKose = () => (season.aktif ? `<div class="sr__kis-kose" aria-hidden="true">${kisImg("sol-ust", 430, 400)}${kisImg("sag-ust", 442, 250)}</div>` : "");
+const kisKaide = () => (season.aktif ? `<div class="sr__kis-kaide" aria-hidden="true">${kisImg("sol-alt", 520, 521)}<span class="sr__kis-isik"></span>${kisImg("sag-alt", 492, 381)}</div>` : "");
 
 const gorsel = (slug, sizes, lazy) => {
   const [w, h] = HAVADA[slug];
@@ -50,6 +58,7 @@ export function showroomHero({ products }) {
     .join("\n        ");
   return `<section class="hv sr" aria-labelledby="hero-title" data-sr>
   ${fabricBg("anagiris", { eager: true })}
+  ${kisKose()}
   <div class="sr__icerik">
     <div class="sr__metin hv__metin hero__content">
       <p class="eyebrow sr__ust">SHOWROOM</p>
@@ -67,6 +76,7 @@ ${aksesuarVar ? "" : `        <div class="sr__bos" data-sr-halka="aksesuar" hidd
           <a class="btn btn--outline" href="${esc(site.shopier.url)}" target="_blank" rel="noopener noreferrer">Shopier mağazamız ${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a>
         </div>`}
         <picture class="sr__kaide"><source type="image/webp" srcset="assets/img/sr-kaide-800.webp 800w, assets/img/sr-kaide-1400.webp 1400w" sizes="(max-width: 700px) 92vw, 620px"><img src="assets/img/sr-kaide-800.png" width="1400" height="564" alt="" fetchpriority="high"></picture>
+        ${kisKaide()}
       </div>
       <p class="sr__ipucu">${icon("rotateRight")}<span>Koleksiyonu döndürerek inceleyin</span></p>
     </div>

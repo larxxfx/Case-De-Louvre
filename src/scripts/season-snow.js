@@ -15,29 +15,56 @@
   document.body.appendChild(cv);
   var W = 0, H = 0, dpr = 1, flakes = [], raf = 0, last = 0, running = false;
   var small = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-  // katman: [oran, yarıçap aralığı (px), hız (px/sn), saydamlık]  arka → ön
+  // 21 Aralık 2026 (Emir: "yağan kar daha gerçekçi olsun"): taneler önceden çizilmiş yumuşak sprite'lardır (her karede
+  // degrade kurulmaz, iPad'de hafif). Dört derinlik katmanı: uzakta küçük, soluk ve yavaş; yakında büyük, odak dışı ve hızlı.
+  // Her tane kendi ritminde salınır, döner gibi parlaklığı hafifçe değişir; rüzgâr ara sıra esintiyle artar.
+  // katman: [oran, yarıçap aralığı (px), hız (px/sn), saydamlık, bulanıklık (yarıçapa oran), salınım genliği]  arka → ön
   var LAYERS = [
-    [0.5, [0.7, 1.3], [14, 24], 0.5],
-    [0.34, [1.2, 2.1], [26, 40], 0.66],
-    [0.12, [2.1, 3.2], [42, 60], 0.78],
-    [0.04, [4.5, 7.0], [70, 95], 0.34], // en öndeki, kameraya yakın, yumuşak (odak dışı) taneler
+    [0.46, [0.6, 1.1], [12, 20], 0.42, 0.7, [3, 8]],
+    [0.32, [1.1, 1.9], [22, 34], 0.62, 0.6, [6, 14]],
+    [0.16, [1.9, 3.0], [36, 54], 0.74, 0.75, [10, 22]],
+    [0.06, [4.0, 8.0], [60, 92], 0.3, 1.6, [16, 34]], // kameraya yakın, odak dışı iri taneler
   ];
-  // Rüzgâr: yavaş değişen, hafif yan esinti; ön katmanlar daha çok etkilenir.
+  // Yumuşak tane sprite'ı: ortası parlak çekirdek, kenarı sise dağılan halka (gerçek karın ışığı yansıtan görünümü)
+  var SPR = {};
+  function sprite(r, blur) {
+    var key = Math.round(r * 4) + ":" + Math.round(blur * 4);
+    if (SPR[key]) return SPR[key];
+    var R = r * (1 + blur), S = Math.ceil(R * 2 * 2) + 2, c = document.createElement("canvas");
+    c.width = c.height = S;
+    var g = c.getContext("2d"), m = S / 2, k = 2, gr = g.createRadialGradient(m, m, 0, m, m, R * k);
+    var core = r / R;
+    gr.addColorStop(0, "rgba(255,253,248,1)");
+    gr.addColorStop(core * 0.55, "rgba(255,252,246,.95)");
+    gr.addColorStop(core, "rgba(250,246,240,.55)");
+    gr.addColorStop(Math.min(1, core + (1 - core) * 0.5), "rgba(240,236,232,.14)");
+    gr.addColorStop(1, "rgba(240,236,232,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, S, S);
+    return (SPR[key] = { c: c, s: S / k });
+  }
+  // Rüzgâr: yavaş değişen yan esinti + ara sıra gelen kısa esinti dalgası; ön katmanlar daha çok etkilenir.
   var windT = Math.random() * 100;
-  function wind(t) { return Math.sin(t * 0.11) * 10 + Math.sin(t * 0.37 + 1.3) * 6 + 8; }
+  function wind(t) {
+    var g = Math.max(0, Math.sin(t * 0.07 + 0.6)); g = g * g * g * g;
+    return Math.sin(t * 0.11) * 9 + Math.sin(t * 0.37 + 1.3) * 5 + 7 + g * 26;
+  }
   // Giriş ekranında kar daha belirgin
   var boost = document.querySelector(".giris") ? 1.9 : 1;
-  function count() { var area = (W * H) / (1440 * 900); return Math.round((small ? 56 : 115) * boost * Math.min(1.4, Math.max(0.5, area))); }
+  function count() { var area = (W * H) / (1440 * 900); return Math.round((small ? 60 : 125) * boost * Math.min(1.4, Math.max(0.5, area))); }
   function make(fromTop) {
-    var r = Math.random(), acc = 0, L = LAYERS[0];
-    for (var i = 0; i < LAYERS.length; i++) { acc += LAYERS[i][0]; if (r <= acc) { L = LAYERS[i]; break; } }
+    var r = Math.random(), acc = 0, L = LAYERS[0], li = 0;
+    for (var i = 0; i < LAYERS.length; i++) { acc += LAYERS[i][0]; if (r <= acc) { L = LAYERS[i]; li = i; break; } }
+    var rad = L[1][0] + Math.random() * (L[1][1] - L[1][0]);
     return {
-      x: Math.random() * W, y: fromTop ? -10 - Math.random() * 40 : Math.random() * H,
-      r: L[1][0] + Math.random() * (L[1][1] - L[1][0]),
+      x: Math.random() * W, y: fromTop ? -12 - Math.random() * 50 : Math.random() * H,
+      r: rad, sp: li === 3 ? sprite(Math.round(rad * 2) / 2, L[4]) : null, // yalnız öndeki iri taneler yumuşak sprite
+
       v: L[2][0] + Math.random() * (L[2][1] - L[2][0]),
-      a: L[3] * (0.75 + Math.random() * 0.25),
-      ph: Math.random() * Math.PI * 2, sw: 0.4 + Math.random() * 0.8, amp: 6 + Math.random() * 14,
-      d: L[1][0] / 3, soft: L[1][0] >= 4,
+      a: L[3] * (0.72 + Math.random() * 0.28),
+      ph: Math.random() * Math.PI * 2, sw: 0.35 + Math.random() * 0.9, amp: L[5][0] + Math.random() * (L[5][1] - L[5][0]),
+      ph2: Math.random() * Math.PI * 2, sw2: 1.1 + Math.random() * 1.8, // ikinci, hızlı ve küçük salınım (tane yalpalar)
+      tw: Math.random() * Math.PI * 2, tws: 1.5 + Math.random() * 2.5, // parlaklık kıpırtısı (tane dönerken)
+      d: li * 0.35,
     };
   }
   function resize() {
@@ -73,22 +100,20 @@
     if (hidden()) { stop(); waitShown(); return; }
     if (dirty || t - holesAt > 400) { measure(t); dirty = false; }
     ctx.save();
+    ctx.fillStyle = "#fffaf0";
     windT += dt;
     var w = wind(windT);
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
-      f.y += f.v * dt; f.ph += f.sw * dt;
-      f.x += w * (0.4 + f.d) * dt;
-      if (f.x > W + 20) f.x -= W + 40; else if (f.x < -20) f.x += W + 40;
-      var x = f.x + Math.sin(f.ph) * f.amp;
-      if (f.y - f.r > H) { flakes[i] = make(true); continue; }
-      ctx.globalAlpha = f.a;
-      if (f.soft) {
-        var g = ctx.createRadialGradient(x, f.y, 0, x, f.y, f.r);
-        g.addColorStop(0, "rgba(255,250,240,1)"); g.addColorStop(1, "rgba(255,250,240,0)");
-        ctx.fillStyle = g;
-      } else ctx.fillStyle = "#fffaf0";
-      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill();
+      f.y += f.v * dt; f.ph += f.sw * dt; f.ph2 += f.sw2 * dt; f.tw += f.tws * dt;
+      f.x += w * (0.35 + f.d) * dt;
+      if (f.x > W + 30) f.x -= W + 60; else if (f.x < -30) f.x += W + 60;
+      var x = f.x + Math.sin(f.ph) * f.amp + Math.sin(f.ph2) * f.r * 0.9;
+      if (f.y - f.r * 3 > H) { flakes[i] = make(true); continue; }
+      ctx.globalAlpha = f.a * (0.82 + 0.18 * Math.sin(f.tw));
+      var sp = f.sp;
+      if (sp) ctx.drawImage(sp.c, x - sp.s / 2, f.y - sp.s / 2, sp.s, sp.s);
+      else { ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill(); }
     }
     ctx.globalAlpha = 1;
     ctx.restore();

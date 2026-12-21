@@ -34,3 +34,19 @@ main .c3d__count{color:#d9b57a}
 @media (prefers-reduced-motion:reduce){.collections .card__link{transition:none}.collections .card__link:hover{transform:none}}
 /* Showroom model seçici kartları da aynı cilada */
 .sr__model{background:linear-gradient(180deg,rgba(255,236,200,.08),rgba(255,236,200,0) 40%),linear-gradient(180deg,rgba(52,10,17,.82),rgba(20,3,7,.86));box-shadow:inset 0 1px 0 rgba(255,236,200,.14),0 14px 30px -18px rgba(0,0,0,.95)}
+
+/* 21 Aralık 2026, Emir: "Kart kenarları kaliteleşsin" (öndeki ürün kartının üst köşeleri ve model kartı işaretli).
+   Fotoğraf artık çerçeveyi kenardan kenara doldurur, köşeleri çerçeveyle aynı merkezli yuvarlanır; ince altın iç çizgi
+   fotoğrafın üstünde, her köşede aynı mesafede durur. Model kartlarında fotoğraf kartın genişliğini doldurur (yan boşluk yok). */
+main .c3d .c3d__link{border:1.5px solid #d8b57c;border-radius:18px;background:#1a0407;box-shadow:0 0 0 1px rgba(224,187,132,.16),0 26px 54px -22px rgba(0,0,0,.95)}
+main .c3d .c3d__card.is-active .c3d__link{border-color:#ecc98e;box-shadow:0 0 0 1px rgba(236,201,142,.34),0 0 38px -6px rgba(224,187,132,.42),0 32px 64px -22px rgba(0,0,0,.95)}
+main .c3d .c3d__link::after{border-radius:16.5px}
+main .c3d .c3d__media{margin:0;border-radius:16.5px 16.5px 0 0;overflow:hidden}
+main .c3d .c3d__media::after{content:"";position:absolute;inset:6px 6px 0;z-index:2;border:1px solid rgba(240,214,166,.58);border-bottom:0;border-radius:11px 11px 0 0;pointer-events:none}
+main .c3d .c3d__text{margin:0;border-radius:0 0 16.5px 16.5px}
+main .c3d .c3d__thumb{position:relative;aspect-ratio:4/3;margin:0;border-radius:13px 13px 0 0;overflow:hidden;isolation:isolate}
+/* fotoğraf kırpılmaz (ürün kesilmesin): iki yandaki şeritler fotoğrafların keten zemini tonunda, kenara doğru hafif
+   gölgelenen bir zeminle dolar; koyu boşluk kalmaz. Ek görsel ya da süzgeç yok (iPad'de sürüklerken akıcı). */
+main .c3d .c3d__thumb:not(.c3d__thumb--ikon){background:radial-gradient(ellipse 62% 90% at 50% 50%,#ded6c6 0,#cfc5b2 62%,#a99d88 100%)}
+main .c3d .c3d__thumb>picture,main .c3d .c3d__thumb>picture img,main .c3d .c3d__thumb>img{object-fit:contain}
+main .c3d .c3d__thumb:not(.c3d__thumb--ikon)::after{content:"";position:absolute;z-index:2;inset:5px 5px 0;border:1px solid rgba(240,214,166,.5);border-bottom:0;border-radius:9px 9px 0 0;pointer-events:none}
