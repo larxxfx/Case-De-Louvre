@@ -114,7 +114,7 @@ html.sx-kilit{overflow:hidden;scroll-snap-type:none}
 .sx-pod__top{position:absolute;left:0;top:0;width:100%;height:var(--eh);border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #c9a066,0 0 0 4px rgba(40,8,10,.9),0 0 0 5px rgba(201,160,102,.55)}
 .sx-pod__disk{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;transform:translateY(-50%) scaleY(.2) rotate(0deg);border-radius:50%;background:#2a0a0c url(assets/img/art-mermer-760.jpg) center/cover;animation:sx-pod-don 60s linear infinite;display:grid;place-items:center}
 .sx-pod__disk::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 calc(var(--pw) * .035) rgba(18,3,5,.35)}
-.sx-pod__mono{position:absolute;left:39%;top:56%;width:22%;height:auto;opacity:.92}
+.sx-pod__mono{position:absolute;left:42%;top:52%;width:16%;height:auto;opacity:.92}
 .sx-pod__ad{position:absolute;top:83%;left:0;right:0;text-align:center;font-family:var(--caps);font-size:calc(var(--pw) * .042);letter-spacing:.3em;color:#d6b07a;opacity:.9}
 .sx-pod__side{position:absolute;left:0;right:0;top:calc(var(--eh) / 2);height:calc(var(--yan) + var(--eh) / 2);border-radius:0 0 50% 50% / 0 0 calc(var(--eh) / 2) calc(var(--eh) / 2);background:#1f0709 url(assets/img/art-mermer-760.jpg) 0 40%/auto 340%;animation:sx-pod-yan 60s linear infinite;border-bottom:2px solid #c9a066;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(var(--eh) * .08);overflow:hidden}
 .sx-pod__side::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,1,3,.72),rgba(10,1,3,.08) 30%,rgba(10,1,3,0) 50%,rgba(10,1,3,.08) 70%,rgba(10,1,3,.72))}

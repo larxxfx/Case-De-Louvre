@@ -6,7 +6,7 @@
 .site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .site-nav a:hover::after{transform:scaleX(1)}
 .brand{grid-column:2;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--gold)}
-.brand__mono{width:86px;height:auto;aspect-ratio:285/280;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.brand__mono{width:64px;height:auto;aspect-ratio:182/251;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
 .brand__name{margin-top:8px;font-family:var(--caps);font-weight:500;font-size:24px;letter-spacing:.3em;margin-right:-.3em;color:#E9D7B8;line-height:1}
 .brand__est{display:flex;align-items:center;gap:12px;margin-top:9px;font-family:var(--caps);font-weight:600;font-size:11.5px;letter-spacing:.32em;color:var(--gold)}
 .brand__est::before,.brand__est::after{content:"";width:28px;height:1px;background:var(--gold-soft)}
@@ -17,7 +17,7 @@
 @media (max-width:1100px){
   .site-nav ul{gap:18px}
   .site-nav a{font-size:14.5px}
-  .brand__mono{width:72px}
+  .brand__mono{width:54px}
   .brand__name{font-size:20px}
 }
 /* Tablet dikey + telefon: menü düğmesi */
@@ -28,7 +28,7 @@
   .menu-open .i-close{display:inline-flex}
   .menu-open .i-open{display:none}
   .brand{grid-row:1;grid-column:2}
-  .brand__mono{width:60px}
+  .brand__mono{width:45px}
   .brand__name{font-size:17px;margin-top:6px}
   .brand__est{font-size:10px;margin-top:6px}
   .brand__fleur{display:none}
