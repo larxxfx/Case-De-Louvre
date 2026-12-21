@@ -19,7 +19,8 @@ export function sepetSeridi() {
 
 /** Sağdan açılan sepet paneli. */
 export function sepetPaneli({ root = "" } = {}) {
-  return `<div class="sepet" id="sepet" data-sepet hidden>
+  return `<button class="sepet-yuzen" type="button" data-sepet-yuzen aria-controls="sepet" aria-haspopup="dialog" hidden>${icon("bag")}<span class="sepet-yuzen__adet" data-sepet-adet2>0</span><span class="sr-only"> ürün, sepeti aç</span></button>
+<div class="sepet" id="sepet" data-sepet hidden>
   <div class="sepet__ortu" data-sepet-kapat></div>
   <section class="sepet__panel" role="dialog" aria-modal="true" aria-labelledby="sepet-baslik" tabindex="-1">
     <header class="sepet__ust">

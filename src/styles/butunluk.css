@@ -1,7 +1,7 @@
 /* Kesintisiz akış (21 Aralık 2026, sahibin notu: "her sayfada geçiş izi var kaldır", "şu katman işaretli kaldır").
    Bütün bölümler aynı koyu şarap zemininin (main) üstünde durur; kendi zemini, kumaşı ya da görseli olan her katman
    üst ve alt kenarında bu zemine erir. Bölümler arasında çizgi, bant ya da renk kırılması kalmaz. */
-.site-header{border-bottom:0}
+.site-header{border-bottom:0;background:transparent}
 .site-header>.kz{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
 .site-footer{border-top:0;background:linear-gradient(180deg,var(--wine-deep),#120507)}
 .home-products,.ambalaj,.promo-wrap,.order,.collections,.kis-kampanya,.presentation{background:transparent}
@@ -9,14 +9,17 @@ main>section>.kz,main>div>.kz{-webkit-mask-image:linear-gradient(180deg,transpar
 main>.hv>.kz{-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent);mask-image:linear-gradient(180deg,#000 76%,transparent)}
 .collections::before{background:linear-gradient(180deg,var(--wine-deep) 0%,rgba(25,3,7,.45) 26%,rgba(25,3,7,.45) 74%,var(--wine-deep) 100%)}
 .order::before{background:linear-gradient(180deg,var(--wine-deep) 0%,rgba(25,3,7,.55) 25%,rgba(25,3,7,.68) 65%,var(--wine-deep) 100%)}
-main .kup__deko{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+main section.kup .kup__deko--cam-sol{-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%),linear-gradient(90deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 34%),linear-gradient(90deg,#000 62%,transparent);mask-composite:intersect}
+main section.kup .kup__deko--cam-sag{-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%),linear-gradient(270deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 34%),linear-gradient(270deg,#000 62%,transparent);mask-composite:intersect}
+main section.kup .kup__deko--kadife-sol{-webkit-mask-image:linear-gradient(0deg,transparent,#000 34%),linear-gradient(90deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(0deg,transparent,#000 34%),linear-gradient(90deg,#000 62%,transparent);mask-composite:intersect}
+main section.kup .kup__deko--kadife-sag{-webkit-mask-image:linear-gradient(0deg,transparent,#000 34%),linear-gradient(270deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(0deg,transparent,#000 34%),linear-gradient(270deg,#000 62%,transparent);mask-composite:intersect}
 
 /* Ürünler sahnesi (sahibin notu: "bu arka banner çok sade, hareketli güzel olsun"): kumaşın üstünde yavaşça salınan
    altın ışık huzmeleri, yükselen ince altın tozu ve vitrinin altında nefes alan sıcak bir zemin ışığı. Yalnızca
    transform ve opacity hareket eder (akıcı, pil dostu); hareket azaltma ayarında durağan kalır. */
 .home-products>.kz{--ortu:.34}
 .kup__sahne{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.kup__huzme{position:absolute;top:-20%;left:50%;width:34vw;max-width:520px;height:130%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,222,168,.2),rgba(255,206,140,.07) 45%,transparent 80%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mix-blend-mode:screen;filter:blur(6px);will-change:transform;animation:kup-salin 14s ease-in-out infinite alternate}
+.kup__huzme{position:absolute;top:-20%;left:50%;width:34vw;max-width:520px;height:130%;transform-origin:50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(255,222,168,.16),rgba(255,206,140,.05) 55%,transparent 85%);mix-blend-mode:screen;filter:blur(18px);will-change:transform;animation:kup-salin 14s ease-in-out infinite alternate}
 .kup__huzme--1{margin-left:-48vw;transform:rotate(-24deg)}
 .kup__huzme--2{margin-left:-17vw;width:26vw;opacity:.8;animation-duration:17s;animation-delay:-6s}
 .kup__huzme--3{margin-left:16vw;animation-duration:12s;animation-delay:-3s;animation-direction:alternate-reverse}
@@ -52,3 +55,5 @@ html.c3d-hareket .kup__huzme,html.c3d-hareket .kup__toz,html.c3d-hareket .kup__z
 @media (max-width:860px){.order__steps{grid-template-columns:minmax(0,420px);row-gap:46px;margin-inline:auto;justify-content:center}.step__bag{top:calc(-1 * 46px);left:50%;width:46px;height:46px;transform:translateX(-50%)}.step__bag::before{left:50%;right:auto;top:4px;bottom:4px;width:1px;height:auto;background:linear-gradient(180deg,transparent,rgba(216,178,122,.7),transparent)}}
 @media (max-width:700px){.order{text-align:center}.order .step{display:flex;border-radius:120px 120px 16px 16px}.order .step__icon{grid-row:auto;width:68px;height:68px}.order .step__no{align-self:center}.order .step__text{align-self:center}}
 @media (prefers-reduced-motion:reduce){.order .step__icon::after{animation:none}.order .step{transition:none}}
+/* Sunum görseli (Hakkımızda): kenarları zemine erir, dikdörtgen çerçeve görünmez */
+.ambalaj__gorsel img{border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 3%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}

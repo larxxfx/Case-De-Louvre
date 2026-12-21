@@ -22,6 +22,7 @@
     serit.querySelector("[data-sepet-adet]").textContent = adet;
     serit.querySelector("[data-sepet-cizgi]").style.transform = "scaleX(" + yuzde / 100 + ")";
     serit.classList.toggle("is-dolu", !!l.length);
+    if (yuzen) { yuzen.querySelector("[data-sepet-adet2]").textContent = adet; dolu = !!l.length; konum(); }
     serit.classList.toggle("is-ucretsiz", !!l.length && !kalan);
     $("[data-sepet-kargo]").innerHTML = !l.length ? esc(VARSAYILAN) : kalan ? "Ücretsiz kargo için <b>" + tl(kalan) + "</b> daha ekleyin." : "<b>Tebrikler!</b> Siparişiniz ücretsiz kargo tutarına ulaştı.";
     var il = $("[data-sepet-ilerleme]"); il.setAttribute("aria-valuenow", yuzde); il.firstElementChild.style.transform = "scaleX(" + yuzde / 100 + ")";
@@ -43,6 +44,10 @@
     Array.prototype.forEach.call(kok.querySelectorAll("img[data-g]"), function (im) { im.src = l[+im.dataset.g].gorsel; });
   }
 
+  // Yüzen sepet düğmesi: sepette ürün varken ve üst şerit görünmüyorken sağ altta durur
+  var yuzen = document.querySelector("[data-sepet-yuzen]"), dolu = false;
+  function konum() { if (yuzen) yuzen.hidden = !(dolu && scrollY > 160); }
+  if (yuzen) { addEventListener("scroll", konum, { passive: true }); yuzen.addEventListener("click", function () { ac(); }); }
   var onceki = null;
   function ac() {
     onceki = document.activeElement; ciz(); kok.hidden = false;
