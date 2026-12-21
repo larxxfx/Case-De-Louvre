@@ -16,3 +16,6 @@
 .c3d__bos-metin{font-family:var(--serif);font-style:italic;font-size:clamp(17px,1.5vw,21px);color:var(--cream-muted)}
 .c3d__bos-cta{margin-top:20px}
 .c3d__bos-cta .btn{gap:10px}
+/* Döner vitrin sürüklenirken bu bölümün kumaş tuvali gizlenir (altındaki aynı kumaşın durağan fotoğrafı görünür):
+   büyük tuval her karede yeniden birleştirilmez, vitrin akıcı kalır. Bırakınca kumaş kaldığı ritimden sürer. */
+.c3d-hareket .home-products .kumas-gl{visibility:hidden}
