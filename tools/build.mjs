@@ -17,6 +17,8 @@ import { kumasPage } from "../src/pages/kumas.mjs";
 import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
+import { yasalDizinPage, yasalPage } from "../src/pages/yasal.mjs";
+import { YASAL, SATICI_EKSIK } from "../src/data/yasal.mjs";
 import { experiencePage, EXPERIENCE_SLUG } from "../src/pages/experience.mjs";
 import { products, curated, gizli, tasinan } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
@@ -133,6 +135,12 @@ if (DENEYIM && curated.some((p) => p.slug === EXPERIENCE_SLUG)) await out("deney
 const productJs = await js(["menu", "gallery", "viewer360", "product-motion", "kargo"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
+// Şartlar ve koşullar (/bilgi/): satıcı bilgileri tamamlanana kadar noindex ve site haritası dışında.
+const YASAL_CSS = await css([...BASE, "catalog", "yasal"]), YASAL_JS = await js(["menu", "kargo"]);
+await out("bilgi", yasalDizinPage({ css: YASAL_CSS, js: YASAL_JS }));
+for (const sayfa of YASAL) await out(`bilgi/${sayfa.slug}`, yasalPage({ css: YASAL_CSS, js: YASAL_JS, sayfa }));
+if (SATICI_EKSIK.length) problems.push(`Şartlar ve koşullar: satıcı bilgisi eksik (${SATICI_EKSIK.join(", ")}); sayfalar noindex`);
+
 // Cloudflare Pages: 404.html varsa bilinmeyen adresler 404 döner (yoksa ana sayfa 200 ile sunulur).
 await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) }));
 // Fotoğrafı beklenen (şimdilik gösterilmeyen) ürünlerin eski adresleri 404 yerine katalog sayfasına gider.
@@ -145,7 +153,7 @@ await writeFile(join(DIST, "_redirects"), [
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...(SHOWROOM ? SR_PAGES.map((pg) => pg.path) : []), ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...(SHOWROOM ? SR_PAGES.map((pg) => pg.path) : []), ...products.map((p) => `urunler/${p.slug}/`), ...(SATICI_EKSIK.length ? [] : ["bilgi/", ...YASAL.map((y) => `bilgi/${y.slug}/`)])].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 
