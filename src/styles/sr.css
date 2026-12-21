@@ -14,16 +14,16 @@
 .sr__sahne{width:100%;max-width:700px;margin-inline:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
 .sr--surukle .sr__sahne{cursor:grabbing}
 .sr__dunya{position:relative;aspect-ratio:1/.86}
-.sr__kaide{position:absolute;left:4%;width:92%;bottom:0;z-index:0;pointer-events:none}
+.sr__kaide{position:absolute;left:7%;width:86%;bottom:0;z-index:0;pointer-events:none}
 .sr__kaide img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
-.sr__yorunge{position:absolute;left:5%;width:90%;bottom:30.5%;height:auto;color:#D9B57A;z-index:1;pointer-events:none;overflow:visible}
+.sr__yorunge{position:absolute;left:3%;width:94%;bottom:28%;height:auto;color:#D9B57A;z-index:1;pointer-events:none;overflow:visible}
 .sr__halka{position:absolute;inset:0;z-index:2;margin:0;padding:0;list-style:none;transition:opacity .34s ease}
 .sr__halka.sr-giris,.sr__halka.sr-cikis{opacity:0}
-.sr__urun{position:absolute;left:50%;bottom:39%;width:36%;margin-left:-18%;transform-origin:50% 100%;will-change:transform,opacity}
+.sr__urun{position:absolute;left:50%;bottom:37%;width:46%;margin-left:-23%;transform-origin:50% 100%;will-change:transform,opacity}
 .sr__urun-link{position:relative;display:block;outline-offset:6px;border-radius:12px}
 .sr__urun picture,.sr__urun img{display:block;width:100%;height:auto;pointer-events:none}
-.sr__urun img{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
-.sr__golge{position:absolute;left:12%;right:12%;bottom:-7%;height:14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
+.sr__golge{position:absolute;left:8%;right:8%;bottom:-6%;height:16%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
+.sr__bos[hidden]{display:none}
 .sr__bos{position:absolute;left:12%;right:12%;bottom:42%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,24px);color:#F1E2C8}
 .sr__bos-fleur svg{width:44px;height:44px;color:#D9B57A}
 .sr__bos .btn{font-style:normal}
@@ -64,7 +64,7 @@
   .sr__model-foto img{max-width:42px;max-height:42px}
   .sr__model-ad{font-size:12px;letter-spacing:.08em}
   .sr__ipucu{font-size:11px;letter-spacing:.18em}
-  .sr__urun{width:40%;margin-left:-20%}
+  .sr__urun{width:50%;margin-left:-25%}
   .sr__baslik{font-size:clamp(42px,12vw,60px)}
 }
 @media (prefers-reduced-motion:reduce){.sr__halka,.sr__model{transition:none}}

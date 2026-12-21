@@ -42,7 +42,7 @@
     var n = ogeler.length;
     if (!n) return;
     var w = dunya.clientWidth;
-    var rx = w * 0.34, ry = w * 0.045;
+    var rx = w * 0.31, ry = w * 0.04;
     for (var i = 0; i < n; i++) {
       var a = aci + (i * Math.PI * 2) / n;
       var z = Math.cos(a); // 1 önde, -1 arkada
@@ -62,7 +62,9 @@
     raf = 0;
     var dt = son ? Math.min(64, zaman - son) : 16;
     son = zaman;
-    if (!surukle && zaman > bekle && !azHareket.matches) {
+    // Aşağıdaki ürün vitrini sürüklenirken (html.c3d-hareket) halka kare çizmez: parmak altındaki vitrin akıcı kalsın.
+    if (document.documentElement.classList.contains("c3d-hareket")) { son = 0; }
+    else if (!surukle && zaman > bekle && !azHareket.matches) {
       hiz += (hedefHiz - hiz) * 0.04;
       aci -= hiz * dt;
       ciz();
@@ -92,7 +94,7 @@
       kok.classList.add("sr--surukle");
     }
     if (!kaydi) return;
-    var rx = dunya.clientWidth * 0.34;
+    var rx = dunya.clientWidth * 0.31;
     var simdi = performance.now();
     var adim = (e.clientX - surukle.son) / rx;
     hiz = -adim / Math.max(8, simdi - surukle.t);
@@ -130,7 +132,7 @@
   });
 
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (g) { gorunur = g[0].isIntersecting; if (gorunur) baslat(); }, { rootMargin: "80px" }).observe(sahne);
+    new IntersectionObserver(function (g) { gorunur = g[0].isIntersecting; if (gorunur) baslat(); }, { rootMargin: "0px" }).observe(sahne);
   }
   document.addEventListener("visibilitychange", baslat);
   addEventListener("resize", ciz, { passive: true });
