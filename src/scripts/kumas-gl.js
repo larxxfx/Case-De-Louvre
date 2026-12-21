@@ -10,17 +10,25 @@
 (function () {
   // amp: bükülme, frek: kıvrım sıklığı, isik: ışık gücü, kis: genel parlaklık, sure: döngü (sn), dokuma: lif dokusu,
   // kar: kar, yon: akış yönü, ayna: dokuyu aynala, olcek/kx/ky: kesit (yakınlık ve kaydırma), zoom: döngü boyunca yavaş yakınlaşma
+  // Hareket uyumu (21 Aralık 2026): bütün sahneler aynı döngü süresini (SURE), aynı akış yönünü ve aynı duvar saatini kullanır.
+  // Faz sayfa açılışından değil gerçek saatten hesaplanır; sayfalar arasında geçince kumaş kaldığı yerden aynı ritimle sürer,
+  // aynı sayfadaki bölümler de birbiriyle aynı anda kıvrılır. Üst bantlar (anagiris, katalog, urun) aynı dalga ayarındadır.
+  var SURE = 30, BANT = { amp: 0.014, frek: 0.9 };
   var PRESETS = {
-    giris: { amp: 0.0065, frek: 1.15, isik: 0.42, kis: 1.0, sure: 26, yon: 1 },
-    anagiris: { amp: 0.016, frek: 0.9, isik: 0.5, kis: 1.0, sure: 30, yon: 1 },
-    katalog: { amp: 0.007, frek: 0.75, isik: 0.22, kis: 0.72, sure: 44, yon: -1, olcek: 1.15, ky: 0.06 },
-    showroom: { amp: 0.009, frek: 0.85, isik: 0.3, kis: 0.62, sure: 40, yon: 1, ayna: 1, olcek: 1.05 },
-    urun: { amp: 0.006, frek: 0.7, isik: 0.2, kis: 0.6, sure: 48, yon: -1, olcek: 1.35, kx: 0.12, ky: 0.08, zoom: 0.06 },
-    yilbasi: { amp: 0.012, frek: 1.0, isik: 0.46, kis: 0.95, sure: 32, kar: 1, yon: 1, olcek: 1.1, kx: -0.05 },
-    koleksiyon: { amp: 0.011, frek: 1.45, isik: 0.38, kis: 0.9, sure: 28, dokuma: 0.9, yon: -1, ayna: 1, olcek: 1.25 },
-    hakkimizda: { amp: 0.006, frek: 0.65, isik: 0.24, kis: 0.7, sure: 50, yon: 1, ayna: 1, olcek: 1.45, kx: 0.15, ky: -0.1 },
-    iletisim: { amp: 0.005, frek: 0.6, isik: 0.18, kis: 0.55, sure: 56, yon: -1, olcek: 1.6, kx: -0.18, ky: 0.12 },
+    giris: { amp: 0.0065, frek: 1.15, isik: 0.42, kis: 1.0 },
+    anagiris: { amp: BANT.amp, frek: BANT.frek, isik: 0.5, kis: 1.0 },
+    katalog: { amp: BANT.amp, frek: BANT.frek, isik: 0.3, kis: 0.72, olcek: 1.15, ky: 0.06 },
+    showroom: { amp: 0.009, frek: 0.85, isik: 0.3, kis: 0.62, ayna: 1, olcek: 1.05 },
+    urun: { amp: BANT.amp, frek: BANT.frek, isik: 0.26, kis: 0.6, olcek: 1.35, kx: 0.12, ky: 0.08 },
+    yilbasi: { amp: 0.012, frek: 1.0, isik: 0.46, kis: 0.95, kar: 1, olcek: 1.1, kx: -0.05 },
+    koleksiyon: { amp: 0.011, frek: 1.45, isik: 0.38, kis: 0.9, dokuma: 0.9, ayna: 1, olcek: 1.25 },
+    hakkimizda: { amp: 0.006, frek: 0.65, isik: 0.24, kis: 0.7, ayna: 1, olcek: 1.45, kx: 0.15, ky: -0.1 },
+    iletisim: { amp: 0.005, frek: 0.6, isik: 0.18, kis: 0.55, olcek: 1.6, kx: -0.18, ky: 0.12 },
   };
+  Object.keys(PRESETS).forEach(function (k) { PRESETS[k].sure = SURE; PRESETS[k].yon = 1; });
+  // Ortak saat: performance.now() + sayfanın açıldığı an = duvar saati (ms). Her sayfada aynı değeri verir.
+  var SAAT0 = Date.now() - performance.now();
+  var saat = function (now) { return (SAAT0 + now) / 1000; };
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
   if (reduce || saveData) return;
@@ -56,12 +64,12 @@
     return new Promise(function (res, rej) { var im = new Image(); im.decoding = "async"; im.onload = function () { res(im); }; im.onerror = rej; im.src = src; });
   }
 
-  // Sürükleme ya da dokunma sürerken kumaş çizilmez: ana iş parçacığı kullanıcının hareketine ayrılır (vitrin, galeri, kaydırma).
-  // Kumaş yavaş hareket ettiği için birkaç yüz milisaniyelik duraklama fark edilmez; parmak kalkınca kaldığı yerden sürer.
+  // Dokunma ve sürükleme sırasında kumaş durmaz (21 Aralık 2026): durup yeniden başlaması "takılma" gibi görünüyordu.
+  // Çizim tek bir dörtgen ve hafif bir gölgelendiricidir; ana iş parçacığını meşgul etmez. Yalnızca ağır kurulum
+  // (gölgelendirici derleme, doku yükleme) parmak ekrandayken ertelenir.
   var basili = false, devam = [], bekle = 0;
   var bas = function () { clearTimeout(bekle); basili = true; };
-  // parmak kalktıktan sonra vitrin/galeri kendi yerine otururken de bekler (momentum)
-  var birak = function () { if (!basili) return; clearTimeout(bekle); bekle = setTimeout(function () { basili = false; devam.forEach(function (f) { f(); }); }, 700); };
+  var birak = function () { if (!basili) return; clearTimeout(bekle); bekle = setTimeout(function () { basili = false; }, 300); };
   addEventListener("pointerdown", bas, { capture: true, passive: true });
   ["pointerup", "pointercancel", "blur"].forEach(function (t) { addEventListener(t, birak, { capture: true, passive: true }); });
   // Ağır kurulum (gölgelendirici derleme, doku yükleme) tarayıcı boşa çıkınca ve hareket yokken yapılır.
@@ -105,7 +113,7 @@
       var W = document.documentElement.clientWidth;
       if (W !== kurdeleW || !kurdeleV) { kurdeleW = W; kurdeleV = Math.max(560, innerHeight); }
       var V = kurdeleV, r = el.getBoundingClientRect(), ex = r.left + scrollX, ey = r.top + scrollY;
-      var t = window._kurdeleT != null ? window._kurdeleT : performance.now() / 1000;
+      var t = window._kurdeleT != null ? window._kurdeleT : saat(performance.now()) % 86400; // ortak saat (günlük), sayfalar arasında kesintisiz
       // yalnızca bu sahnenin düşey aralığına yakın yol parçası hesaplanır
       var adim = V * 0.92, k0 = Math.floor((ey - V) / adim) - 1, k1 = Math.ceil((ey + r.height + V) / adim) + 1;
       var X = [], Y = [];
@@ -174,8 +182,10 @@
     };
     var pos = getComputedStyle(img).objectPosition.split(" ").map(function (s) { return parseFloat(s) / 100; });
     var kucuk = matchMedia("(pointer: coarse), (max-width: 820px)").matches;
-    var maxFps = kucuk ? 30 : 60, olcek = kucuk ? 0.75 : 1;
-    var on = false, vis = !document.hidden, raf = 0, t0 = performance.now(), last = 0, last0 = 0, iw = 1, ih = 1, ready = false;
+    // 60 fps hedeflenir; cihaz yetişemiyorsa (ortalama kare aralığı > 24 ms) düzenli 30 fps'e iner: düzensiz atlanan kare
+    // yerine eşit aralıklı kareler takılma hissi vermez. Faz zamana bağlı olduğu için hız iki durumda da aynıdır.
+    var maxFps = 60, olcek = kucuk ? 0.75 : 1, yavasKare = 0;
+    var on = false, vis = !document.hidden, raf = 0, last = 0, last0 = 0, iw = 1, ih = 1, ready = false;
     var resize = function () {
       pos = getComputedStyle(img).objectPosition.split(" ").map(function (x) { return parseFloat(x) / 100; }); // odak noktası ekran boyutuna göre
       var r = el.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, kucuk ? 1.5 : 2) * olcek;
@@ -184,12 +194,13 @@
     };
     var frame = function (now) {
       raf = 0;
-      if (!on || !vis || basili) return;
+      if (!on || !vis) return;
       raf = requestAnimationFrame(frame);
       if (now - last < 1000 / maxFps - 2) return;
       last = now;
-      var ph = el._kumasFaz != null ? el._kumasFaz : ((now - t0) / 1000 / P.sure) % 1; // _kumasFaz: test ve ekran görüntüsü için sabit faz
+      var ph = el._kumasFaz != null ? el._kumasFaz : (saat(now) / P.sure) % 1; // _kumasFaz: test ve ekran görüntüsü için sabit faz
       if (last0) el._kumasMs = (el._kumasMs || 0) * 0.9 + (now - last0) * 0.1; // ortalama kare aralığı (ms)
+      if (maxFps === 60 && el._kumasMs > 24 && ++yavasKare > 90) maxFps = 30;
       last0 = now;
       gl.uniform2f(U.R, cv.width, cv.height); gl.uniform2f(U.I, iw, ih); gl.uniform2f(U.O, pos[0] || 0.5, pos[1] || 0.5);
       gl.uniform1f(U.ph, ph); gl.uniform1f(U.amp, P.amp); gl.uniform1f(U.frek, P.frek); gl.uniform1f(U.isik, P.isik);
@@ -200,7 +211,7 @@
       if (!ready) { ready = true; el.classList.add("kumas-hazir"); cv.classList.add("is-hazir"); }
       el._kumasKare = (el._kumasKare || 0) + 1;
     };
-    var start = function () { if (!raf && on && vis && !basili) raf = requestAnimationFrame(frame); };
+    var start = function () { if (!raf && on && vis) raf = requestAnimationFrame(frame); };
     devam.push(start);
     var kaynak = img.currentSrc || img.src;
     var maske = el.dataset.kumasMaske ? el.dataset.kumasMaske.replace("{kadraj}", /dikey/.test(kaynak) ? "dikey" : "yatay") : null;

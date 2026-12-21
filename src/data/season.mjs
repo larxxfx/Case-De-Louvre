@@ -11,10 +11,11 @@ export const season = {
   // Kış kampanyası bölümü (hero'nun hemen altı): üçlü görsel + kısa metin. Görseller marka sahibinin verdiği
   // kampanya fotoğraflarıdır (tools/prepare_season.py). İndirim, stok ya da "sınırlı üretim" iddiası yazılmaz.
   kampanya: {
-    eyebrow: "KIŞ KOLEKSİYONU",
+    // 21 Aralık 2026: hero ile aynı başlık ve düğme yazısı tekrar etmesin diye üst etiket ve düğme yazısı değişti.
+    eyebrow: "YILBAŞI SEÇKİSİ",
     title: "Yılbaşı’na Özel",
     text: "Zamansız detaylar, kışın zarafetiyle buluşuyor.",
-    cta: { label: "Koleksiyonu Keşfet", href: "urunler/" },
+    cta: { label: "Tüm Ürünleri Gör", href: "urunler/" },
     panels: [
       { name: "kis-doku", widths: [840, 560], size: [840, 1050], caption: "Doku", alt: "Ekose desenli kılıfın dokusu, karlı taş basamak üzerinde yakın çekim" },
       { name: "kis-elde", widths: [446], size: [446, 557], caption: "Günlük", alt: "Bordo paltolu bir el, ekose desenli kılıfı tutarken" },

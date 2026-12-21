@@ -6,7 +6,7 @@ import { icon } from "./icons.mjs";
 export function orderStepsSection() {
   const steps = order.steps
     .map(
-      (s) => `<li class="step"><span class="step__icon">${icon(s.icon)}</span><span class="step__no">${esc(s.no)}</span><p class="step__text">${esc(s.text)}</p></li>`,
+      (s) => `<li class="step"><span class="step__icon">${icon(s.icon)}</span><span class="step__no" aria-hidden="true">${esc(s.no)}</span><p class="step__text">${esc(s.text)}</p></li>`,
     )
     .join("");
   return `<section class="order" id="siparis" aria-labelledby="order-title">

@@ -84,10 +84,10 @@ export function orderButton(p) {
   if (p.stock === "out")
     return `<button class="btn btn--cream order-btn" type="button" disabled>${icon("bag")}<span>Tükendi</span></button><p class="order-note">Bu ürün şu anda stokta yok.</p>`;
   if (notListed(p))
-    return `<a class="btn btn--outline order-btn" ${ext(site.instagram.url)}>${icon("bag")}<span>Instagram’dan Bilgi Al</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Bu model henüz Shopier mağazamıza eklenmedi; fiyat ve renk seçenekleri için Instagram’dan ya da <a href="mailto:${site.email}">${site.email}</a> adresinden bize yazın.</p>`;
+    return `<a class="btn btn--outline order-btn" ${ext(site.instagram.url)}>${icon("bag")}<span>Instagram’dan Bilgi Al</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a><p class="order-note">Bu model henüz Shopier mağazamıza eklenmedi; fiyat ve renk seçenekleri için Instagram’dan ya da <a href="mailto:${site.email}">${site.email}</a> adresinden bize yazın.</p>`;
   if (p.shopierUrl)
-    return `<a class="btn btn--cream order-btn" ${ext(p.shopierUrl)}>${icon("bag")}<span>Shopier’de Sipariş Ver</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Ödeme ve teslimat Shopier üzerinden güvenle yapılır.</p>`;
-  return `<a class="btn btn--outline order-btn" ${ext(SHOPIER_STORE)}>${icon("bag")}<span>Shopier Mağazasında İncele</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Bu ürünün Shopier bağlantısı yakında eklenecek; şimdilik mağaza sayfasında bulabilirsiniz.</p>`;
+    return `<a class="btn btn--cream order-btn" ${ext(p.shopierUrl)}>${icon("bag")}<span>Shopier’de Sipariş Ver</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a><p class="order-note">Ödeme ve teslimat Shopier üzerinden güvenle yapılır.</p>`;
+  return `<a class="btn btn--outline order-btn" ${ext(SHOPIER_STORE)}>${icon("bag")}<span>Shopier Mağazasında İncele</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a><p class="order-note">Bu ürünün Shopier bağlantısı yakında eklenecek; şimdilik mağaza sayfasında bulabilirsiniz.</p>`;
 }
 
 export function gallery(p, media) {

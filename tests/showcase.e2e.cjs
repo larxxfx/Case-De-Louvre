@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Ana sayfa giriş vitrini testi (16 Aralık 2026): bordo kadife zemin önünde gerçek ürün çekimi (A-13). Fotoğraf kırpılmıyor,
-// logo/menü/metinlerle çakışmıyor, yatay taşma yok; vitrinde teşhir kaidesi görseli (16 Aralık 2026).
+// Ana sayfa giriş vitrini testi (21 Aralık 2026): yaşayan kadife zemin önünde üç gerçek ürün çekimi (tek ürün değil).
+// Kartlar ekranda, birbirinden farklı ürünler, her biri kendi ürün sayfasına gidiyor; logo/menü/metinlerle çakışmıyor,
+// yatay taşma yok.
 // Gerçek site derlemesi (dist/) kullanılır. Chromium emülasyonudur; gerçek Safari testi değildir.
 // Kullanım: node tools/build.mjs && node tests/showcase.e2e.cjs
 const http = require("node:http");
@@ -34,17 +35,17 @@ const ov = (a, b) => !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.botto
     p.on("pageerror", (e) => errs.push(e.message));
     p.on("response", (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url()}`));
     await p.goto(url, { waitUntil: "networkidle" });
-    await p.waitForFunction(() => { const i = document.querySelector(".hv__kaide img"); return i && i.complete && i.naturalWidth > 0; });
+    await p.waitForFunction(() => { const i = [...document.querySelectorAll(".hv__kart img")]; return i.length === 3 && i.every((x) => x.complete && x.naturalWidth > 0); });
     await p.evaluate(() => document.fonts.ready);
     const g = await p.evaluate(() => {
       const r = (e) => e.getBoundingClientRect().toJSON();
-      const img = document.querySelector(".hv__kaide img");
-      const ir = r(img);
+      const kartlar = [...document.querySelectorAll(".hv__kart")];
       return {
-        src: img.currentSrc,
-        oran: Math.abs(ir.width / ir.height - img.naturalWidth / img.naturalHeight),
-        fit: getComputedStyle(img).objectFit,
-        foto: ir, cerceve: r(document.querySelector(".hv__kaide")),
+        n: kartlar.length,
+        href: kartlar.map((k) => new URL(k.querySelector("a").getAttribute("href"), location.href).pathname),
+        ad: kartlar.map((k) => k.querySelector(".hv__kart-ad").textContent.trim()),
+        foto: kartlar.map((k) => r(k.querySelector(".hv__kart-foto"))),
+        vitrin: r(document.querySelector(".hv__kartlar")),
         metin: [...document.querySelectorAll(".hv__metin > *")].map(r),
         brand: r(document.querySelector(".brand")),
         nav: [...document.querySelectorAll(".site-header a, .site-header button")].filter((e) => e.offsetParent && getComputedStyle(e).visibility === "visible").map(r),
@@ -52,11 +53,12 @@ const ov = (a, b) => !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.botto
         vw: innerWidth,
       };
     });
-    ok(/\/assets\/img\/vitrin-kaide-/.test(g.src), "teşhir kaidesi görseli (marka sahibinin vitrin görseli) kullanılıyor");
-    ok(g.oran < 0.01 && g.fit !== "cover", `fotoğraf kırpılmıyor, oranı korunuyor (fark ${g.oran.toFixed(4)})`);
-    ok(g.cerceve.left >= 0 && g.cerceve.right <= g.vw, "teşhir görseli ekranın içinde");
-    ok(!g.metin.some((m) => ov(m, g.cerceve)), "metinler ve düğme fotoğrafın üstüne binmiyor");
-    ok(!ov(g.brand, g.cerceve) && !g.nav.some((n) => ov(n, g.cerceve)), "logo ve menü fotoğrafla çakışmıyor");
+    ok(g.n === 3 && new Set(g.href).size === 3, `girişte üç farklı ürün (${g.ad.join(" · ")})`);
+    ok(g.href.every((h) => /^\/urunler\/[a-z0-9-]+\/$/.test(h)), "kartlar ürün sayfalarına gidiyor");
+    for (const h of g.href) { const res = await p.request.get(new URL(h, url).href); ok(res.status() === 200, `${h} açılıyor`); }
+    ok(g.foto.every((f) => f.left >= -12 && f.right <= g.vw + 12 && f.width > 60), "kartlar ekranın içinde ve görünür boyutta");
+    ok(!g.metin.some((m) => ov(m, g.vitrin)), "metinler ve düğme ürünlerin üstüne binmiyor");
+    ok(!ov(g.brand, g.vitrin) && !g.nav.some((n) => ov(n, g.vitrin)), "logo ve menü ürünlerle çakışmıyor");
     ok(g.ow <= 0, "yatay taşma yok");
     ok(errs.length === 0, `sayfa hatası yok ${errs.join(" | ")}`);
     await c.close();

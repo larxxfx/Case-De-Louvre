@@ -2,13 +2,15 @@ import { esc } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { productImage } from "./catalog.mjs";
 
-// Üç cihaz ailesi (16 Aralık 2026): ILUMA PRIME (geniş dikdörtgen tutucu), ILUMA (oval kapaklı tutucu), ILUMA ONE (tek
+// Üç cihaz ailesi ve aksesuarlar (16 / 21 Aralık 2026): ILUMA PRIME (geniş dikdörtgen tutucu), ILUMA (oval kapaklı tutucu), ILUMA ONE (tek
 // parça çubuk). Her kartın görseli o aileden gerçek bir ürün çekimi (kırpılmaz, oranı 3:2); kart katalogda ilgili modeli açar.
 // Sayılar katalogdan hesaplanır (i serisi kendi ailesine dahil).
 const AILELER = [
   { id: "iluma-prime", label: "ILUMA PRIME", uyeler: ["iluma-prime", "iluma-i-prime"], foto: "iluma-prime-kilif-a-17" },
   { id: "iluma", label: "ILUMA", uyeler: ["iluma", "iluma-i"], foto: "iluma-yilan-desenli-deri-kilif-b-4" },
   { id: "iluma-one", label: "ILUMA ONE", uyeler: ["iluma-one", "iluma-i-one"], foto: "iluma-one-cizgili-kumas-kilif-c-34" },
+  // 21 Aralık 2026: aksesuarlar da kart oldu; kart sayılarının toplamı sayfadaki ürün sayısına eşittir.
+  { id: "aksesuar", label: "AKSESUARLAR", uyeler: ["aksesuar"], foto: "iqos-deri-kutu-d-7" },
 ];
 
 export function collectionsSection({ products, media }) {

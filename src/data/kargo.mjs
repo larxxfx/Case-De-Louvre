@@ -14,10 +14,17 @@ export const tlYaz = (k) => {
 export const esikMetni = () => `${tlYaz(UCRETSIZ_KARGO_ESIK_KURUS)} ve Üzeri Siparişlerde Ücretsiz Kargo`;
 export const urunNotu = () => `${tlYaz(UCRETSIZ_KARGO_ESIK_KURUS)} ve üzeri siparişlerde ücretsiz kargo.`;
 
-/** Sepet toplamına (kuruş) göre durum: sepet altyapısı eklendiğinde bu hesap kullanılır. */
+/** Seçim listesi toplamına (kuruş) göre durum. Aynı hesap tarayıcıda src/scripts/kargo.js içinde de yapılır (eşik sayfadan okunur). */
 export function kargoDurumu(toplamKurus, esik = UCRETSIZ_KARGO_ESIK_KURUS) {
   const t = Math.max(0, Math.round(toplamKurus));
   if (t >= esik) return { ucretsiz: true, kalanKurus: 0, mesaj: "Tebrikler! Kargonuz ücretsiz." };
   const kalan = esik - t;
   return { ucretsiz: false, kalanKurus: kalan, mesaj: `Ücretsiz kargo için ${tlYaz(kalan)} daha ekleyin.` };
+}
+
+/** Tek ürünün fiyatına (TL) göre ürün sayfası notu (21 Aralık 2026). Fiyat doğrulanmadıysa genel eşik notu. */
+export function urunKargoDurumu(fiyatTl) {
+  if (fiyatTl == null) return { metin: urunNotu(), ucretsiz: false };
+  const d = kargoDurumu(kurus(fiyatTl));
+  return d.ucretsiz ? { metin: "Bu ürünle kargonuz ücretsiz.", ucretsiz: true } : { metin: `Bu ürüne ${tlYaz(d.kalanKurus)} daha eklerseniz kargonuz ücretsiz.`, ucretsiz: false };
 }

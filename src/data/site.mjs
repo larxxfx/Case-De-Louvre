@@ -94,7 +94,7 @@ export const banner = {
   title: "SHOPIER’DA SATIŞ",
   text: "Tüm ürünlerimizi Shopier mağazamız üzerinden inceleyebilir ve sipariş verebilirsiniz.",
   cta: { label: "SHOPIER MAĞAZAMIZA GİT", href: SHOPIER_STORE },
-  alt: "Bordo kadife ve koyu mermer üzerinde leopar desenli kılıf ile kahverengi deri kılıf",
+  alt: "Solda mermer kaide üzerinde kırmızı kapitone ILUMA PRIME kılıf, sağda taş zemin üzerinde taba dikişli deri ILUMA kılıf seti",
 };
 
 // Dijital butik (/butik/). Marka adı hukuki inceleme bitene kadar geçicidir: yalnızca buradan değişir.

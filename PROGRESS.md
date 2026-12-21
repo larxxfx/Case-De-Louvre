@@ -116,3 +116,12 @@
 - `tools/check.mjs` artık derlenmiş sayfalarda eski marka adını arar (gerçek dış adresler hariç).
 - Değişmeyenler (sahibin kararı gerekir): casedelouvre.com alan adı, Instagram @casedelouvre, casedelouvre@gmail.com, Shopier mağaza adresi, Cloudflare Worker adı.
 - Testler: check, npm test, entrance, showcase, carousel, season, viewer360 perf, boutique, kalite kapısı geçti.
+
+## 21 Aralık 2026 · Mağaza yenileme: giriş görselleri, üçlü vitrin, kumaş uyumu, kargo çubuğu
+- Giriş (`/`): marka sahibinin iki yeni görseli (`design/reference/referans-10/11`, `tools/prepare_giris_gorsel.py`). Dikey ekranda dikey, yatay ekranda yatay görsel. Ölçek formülü (`entrance.css`) görseli esnetmeden ekranı doldurur, yalnızca kenarlardan kırpar; tente, marka adı, slogan ve "KOLEKSİYONU KEŞFET" düğmesi her ekranda bütünüyle görünür. Çok geniş/uzun ekranda kenarlar görselin bulanık hâliyle dolar. Düğmenin üstünde gerçek bağlantı → /magaza/.
+- /magaza/ hero: tek teşhir görseli yerine üç gerçek ürün kartı (B-4, A-13, C-51), her biri ürün sayfasına gider; kartlar yalnızca transform ile çok yavaş süzülür.
+- Yaşayan kumaş (`kumas-gl.js`): bütün sahneler aynı döngü süresi, aynı yön ve duvar saatiyle çalışır (sayfa değişince kumaş aynı ritimle sürer; üst bantlar aynı dalga ayarında). Dokunma/sürükleme sırasında kumaşın durması kaldırıldı (takılma). 60 fps; cihaz yetişemezse eşit aralıklı 30 fps.
+- Shopier afişi: leopar desenli görsel yerine A-19 (kırmızı kapitone) ve B-15 (taba dikişli deri) çekimleri (`tools/prepare_promo_urun.py`).
+- Koleksiyonlar: Aksesuarlar kartı eklendi (kart toplamı = ürün sayısı, 91). Yılbaşı bölümünün üst etiketi ve düğmesi hero ile tekrar etmesin diye değişti. Sipariş adım numaraları ekran okuyucuda tekrar okunmuyor; "yeni sekmede açılır" notlarından önce boşluk.
+- Ücretsiz kargo: ürün sayfasında fiyata göre not ("Bu ürüne X TL daha eklerseniz…"), fiyatı doğrulanmış ürünlerde "Seçimlerime ekle" ve alt kısımda eşiğe kalan tutarı gösteren çubuk (`kargo-bar.mjs`, `kargo.js`; localStorage). Fiyatlar henüz yok, bu yüzden şu an yalnızca genel not görünür. Kargo ücretinin gerçekten sıfırlanması Shopier ayarıdır.
+- Açık: shopier.com/casedelouvre "Dükkan sayfası aktif değil" (21 Aralık 2026) — Shopier bağlantıları bu sayfaya gidiyor. Fiyat, teslimat süresi, iade ve ödeme bilgisi sahipten bekleniyor.

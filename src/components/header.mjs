@@ -23,7 +23,7 @@ export function header({ root = "", current = "" } = {}) {
     </a>
     <a class="btn btn--outline site-header__shop" ${ext(site.shopier.url)}>
       <span class="site-header__shop-text">Shopier’de İncele</span>${icon("arrowUpRight")}
-      <span class="sr-only">(yeni sekmede açılır)</span>
+      <span class="sr-only"> (yeni sekmede açılır)</span>
     </a>
   </div>
 </header>`;

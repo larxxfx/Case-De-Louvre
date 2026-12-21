@@ -44,7 +44,7 @@ const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(
 const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique") || n === "showroom") ? [...names, "season-snow"] : names);
 const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
-const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin"];
+const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "kargo"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
 const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);
@@ -104,8 +104,8 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: "" }));
-await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "akis"]), products, media, butik: BUTIK }));
-await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
+await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "akis", "kargo"]), products, media, butik: BUTIK }));
+await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel", "kargo"]), products, media, butik: BUTIK }));
 if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
@@ -128,7 +128,7 @@ if (SHOWROOM) for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), s
 if (SHOWROOM && SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
 // Deneyim prototipi sahibin ürününe (EXPERIENCE_SLUG) göre kurulu; ürün fotoğraf beklerken üretilmez
 if (DENEYIM && curated.some((p) => p.slug === EXPERIENCE_SLUG)) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
-const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
+const productJs = await js(["menu", "gallery", "viewer360", "product-motion", "kargo"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
 // Cloudflare Pages: 404.html varsa bilinmeyen adresler 404 döner (yoksa ana sayfa 200 ile sunulur).

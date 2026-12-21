@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Ücretsiz kargo hesabı (src/data/kargo.mjs): eşik senaryoları ve kuruş hassasiyeti. Kullanım: node tests/kargo.test.mjs
-import { kargoDurumu, kurus, tlYaz, UCRETSIZ_KARGO_ESIK_KURUS } from "../src/data/kargo.mjs";
+import { kargoDurumu, kurus, tlYaz, urunKargoDurumu, UCRETSIZ_KARGO_ESIK_KURUS } from "../src/data/kargo.mjs";
 let f = 0;
 const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) f++; };
 ok(UCRETSIZ_KARGO_ESIK_KURUS === 200000, "eşik 2.000 TL");
@@ -18,4 +18,8 @@ const kalem = [{ f: kurus(775), adet: 2 }];
 ok(kargoDurumu(kalem.reduce((a, k) => a + k.f * k.adet, 0)).mesaj.includes("450 TL"), "2 × 775 TL → 450 TL daha");
 kalem[0].adet = 3; ok(kargoDurumu(kalem.reduce((a, k) => a + k.f * k.adet, 0)).ucretsiz, "adet 3 → ücretsiz");
 kalem.length = 0; ok(kargoDurumu(0).kalanKurus === 200000, "sepet boşalınca 2.000 TL daha");
+// ürün sayfası notu
+ok(urunKargoDurumu(null).metin === "2.000 TL ve üzeri siparişlerde ücretsiz kargo.", "fiyatsız ürün → genel not");
+ok(urunKargoDurumu(1450).metin === "Bu ürüne 550 TL daha eklerseniz kargonuz ücretsiz.", "1.450 TL → 550 TL daha");
+ok(urunKargoDurumu(2000).ucretsiz && urunKargoDurumu(2400).metin === "Bu ürünle kargonuz ücretsiz.", "2.000 TL ve üzeri → ücretsiz");
 console.log(f ? `${f} test başarısız.` : "Tüm testler geçti."); process.exit(f ? 1 : 0);

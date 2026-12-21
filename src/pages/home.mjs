@@ -1,8 +1,9 @@
 import { site, products as homeCards } from "../data/site.mjs";
 import { layout } from "../layout.mjs";
 import { heroVitrin } from "../components/hero.mjs";
-// Giriş vitrinindeki gerçek ürün çekimi: ILUMA PRIME kırmızı deri kılıf (A-13), bordo kadife önünde taş zemin
-const HERO_URUN = "iluma-prime-kilif-a-13";
+// Giriş vitrinindeki gerçek ürün çekimleri (21 Aralık 2026, sırayla sol · orta · sağ): ILUMA yılan desenli deri (B-4),
+// ILUMA PRIME kırmızı deri (A-13), ILUMA ONE kahve pul desenli (C-51). Üç cihaz ailesinden birer ürün.
+const HERO_URUNLER = ["iluma-yilan-desenli-deri-kilif-b-4", "iluma-prime-kilif-a-13", "iluma-one-parlak-kilif-c-51"];
 import { season } from "../data/season.mjs";
 import { seasonCampaignSection } from "../components/season-campaign.mjs";
 import { presentationSection } from "../components/presentation.mjs";
@@ -16,7 +17,7 @@ import { icon } from "../components/icons.mjs";
 // Sıra (12 Aralık 2026 talimatı): hero → ürünler → Yılbaşı'na Özel → koleksiyonlar ve Hakkımızda → nasıl sipariş → Shopier → alt bilgi.
 // Ana sayfa (onaylı tasarım; yapısı değiştirilmez). Ürünler bölümü: model bazlı 3D vitrin (9 Aralık 2026 talimatı).
 export function homePage({ css, js, products, media, butik = false }) {
-  const heroProduct = products.find((p) => p.slug === HERO_URUN);
+  const heroUrunler = HERO_URUNLER.map((s) => products.find((p) => p.slug === s)).filter(Boolean);
   // Mağaza ana sayfası /magaza/ adresinde (kök adres: mağaza giriş ekranı, src/pages/entrance.mjs).
   const html = layout({
     root: "../",
@@ -42,7 +43,7 @@ export function homePage({ css, js, products, media, butik = false }) {
         },
       ],
     },
-    main: `${heroVitrin({ product: heroProduct, media: heroProduct ? media[heroProduct.slug] : null })}
+    main: `${heroVitrin({ urunler: heroUrunler, media })}
 <section class="home-products${season.aktif ? " kup" : ""}" id="tum-urunler" aria-labelledby="home-products-title">
 ${season.aktif ? kupDeko() : ""}  <div class="container">
     ${season.aktif ? `<span class="kup__fleur" aria-hidden="true">${icon("fleur")}</span>` : ""}<h2 class="section-rule" id="home-products-title"><span>ÜRÜNLER</span></h2>
