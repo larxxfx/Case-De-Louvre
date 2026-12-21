@@ -75,3 +75,12 @@ Source: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketi
 - **offers:** campaign and offer design.
 
 The upstream repository also lists paid partner tools (schedulers, ad managers, analytics). Those are not part of this project; ask the user before suggesting any paid service. The approved brand, product and pricing rules in CLAUDE.md take precedence over generic marketing advice, and no claim about a product goes into copy unless it is supported by the product data.
+
+## Shared skills across all projects
+
+These are copied unchanged into `.claude/skills/` so every project has the same set. Sources and licenses:
+
+- claude-md-improver and the `/revise-claude-md` command (`.claude/commands/`): [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) `plugins/claude-md-management` at `c9308d8` (2026-12-18), Apache-2.0 (`.claude/skills/LICENSE-claude-md-management`). Keeps CLAUDE.md in line with the code.
+- yt-package, yt-retention, yt-shorts, yt-viral, yt-script, yt-edit: [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) at `a2feb21` (2026-09-16), MIT (`.claude/skills/LICENSE-youtube-agent-skill`). Video packaging and analysis; nothing is published.
+- humanizer: [blader/humanizer](https://github.com/blader/humanizer) at `772ddef` (2026-12-20), MIT (`.claude/skills/LICENSE-humanizer`). English prose only.
+- insecure-defaults: [trailofbits/skills](https://github.com/trailofbits/skills), CC-BY-SA-4.0, enabled as a plugin in `.claude/settings.json` (not copied). It runs many parallel sweeps, so use it only for work that touches security settings. Loading in the iPad cloud session has not been tested yet.
