@@ -41,8 +41,8 @@ main .c3d__count{color:#d9b57a}
 main .c3d .c3d__link{border:1.5px solid #d8b57c;border-radius:18px;background:#1a0407;box-shadow:0 0 0 1px rgba(224,187,132,.16),0 26px 54px -22px rgba(0,0,0,.95)}
 main .c3d .c3d__card.is-active .c3d__link{border-color:#ecc98e;box-shadow:0 0 0 1px rgba(236,201,142,.34),0 0 38px -6px rgba(224,187,132,.42),0 32px 64px -22px rgba(0,0,0,.95)}
 main .c3d .c3d__link::after{border-radius:16.5px}
-main .c3d .c3d__media{margin:0;border-radius:16.5px 16.5px 0 0;overflow:hidden;isolation:isolate}
-main .c3d .c3d__media::after{content:"";position:absolute;inset:6px 6px 0;z-index:2;border:1px solid rgba(240,214,166,.58);border-bottom:0;border-radius:11px 11px 0 0;box-shadow:inset 0 0 0 1px rgba(26,4,7,.18);pointer-events:none}
+main .c3d .c3d__media{margin:0;border-radius:16.5px 16.5px 0 0;overflow:hidden}
+main .c3d .c3d__media::after{content:"";position:absolute;inset:6px 6px 0;z-index:2;border:1px solid rgba(240,214,166,.58);border-bottom:0;border-radius:11px 11px 0 0;pointer-events:none}
 main .c3d .c3d__text{margin:0;border-radius:0 0 16.5px 16.5px}
 main .c3d .c3d__thumb{position:relative;aspect-ratio:4/3;margin:0;border-radius:13px 13px 0 0;overflow:hidden;isolation:isolate}
 /* fotoğraf kırpılmaz (ürün kesilmesin): kendi bulanık kopyası yanları doldurur, koyu boşluk kalmaz */
