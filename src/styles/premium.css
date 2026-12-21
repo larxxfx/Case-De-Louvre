@@ -10,10 +10,6 @@ body{font-kerning:normal;font-variant-ligatures:common-ligatures}
 ::selection{background:#d2ae79;color:#2a0a0d}
 html{scrollbar-color:#6a1a24 #190307}
 
-/* Sayfalar arası geçiş: destekleyen tarayıcılarda (Chrome, Safari 18.2+) içerik yumuşakça değişir; ötekilerde normal geçiş */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-
 /* Düğmeye basınca hafif içe çökme (dokunma geri bildirimi) */
 .btn:active{transform:translateY(0) scale(.985);transition-duration:.08s}
 
@@ -42,7 +38,6 @@ html{scrollbar-color:#6a1a24 #190307}
 }
 
 @media (prefers-reduced-motion:reduce){
-  @view-transition{navigation:none}
   .hv__metin>*,.hv__vitrin{animation:none}
   .btn:active{transform:none}
 }
