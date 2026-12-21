@@ -126,7 +126,7 @@ async function menuTests(page, base) {
 async function supplierTests(page, base) {
   await page.goto(`${base}urunler/iluma-one-yilan-desenli-kilif-c-31/`);
   const btn = page.locator(".order-btn");
-  ok((await btn.getAttribute("href")) === "https://www.instagram.com/casedelouvre/" && !(await page.locator("text=Shopier’de Sipariş Ver").count()), "Shopier'de olmayan ürün: düğme Instagram'a, 'Sipariş Ver' yok");
+  ok((await btn.getAttribute("href")) === "https://www.instagram.com/casedeluevra/" && !(await page.locator("text=Shopier’de Sipariş Ver").count()), "Shopier'de olmayan ürün: düğme Instagram'a, 'Sipariş Ver' yok");
   ok(await page.locator(".pdp__price", { hasText: "Shopier’e yakında" }).isVisible(), "fiyat uydurulmuyor ('Shopier’e yakında')");
   ok(!(await page.locator("main", { hasText: "C-31" }).count()) && !(await page.title()).includes("C-31"), "tedarikçi kodu (C-31) müşteriye gösterilmiyor");
   // Örnek derlemede bu ürünün fotoğrafı yok (yer tutucu); gerçek fotoğraflı derlemede galeri "studio" ve contain olur
