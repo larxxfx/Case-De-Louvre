@@ -51,7 +51,9 @@ async function audit(ctx, base, url) {
       const b = img.getBoundingClientRect(); if (b.width < 2 || b.height < 2) continue;
       if (img.complete && img.naturalWidth === 0) broken.push(name(img));
       if (img.naturalWidth && getComputedStyle(img).objectFit === "fill") {
-        const k = b.width / b.height / (img.naturalWidth / img.naturalHeight);
+        // Düzen kutusu (offsetWidth/Height) dönüşümden etkilenmez: perspektifle dönen görsel (hv__dondur) yanlışlıkla
+        // "oranı bozuk" sayılmaz; gerçek esneme (CSS genişlik/yükseklik) yine yakalanır.
+        const k = (img.offsetWidth || b.width) / (img.offsetHeight || b.height) / (img.naturalWidth / img.naturalHeight);
         if (Math.abs(k - 1) > 0.03) distorted.push(`${name(img)} (oran ×${k.toFixed(2)})`);
       }
     }
