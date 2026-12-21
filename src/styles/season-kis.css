@@ -62,7 +62,7 @@
 }
 /* Telefonda: logo daha küçük */
 @media (max-width:600px){
-  .brand__mono{width:38px}
+  .brand__mono{width:46px}
   .brand__name{font-size:15px;letter-spacing:.3em}
 }
 /* Çok dar telefonlar: marka yazısı sağdaki yuvarlak Shopier düğmesine değmesin (header.css'teki dar kurallar bu katmanın altında kalır) */
