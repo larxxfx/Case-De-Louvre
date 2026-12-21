@@ -57,7 +57,8 @@
     var rad = L[1][0] + Math.random() * (L[1][1] - L[1][0]);
     return {
       x: Math.random() * W, y: fromTop ? -12 - Math.random() * 50 : Math.random() * H,
-      r: rad, sp: sprite(Math.round(rad * 2) / 2, L[4]),
+      r: rad, sp: li === 3 ? sprite(Math.round(rad * 2) / 2, L[4]) : null, // yalnız öndeki iri taneler yumuşak sprite
+
       v: L[2][0] + Math.random() * (L[2][1] - L[2][0]),
       a: L[3] * (0.72 + Math.random() * 0.28),
       ph: Math.random() * Math.PI * 2, sw: 0.35 + Math.random() * 0.9, amp: L[5][0] + Math.random() * (L[5][1] - L[5][0]),
@@ -99,6 +100,7 @@
     if (hidden()) { stop(); waitShown(); return; }
     if (dirty || t - holesAt > 400) { measure(t); dirty = false; }
     ctx.save();
+    ctx.fillStyle = "#fffaf0";
     windT += dt;
     var w = wind(windT);
     for (var i = 0; i < flakes.length; i++) {
@@ -109,7 +111,9 @@
       var x = f.x + Math.sin(f.ph) * f.amp + Math.sin(f.ph2) * f.r * 0.9;
       if (f.y - f.r * 3 > H) { flakes[i] = make(true); continue; }
       ctx.globalAlpha = f.a * (0.82 + 0.18 * Math.sin(f.tw));
-      var sp = f.sp; ctx.drawImage(sp.c, x - sp.s / 2, f.y - sp.s / 2, sp.s, sp.s);
+      var sp = f.sp;
+      if (sp) ctx.drawImage(sp.c, x - sp.s / 2, f.y - sp.s / 2, sp.s, sp.s);
+      else { ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill(); }
     }
     ctx.globalAlpha = 1;
     ctx.restore();
