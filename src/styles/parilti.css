@@ -1,0 +1,36 @@
+/* Parlak kartlar ve geçen ışık (21 Aralık 2026, sahibin notları: "kartlar basic durmasın, havalı, parlak olsun" ve ekran
+   kaydındaki Shopier bölümü ışık geçişi "tüm ürün kartlarına"). Işık şeridi kartın içinde soldan sağa süzülür, sonra bekler;
+   kartlar sırayla, aynı anda değil. Yalnızca transform canlanır; ekranda olmayan kartta durur (scripts/isik.js),
+   vitrin sürüklenirken bekler, hareket azaltma tercihinde hiç görünmez. */
+.c3d__link,.c3d__tab,.card__link,.pcard__link,.sr__model{position:relative}
+.isik{position:absolute;inset:0;z-index:5;overflow:hidden;border-radius:inherit;pointer-events:none}
+.isik::before{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:58%;
+  background:linear-gradient(90deg,rgba(255,236,200,0) 0%,rgba(255,236,200,.07) 28%,rgba(255,242,218,.3) 50%,rgba(255,236,200,.07) 72%,rgba(255,236,200,0) 100%);
+  transform:translate3d(-130%,0,0) skewX(-15deg);opacity:0}
+.isik.is-on::before{opacity:1;animation:isik-gec 7s ease-in-out infinite;animation-delay:var(--isik-gec,1.2s)}
+@keyframes isik-gec{0%{transform:translate3d(-130%,0,0) skewX(-15deg)}45%,100%{transform:translate3d(240%,0,0) skewX(-15deg)}}
+:is(.c3d__card,.c3d__tab,.collections__grid>li,.pcard,.sr__model):nth-child(4n+2) .isik{--isik-gec:2.95s}
+:is(.c3d__card,.c3d__tab,.collections__grid>li,.pcard,.sr__model):nth-child(4n+3) .isik{--isik-gec:4.7s}
+:is(.c3d__card,.c3d__tab,.collections__grid>li,.pcard,.sr__model):nth-child(4n+4) .isik{--isik-gec:6.45s}
+.c3d__card[style*="hidden"] .isik{display:none}
+html.c3d-hareket .isik::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.isik{display:none}}
+
+/* Parlaklık: altın çerçeve, üst kenarda cilalı ışık, sıcak dış parıltı */
+main .c3d__link{box-shadow:inset 0 0 0 4px #1a0407,inset 0 0 0 5px rgba(224,187,132,.42),inset 0 1px 0 6px rgba(255,236,200,.06),0 0 0 1px rgba(224,187,132,.18),0 26px 54px -22px rgba(0,0,0,.95)}
+main .c3d__card.is-active .c3d__link{border-color:#ecc98e;box-shadow:inset 0 0 0 4px #1a0407,inset 0 0 0 5px rgba(236,201,142,.7),0 0 0 1px rgba(236,201,142,.35),0 0 38px -6px rgba(224,187,132,.42),0 32px 64px -22px rgba(0,0,0,.95)}
+main .c3d__text{background:linear-gradient(180deg,rgba(255,236,200,.06),rgba(255,236,200,0) 40%),linear-gradient(180deg,#5a1120,#2a060d)}
+main .c3d__tab{border:1px solid rgba(216,178,122,.5);background:linear-gradient(180deg,rgba(255,236,200,.09),rgba(255,236,200,0) 38%),linear-gradient(180deg,#3d0a13,#1a0408);box-shadow:inset 0 1px 0 rgba(255,236,200,.16),0 14px 30px -18px rgba(0,0,0,.95);opacity:1;color:#e9d6b5}
+main .c3d__tab[aria-selected="true"]{border-color:#e6c38a;background:linear-gradient(180deg,rgba(255,236,200,.14),rgba(255,236,200,0) 42%),linear-gradient(180deg,#6a1426,#2c060e);box-shadow:inset 0 1px 0 rgba(255,236,200,.26),0 0 0 1px rgba(230,195,138,.35),0 0 30px -6px rgba(224,187,132,.45),0 18px 36px -18px rgba(0,0,0,.95);color:#fff3dc}
+main .c3d__tab:hover{border-color:#d9b57a;color:#fff3dc}
+main .c3d__count{color:#d9b57a}
+/* Koleksiyon kartları: çift altın çerçeve, cilalı üst kenar, fotoğrafta sıcak ışık */
+.collections .card__link{border:1px solid rgba(224,187,132,.62);border-radius:18px;background:linear-gradient(180deg,#3b0a13,#1a0408);
+  box-shadow:inset 0 0 0 4px #1d0409,inset 0 0 0 5px rgba(224,187,132,.3),inset 0 1px 0 rgba(255,236,200,.18),0 0 0 1px rgba(224,187,132,.12),0 28px 56px -26px rgba(0,0,0,1);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.collections .card__link:hover{transform:translateY(-5px);border-color:#ecc98e;box-shadow:inset 0 0 0 4px #1d0409,inset 0 0 0 5px rgba(236,201,142,.55),0 0 0 1px rgba(236,201,142,.3),0 0 40px -8px rgba(224,187,132,.4),0 34px 64px -26px rgba(0,0,0,1)}
+.collections .card__media{margin:5px 5px 0;border-radius:13px 13px 0 0;overflow:hidden}
+.collections .card__title{background:linear-gradient(180deg,#f6e4c2,#d2a96a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.collections .card__arrow{color:#e6c38a}
+@media (prefers-reduced-motion:reduce){.collections .card__link{transition:none}.collections .card__link:hover{transform:none}}
+/* Showroom model seçici kartları da aynı cilada */
+.sr__model{background:linear-gradient(180deg,rgba(255,236,200,.08),rgba(255,236,200,0) 40%),linear-gradient(180deg,rgba(52,10,17,.82),rgba(20,3,7,.86));box-shadow:inset 0 1px 0 rgba(255,236,200,.14),0 14px 30px -18px rgba(0,0,0,.95)}

@@ -7,7 +7,7 @@
 /* Bölüm kenarları: hareketli kumaş maskelenmez (her karede yeniden çizim, iPad'de sürüklemeyi yavaşlatıyordu);
    üstte ve altta duran iki geçiş katmanı kumaşı ve ışıkları zemine eritir. */
 .kup__sahne::before,.kup__sahne::after{content:"";position:absolute;left:0;right:0;z-index:3;height:min(160px,14%)}
-.kup__sahne::before{top:0;background:linear-gradient(180deg,var(--wine-deep),rgba(25,3,7,0))}
+.kup__sahne::before{top:0;background:linear-gradient(180deg,rgba(25,3,7,.6),rgba(25,3,7,0))} /* üst bölümün kumaşıyla birleşir: düz bant kalmaz */
 .kup__sahne::after{bottom:0;background:linear-gradient(0deg,var(--wine-deep),rgba(25,3,7,0))}
 .kup__huzme{position:absolute;top:-20%;left:50%;width:34vw;max-width:520px;height:130%;transform-origin:50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(255,222,168,.11),rgba(255,206,140,.035) 55%,transparent 85%);will-change:transform;animation:kup-salin 14s ease-in-out infinite alternate}
 .kup__huzme--1{margin-left:-48vw;transform:rotate(-24deg)}
@@ -46,9 +46,10 @@ html.c3d-hareket .kup__huzme,html.c3d-hareket .kup__toz,html.c3d-hareket .kup__z
 @media (max-width:700px){.order{text-align:center}.order .step{display:flex;border-radius:120px 120px 16px 16px}.order .step__icon{grid-row:auto;width:68px;height:68px}.order .step__no{align-self:center}.order .step__text{align-self:center}}
 @media (prefers-reduced-motion:reduce){.order .step__icon::after{animation:none}.order .step{transition:none}}
 /* Sunum görseli (Hakkımızda): kenarları zemine erir, dikdörtgen çerçeve görünmez */
-.ambalaj__gorsel img{border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 3%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+/* 21 Aralık 2026 (sahibin notu "Koleksiyonlar ile Hakkımızda arasında geçiş olmasın"): köşeler ve kenarlar zemine daha geniş erir */
+.ambalaj__gorsel img{border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),radial-gradient(ellipse 74% 96% at 50% 50%,#000 70%,transparent 100%);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),radial-gradient(ellipse 74% 96% at 50% 50%,#000 70%,transparent 100%);mask-composite:intersect,intersect}
 /* Kış teması .kup'a kendi radyal zeminini verir (assets/kis.css); bölümün üst ve alt kenarında bant yapıyordu.
    Zemin şeffaf; sıcak ışığı kup__zemin-isik ve kumaş taşır. */
 main section.home-products.kup{background:transparent}
 /* Aksesuar kutuları kılıflardan geniş: kaidede daha küçük durur */
-.sr__halka[data-sr-halka="aksesuar"] .sr__urun{width:36%;margin-left:-18%}
+.sr__halka[data-sr-halka="aksesuar"] .sr__urun{width:32%;margin-left:-16%}

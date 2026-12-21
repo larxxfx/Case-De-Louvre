@@ -24,6 +24,7 @@
     yilbasi: { amp: 0.012, frek: 1.0, isik: 0.46, kis: 0.95, kar: 1, olcek: 1.1, kx: -0.05 },
     koleksiyon: { amp: 0.011, frek: 1.45, isik: 0.38, kis: 0.9, dokuma: 0.9, ayna: 1, olcek: 1.25 },
     hakkimizda: { amp: 0.006, frek: 0.65, isik: 0.24, kis: 0.7, ayna: 1, olcek: 1.45, kx: 0.15, ky: -0.1 },
+    siparis: { amp: 0.011, frek: 0.95, isik: 0.36, kis: 0.85, kar: 1, ayna: 1, olcek: 1.25, kx: 0.08, ky: 0.04 },
     iletisim: { amp: 0.005, frek: 0.6, isik: 0.18, kis: 0.55, olcek: 1.6, kx: -0.18, ky: 0.12 },
   };
   Object.keys(PRESETS).forEach(function (k) { PRESETS[k].sure = SURE; PRESETS[k].yon = 1; });

@@ -13,6 +13,7 @@
 .kz--urun{--fx:30%;--fy:66%;--fxt:30%;--fyt:62%;--fxm:24%;--fym:62%;--ortu:.62}
 .kz--yilbasi{--fx:55%;--fy:40%;--fxt:72%;--fyt:42%;--fxm:76%;--fym:40%;--ortu:.4}
 .kz--hakkimizda{--fx:70%;--fy:35%;--fxt:78%;--fyt:35%;--fxm:80%;--fym:30%;--ortu:.55}
+.kz--siparis{--fx:50%;--fy:45%;--fxt:55%;--fyt:45%;--fxm:60%;--fym:45%;--ortu:.38}
 .kz--iletisim{--fx:25%;--fy:75%;--fxt:22%;--fyt:72%;--fxm:20%;--fym:70%;--ortu:.62}
 /* Menü panelleri: durağan kumaş yüzeyi (menü kısa süre açık kalır; WebGL gerekmez), açılışta yumuşak belirme ve yakınlaşma */
 .kz-panel{background:#1d0409 image-set(url(assets/kumas/kadife-800.avif) type("image/avif"),url(assets/kumas/kadife-800.webp) type("image/webp"),url(assets/kumas/kadife-800.jpg) type("image/jpeg")) 30% 60%/cover no-repeat}

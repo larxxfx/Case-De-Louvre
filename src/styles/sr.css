@@ -16,18 +16,19 @@
 .sr__dunya{position:relative;aspect-ratio:1/.68}
 .sr__kaide{position:absolute;left:7%;width:86%;bottom:0;z-index:0;pointer-events:none}
 .sr__kaide img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
-.sr__yorunge{position:absolute;left:3%;width:94%;bottom:35%;height:auto;color:#D9B57A;z-index:1;pointer-events:none;overflow:visible}
 .sr__halka{position:absolute;inset:0;z-index:2;margin:0;padding:0;list-style:none;transition:opacity .34s ease}
 .sr__halka.sr-giris,.sr__halka.sr-cikis{opacity:0}
-.sr__urun{position:absolute;left:50%;bottom:45%;width:46%;margin-left:-23%;transform-origin:50% 100%;will-change:transform,opacity}
+.sr__urun{position:absolute;left:50%;bottom:41.5%;width:40%;margin-left:-20%;transform-origin:50% 100%;will-change:transform,opacity}
 .sr__urun-link{position:relative;display:block;outline-offset:6px;border-radius:12px}
-.sr__urun picture,.sr__urun img{display:block;width:100%;height:auto;pointer-events:none}
+.sr__urun picture,.sr__urun img{position:relative;z-index:1;display:block;width:100%;height:auto;pointer-events:none}
+/* Ürün mermerin üstünde durur (sahibin notu): altında mermere düşen yumuşak temas gölgesi ve sıcak yansıma */
+.sr__urun-link::before{content:"";position:absolute;left:2%;right:2%;bottom:-7%;height:22%;z-index:0;border-radius:50%;background:radial-gradient(closest-side,rgba(18,5,3,.78),rgba(18,5,3,.36) 55%,transparent);pointer-events:none}
+.sr__urun-link::after{content:"";position:absolute;left:18%;right:18%;bottom:-2%;height:6%;z-index:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,170,.18),transparent);pointer-events:none}
 .sr__golge{position:absolute;left:8%;right:8%;bottom:-6%;height:16%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
 .sr__bos[hidden]{display:none}
 .sr__bos{position:absolute;left:12%;right:12%;bottom:50%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,24px);color:#F1E2C8}
 .sr__bos-fleur svg{width:44px;height:44px;color:#D9B57A}
 .sr__bos .btn{font-style:normal}
-.sr--bos .sr__yorunge{opacity:.4}
 .sr__ipucu{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(12px,1.6vw,22px);font-family:var(--caps);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#E6CFA6}
 .sr__ipucu::before,.sr__ipucu::after{content:"";width:clamp(28px,5vw,64px);height:1px;background:linear-gradient(90deg,transparent,rgba(217,181,122,.7))}
 .sr__ipucu::after{transform:scaleX(-1)}
@@ -64,7 +65,7 @@
   .sr__model-foto img{max-width:42px;max-height:42px}
   .sr__model-ad{font-size:12px;letter-spacing:.08em}
   .sr__ipucu{font-size:11px;letter-spacing:.18em}
-  .sr__urun{width:50%;margin-left:-25%}
+  .sr__urun{width:44%;margin-left:-22%}
   .sr__baslik{font-size:clamp(42px,12vw,60px)}
 }
 @media (prefers-reduced-motion:reduce){.sr__halka,.sr__model{transition:none}}
