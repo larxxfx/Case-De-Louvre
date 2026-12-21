@@ -1,28 +1,43 @@
-/* Giriş ekranı (/): marka sahibinin iki giriş görseli. Dikey ekran (en/boy < 1): dikey görsel 1086×1448; yatay ekran: yatay
-   görsel 1448×1086 (entrance.mjs <picture media>). 21 Aralık 2026, sahibin ikinci isteği: "tam sayfa tam kapak olsun,
-   kenarda boşluk görünmesin". Görsel ekranı kenardan kenara doldurur ("cover"): ölçek s = max(ekranG / G, ekranY / Y).
-   Taşan kısım kırpılır ama logo, tabela, başlık ve "Koleksiyonu Keşfet" düğmesi (güvenli alan) her ekranda görünür:
-   yatayda kırpma çoğunlukla alttaki zeminden (--fy:.33), dikeyde iki yandan eşit yapılır. 21:9 gibi çok geniş ekranlarda
-   (yatay telefon dahil) da boşluk kalmaz; o zaman tentenin üstündeki süs biraz kırpılır, marka adı ve düğme görünür kalır.
-   Görsel hiçbir ekranda esnemez; açılışta en çok %1,5 ölçekle belirir. */
+/* Giriş ekranı (/): marka sahibinin son kararı olan iki giriş görseli (21 Aralık 2026, tools/prepare_giris_gorsel.py).
+   Dikey ekran (en/boy < 4/5: telefon, dikey tablet): dikey görsel 1024×1536. Daha geniş ekran (yatay tablet, dizüstü,
+   masaüstü, kareye yakın ekranlar): yatay görsel 1505×1045 (entrance.mjs <picture media>).
+   Görsel ekranı kenardan kenara doldurur ("cover", boşluk yok): ölçek s = max(ekranG / G, ekranY / Y). Yatayda taşan kısım
+   iki yandan eşit, dikeyde güvenli alanın üstü ve altına orantılı kırpılır (--fy). Güvenli alan: tentedeki marka adı, alttaki
+   marka adı, slogan ve MAĞAZAYA GİR düğmesi. 2:1'den geniş ekranlarda (yatay telefon, 21:9) hepsi sığmaz; o zaman düğme ve alttaki
+   marka adı korunur (--alt: düğmenin alt kenarı ekranın içinde kalır), tentenin üstü kırpılır. Görsel hiçbir ekranda esnemez. */
 html,body{height:100%;background:#1a0507;overflow:hidden}
-.cephe{--vh:100vh;--W:1086;--H:1448;--fy:.5;--zemin:url(assets/img/giris-kapi-dikey-zemin.jpg);
+.cephe{--vh:100vh;--W:1024;--H:1536;--fy:.81;--alt:.965;--zemin:url(assets/img/giris-son-dikey-zemin.jpg);
   position:relative;height:100vh;overflow:hidden;background:#1a0507}
 @supports (height:100dvh){.cephe{--vh:100dvh;height:100dvh}}
-@media (min-aspect-ratio:1/1){.cephe{--W:1448;--H:1086;--fy:.33;--zemin:url(assets/img/giris-kapi-yatay-zemin.jpg)}}
+@media (min-aspect-ratio:4/5){.cephe{--W:1505;--H:1045;--fy:.64;--alt:.905;--zemin:url(assets/img/giris-son-yatay-zemin.jpg)}}
 .cephe__zemin{position:absolute;inset:-60px;background:#1a0507 var(--zemin) center/cover no-repeat;filter:blur(26px) brightness(.5) saturate(1.1);transform:translateZ(0)}
 .cephe__sahne{--s:max(calc(100vw / var(--W)),calc(var(--vh) / var(--H)));
-  position:absolute;left:calc((100vw - var(--s) * var(--W)) / 2);top:calc((var(--vh) - var(--s) * var(--H)) * var(--fy));
+  position:absolute;left:calc((100vw - var(--s) * var(--W)) / 2);
+  top:min(calc((var(--vh) - var(--s) * var(--H)) * var(--fy)),calc(var(--vh) - var(--s) * var(--H) * var(--alt)));
   width:calc(var(--s) * var(--W));height:calc(var(--s) * var(--H));
-  background:#2a0c0e;box-shadow:0 0 90px 30px rgba(10,1,3,.55);transform-origin:50% 40%;
+  background:#2a0c0e;transform-origin:50% 40%;
   animation:cephe-acilis 1.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes cephe-acilis{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cephe__sahne{animation:none}}
 .cephe__foto,.cephe__foto img{display:block;width:100%;height:100%}
 .cephe__foto img{object-fit:fill}
-/* Görseldeki "KOLEKSİYONU KEŞFET" düğmesinin tam üstünde gerçek bağlantı (görsel oranına göre) */
-.cephe__btn{position:absolute;left:28.2%;top:64.1%;width:43.6%;height:5.8%;min-height:44px;border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease,background-color .25s ease}
-@media (min-aspect-ratio:1/1){.cephe__btn{left:34.2%;top:62.4%;width:32%;height:7.2%}}
-.cephe__btn:hover{background:rgba(255,236,200,.08);box-shadow:0 0 0 1px rgba(201,160,102,.75)}
+/* Görseldeki "MAĞAZAYA GİR" düğmesinin tam üstünde gerçek bağlantı (görsel oranına göre) */
+.cephe__btn{position:absolute;z-index:2;left:26.46%;top:90.56%;width:46.78%;height:5.4%;min-height:44px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease,background-color .25s ease}
+@media (min-aspect-ratio:4/5){.cephe__btn{left:37.21%;top:81.82%;width:25.38%;height:7.18%}}
+.cephe__btn:hover{background:rgba(255,236,200,.1);box-shadow:0 0 0 1px rgba(201,160,102,.8),0 0 26px rgba(244,223,180,.35)}
 .cephe__btn:focus-visible{outline:2px solid #f4dfb4;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.cephe__btn{transition:none}}
+/* Yağan kar: üç derinlikte, döşenmiş kar tanesi katmanı. Yalnızca transform canlanır (ekran kartında, ana iş parçacığı boş),
+   JavaScript yok. Her katman bir döşeme boyu (--t) aşağı kayar ve başa döner; yarıda hafifçe yana salınır. Tıklamaları engellemez. */
+.cephe__kar{position:absolute;left:-40px;right:-40px;top:calc(-1 * var(--t));height:calc(100% + var(--t));pointer-events:none;
+  background-repeat:repeat;will-change:transform;backface-visibility:hidden;animation:kar-dus var(--sure) linear infinite;opacity:0;
+  animation-delay:var(--gec,0s)}
+@keyframes kar-dus{0%{transform:translate3d(0,0,0);opacity:1}50%{transform:translate3d(var(--sal),calc(var(--t) / 2),0);opacity:1}100%{transform:translate3d(0,var(--t),0);opacity:1}}
+.cephe__kar--uzak{--t:230px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='230'%3E%3Cdefs%3E%3CradialGradient id='k'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.75'/%3E%3Cstop offset='.55' stop-color='%23fff8ee' stop-opacity='0.41'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='173' cy='25' r='1.9' fill='url(%23k)'/%3E%3Ccircle cx='167' cy='54' r='2.4' fill='url(%23k)'/%3E%3Ccircle cx='66' cy='55' r='2.4' fill='url(%23k)'/%3E%3Ccircle cx='29' cy='26' r='1.7' fill='url(%23k)'/%3E%3Ccircle cx='200' cy='139' r='2.3' fill='url(%23k)'/%3E%3Ccircle cx='216' cy='120' r='2.2' fill='url(%23k)'/%3E%3Ccircle cx='201' cy='29' r='1.6' fill='url(%23k)'/%3E%3Ccircle cx='221' cy='200' r='1.4' fill='url(%23k)'/%3E%3Ccircle cx='91' cy='89' r='1.8' fill='url(%23k)'/%3E%3Ccircle cx='5' cy='145' r='1.5' fill='url(%23k)'/%3E%3Ccircle cx='176' cy='133' r='1.5' fill='url(%23k)'/%3E%3Ccircle cx='141' cy='196' r='1.6' fill='url(%23k)'/%3E%3Ccircle cx='7' cy='216' r='1.7' fill='url(%23k)'/%3E%3Ccircle cx='72' cy='131' r='2.4' fill='url(%23k)'/%3E%3Ccircle cx='185' cy='6' r='2.3' fill='url(%23k)'/%3E%3Ccircle cx='111' cy='41' r='2.4' fill='url(%23k)'/%3E%3C/svg%3E");background-size:230px 230px}
+.cephe__kar--orta{--t:340px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cdefs%3E%3CradialGradient id='k'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.85'/%3E%3Cstop offset='.55' stop-color='%23fff8ee' stop-opacity='0.47'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='34' cy='187' r='2.5' fill='url(%23k)'/%3E%3Ccircle cx='84' cy='194' r='3.0' fill='url(%23k)'/%3E%3Ccircle cx='185' cy='27' r='3.2' fill='url(%23k)'/%3E%3Ccircle cx='99' cy='140' r='3.5' fill='url(%23k)'/%3E%3Ccircle cx='236' cy='132' r='3.2' fill='url(%23k)'/%3E%3Ccircle cx='71' cy='204' r='2.7' fill='url(%23k)'/%3E%3Ccircle cx='78' cy='244' r='3.1' fill='url(%23k)'/%3E%3Ccircle cx='31' cy='246' r='3.2' fill='url(%23k)'/%3E%3Ccircle cx='5' cy='96' r='2.5' fill='url(%23k)'/%3E%3Ccircle cx='187' cy='148' r='3.2' fill='url(%23k)'/%3E%3Ccircle cx='214' cy='268' r='3.5' fill='url(%23k)'/%3E%3C/svg%3E");background-size:340px 340px}
+.cephe__kar--yakin{--t:520px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cdefs%3E%3CradialGradient id='k'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.9'/%3E%3Cstop offset='.55' stop-color='%23fff8ee' stop-opacity='0.50'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='125' cy='196' r='4.9' fill='url(%23k)'/%3E%3Ccircle cx='312' cy='30' r='3.9' fill='url(%23k)'/%3E%3Ccircle cx='463' cy='207' r='4.0' fill='url(%23k)'/%3E%3Ccircle cx='28' cy='483' r='5.1' fill='url(%23k)'/%3E%3Ccircle cx='204' cy='114' r='4.6' fill='url(%23k)'/%3E%3Ccircle cx='111' cy='282' r='4.6' fill='url(%23k)'/%3E%3Ccircle cx='403' cy='251' r='3.8' fill='url(%23k)'/%3E%3C/svg%3E");background-size:520px 520px}
+.cephe__kar--uzak{--sure:19s;--sal:14px;filter:none}
+.cephe__kar--orta{--sure:13s;--sal:-22px;--gec:-4s}
+.cephe__kar--yakin{--sure:9s;--sal:30px;--gec:-2s}
+@media (max-width:600px){.cephe__kar--yakin{--sure:10s}}
+@media (prefers-reduced-motion:reduce){.cephe__kar{display:none}}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Giriş ekranı (/) görselleri — marka sahibinin verdiği iki görsel (21 Aralık 2026):
-design/reference/referans-10-giris-dikey.png (1086x1448, telefon ve dikey tablet) ve
-design/reference/referans-11-giris-yatay.png (1448x1086, yatay tablet ve masaüstü).
+"""Giriş ekranı (/) görselleri — marka sahibinin son kararı (21 Aralık 2026):
+design/reference/referans-13-giris-son-dikey.png (1024x1536, telefon ve dikey tablet) ve
+design/reference/referans-14-giris-son-yatay.png (1505x1045, yatay tablet ve masaüstü).
 Görseller yeniden çizilmez, yazıları silinmez; yalnızca boyutlandırılır ve sıkıştırılır.
 Kullanım: python3 tools/prepare_giris_gorsel.py"""
 from pathlib import Path
@@ -20,16 +20,16 @@ def kaydet(im, ad, genislikler, q=84):
         r.save(IMG / f"{ad}-{w}.avif", quality=q - 22)
 
 
-dikey = Image.open(REF / "referans-10-giris-dikey.png").convert("RGB")
-yatay = Image.open(REF / "referans-11-giris-yatay.png").convert("RGB")
-assert dikey.size == (1086, 1448) and yatay.size == (1448, 1086), (dikey.size, yatay.size)
-kaydet(dikey, "giris-kapi-dikey", [1086, 820, 600])
-kaydet(yatay, "giris-kapi-yatay", [1448, 1100, 800])
-# Kenar zemini: görselin kendisi, küçük ve bulanık (yalnızca görsel ekranı tam doldurmadığında, kenarlarda görünür)
-for ad, im in (("giris-kapi-dikey", dikey), ("giris-kapi-yatay", yatay)):
+dikey = Image.open(REF / "referans-13-giris-son-dikey.png").convert("RGB")
+yatay = Image.open(REF / "referans-14-giris-son-yatay.png").convert("RGB")
+assert dikey.size == (1024, 1536) and yatay.size == (1505, 1045), (dikey.size, yatay.size)
+kaydet(dikey, "giris-son-dikey", [1024, 768, 560])
+kaydet(yatay, "giris-son-yatay", [1505, 1100, 800])
+# Kenar zemini: görselin kendisi, küçük ve bulanık (yükleme sırasında arkada görünür)
+for ad, im in (("giris-son-dikey", dikey), ("giris-son-yatay", yatay)):
     k = im.resize((im.width // 8, im.height // 8), Image.LANCZOS)
     k.save(IMG / f"{ad}-zemin.jpg", quality=70, optimize=True)
 # Paylaşım görseli (1200x630): yatay görselden tente, marka adı, slogan ve düğme
-og = yatay.crop((0, 70, 1448, 830)).resize((1200, 630), Image.LANCZOS)
-og.save(IMG / "giris-kapi-og-1200.jpg", quality=86, optimize=True, progressive=True)
+og = yatay.crop((0, 145, 1505, 935)).resize((1200, 630), Image.LANCZOS)
+og.save(IMG / "giris-son-og-1200.jpg", quality=86, optimize=True, progressive=True)
 print("tamam")
