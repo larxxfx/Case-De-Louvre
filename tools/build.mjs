@@ -46,7 +46,7 @@ const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(
 const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique") || n === "showroom") ? [...names, "season-snow"] : names);
 const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
-const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "kargo"];
+const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "kargo", "premium"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
 const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);

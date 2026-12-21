@@ -92,7 +92,7 @@ export const order = {
 };
 
 export const banner = {
-  title: "SHOPIER’DA SATIŞ",
+  title: "SHOPIER’DE SATIŞ",
   text: "Tüm ürünlerimizi Shopier mağazamız üzerinden inceleyebilir ve sipariş verebilirsiniz.",
   cta: { label: "SHOPIER MAĞAZAMIZA GİT", href: SHOPIER_STORE },
   alt: "Bordo kadife fon önünde, taş kaide üzerinde dik duran bordo kapitone deri kılıf; yanda kuru çiçek ve altın kapaklı cam kutu",

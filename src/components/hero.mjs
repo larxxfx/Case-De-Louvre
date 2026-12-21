@@ -88,7 +88,7 @@ export function heroVitrin({ urunler = [], media = {} }) {
     <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a>`;
   // Havada süzülen ürünler (21 Aralık 2026, sahibin isteği): ürünün Shopier fotoğrafından kumaş zemini kesilmiş şeffaf
   // görsel (tools/prepare_havada.py). Çerçeve yok; ürün havada asılı durur, yavaşça süzülür ve iki yana döner.
-  // Tek fotoğraftan yapıldığı için 360° çevrilmez (arka yüz uydurulmaz); dönüş ±24° ile sınırlı.
+  // Tek fotoğraftan yapıldığı için 360° çevrilmez (arka yüz uydurulmaz); dönüş ±16° ile sınırlı.
   const havadaMi = urunler.length > 0 && urunler.every((p) => HAVADA[p.slug]);
   const havadaKart = (p, i) => {
     const yer = ["sol", "orta", "sag"][i] || "sag";

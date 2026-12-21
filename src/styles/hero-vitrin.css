@@ -67,6 +67,6 @@
 .hv__kart--sag .hv__golge{animation-delay:-4.6s}
 .hv__kartlar--havada .hv__kart-link:hover .hv__dondur{animation-play-state:paused}
 @keyframes hv-havada{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
-@keyframes hv-dondur{0%,100%{transform:rotateY(-24deg) rotateZ(-2deg)}50%{transform:rotateY(24deg) rotateZ(2deg)}}
+@keyframes hv-dondur{0%,100%{transform:rotateY(-16deg) rotateZ(-2.5deg)}50%{transform:rotateY(16deg) rotateZ(2.5deg)}}
 @keyframes hv-golge{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.82) translateY(14px);opacity:.55}}
 @media (prefers-reduced-motion:reduce){.hv__dondur,.hv__golge,.hv__kartlar--havada .hv__kart-link{animation:none}}
