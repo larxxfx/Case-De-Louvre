@@ -17,7 +17,7 @@ export const site = {
   slogan: "Elegance is not just a style, it’s a statement.",
   tagline: "PREMIUM KILIF KOLEKSİYONU",
   // Marka sahibi 9 Aralık 2026'da doğruladı (paylaşım bağlantısındaki izleme parametresi atıldı).
-  instagram: { handle: "casedelouvre", url: "https://www.instagram.com/casedelouvre/" },
+  instagram: { handle: "casedeluevra", url: "https://www.instagram.com/casedeluevra/" },
   // İletişim e-postası (marka sahibi verdi, 10 Aralık 2026).
   email: "casedelouvre@gmail.com",
   shopier: { label: "shopier.com", url: SHOPIER_STORE },
