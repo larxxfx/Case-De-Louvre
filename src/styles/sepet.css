@@ -3,7 +3,7 @@
 @media (max-width:600px){:root{--duyuru-h:38px}}
 .duyuru{position:relative;z-index:21;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:var(--duyuru-h);margin:0;padding:0 var(--pad);border:0;border-radius:0;background:linear-gradient(90deg,#2a0610,#3d0b15 50%,#2a0610);font-family:var(--serif);font-size:15.5px;letter-spacing:.03em;color:#e7c992;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .duyuru .duyuru__ikon{flex:none;width:20px;height:20px;stroke-width:1.4;color:#d8b27a}
-.duyuru__mesaj{overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.duyuru__mesaj{min-width:0;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
 .duyuru__sepet{display:inline-flex;align-items:center;gap:7px;margin-left:clamp(10px,2vw,26px);padding:5px 12px 5px 11px;border:1px solid rgba(216,178,122,.45);border-radius:999px;font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#efd9b0;transition:border-color .3s,background .3s}
 .duyuru__canta{width:16px;height:16px;stroke-width:1.5}
 .duyuru__adet{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:rgba(216,178,122,.18);font-size:11px;letter-spacing:0;color:#f1e1c3;font-variant-numeric:tabular-nums;transition:background .3s,color .3s}
