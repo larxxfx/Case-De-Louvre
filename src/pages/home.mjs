@@ -8,6 +8,7 @@ const HERO_URUNLER = ["iluma-i-koyu-kahve-gravur-ayicik-kilif-ve-kutu-seti", "i-
 const HERO_ESKI = ["iluma-yilan-desenli-deri-kilif-b-4", "iluma-prime-kilif-a-13", "iluma-one-parlak-kilif-c-51"];
 import { season } from "../data/season.mjs";
 import { seasonCampaignSection } from "../components/season-campaign.mjs";
+import { hediyePaketiSection } from "../components/hediye-paketi.mjs";
 import { presentationSection } from "../components/presentation.mjs";
 import { kupDeko, kupCarousel } from "../components/season-deco.mjs";
 import { collectionsSection } from "../components/collections.mjs";
@@ -58,6 +59,7 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
   </div>
 </section>
 ${seasonCampaignSection()}
+${hediyePaketiSection()}
 ${collectionsSection({ products, media })}
 ${presentationSection()}
 ${orderStepsSection()}
