@@ -8,11 +8,11 @@ import { icon } from "./icons.mjs";
 // görür, her ürünü tek dokunuşla kendi Shopier sayfasında açıp orada sepete ekler. Ödeme ve gerçek kargo ücreti Shopier'dedir.
 // Sepet yalnızca bu tarayıcıda (localStorage "cdl-sepet") saklanır. Betik: src/scripts/sepet.js
 
-/** Üst şerit: ücretsiz kargo duyurusu + sepet düğmesi + eşiğe ilerleme çizgisi. */
+/** Üst şerit: ücretsiz kargo duyurusu + eşiğe ilerleme çizgisi; dokununca sepet açılır. Sepet düğmesi sağ altta (sahibin notu "sepet burda olsun"). */
 export function sepetSeridi() {
   return `<button class="duyuru" type="button" data-sepet-ac aria-controls="sepet" aria-haspopup="dialog" data-esik="${UCRETSIZ_KARGO_ESIK_KURUS}">
   ${icon("truck", "duyuru__ikon")}<span class="duyuru__mesaj" data-sepet-mesaj>${esikMetni()}</span>
-  <span class="duyuru__sepet">${icon("bag", "duyuru__canta")}<span class="duyuru__sepet-ad">Sepetim</span><span class="duyuru__adet" data-sepet-adet>0</span><span class="sr-only"> ürün, sepeti aç</span></span>
+  <span class="sr-only">, sepet: <span data-sepet-adet>0</span> ürün, sepeti aç</span>
   <span class="duyuru__ilerleme" aria-hidden="true"><i data-sepet-cizgi></i></span>
 </button>`;
 }
