@@ -10,6 +10,7 @@ import { icon } from "./icons.mjs";
 // Vitrin kartı görseli sade tutulur (113 ürün tek sayfada): tek <img>, WebP srcset + JPEG yedek, data-* ile tembel
 function cardImage(p, photo) {
   if (!photo) return productImage(p, photo);
+  if (photo.remote) return `<img data-src="${esc(photo.remote)}" data-srcset="${esc(photo.remote)} 1000w" sizes="(max-width: 600px) 62vw, 340px" width="${photo.size[0]}" height="${photo.size[1]}" alt="${esc(p.name)}" decoding="async" referrerpolicy="no-referrer">`;
   const b = `${PRODUCTS}/${p.slug}/photos/${photo.name}`;
   const ws = photo.widths.filter((w) => w <= 960);
   const kare = Math.abs(photo.size[0] / photo.size[1] - 1) <= 0.02;

@@ -28,3 +28,8 @@
   .promo__media--foto img{height:auto;aspect-ratio:664/244}
   .promo:has(.promo__media--foto) .promo__content{grid-row:auto}
 }
+/* İki Shopier ürünü yan yana (21 Aralık 2026): aralarında ince şampanya altını çizgi, kare fotoğraflar ortadan kırpılır */
+.promo__media--ikili{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(205,170,118,.75)}
+.promo__media--ikili a{display:block;min-height:0;overflow:hidden;background:var(--wine)}
+.promo__media--ikili img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@media (max-width:900px){.promo__media--ikili{aspect-ratio:664/300}.promo__media--ikili img{height:100%;aspect-ratio:auto}}

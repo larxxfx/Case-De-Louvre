@@ -63,7 +63,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
   console.log("baglantilar");
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   p.on("pageerror", (e) => errors.push(e.message));
-  await p.goto(base + "urunler/iluma-one-kilif-c-52/");
+  await p.goto(base + "urunler/i-one-bej-ekose-desenli-kilif/");
   ok(await p.locator(".pdp, main h1").count() > 0, "ürün derin bağlantısı doğrudan açılıyor (girişe dönmüyor)");
   const hrefs = await p.$$eval(".site-nav a, .brand", (a) => a.map((x) => new URL(x.getAttribute("href"), location.href).pathname));
   ok(hrefs.every((h) => h === "/magaza/" || h === "/urunler/"), `menü ve logo mağazaya gidiyor (${[...new Set(hrefs)].join(", ")})`);

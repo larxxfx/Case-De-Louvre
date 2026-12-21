@@ -32,6 +32,10 @@ export function productImage(p, photo, { sizes, eager = false, cls = "" } = {}) 
   if (!photo) {
     return `<div class="ph ${cls}" role="img" aria-label="${esc(p.name)}: ürün fotoğrafı yakında">${monogram("ph__mono")}<span class="ph__text">Fotoğraf yakında</span></div>`;
   }
+  if (photo.remote) {
+    // Shopier fotoğrafı (sahibin kendi çekimi, cdn.shopier.app): tek kaynak, kare kadrajda
+    return `<picture class="${cls}"><img src="${esc(photo.remote)}" width="${photo.size[0]}" height="${photo.size[1]}" alt="${esc(p.fullName || p.name)}${photo.alt ? `, ${esc(photo.alt)}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer"></picture>`;
+  }
   const base = `${PRODUCTS}/${p.slug}/photos/${photo.name}`;
   const set = (e) => photo.widths.map((w) => `${base}-${w}.${e} ${w}w`).join(", ");
   const fallback = photo.widths[Math.floor(photo.widths.length / 2)];

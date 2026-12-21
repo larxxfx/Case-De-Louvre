@@ -25,12 +25,15 @@ export function productPage({ css, js, product: p, products, media }) {
   ].filter(Boolean);
   const desc =
     p.description ||
-    (p.source === "iqase"
+    (p.source === "shopier"
+      ? `${p.name}: ${c.device} için CASE DE LUEVRA kılıfı. Siparişinizi Shopier'deki ürün sayfasından güvenle verebilirsiniz.`
+      : p.source === "iqase"
       ? `${p.name}${c.id === "aksesuar" ? "" : `: ${p.device || c.device} için`}. Fiyat ve renk seçenekleri için bize ulaşın.`
       : `${p.name}, ${c.device} için CASE DE LUEVRA ${c.label} koleksiyonundan bir kılıf.`);
   const ogPhoto = m.photos[0];
-  const ogPath = ogPhoto ? `assets/products/${p.slug}/photos/${ogPhoto.name}-${ogPhoto.widths.at(-1)}.jpg` : null;
+  const ogPath = ogPhoto && !ogPhoto.remote ? `assets/products/${p.slug}/photos/${ogPhoto.name}-${ogPhoto.widths.at(-1)}.jpg` : null;
   const absUrl = (x) => (site.url ? new URL(x, site.url).href : null);
+  const gorselUrl = ogPhoto?.remote || (ogPath && absUrl(ogPath));
   return layout({
     root: "../../",
     path: `urunler/${p.slug}/`,
@@ -46,7 +49,7 @@ export function productPage({ css, js, product: p, products, media }) {
       name: p.name,
       // yalnızca doğrulanmış veriler: sayfa adresi ve sitedeki gerçek ürün fotoğrafı (fiyat yalnızca doğrulanınca, offers'ta)
       ...(absUrl(`urunler/${p.slug}/`) ? { url: absUrl(`urunler/${p.slug}/`) } : {}),
-      ...(ogPath && absUrl(ogPath) ? { image: absUrl(ogPath) } : {}),
+      ...(gorselUrl ? { image: gorselUrl } : {}),
       brand: { "@type": "Brand", name: "CASE DE LUEVRA" },
       category: `${c.device} kılıfı`,
       ...(p.description ? { description: p.description } : {}),

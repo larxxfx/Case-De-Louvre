@@ -29,6 +29,7 @@ function gorunumler(p, manifest, media) {
   const photos = media[p.slug]?.photos || [];
   if (photos.length) {
     const views = photos.map((ph, i) => {
+      if (ph.remote) return { s560: ph.remote, s960: ph.remote, aspect: +(ph.size[0] / ph.size[1]).toFixed(4), label: photos.length > 1 ? `Fotoğraf ${i + 1}` : "Ürün fotoğrafı" };
       const ws = [...ph.widths].sort((a, b) => a - b), kucuk = ws.find((w) => w >= 500) || ws.at(-1);
       const yol = (w) => `assets/products/${p.slug}/photos/${ph.name}-${w}.webp`;
       return { s560: yol(kucuk), s960: yol(ws.at(-1)), aspect: +(ph.size[0] / ph.size[1]).toFixed(4), label: photos.length > 1 ? `Fotoğraf ${i + 1}` : "Ürün fotoğrafı" };

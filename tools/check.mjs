@@ -89,12 +89,13 @@ const required = [
   ...(season.aktif ? [...season.titleLines, season.sub, season.cta.label] : [site.slogan, ...hero.titleLines, hero.cta.label]),
   about.text,
   // Koleksiyonlar: üç cihaz ailesi kartı (components/collections.mjs), katalogda ilgili modeli açar
-  "ILUMA PRIME", "ILUMA ONE", "Her Sipariş,", "Özel Bir Sunum",
+  "ILUMA i PRIME", "ILUMA i ONE", "Her Sipariş,", "Özel Bir Sunum",
   order.title, order.text, ...order.steps.flatMap((s) => [s.no, s.text]),
   banner.title, banner.text, banner.cta.label, "KOLEKSİYONLAR",
 ];
 for (const t of required) if (!homeText.includes(t)) fail(`Ana sayfa metni eksik: "${t}"`);
-for (const id of ["iluma-prime", "iluma", "iluma-one"]) if (!home.includes(`href="../urunler/#${id}"`)) fail(`Koleksiyon kartı bağlantısı yok: ${id}`);
+const SHOPIER_KATALOG = products.some((p) => p.source === "shopier");
+for (const id of ["iluma-i-prime", "iluma-i", "iluma-i-one"]) if (!home.includes(`href="../urunler/#${id}"`)) fail(`Koleksiyon kartı bağlantısı yok: ${id}`);
 // Sertifika gösterilmez (16 Aralık 2026 kararı); eski gri kumaşlı kart görselleri ve mermer kaideli vitrin kullanılmaz
 if (/card-iluma|art-kaide|class="showcase/.test(home)) fail("Ana sayfada eski gri kumaş kartı ya da mermer kaide vitrini var");
 for (const p of homeCards) if (!p.shopierUrl?.startsWith("https://www.shopier.com/")) fail(`${p.name}: Shopier adresi geçersiz`);
@@ -105,8 +106,20 @@ if (!home.includes('href="../urunler/"')) fail("Ana sayfada Ürünler bağlantı
 const collections = allCollections.filter((c) => products.some((p) => p.collection === c.id));
 const iqaseList = JSON.parse(readFileSync(join(ROOT, "src", "data", "iqase.json"), "utf8"));
 // Sahibin 22 ürünü: gösterilen (yeni fotoğraflı) + fotoğrafı beklenen (gizli) toplamı hep 22; hiçbiri kaybolmaz
-if (curated.length + gizli.length !== 22) fail(`Sahibin ürünleri 22 değil: ${curated.length} gösterilen + ${gizli.length} gizli`);
-if (products.length !== curated.length + iqaseList.length) fail(`Ürün sayısı ${curated.length + iqaseList.length} değil: ${products.length}`);
+if (SHOPIER_KATALOG) {
+  // Shopier kataloğu (21 Aralık 2026): src/data/shopier-urunler.json'daki her ürün, hepsinin fiyatı ve kendi Shopier sayfası var
+  const shopierList = JSON.parse(readFileSync(join(ROOT, "src", "data", "shopier-urunler.json"), "utf8"));
+  if (products.length !== shopierList.length) fail(`Ürün sayısı ${shopierList.length} değil: ${products.length}`);
+  for (const p of products) {
+    if (!/^https:\/\/www\.shopier\.com\/casedeluevra\/\d+$/.test(p.shopierUrl || "")) fail(`${p.name}: Shopier ürün adresi geçersiz`);
+    if (!(p.price > 0)) fail(`${p.name}: fiyat yok`);
+    if (!/^https:\/\/cdn\.shopier\.app\/pictures_large\/casedeluevra_[0-9a-f]{32}\.webp$/.test(p.gorsel || "")) fail(`${p.name}: Shopier fotoğraf adresi geçersiz`);
+  }
+  if (new Set(products.map((p) => p.shopierUrl)).size !== products.length) fail("Aynı Shopier adresi iki üründe var");
+} else {
+  if (curated.length + gizli.length !== 22) fail(`Sahibin ürünleri 22 değil: ${curated.length} gösterilen + ${gizli.length} gizli`);
+  if (products.length !== curated.length + iqaseList.length) fail(`Ürün sayısı ${curated.length + iqaseList.length} değil: ${products.length}`);
+}
 // Gizli ürünler hiçbir sayfada listelenmez, adresleri yönlendirilir
 for (const p of gizli) if (existsSync(join(DIST, "urunler", p.slug))) fail(`${p.slug}: fotoğrafı beklenen ürünün sayfası üretilmiş`);
 for (const p of products) if (p.source === "iqase" && (!p.code || p.price != null || p.shopierUrl)) fail(`${p.name}: tedarikçi ürününde kod yok ya da doğrulanmamış fiyat/bağlantı var`);
