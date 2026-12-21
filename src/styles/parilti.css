@@ -5,10 +5,10 @@
 .c3d__link,.c3d__tab,.card__link,.pcard__link,.sr__model{position:relative}
 .isik{position:absolute;inset:0;z-index:5;overflow:hidden;border-radius:inherit;pointer-events:none}
 .isik::before{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:58%;
-  background:linear-gradient(105deg,rgba(255,236,200,0) 0%,rgba(255,236,200,.07) 30%,rgba(255,242,218,.3) 50%,rgba(255,236,200,.07) 70%,rgba(255,236,200,0) 100%);
-  transform:translate3d(-130%,0,0);opacity:0}
+  background:linear-gradient(90deg,rgba(255,236,200,0) 0%,rgba(255,236,200,.07) 28%,rgba(255,242,218,.3) 50%,rgba(255,236,200,.07) 72%,rgba(255,236,200,0) 100%);
+  transform:translate3d(-130%,0,0) skewX(-15deg);opacity:0}
 .isik.is-on::before{opacity:1;animation:isik-gec 7s ease-in-out infinite;animation-delay:var(--isik-gec,1.2s)}
-@keyframes isik-gec{0%{transform:translate3d(-130%,0,0)}45%,100%{transform:translate3d(240%,0,0)}}
+@keyframes isik-gec{0%{transform:translate3d(-130%,0,0) skewX(-15deg)}45%,100%{transform:translate3d(240%,0,0) skewX(-15deg)}}
 :is(.c3d__card,.c3d__tab,.collections__grid>li,.pcard,.sr__model):nth-child(4n+2) .isik{--isik-gec:2.95s}
 :is(.c3d__card,.c3d__tab,.collections__grid>li,.pcard,.sr__model):nth-child(4n+3) .isik{--isik-gec:4.7s}
 :is(.c3d__card,.c3d__tab,.collections__grid>li,.pcard,.sr__model):nth-child(4n+4) .isik{--isik-gec:6.45s}

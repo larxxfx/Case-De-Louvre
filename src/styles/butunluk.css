@@ -5,7 +5,7 @@
 .site-header>.kz{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
 .site-footer{border-top:0;background:linear-gradient(180deg,var(--wine-deep),#120507)}
 .home-products,.ambalaj,.promo-wrap,.order,.collections,.kis-kampanya,.presentation{background:transparent}
-main>.hv>.kz{-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent);mask-image:linear-gradient(180deg,#000 76%,transparent)}
+main>.hv>.kz{-webkit-mask-image:linear-gradient(180deg,#000 72%,rgba(0,0,0,.4));mask-image:linear-gradient(180deg,#000 72%,rgba(0,0,0,.4))}
 .collections::before{background:linear-gradient(180deg,var(--wine-deep) 0%,rgba(25,3,7,.45) 26%,rgba(25,3,7,.45) 74%,var(--wine-deep) 100%)}
 .order>.kz{z-index:-2}
 .order::before{background:linear-gradient(180deg,var(--wine-deep) 0%,rgba(25,3,7,.2) 22%,rgba(25,3,7,.32) 70%,var(--wine-deep) 100%)}

@@ -7,7 +7,7 @@
 /* Bölüm kenarları: hareketli kumaş maskelenmez (her karede yeniden çizim, iPad'de sürüklemeyi yavaşlatıyordu);
    üstte ve altta duran iki geçiş katmanı kumaşı ve ışıkları zemine eritir. */
 .kup__sahne::before,.kup__sahne::after{content:"";position:absolute;left:0;right:0;z-index:3;height:min(160px,14%)}
-.kup__sahne::before{top:0;background:linear-gradient(180deg,var(--wine-deep),rgba(25,3,7,0))}
+.kup__sahne::before{top:0;background:linear-gradient(180deg,rgba(25,3,7,.6),rgba(25,3,7,0))} /* üst bölümün kumaşıyla birleşir: düz bant kalmaz */
 .kup__sahne::after{bottom:0;background:linear-gradient(0deg,var(--wine-deep),rgba(25,3,7,0))}
 .kup__huzme{position:absolute;top:-20%;left:50%;width:34vw;max-width:520px;height:130%;transform-origin:50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(255,222,168,.11),rgba(255,206,140,.035) 55%,transparent 85%);will-change:transform;animation:kup-salin 14s ease-in-out infinite alternate}
 .kup__huzme--1{margin-left:-48vw;transform:rotate(-24deg)}
