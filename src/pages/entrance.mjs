@@ -12,8 +12,8 @@ const set = (ad, w, e) => w.map((x) => `${IMG}/${ad}-${x}.${e} ${x}w`).join(", "
 const DIKEY = { ad: "giris-kapi-dikey", w: [1086, 820, 600] };
 const YATAY = { ad: "giris-kapi-yatay", w: [1448, 1100, 800] };
 // Görselin ekrandaki genişliği (entrance.css: görselin tamamı ekrana sığar)
-const DIKEY_SIZES = "min(100vw, 75.0vh)";
-const YATAY_SIZES = "min(100vw, 133.4vh)";
+const DIKEY_SIZES = "max(100vw, 75.0vh)";
+const YATAY_SIZES = "max(100vw, 133.4vh)";
 
 export function entrancePage({ css, js }) {
   return layout({

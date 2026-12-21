@@ -9,3 +9,16 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+# Sayfalar her açılışta sunucuya sorulur: tarayıcı (iPad Safari dahil) eski sürümü önbellekten göstermez.
+# Görseller, stiller ve betikler ?v=<özet> ile sürümlendiği için yukarıdaki uzun önbellek güvenlidir.
+/
+  Cache-Control: no-cache
+/magaza/*
+  Cache-Control: no-cache
+/urunler/*
+  Cache-Control: no-cache
+/bilgi/*
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
