@@ -201,6 +201,10 @@
       raf = 0;
       if (!on || !vis) return;
       raf = requestAnimationFrame(frame);
+      // Döner vitrin sürüklenirken (html.c3d-hareket) yalnızca vitrinle aynı bölümdeki kumaş kare çizmez: parmak altındaki
+      // hareket akıcı kalır; kumaş yavaş olduğu için bırakınca kaldığı ritimden (duvar saati) devam eder.
+      var bekle = el.closest(".home-products") && document.documentElement.classList.contains("c3d-hareket");
+      if (bekle) { last0 = 0; return; }
       if (now - last < 1000 / maxFps - 2) return;
       last = now;
       var ph = el._kumasFaz != null ? el._kumasFaz : (saat(now) / P.sure) % 1; // _kumasFaz: test ve ekran görüntüsü için sabit faz
