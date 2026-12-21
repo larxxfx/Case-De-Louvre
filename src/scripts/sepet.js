@@ -46,7 +46,7 @@
 
   // Yüzen sepet düğmesi: sepette ürün varken ve üst şerit görünmüyorken sağ altta durur
   var yuzen = document.querySelector("[data-sepet-yuzen]"), dolu = false;
-  function konum() { if (yuzen) yuzen.hidden = !(dolu && scrollY > 160); }
+  function konum() { if (!yuzen) return; var g = !(dolu && scrollY > 160); if (yuzen.hidden !== g) yuzen.hidden = g; }
   if (yuzen) { addEventListener("scroll", konum, { passive: true }); yuzen.addEventListener("click", function () { ac(); }); }
   var onceki = null;
   function ac() {
