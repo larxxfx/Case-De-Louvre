@@ -58,4 +58,6 @@ Read AI_TOOLKIT.md before design/frontend tasks. This project's approved brand, 
 - Use GSAP Skills for relevant animation API guidance, timelines, ScrollTrigger and performance. Do not add GSAP runtime dependencies unless implementation requires them.
 - Use Three.js Skills for justified 3D scenes, product viewing, materials, lighting, loaders and performance. Do not introduce 3D or dependencies merely because the skills are installed.
 - Use the committed Design Intelligence skill in .claude/skills/design-intelligence/SKILL.md for profile-aware, read-only audits and evidence-backed reports. Read .design-intelligence/project.yml before auditing.
+- Use the marketing skills (`copywriting`, `social`, `product-marketing`, `offers`) for store copy, Instagram content and campaign offers. See the marketing section of AI_TOOLKIT.md; brand and product rules in this file outrank them.
+- The shared skills (`frontend-design`, `webapp-testing`, `claude-md-improver`, `/insecure-defaults:audit`, `yt-*`, `humanizer`, `copywriting`, `social`, `product-marketing`, `offers`) are used without asking the user whenever the task fits one. This does not change the approval rules for merging, deployment, publishing or paid services.
 - For every motion/3D change, check mobile/iPad fallbacks, reduced motion, accessibility and performance. Use only specialists relevant to the task.
