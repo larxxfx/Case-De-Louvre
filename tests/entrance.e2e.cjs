@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Giriş ekranı (/, iki giriş görseli) ve mağaza yönlendirmesi: KOLEKSİYONU KEŞFET → /magaza/, geri tuşu, derin bağlantılar;
+// Giriş ekranı (/, iki giriş görseli, yağan kar) ve mağaza yönlendirmesi: MAĞAZAYA GİR → /magaza/, geri tuşu, derin bağlantılar;
 // telefon/tablet/masaüstünde görsel ekranı tam kapak dolduruyor, kapı ve yazılar kesilmiyor, düğme görseldeki yerinde ve tıklanabilir. Önce: node tools/build.mjs
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium, devices } = require("playwright");
@@ -28,11 +28,14 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     const k = await p.evaluate(async () => {
       const img = document.querySelector(".cephe__foto img"), ir = img.getBoundingClientRect(), br = document.querySelector(".cephe__btn").getBoundingClientRect();
       const ust = document.elementFromPoint(br.left + br.width / 2, br.top + br.height / 2);
-      // görseldeki düğmenin ortası (dikey 1086x1448: 543,970 · yatay 1448x1086: 727,717) bağlantının içinde mi
-      const yatay = img.naturalWidth > img.naturalHeight, G = yatay ? [1448, 1086] : [1086, 1448];
-      const sx = ir.width / G[0], sy = ir.height / G[1], gx = ir.left + (yatay ? 727 : 543) * sx, gy = ir.top + (yatay ? 717 : 970) * sy;
-      // güvenli alan: tentedeki marka adı, başlık, slogan ve düğme (dikey x 250–836, y 175–1015 · yatay x 400–1050, y 190–760)
-      const g = yatay ? [400, 190, 1050, 760] : [250, 175, 836, 1015];
+      // görseldeki düğmenin ortası (dikey 1024x1536: 510,1432 · yatay 1505x1045: 751,892) bağlantının içinde mi
+      const yatay = img.naturalWidth > img.naturalHeight, G = yatay ? [1505, 1045] : [1024, 1536];
+      const sx = ir.width / G[0], sy = ir.height / G[1], gx = ir.left + (yatay ? 751 : 510) * sx, gy = ir.top + (yatay ? 892 : 1432) * sy;
+      // güvenli alan: tentedeki marka adı, alttaki marka adı, slogan ve düğme (dikey x 235–790, y 235–1478 · yatay x 468–1037, y 185–935).
+      // 2:1'den geniş ekranda (yatay telefon, 21:9) hepsi sığmaz: alttaki marka adı, slogan ve düğme (yatay y 660–935) korunur.
+      const cokGenis = innerWidth / innerHeight > 1.98;
+      const g = yatay ? [468, cokGenis ? 660 : 185, 1037, 935] : [235, 235, 790, 1478];
+      const kar = [...document.querySelectorAll(".cephe__kar")].map((e) => getComputedStyle(e));
       return {
         img: img.complete && img.naturalWidth > 0, metin: document.body.innerText.replace(/\s+/g, " "),
         yatay, oran: Math.abs(ir.width / ir.height - G[0] / G[1]) < 0.01, // esneme yok
@@ -42,22 +45,24 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
         dugmeEkranda: br.top >= 0 && br.bottom <= innerHeight && br.left >= 0 && br.right <= innerWidth,
         dugmeUstunde: gx >= br.left && gx <= br.right && gy >= br.top && gy <= br.bottom, tiklanir: ust === document.querySelector(".cephe__btn"),
         dugme: [br.width, br.height], overflow: document.documentElement.scrollWidth > innerWidth, menu: !!document.querySelector("nav, header, .site-header"),
+        kar: kar.length === 3 && kar.every((c) => c.animationName === "kar-dus" && c.pointerEvents === "none"),
       };
     });
     ok(k.img, `giriş görseli yüklendi (${k.yatay ? "yatay" : "dikey"})`);
-    ok(k.yatay === (await p.evaluate(() => innerWidth >= innerHeight)), "ekran yönüne uygun görsel seçildi");
+    ok(k.yatay === (await p.evaluate(() => innerWidth / innerHeight >= 0.8)), "ekran yönüne uygun görsel seçildi");
     ok(k.oran && k.dolu, "görsel esnemeden ekranı dolduruyor");
     ok(k.tam, "görsel ekranı kenardan kenara dolduruyor: kenarda boşluk yok");
-    ok(k.kapi, "tente, marka adı, slogan ve düğme bütünüyle ekranda");
-    ok(["CASE DE LUEVRA", "Lüks Aksesuarların Yeni Adresi", "KOLEKSİYONU KEŞFET"].every((t) => k.metin.includes(t)), "metinler erişilebilir HTML'de var");
-    ok(k.dugmeEkranda && k.dugmeUstunde && k.tiklanir, "KOLEKSİYONU KEŞFET bağlantısı görseldeki düğmenin üstünde, ekranda ve tıklanabilir");
+    ok(k.kapi, "marka adı, slogan ve düğme bütünüyle ekranda");
+    ok(["CASE DE LUEVRA", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"].every((t) => k.metin.includes(t)), "metinler erişilebilir HTML'de var");
+    ok(k.dugmeEkranda && k.dugmeUstunde && k.tiklanir, "MAĞAZAYA GİR bağlantısı görseldeki düğmenin üstünde, ekranda ve tıklanabilir");
     ok(k.dugme[1] >= 24, `düğme dokunmaya uygun (${Math.round(k.dugme[0])}×${Math.round(k.dugme[1])})`);
     ok(!k.overflow, "yatay taşma yok");
     ok(!k.menu, "menü, arama, sepet gibi ek kontrol yok");
+    ok(k.kar, "yağan kar üç katmanda canlanıyor ve tıklamayı engellemiyor");
     if (name === "iphone-15") {
       await p.click(".cephe__btn");
       await p.waitForURL(/\/magaza\/$/);
-      ok(await p.locator("#home-products-title").count() === 1, "KOLEKSİYONU KEŞFET → /magaza/ (ürünler bölümü var)");
+      ok(await p.locator("#home-products-title").count() === 1, "MAĞAZAYA GİR → /magaza/ (ürünler bölümü var)");
       await p.goBack(); await p.waitForURL(base);
       ok(await p.locator(".cephe__btn").count() === 1, "geri tuşu giriş ekranına döner");
     }
