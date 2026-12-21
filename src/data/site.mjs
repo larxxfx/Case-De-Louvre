@@ -1,7 +1,8 @@
 // Menü bağlantıları site köküne göredir; derleme her sayfanın derinliğine göre önek ekler.
 // Sitenin tüm içeriği tek yerde. Metinler tasarım brief'indeki gibidir.
 
-export const SHOPIER_STORE = "https://www.shopier.com/casedelouvre";
+// 21 Aralık 2026: Shopier mağazası casedeluevra adresine taşındı (eski casedelouvre adresi "Dükkan sayfası aktif değil").
+export const SHOPIER_STORE = "https://www.shopier.com/casedeluevra";
 
 export const site = {
   lang: "tr",

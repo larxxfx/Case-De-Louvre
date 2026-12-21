@@ -214,7 +214,7 @@ async function productTests(page, base, mobile) {
   await page.goto(`${base}urunler/urban-texture-case/`);
   const t = await page.locator(".pdp").textContent();
   ok(t.includes("Fiyat Shopier") && !/\bStokta\b/.test(await page.locator(".pdp__info").textContent()), "doğrulanmamış üründe fiyat/stok uydurulmuyor");
-  ok((await page.locator(".order-btn").getAttribute("href")) === "https://www.shopier.com/casedelouvre", "bağlantısı olmayan ürün mağazaya yönleniyor");
+  ok((await page.locator(".order-btn").getAttribute("href")) === "https://www.shopier.com/casedeluevra", "bağlantısı olmayan ürün mağazaya yönleniyor");
 }
 
 const VIEWS = [
