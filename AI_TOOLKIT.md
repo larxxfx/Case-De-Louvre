@@ -64,3 +64,14 @@ The user's permission covers automatic specialist selection and use for analysis
 - **Design Intelligence:** use the shared project profile and read-only audit workflow for cross-project quality audits. Keep project profiles isolated.
 
 Use reduced-motion alternatives, mobile/tablet fallbacks and performance budgets. 3D and scroll effects are opt-in per task, not global defaults.
+
+## Marketing skills — copywriting, social, product-marketing, offers
+
+Source: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) at `90606af` (2026-12-17), MIT (`.claude/skills/LICENSE-marketingskills`). Copied unchanged into `.claude/skills/`; to update, copy again from the same source instead of editing in place.
+
+- **copywriting:** product page, collection and landing copy for Case De Luevra.
+- **social:** Instagram posts, captions and short-form video plans (see `pazarlama/instagram`).
+- **product-marketing:** positioning and the product-marketing context file the other three read.
+- **offers:** campaign and offer design.
+
+The upstream repository also lists paid partner tools (schedulers, ad managers, analytics). Those are not part of this project; ask the user before suggesting any paid service. The approved brand, product and pricing rules in CLAUDE.md take precedence over generic marketing advice, and no claim about a product goes into copy unless it is supported by the product data.
