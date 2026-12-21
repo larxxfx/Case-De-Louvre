@@ -131,7 +131,11 @@ if (cat) {
   for (const s of ["OUR COLLECTION", "Her detayda zarafet."]) if (!t.includes(s)) fail(`Katalog metni eksik: ${s}`);
   const cards = [...cat.matchAll(/<li class="pcard[" ][^>]*>/g)];
   if (cards.length !== products.length) fail(`Katalogda ${cards.length} kart var, ${products.length} olmalı`);
-  for (const p of products) if (!cat.includes(`href="${p.slug}/"`)) fail(`Katalog: ${p.name} detay bağlantısı yok`);
+  // Shopier kataloğunda kart doğrudan ürünün Shopier sayfasını açar (21 Aralık 2026); eski katalogda site içi sayfa.
+  for (const p of products) {
+    const hedef = p.source === "shopier" ? p.shopierUrl : `${p.slug}/`;
+    if (!cat.includes(`href="${hedef}"`)) fail(`Katalog: ${p.name} bağlantısı yok (${hedef})`);
+  }
   for (const c of collections) {
     if (!cat.includes(`data-filter="${c.id}"`)) fail(`Katalog: ${c.label} filtresi yok`);
     if (!cat.includes(`data-group="${c.id}"`)) fail(`Katalog: ${c.label} grubu yok`);

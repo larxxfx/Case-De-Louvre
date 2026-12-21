@@ -4,7 +4,7 @@
 // JS yoksa gizli kalır; altındaki katalog listesi tüm ürünleri gösterir.
 import { collections } from "../data/catalog.mjs";
 import { productImage, PRODUCTS } from "./catalog.mjs";
-import { esc } from "./util.mjs";
+import { esc, urunLink, urunLinkNot } from "./util.mjs";
 import { icon } from "./icons.mjs";
 
 // Vitrin kartı görseli sade tutulur (113 ürün tek sayfada): tek <img>, WebP srcset + JPEG yedek, data-* ile tembel
@@ -19,10 +19,10 @@ function cardImage(p, photo) {
 
 function card(p, photo, c, base) {
   return `<li class="c3d__card" data-c3d-card>
-  <a class="c3d__link" href="${base}${p.slug}/" tabindex="-1" draggable="false">
+  <a class="c3d__link" ${urunLink(p, base)} tabindex="-1" draggable="false">
     <span class="c3d__media">${cardImage(p, photo)}</span>
     <span class="c3d__text">
-      <span class="c3d__name">${esc(p.name)}</span>
+      <span class="c3d__name">${esc(p.name)}</span>${urunLinkNot(p)}
     </span>
   </a>
 </li>`;

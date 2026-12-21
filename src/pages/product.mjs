@@ -1,5 +1,5 @@
 import { urunKargoDurumu } from "../data/kargo.mjs";
-import { secimDugmesi } from "../components/kargo-bar.mjs";
+import { secimDugmesi, SECIM_LISTESI } from "../components/kargo-bar.mjs";
 import { fabricBg } from "../components/fabric.mjs";
 import { collectionOf } from "../data/catalog.mjs";
 import { layout } from "../layout.mjs";
@@ -69,7 +69,7 @@ ${kupDeko({ fener: false, ilk: true })}<div class="pdp-sahne">${fabricBg("urun",
       <p class="pdp__kargo${urunKargoDurumu(p.price).ucretsiz ? " is-ucretsiz" : ""}">${icon("truck")}<span>${urunKargoDurumu(p.price).metin}</span></p>
       <p class="pdp__desc">${esc(desc)}</p>
       <dl class="pdp__facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <div class="pdp__order">${orderButton(p)}${secimDugmesi(p)}</div>
+      <div class="pdp__order">${orderButton(p)}${SECIM_LISTESI ? secimDugmesi(p) : ""}</div>
       <a class="pdp__back" href="../">${icon("arrowRight", "flip")} Tüm koleksiyon</a>
     </div>
   </div>

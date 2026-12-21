@@ -118,7 +118,6 @@ export const YASAL = [
 <li><strong>Sipariş bilgileri:</strong> Bu sitede üyelik, form ya da ödeme yoktur. Siparişte girdiğiniz ad, adres, telefon ve e-posta Shopier ödeme sayfasında alınır. Bu bilgileri siparişinizi hazırlamak, kargoya vermek, iade ve şikâyetleri yürütmek ve yasal kayıt yükümlülüklerini yerine getirmek için işleriz. Shopier'in bu bilgileri nasıl işlediği Shopier'in kendi gizlilik politikasında yer alır.</li>
 <li><strong>Yazışmalar:</strong> Bize e-posta ya da Instagram üzerinden yazdığınızda adınız, iletişim bilginiz ve mesajınız, sorunuzu yanıtlamak için işlenir.</li>
 <li><strong>Teknik kayıtlar:</strong> Site Cloudflare altyapısında barındırılır. Cloudflare, hizmetin güvenliği ve çalışması için IP adresi ve tarayıcı bilgisi gibi teknik kayıtlar tutabilir.</li>
-<li><strong>Seçimlerim listesi:</strong> "Seçimlerime ekle" ile seçtiğiniz ürünler yalnızca sizin tarayıcınızda saklanır, bize gönderilmez.</li>
 </ul>
 <h2>Hukuki sebep ve aktarım</h2><p>Veriler, sözleşmenin kurulması ve ifası, hukuki yükümlülüklerimizin yerine getirilmesi ve meşru menfaatimiz hukuki sebeplerine dayanarak işlenir. Siparişin teslimi için kargo firmasıyla, ödeme ve sipariş yönetimi için Shopier ile ve kanunen yetkili kamu kurumlarıyla paylaşılabilir.</p>
 <h2>Haklarınız</h2><p>KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini, silinmesini ya da yok edilmesini isteme, aktarıldığı kişileri öğrenme, itiraz etme ve zararın giderilmesini isteme haklarına sahipsiniz. Taleplerinizi ${EPOSTA} adresine yazabilirsiniz. Talebiniz en geç 30 gün içinde ücretsiz olarak yanıtlanır.</p>`,
@@ -127,9 +126,8 @@ export const YASAL = [
     slug: "cerez-politikasi",
     baslik: "Çerez Politikası",
     ozet: "Sitenin tarayıcınızda sakladığı bilgiler.",
-    govde: `<p>Bu site reklam ya da takip çerezi kullanmaz.</p>
+    govde: `<p>Bu site reklam ya da takip çerezi kullanmaz ve tarayıcınızda kendi çerezini saklamaz.</p>
 <ul>
-<li><strong>Seçimlerim listesi:</strong> Seçtiğiniz ürünler tarayıcınızın yerel deposunda (localStorage) "cdl-secimler" adıyla saklanır. Bu bilgi bize gönderilmez. Tarayıcınızın site verilerini silerek kaldırabilirsiniz.</li>
 <li><strong>Altyapı:</strong> Sitenin barındırıldığı Cloudflare, güvenlik amacıyla zorunlu teknik çerezler kullanabilir.</li>
 <li><strong>Shopier:</strong> Sipariş için Shopier'e geçtiğinizde Shopier'in kendi çerezleri ve politikası geçerlidir.</li>
 </ul>`,

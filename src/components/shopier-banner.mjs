@@ -1,5 +1,5 @@
 import { banner } from "../data/site.mjs";
-import { esc, ext, picture } from "./util.mjs";
+import { esc, ext, picture, urunLink, urunLinkNot } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { monogram } from "./monogram.mjs";
 
@@ -20,7 +20,7 @@ export function shopierBannerSection({ products = [], media = {} } = {}) {
   });
   const ikili = AFIS_URUNLERI.map((s) => products.find((p) => p.slug === s)).filter((p) => p && media[p.slug]?.photos[0]?.remote);
   const gorsel = ikili.length === 2
-    ? `<div class="promo__media promo__media--foto promo__media--ikili">${ikili.map((p) => `<a href="urunler/${p.slug}/" tabindex="-1"><img src="${esc(media[p.slug].photos[0].remote)}" width="1000" height="1000" alt="${esc(p.fullName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`).join("")}</div>`
+    ? `<div class="promo__media promo__media--foto promo__media--ikili">${ikili.map((p) => `<a ${urunLink(p, "urunler/")} tabindex="-1"><img src="${esc(media[p.slug].photos[0].remote)}" width="1000" height="1000" alt="${esc(p.fullName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`).join("")}</div>`
     : img;
   return `<section class="promo-wrap" id="magaza" aria-labelledby="promo-title">
   <div class="container">

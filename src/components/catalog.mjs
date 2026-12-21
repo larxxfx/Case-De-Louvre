@@ -1,7 +1,7 @@
 // Katalog ve ürün detay sayfası bileşenleri.
 import { SHOPIER_STORE, site } from "../data/site.mjs";
 import { collections, collectionOf } from "../data/catalog.mjs";
-import { esc, ext } from "./util.mjs";
+import { esc, ext, urunLink, urunLinkNot } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { monogram } from "./monogram.mjs";
 
@@ -49,13 +49,13 @@ export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
   const c = collectionOf(p);
   const h = `h${headingLevel}`;
   return `<li class="pcard${p.stock === "out" ? " pcard--out" : ""}${p.source === "iqase" && !p.yeniFoto ? " pcard--studio" : ""}" data-collection="${c.id}" data-name="${esc(p.name.toLocaleLowerCase("tr"))}"${p.code ? ` data-ara="${esc(`${p.name} ${p.code}`.toLocaleLowerCase("tr"))}"` : ""} data-price="${p.price ?? ""}">
-  <a class="pcard__link" href="${base}${p.slug}/">
+  <a class="pcard__link" ${urunLink(p, base)}>
     <span class="pcard__media">${productImage(p, media.photos[0], { sizes: "(max-width: 340px) calc(100vw - 40px), (max-width: 560px) calc(50vw - 26px), (max-width: 1000px) 45vw, 300px" })}${stockBadge(p)}${media.spin ? `<span class="pcard__360">360°</span>` : ""}</span>
     <span class="pcard__body">
       <span class="pcard__collection">${esc(c.label)}</span>
       <${h} class="pcard__name">${nameHtml(p)}</${h}>
       ${priceHtml(p, "pcard__price").replace(/<p /, "<span ").replace(/<\/p>$/, "</span>")}
-      <span class="pcard__cta">Detayları incele ${icon("arrowRight")}</span>
+      <span class="pcard__cta">${p.source === "shopier" ? `Shopier’de Satın Al ${icon("arrowUpRight")}` : `Detayları incele ${icon("arrowRight")}`}</span>${urunLinkNot(p)}
     </span>
   </a>
 </li>`;

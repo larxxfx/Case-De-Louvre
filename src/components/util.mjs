@@ -4,6 +4,10 @@ export const esc = (s) =>
 
 // Dış bağlantı (Shopier, Instagram): yeni sekmede, güvenli.
 export const ext = (href) => `href="${esc(href)}" target="_blank" rel="noopener noreferrer"`;
+// Ürün kartı bağlantısı (21 Aralık 2026, sahibin kararı): Shopier kataloğundaki ürüne tıklayınca doğrudan
+// o ürünün Shopier sayfası yeni sekmede açılır; sitede ara bir satın alma adımı yoktur. Eski katalogda site içi sayfa.
+export const urunLink = (p, base = "") => (p.shopierUrl && p.source === "shopier" ? ext(p.shopierUrl) : `href="${esc(base + p.slug + "/")}"`);
+export const urunLinkNot = (p) => (p.shopierUrl && p.source === "shopier" ? '<span class="sr-only"> (Shopier’de yeni sekmede açılır)</span>' : "");
 
 const IMG = "assets/img";
 

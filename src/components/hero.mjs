@@ -1,7 +1,7 @@
 import { hero } from "../data/site.mjs";
 import { season } from "../data/season.mjs";
 import { site } from "../data/site.mjs";
-import { esc, ext, picture } from "./util.mjs";
+import { esc, ext, picture, urunLink, urunLinkNot } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { fabricBg } from "./fabric.mjs";
 import { productImage } from "./catalog.mjs";
@@ -89,9 +89,9 @@ export function heroVitrin({ urunler = [], media = {} }) {
       if (!ph) return "";
       const yer = ["sol", "orta", "sag"][i] || "sag";
       return `<li class="hv__kart hv__kart--${yer}">
-        <a class="hv__kart-link" href="urunler/${p.slug}/">
+        <a class="hv__kart-link" ${urunLink(p, "urunler/")}>
           <span class="hv__kart-foto">${productImage(p, ph, { sizes: yer === "orta" ? "(max-width: 900px) 40vw, 260px" : "(max-width: 900px) 32vw, 210px", eager: true })}</span>
-          <span class="hv__kart-ad">${esc(p.name)}</span>
+          <span class="hv__kart-ad">${esc(p.name)}</span>${urunLinkNot(p)}
         </a>
       </li>`;
     })

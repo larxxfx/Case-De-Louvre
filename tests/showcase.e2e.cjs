@@ -42,7 +42,7 @@ const ov = (a, b) => !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.botto
       const kartlar = [...document.querySelectorAll(".hv__kart")];
       return {
         n: kartlar.length,
-        href: kartlar.map((k) => new URL(k.querySelector("a").getAttribute("href"), location.href).pathname),
+        href: kartlar.map((k) => k.querySelector("a").getAttribute("href")),
         ad: kartlar.map((k) => k.querySelector(".hv__kart-ad").textContent.trim()),
         foto: kartlar.map((k) => r(k.querySelector(".hv__kart-foto"))),
         vitrin: r(document.querySelector(".hv__kartlar")),
@@ -54,8 +54,10 @@ const ov = (a, b) => !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.botto
       };
     });
     ok(g.n === 3 && new Set(g.href).size === 3, `girişte üç farklı ürün (${g.ad.join(" · ")})`);
-    ok(g.href.every((h) => /^\/urunler\/[a-z0-9-]+\/$/.test(h)), "kartlar ürün sayfalarına gidiyor");
-    for (const h of g.href) { const res = await p.request.get(new URL(h, url).href); ok(res.status() === 200, `${h} açılıyor`); }
+    // Shopier kataloğunda kart doğrudan ürünün Shopier sayfasını açar; eski katalogda site içi ürün sayfası
+    const shopierKart = g.href.every((h) => /^https:\/\/www\.shopier\.com\/casedeluevra\/\d+$/.test(h));
+    ok(shopierKart || g.href.every((h) => /^\/?urunler\/[a-z0-9-]+\/$/.test(new URL(h, url).pathname.replace(/^\//, "/"))), `kartlar ürüne gidiyor (${g.href.join(", ")})`);
+    if (!shopierKart) for (const h of g.href) { const res = await p.request.get(new URL(h, url).href); ok(res.status() === 200, `${h} açılıyor`); }
     ok(g.foto.every((f) => f.left >= -12 && f.right <= g.vw + 12 && f.width > 60), "kartlar ekranın içinde ve görünür boyutta");
     ok(!g.metin.some((m) => ov(m, g.vitrin)), "metinler ve düğme ürünlerin üstüne binmiyor");
     ok(!ov(g.brand, g.vitrin) && !g.nav.some((n) => ov(n, g.vitrin)), "logo ve menü ürünlerle çakışmıyor");

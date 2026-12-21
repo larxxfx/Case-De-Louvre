@@ -1,3 +1,6 @@
+// 21 Aralık 2026, sahibin kararı: sitede sepet ya da seçim listesi yok; ürün kartı doğrudan Shopier'e gider.
+// Seçim listesi kodu duruyor ama kapalı: açmak için SECIM_LISTESI = true.
+export const SECIM_LISTESI = false;
 import { UCRETSIZ_KARGO_ESIK_KURUS, tlYaz } from "../data/kargo.mjs";
 import { esc } from "./util.mjs";
 
