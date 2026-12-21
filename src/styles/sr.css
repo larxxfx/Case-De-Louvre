@@ -84,6 +84,7 @@
 /* fenerin mum ışığı: kaidenin soluna ılık, çok hafif titreyen bir hale */
 .sr__kis-isik{position:absolute;left:-14%;bottom:4%;width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,110,.34),rgba(255,160,80,.12) 55%,transparent);mix-blend-mode:screen;animation:sr-mum 3.4s ease-in-out infinite}
 @keyframes sr-mum{0%,100%{opacity:.82;transform:scale(1)}22%{opacity:1;transform:scale(1.04)}48%{opacity:.74;transform:scale(.98)}71%{opacity:.95;transform:scale(1.02)}}
+@media (min-width:701px) and (max-width:1100px){.sr__kis--sol-ust{top:150px}.sr__kis--sag-ust{top:154px}}
 @media (max-width:700px){
   .sr__kis--sol-ust{top:112px;width:26vw}
   .sr__kis--sag-ust{top:116px;width:28vw}
