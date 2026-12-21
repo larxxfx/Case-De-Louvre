@@ -2,16 +2,16 @@
    görsel 1448×1086 (entrance.mjs <picture media>). 21 Aralık 2026, sahibin ikinci isteği: "tam sayfa tam kapak olsun,
    kenarda boşluk görünmesin". Görsel ekranı kenardan kenara doldurur ("cover"): ölçek s = max(ekranG / G, ekranY / Y).
    Taşan kısım kırpılır ama logo, tabela, başlık ve "Koleksiyonu Keşfet" düğmesi (güvenli alan) her ekranda görünür:
-   yatayda kırpma çoğunlukla alttaki zeminden (--fy:.3), dikeyde iki yandan eşit yapılır. Güvenli alan sığmayacak kadar
-   uç bir ekranda (21:9 gibi) ölçek güvenli alanla sınırlanır ve kalan ince kenarı bulanık zemin doldurur.
+   yatayda kırpma çoğunlukla alttaki zeminden (--fy:.33), dikeyde iki yandan eşit yapılır. 21:9 gibi çok geniş ekranlarda
+   (yatay telefon dahil) da boşluk kalmaz; o zaman tentenin üstündeki süs biraz kırpılır, marka adı ve düğme görünür kalır.
    Görsel hiçbir ekranda esnemez; açılışta en çok %1,5 ölçekle belirir. */
 html,body{height:100%;background:#1a0507;overflow:hidden}
-.cephe{--vh:100vh;--W:1086;--H:1448;--gw:.58;--gh:.9;--fy:.5;--zemin:url(assets/img/giris-kapi-dikey-zemin.jpg);
+.cephe{--vh:100vh;--W:1086;--H:1448;--fy:.5;--zemin:url(assets/img/giris-kapi-dikey-zemin.jpg);
   position:relative;height:100vh;overflow:hidden;background:#1a0507}
 @supports (height:100dvh){.cephe{--vh:100dvh;height:100dvh}}
-@media (min-aspect-ratio:1/1){.cephe{--W:1448;--H:1086;--gw:.52;--gh:.7;--fy:.3;--zemin:url(assets/img/giris-kapi-yatay-zemin.jpg)}}
+@media (min-aspect-ratio:1/1){.cephe{--W:1448;--H:1086;--fy:.33;--zemin:url(assets/img/giris-kapi-yatay-zemin.jpg)}}
 .cephe__zemin{position:absolute;inset:-60px;background:#1a0507 var(--zemin) center/cover no-repeat;filter:blur(26px) brightness(.5) saturate(1.1);transform:translateZ(0)}
-.cephe__sahne{--s:min(max(calc(100vw / var(--W)),calc(var(--vh) / var(--H))),calc(100vw / (var(--W) * var(--gw))),calc(var(--vh) / (var(--H) * var(--gh))));
+.cephe__sahne{--s:max(calc(100vw / var(--W)),calc(var(--vh) / var(--H)));
   position:absolute;left:calc((100vw - var(--s) * var(--W)) / 2);top:calc((var(--vh) - var(--s) * var(--H)) * var(--fy));
   width:calc(var(--s) * var(--W));height:calc(var(--s) * var(--H));
   background:#2a0c0e;box-shadow:0 0 90px 30px rgba(10,1,3,.55);transform-origin:50% 40%;

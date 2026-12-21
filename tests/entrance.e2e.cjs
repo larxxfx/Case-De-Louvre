@@ -31,8 +31,8 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
       // görseldeki düğmenin ortası (dikey 1086x1448: 543,970 · yatay 1448x1086: 727,717) bağlantının içinde mi
       const yatay = img.naturalWidth > img.naturalHeight, G = yatay ? [1448, 1086] : [1086, 1448];
       const sx = ir.width / G[0], sy = ir.height / G[1], gx = ir.left + (yatay ? 727 : 543) * sx, gy = ir.top + (yatay ? 717 : 970) * sy;
-      // güvenli alan: tente, marka adı, slogan ve düğme (dikey x 250–836, y 175–1015 · yatay x 400–1050, y 100–760)
-      const g = yatay ? [400, 100, 1050, 760] : [250, 175, 836, 1015];
+      // güvenli alan: tentedeki marka adı, başlık, slogan ve düğme (dikey x 250–836, y 175–1015 · yatay x 400–1050, y 190–760)
+      const g = yatay ? [400, 190, 1050, 760] : [250, 175, 836, 1015];
       return {
         img: img.complete && img.naturalWidth > 0, metin: document.body.innerText.replace(/\s+/g, " "),
         yatay, oran: Math.abs(ir.width / ir.height - G[0] / G[1]) < 0.01, // esneme yok

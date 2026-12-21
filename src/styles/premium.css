@@ -28,3 +28,12 @@ html{scrollbar-color:#6a1a24 #190307}
   .hv__metin>*,.hv__vitrin,.sr__sahne,.sr__modeller{animation:none}
   .btn:active{transform:none}
 }
+/* Neon (21 Aralık 2026, sahibin isteği): sayfanın sol üstünden sağ altına uzanan ince şampanya-gül neon ışık.
+   Ekrana sabit, içeriğin arkasında; yalnızca opaklık nefes alır (kompozit, kasma yapmaz). */
+.neon{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom right,transparent calc(50% - 1.2px),rgba(255,236,206,.9) 50%,transparent calc(50% + 1.2px)),
+    linear-gradient(to bottom right,transparent calc(50% - 9px),rgba(246,196,150,.5) 50%,transparent calc(50% + 9px)),
+    linear-gradient(to bottom right,transparent calc(50% - 60px),rgba(214,90,120,.16) 50%,transparent calc(50% + 60px));
+  opacity:.7;animation:neon-nefes 7s ease-in-out infinite alternate;will-change:opacity}
+@keyframes neon-nefes{from{opacity:.45}to{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.neon{animation:none;opacity:.6}}
