@@ -3,7 +3,8 @@
 
 /* Tipografi: başlıklar dengeli kırılır, paragraflarda tek kelimelik son satır kalmaz; harf aralığı ve bitişikler açık */
 h1,h2,h3,.section-rule{text-wrap:balance}
-p,li{text-wrap:pretty}
+/* pretty yalnızca okunan metin bloklarında: döner vitrin gibi her karede değişen öğelerde düzen maliyeti getirmesin */
+.hv__metin p,.about p,.yasal__metin p,.yasal__metin li,.ayricalik__alt,.home-products__sub,.promo__text{text-wrap:pretty}
 body{font-kerning:normal;font-variant-ligatures:common-ligatures}
 
 /* Seçili metin ve kaydırma çubuğu marka renklerinde */
