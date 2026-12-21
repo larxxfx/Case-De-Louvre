@@ -16,8 +16,9 @@ const AILELER = [
   { id: "iluma-i", label: "ILUMA i", uyeler: ["iluma-i", "iluma"], ilk: "iluma-yilan-desenli-deri-kilif-b-4", foto: ["iluma-i-koyu-kahve-gravur-ayicik-kilif-ve-kutu-seti", "iluma-yilan-desenli-deri-kilif-b-4"] },
   { id: "iluma-i-one", label: "ILUMA i ONE", uyeler: ["iluma-i-one", "iluma-one"], ilk: "iluma-one-cizgili-kumas-kilif-c-34", foto: ["i-one-bej-ekose-desenli-kilif", "iluma-one-cizgili-kumas-kilif-c-34"] },
   // foto: önce Shopier kataloğundaki, sonra eski katalogdaki (CDL_KATALOG=eski) seçili çekim.
-  // Aksesuarlar yalnızca eski katalogda vardır; ürünü olmayan kart çizilmez.
-  { id: "aksesuar", label: "AKSESUARLAR", uyeler: ["aksesuar"], foto: ["iqos-deri-kutu-d-7"] },
+  // Dördüncü kart (21 Aralık 2026, sahibin isteği): Shopier'deki Terea kutuları (BOX) ve aparat. Görseli diğer üç kartla
+  // aynı stüdyo çekimi (açık Terea kutusu); ürünü olmayan kart çizilmez.
+  { id: "aksesuar", label: "AKSESUAR · BOX", uyeler: ["aksesuar"], ilk: "iqos-kutu-d-4", foto: ["iqos-deri-kutu-d-7"] },
 ];
 
 export function collectionsSection({ products, media }) {
