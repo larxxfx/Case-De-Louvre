@@ -65,9 +65,13 @@ const ov = (a, b) => !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.botto
     ok(!ov(g.modeller, g.sahne), "model seçici sahneyle çakışmıyor");
     ok(!ov(g.brand, g.sahne) && !g.nav.some((n) => ov(n, g.sahne)), "logo ve menü sahneyle çakışmıyor");
     ok(g.ow <= 0, "yatay taşma yok");
+    // Halka yalnızca ekrandayken döner (küçük telefonda sahne ilk ekranın altında kalabilir): önce sahneye kaydırılır
+    await p.locator(".sr__dunya").scrollIntoViewIfNeeded();
+    await p.waitForTimeout(250);
+    const g1 = await olc();
     await p.waitForTimeout(700);
     const g2 = await olc();
-    ok(g2.tf.join() !== g.tf.join(), "halka kendiliğinden dönüyor");
+    ok(g2.tf.join() !== g1.tf.join(), "ekrandayken halka kendiliğinden dönüyor");
     // Model değiştirme: başka modelin ürünleri gelir, düğme bağlantısı o modele gider
     const ilkHref = g.href.join();
     await p.click('[data-sr-model="iluma-i-one"]');
