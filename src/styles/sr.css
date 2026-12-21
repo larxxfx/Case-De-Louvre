@@ -70,8 +70,3 @@
 @media (prefers-reduced-motion:reduce){.sr__halka,.sr__model{transition:none}}
 @media (min-width:701px){.sr__ipucu span{white-space:nowrap}}
 @media (min-width:701px) and (max-width:1240px){.sr__ipucu{letter-spacing:.16em}}
-/* Showroom zemini (21 Aralık 2026, sahibin notu "kayan kumaşı kaldır"): kumaş yok; kaidenin arkasında sıcak şarap ışığı,
-   altta zemine düşen hafif altın parıltı. Durağan, hiçbir şey kaymaz. */
-.sr__zemin{position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(58% 52% at 52% 56%,rgba(132,24,42,.5),rgba(70,10,20,.22) 55%,transparent 78%),
-    radial-gradient(46% 26% at 52% 92%,rgba(214,178,120,.09),transparent 72%)}
