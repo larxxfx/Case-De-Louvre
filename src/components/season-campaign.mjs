@@ -15,17 +15,23 @@ export function seasonCampaignSection() {
     </figure>`,
     )
     .join("\n    ");
+  // Bant: Emir'in pencere, kar, fener ve mermer kaide sahnesi (tools/prepare_yilbasi.py). Görsel CSS zemini olarak
+  // kullanılır (ürün görseli değildir, ekranın oranına göre kırpılabilir); başlık ve düğme sahnenin ortasında.
   return `<section class="kis-kampanya" id="kis-koleksiyonu" aria-labelledby="kis-title">
   ${fabricBg("yilbasi")}
-  <div class="container">
-    <div class="kis-vitrin" role="group" tabindex="0" aria-label="Kış koleksiyonu görselleri">
-    ${panels}
-    </div>
-    <div class="kis-kampanya__copy">
+  <div class="yb-bant">
+    <div class="yb-bant__sahne" aria-hidden="true"></div>
+    <div class="kis-kampanya__copy yb-bant__metin">
+      <span class="yb-bant__fleur" aria-hidden="true">${icon("fleur")}</span>
       <p class="eyebrow kis-kampanya__eyebrow">${esc(k.eyebrow)}</p>
       <h2 class="kis-kampanya__title" id="kis-title">${esc(k.title)}</h2>
       <p class="kis-kampanya__text">${esc(k.text)}</p>
       <a class="btn btn--outline kis-kampanya__cta" href="${k.cta.href}"><span>${esc(k.cta.label)}</span>${icon("arrowRight")}</a>
+    </div>
+  </div>
+  <div class="container">
+    <div class="kis-vitrin" role="group" tabindex="0" aria-label="Kış koleksiyonu görselleri">
+    ${panels}
     </div>
   </div>
 </section>`;

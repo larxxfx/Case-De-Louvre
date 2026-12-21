@@ -9,7 +9,7 @@ import { footer } from "./components/footer.mjs";
 // Alt sayfalarda "assets/..." yollarına kök öneki ekler ("../", "../../").
 export const withRoot = (html, root) => (root ? html.replace(/(["(,]\s*)assets\//g, `$1${root}assets/`) : html);
 
-export function layout({ root = "", path = "", current = "", title, description, css, js = "", main, jsonLd, ogImage = "assets/img/og-vitrin-1200.jpg", ogSize = [1200, 630], preloadItalic = true, noindex = false, bare = false }) {
+export function layout({ root = "", path = "", current = "", title, description, css, js = "", main, jsonLd, ogImage = "assets/img/kapak-og-1200.jpg", ogSize = [1200, 630], preloadItalic = true, noindex = false, bare = false }) {
   const abs = (p) => (site.url ? new URL(p, site.url).href : `${root}${p}`);
   const canonical = site.url && path != null ? new URL(path, site.url).href : "";
   const html = `<!DOCTYPE html>
@@ -33,6 +33,8 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="${root}site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="CASE DE LUEVRA">
 ${preloadItalic ? '<link rel="preload" href="assets/fonts/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>' : ""}
 <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>

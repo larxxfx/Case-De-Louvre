@@ -21,7 +21,7 @@ export function entrancePage({ css, js }) {
     bare: true,
     title: "CASE DE LUEVRA | Lüks Aksesuarların Yeni Adresi",
     description: "CASE DE LUEVRA: lüks aksesuarların yeni adresi. IQOS ILUMA cihazlarınız için premium kılıflar. Mağazaya girin.",
-    ogImage: `${IMG}/giris-son-og-1200.jpg`,
+    ogImage: `${IMG}/kapak-og-1200.jpg`, // paylaşım kapağı: kadife üstünde CL logosu (Emir, 21 Aralık 2026)
     ogSize: [1200, 630],
     preloadItalic: false,
     css,

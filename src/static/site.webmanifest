@@ -1,0 +1,29 @@
+{
+  "name": "CASE DE LUEVRA",
+  "short_name": "CASE DE LUEVRA",
+  "description": "Lüks aksesuarların yeni adresi: IQOS ILUMA için premium kılıflar.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1a0407",
+  "theme_color": "#190307",
+  "icons": [
+    {
+      "src": "/assets/img/uygulama-simge-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/uygulama-simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/uygulama-simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
