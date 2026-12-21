@@ -26,3 +26,7 @@
   .site-footer__links{flex-direction:column}
   .site-footer__links li+li{border-left:0;margin-left:0;padding-left:0}
 }
+/* Şartlar ve koşullar bağlantıları (21 Aralık 2026): alt bilgi ızgarasında tam satır, ortalı */
+.site-footer__yasal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:13px}
+.site-footer__yasal a{display:inline-block;padding:10px 2px;color:rgba(242,232,216,.72);text-decoration:none}
+.site-footer__yasal a:hover,.site-footer__yasal a:focus-visible{color:#F1E2C8;text-decoration:underline}

@@ -17,6 +17,7 @@
   var PRESETS = {
     giris: { amp: 0.0065, frek: 1.15, isik: 0.42, kis: 1.0 },
     anagiris: { amp: BANT.amp, frek: BANT.frek, isik: 0.5, kis: 1.0 },
+    ust: { amp: BANT.amp, frek: BANT.frek, isik: 0.42, kis: 0.85, olcek: 1.2, ky: -0.08 },
     katalog: { amp: BANT.amp, frek: BANT.frek, isik: 0.3, kis: 0.72, olcek: 1.15, ky: 0.06 },
     showroom: { amp: 0.009, frek: 0.85, isik: 0.3, kis: 0.62, ayna: 1, olcek: 1.05 },
     urun: { amp: BANT.amp, frek: BANT.frek, isik: 0.26, kis: 0.6, olcek: 1.35, kx: 0.12, ky: 0.08 },
@@ -184,11 +185,15 @@
     var kucuk = matchMedia("(pointer: coarse), (max-width: 820px)").matches;
     // 60 fps hedeflenir; cihaz yetişemiyorsa (ortalama kare aralığı > 24 ms) düzenli 30 fps'e iner: düzensiz atlanan kare
     // yerine eşit aralıklı kareler takılma hissi vermez. Faz zamana bağlı olduğu için hız iki durumda da aynıdır.
-    var maxFps = 60, olcek = kucuk ? 0.75 : 1, yavasKare = 0;
+    // data-kumas-fps="30": içerikle yan yana duran büyük bölümler (ör. ÜRÜNLER) baştan 30 fps; yavaş kumaş için yeterli,
+    // döner vitrin sürüklenirken ana iş parçacığına yer kalır. Piksel bütçesi: tuval en çok MAXPX piksel (kumaş yumuşak,
+    // doku zaten büyütülüyor), büyük bölümler telefonda ve tablette GPU'yu boğmaz.
+    var maxFps = el.dataset.kumasFps === "30" ? 30 : 60, olcek = kucuk ? 0.75 : 1, yavasKare = 0, MAXPX = kucuk ? 6e5 : 12e5;
     var on = false, vis = !document.hidden, raf = 0, last = 0, last0 = 0, iw = 1, ih = 1, ready = false;
     var resize = function () {
       pos = getComputedStyle(img).objectPosition.split(" ").map(function (x) { return parseFloat(x) / 100; }); // odak noktası ekran boyutuna göre
       var r = el.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, kucuk ? 1.5 : 2) * olcek;
+      var px = r.width * r.height * dpr * dpr; if (px > MAXPX) dpr *= Math.sqrt(MAXPX / px);
       cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
       gl.viewport(0, 0, cv.width, cv.height);
     };
@@ -196,6 +201,10 @@
       raf = 0;
       if (!on || !vis) return;
       raf = requestAnimationFrame(frame);
+      // Döner vitrin sürüklenirken (html.c3d-hareket) yalnızca vitrinle aynı bölümdeki kumaş kare çizmez: parmak altındaki
+      // hareket akıcı kalır; kumaş yavaş olduğu için bırakınca kaldığı ritimden (duvar saati) devam eder.
+      var bekle = el.closest(".home-products") && document.documentElement.classList.contains("c3d-hareket");
+      if (bekle) { last0 = 0; return; }
       if (now - last < 1000 / maxFps - 2) return;
       last = now;
       var ph = el._kumasFaz != null ? el._kumasFaz : (saat(now) / P.sure) % 1; // _kumasFaz: test ve ekran görüntüsü için sabit faz

@@ -32,6 +32,3 @@
   .yasal__kimlik{grid-template-columns:minmax(0,1fr);gap:2px}
   .yasal__kimlik dd{margin-bottom:8px}
 }
-.site-footer__yasal{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:13px}
-.site-footer__yasal a{display:inline-block;padding:10px 2px;color:rgba(242,232,216,.72);text-decoration:none}
-.site-footer__yasal a:hover,.site-footer__yasal a:focus-visible{color:#F1E2C8;text-decoration:underline}

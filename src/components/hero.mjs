@@ -2,6 +2,9 @@ import { hero } from "../data/site.mjs";
 import { season } from "../data/season.mjs";
 import { site } from "../data/site.mjs";
 import { esc, ext, picture, urunLink, urunLinkNot } from "./util.mjs";
+import { readFileSync } from "node:fs";
+
+const HAVADA = JSON.parse(readFileSync(new URL("../data/havada.json", import.meta.url), "utf8"));
 import { icon } from "./icons.mjs";
 import { fabricBg } from "./fabric.mjs";
 import { productImage } from "./catalog.mjs";
@@ -83,8 +86,25 @@ export function heroVitrin({ urunler = [], media = {} }) {
     <h1 class="hero__title" id="hero-title">${hero.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h1>
     <p class="hero__slogan">“${esc(site.slogan)}”</p>
     <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a>`;
+  // Havada süzülen ürünler (21 Aralık 2026, sahibin isteği): ürünün Shopier fotoğrafından kumaş zemini kesilmiş şeffaf
+  // görsel (tools/prepare_havada.py). Çerçeve yok; ürün havada asılı durur, yavaşça süzülür ve iki yana döner.
+  // Tek fotoğraftan yapıldığı için 360° çevrilmez (arka yüz uydurulmaz); dönüş ±16° ile sınırlı.
+  const havadaMi = urunler.length > 0 && urunler.every((p) => HAVADA[p.slug]);
+  const havadaKart = (p, i) => {
+    const yer = ["sol", "orta", "sag"][i] || "sag";
+    const [w, h] = HAVADA[p.slug];
+    const b = `assets/img/havada-${p.slug}`;
+    const sizes = yer === "orta" ? "(max-width: 900px) 40vw, 260px" : "(max-width: 900px) 32vw, 210px";
+    return `<li class="hv__kart hv__kart--${yer}">
+        <a class="hv__kart-link" ${urunLink(p, "urunler/")}>
+          <span class="hv__havada"><span class="hv__dondur"><picture><source type="image/webp" srcset="${b}-420.webp 420w, ${b}-640.webp 640w" sizes="${sizes}"><img src="${b}-420.png" width="${w}" height="${h}" alt="${esc(p.fullName || p.name)}" fetchpriority="high" decoding="async"></picture></span><span class="hv__golge" aria-hidden="true"></span></span>
+          <span class="hv__kart-ad">${esc(p.name)}</span>${urunLinkNot(p)}
+        </a>
+      </li>`;
+  };
   const kartlar = urunler
     .map((p, i) => {
+      if (havadaMi) return havadaKart(p, i);
       const ph = media[p.slug]?.photos?.[0];
       if (!ph) return "";
       const yer = ["sol", "orta", "sag"][i] || "sag";
@@ -105,7 +125,7 @@ ${copy}
     </div>
     <div class="hv__vitrin">
       <h2 class="sr-only">Öne çıkan ürünler</h2>
-      <ul class="hv__kartlar">
+      <ul class="hv__kartlar${havadaMi ? " hv__kartlar--havada" : ""}">
       ${kartlar}
       </ul>
     </div>

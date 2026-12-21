@@ -86,6 +86,14 @@
     }
     function nearest(i) { return pos + wrap(i - pos); } // döngüde en kısa yoldan
 
+    // Sürükleme sürerken (ve bırakıştan sonraki yerleşme boyunca) aynı bölümdeki kumaş kare çizmez
+    // (kumas-gl.js, html.c3d-hareket): vitrin akıcı kalır.
+    var hareketT = 0;
+    function hareket(on) {
+      clearTimeout(hareketT);
+      if (on) document.documentElement.classList.add("c3d-hareket");
+      else hareketT = setTimeout(function () { document.documentElement.classList.remove("c3d-hareket"); }, 900);
+    }
     stage.addEventListener("pointerdown", function (e) {
       if (e.button) return;
       cancelAnimationFrame(anim);
@@ -103,6 +111,7 @@
         moved = true;
         stage.setPointerCapture(e.pointerId);
         stage.classList.add("is-dragging");
+        hareket(true);
       }
       var now = performance.now();
       pos = clampPos(down.pos - dx / (W * 0.74));
@@ -115,6 +124,7 @@
       if (!stage.classList.contains("is-dragging")) { down = null; return; }
       down = null;
       stage.classList.remove("is-dragging");
+      hareket(false);
       if (!moved) return;
       var fling = performance.now() - lastT < 80 ? vel * 220 : 0;
       go(Math.round(pos + Math.max(-2, Math.min(2, fling))));
@@ -150,6 +160,7 @@
 
   var made = {};
   function init(panel) {
+    if (!panel.querySelector("[data-c3d]")) return; // ürünü olmayan kutu (Aksesuar): döner vitrin yok
     if (made[panel.id]) return made[panel.id].measure();
     made[panel.id] = Carousel(panel.querySelector("[data-c3d]"), panel.querySelector("[data-c3d-status]"));
   }

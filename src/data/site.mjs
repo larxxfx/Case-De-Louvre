@@ -92,10 +92,10 @@ export const order = {
 };
 
 export const banner = {
-  title: "SHOPIER’DA SATIŞ",
+  title: "SHOPIER’DE SATIŞ",
   text: "Tüm ürünlerimizi Shopier mağazamız üzerinden inceleyebilir ve sipariş verebilirsiniz.",
   cta: { label: "SHOPIER MAĞAZAMIZA GİT", href: SHOPIER_STORE },
-  alt: "Solda mermer kaide üzerinde kırmızı kapitone ILUMA PRIME kılıf, sağda taş zemin üzerinde taba dikişli deri ILUMA kılıf seti",
+  alt: "Bordo kadife fon önünde, taş kaide üzerinde dik duran bordo kapitone deri kılıf; yanda kuru çiçek ve altın kapaklı cam kutu",
 };
 
 // Dijital butik (/butik/). Marka adı hukuki inceleme bitene kadar geçicidir: yalnızca buradan değişir.

@@ -32,7 +32,7 @@ function card(p, photo, c, base) {
 const MODEL_ORDER = ["iluma-i-one", "iluma-i-prime", "iluma-i", "iluma-prime", "iluma-one", "iluma", "aksesuar"];
 
 /** first: başta açık model (ör. "iluma-i-one"). base: ürün bağlantılarının öneki. */
-export function modelCarousel(products, media, { first = "iluma-i-one", base = "", boutiqueHref = "" } = {}) {
+export function modelCarousel(products, media, { first = "iluma-i-one", base = "", boutiqueHref = "", aksesuarMagaza = "" } = {}) {
   const order = [...MODEL_ORDER, ...collections.map((c) => c.id).filter((id) => !MODEL_ORDER.includes(id))];
   // yalnızca ürünü olan modeller (vitrin sahibin seçkisini gösterir; boş sekme olmaz)
   const cols = order.map((id) => collections.find((c) => c.id === id)).filter((c) => products.some((p) => p.collection === c.id));
@@ -45,6 +45,14 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
       return `<button type="button" class="c3d__tab" role="tab" id="c3d-tab-${c.id}" aria-controls="c3d-${c.id}" aria-selected="${c.id === first}" tabindex="${c.id === first ? 0 : -1}" data-c3d-tab="${c.id}"><span class="c3d__thumb" aria-hidden="true">${thumb}</span><span class="c3d__model"><span lang="en">${esc(c.label)}</span><span class="c3d__count">${n} ürün</span></span></button>`;
     })
     .join("");
+  // Aksesuar kutusu (21 Aralık 2026, sahibin isteği): mağazada aksesuar ürünü yokken de model şeridinde durur; paneli
+  // ürün uydurmaz, aksesuarların Shopier'e eklendiğinde burada görüneceğini söyler ve mağazaya bağlanır.
+  const aksesuarBos = aksesuarMagaza && !cols.some((c) => c.id === "aksesuar");
+  const aksTab = aksesuarBos ? `<button type="button" class="c3d__tab c3d__tab--bos" role="tab" id="c3d-tab-aksesuar" aria-controls="c3d-aksesuar" aria-selected="false" tabindex="-1" data-c3d-tab="aksesuar"><span class="c3d__thumb c3d__thumb--ikon" aria-hidden="true">${icon("fleur")}</span><span class="c3d__model"><span>AKSESUAR</span><span class="c3d__count">Shopier’de</span></span></button>` : "";
+  const aksPanel = aksesuarBos ? `<div class="c3d__panel c3d__panel--bos" role="tabpanel" id="c3d-aksesuar" aria-labelledby="c3d-tab-aksesuar" hidden data-c3d-panel>
+  <p class="c3d__bos-metin">Terea kutuları çok yakında burada yer alacak.</p>
+  <p class="c3d__bos-cta"><a class="btn btn--outline" href="${esc(aksesuarMagaza)}" target="_blank" rel="noopener noreferrer">Shopier mağazamıza git ${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a></p>
+</div>` : "";
   const panels = cols
     .map((c) => {
       const items = products.filter((p) => p.collection === c.id);
@@ -64,10 +72,11 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
   <h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>
   <div class="c3d__models">
     <button type="button" class="c3d__btn c3d__mbtn" data-c3d-mprev aria-label="Önceki model">${icon("arrowRight")}</button>
-    <div class="c3d__tabs" role="tablist" aria-label="Cihaz modeli" data-c3d-tabs>${tabs}</div>
+    <div class="c3d__tabs" role="tablist" aria-label="Cihaz modeli" data-c3d-tabs>${tabs}${aksTab}</div>
     <button type="button" class="c3d__btn c3d__mbtn" data-c3d-mnext aria-label="Sonraki model">${icon("arrowRight")}</button>
   </div>
   ${panels}
+  ${aksPanel}
   ${boutiqueHref ? `<p class="c3d__boutique"><a class="btn btn--gold" href="${boutiqueHref}">Dijital butiği gez ${icon("arrowRight")}</a></p>` : ""}
 </section>`;
 }
