@@ -39,4 +39,4 @@ html{scrollbar-color:#6a1a24 #190307}
   opacity:.7;animation:neon-nefes 7s ease-in-out infinite alternate;will-change:opacity}
 @keyframes neon-nefes{from{opacity:.45}to{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.neon{animation:none;opacity:.6}}
-main{position:relative;background:transparent}
+main{position:relative;background:transparent!important}
