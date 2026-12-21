@@ -5,16 +5,15 @@ import { layout } from "../layout.mjs";
 //   dikey (1086×1448): telefon ve dikey tablet · yatay (1448×1086): yatay tablet, dizüstü, masaüstü.
 // Görseller yeniden çizilmez. "CASE DE LUEVRA / Lüks Aksesuarların Yeni Adresi / KOLEKSİYONU KEŞFET" yazıları görselin
 // kendisindedir; aynı metin ekran okuyucular için HTML'de de vardır ve görseldeki düğmenin tam üstünde gerçek bir bağlantı
-// (→ /magaza/) durur. Yerleşim (entrance.css): görsel ekranı doldurur; yalnızca kenarlardan kırpılır ve tente, marka adı,
-// slogan ve düğmenin bulunduğu güvenli alan her ekranda tamamen görünür. Ekran çok genişse ya da çok uzunsa görsel bu alanı
-// korumak için küçülür; kalan kenarlar görselin bulanık hâliyle dolar (bozulma, esneme, boş şerit yok). Menü, arama, sepet yok.
+// (→ /magaza/) durur. Yerleşim (entrance.css, 21 Aralık 2026 sahibin isteği): görsel yakınlaştırılmaz ve kırpılmaz; her
+// ekranda bütünüyle ve oranı korunarak ortada görünür. Kalan kenarlar görselin bulanık bordo hâliyle dolar. Menü, arama, sepet yok.
 const IMG = "assets/img";
 const set = (ad, w, e) => w.map((x) => `${IMG}/${ad}-${x}.${e} ${x}w`).join(", ");
 const DIKEY = { ad: "giris-kapi-dikey", w: [1086, 820, 600] };
 const YATAY = { ad: "giris-kapi-yatay", w: [1448, 1100, 800] };
-// Görselin ekrandaki genişliği (entrance.css'teki ölçek formülüyle aynı sınırlar): dikeyde en çok 1448/860 ekran yüksekliği
-const DIKEY_SIZES = "max(100vw, 75.0vh)";
-const YATAY_SIZES = "max(100vw, 133.4vh)";
+// Görselin ekrandaki genişliği (entrance.css: görselin tamamı ekrana sığar)
+const DIKEY_SIZES = "min(100vw, 75.0vh)";
+const YATAY_SIZES = "min(100vw, 133.4vh)";
 
 export function entrancePage({ css, js }) {
   return layout({

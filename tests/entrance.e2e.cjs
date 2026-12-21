@@ -18,12 +18,13 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
   const base = `http://localhost:${server.address().port}/`;
   const b = await chromium.launch();
   const errors = [];
-  for (const [name, opts] of [["iphone-se", devices["iPhone SE"]], ["iphone-15", devices["iPhone 15"]], ["ipad-dikey", devices["iPad (gen 7)"]], ["ipad-yatay", devices["iPad (gen 7) landscape"]], ["masaustu", { viewport: { width: 1440, height: 900 } }], ["android-telefon", devices["Pixel 7"]], ["android-tablet", devices["Galaxy Tab S4"]], ["iphone-yatay", devices["iPhone 15 landscape"]], ["laptop", { viewport: { width: 1280, height: 800 } }], ["masaustu-1920", { viewport: { width: 1920, height: 1080 } }], ["telefon-360", { viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true }], ["ipad-air-dikey", { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }], ["ipad-pro-yatay", { viewport: { width: 1366, height: 1024 }, isMobile: true, hasTouch: true }], ["genis-2560", { viewport: { width: 2560, height: 1080 } }], ["kare-900", { viewport: { width: 900, height: 900 } }]]) {
+  for (const [name, opts] of [["iphone-se", devices["iPhone SE"]], ["iphone-15", devices["iPhone 15"]], ["ipad-dikey", devices["iPad (gen 7)"]], ["ipad-yatay", devices["iPad (gen 7) landscape"]], ["genis", { viewport: { width: 1920, height: 1080 } }], ["masaustu", { viewport: { width: 1440, height: 900 } }], ["android-telefon", devices["Pixel 7"]], ["android-tablet", devices["Galaxy Tab S4"]], ["iphone-yatay", devices["iPhone 15 landscape"]], ["laptop", { viewport: { width: 1280, height: 800 } }], ["masaustu-1920", { viewport: { width: 1920, height: 1080 } }], ["telefon-360", { viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true }], ["ipad-air-dikey", { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }], ["ipad-pro-yatay", { viewport: { width: 1366, height: 1024 }, isMobile: true, hasTouch: true }], ["genis-2560", { viewport: { width: 2560, height: 1080 } }], ["kare-900", { viewport: { width: 900, height: 900 } }]]) {
     console.log(name);
     const p = await b.newPage(opts);
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
     await p.goto(base, { waitUntil: "networkidle" });
+    await p.waitForTimeout(1800); // açılış belirmesi bitsin
     const k = await p.evaluate(async () => {
       const img = document.querySelector(".cephe__foto img"), ir = img.getBoundingClientRect(), br = document.querySelector(".cephe__btn").getBoundingClientRect();
       const ust = document.elementFromPoint(br.left + br.width / 2, br.top + br.height / 2);
@@ -36,6 +37,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
         img: img.complete && img.naturalWidth > 0, metin: document.body.innerText.replace(/\s+/g, " "),
         yatay, oran: Math.abs(ir.width / ir.height - G[0] / G[1]) < 0.01, // esneme yok
         dolu: (ir.top <= 0.5 && ir.bottom >= innerHeight - 0.5) || (ir.left <= 0.5 && ir.right >= innerWidth - 0.5), // en az bir yönde tam
+        tam: ir.left >= -1 && ir.top >= -1 && ir.right <= innerWidth + 1 && ir.bottom <= innerHeight + 1, // yakınlaştırma ve kırpma yok
         kapi: ir.left + g[0] * sx >= -1 && ir.left + g[2] * sx <= innerWidth + 1 && ir.top + g[1] * sy >= -1 && ir.top + g[3] * sy <= innerHeight + 1,
         dugmeEkranda: br.top >= 0 && br.bottom <= innerHeight && br.left >= 0 && br.right <= innerWidth,
         dugmeUstunde: gx >= br.left && gx <= br.right && gy >= br.top && gy <= br.bottom, tiklanir: ust === document.querySelector(".cephe__btn"),
@@ -45,6 +47,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(k.img, `giriş görseli yüklendi (${k.yatay ? "yatay" : "dikey"})`);
     ok(k.yatay === (await p.evaluate(() => innerWidth >= innerHeight)), "ekran yönüne uygun görsel seçildi");
     ok(k.oran && k.dolu, "görsel esnemeden ekranı dolduruyor");
+    ok(k.tam, "görselin tamamı ekranda: yakınlaştırma ve kırpma yok");
     ok(k.kapi, "tente, marka adı, slogan ve düğme bütünüyle ekranda");
     ok(["CASE DE LUEVRA", "Lüks Aksesuarların Yeni Adresi", "KOLEKSİYONU KEŞFET"].every((t) => k.metin.includes(t)), "metinler erişilebilir HTML'de var");
     ok(k.dugmeEkranda && k.dugmeUstunde && k.tiklanir, "KOLEKSİYONU KEŞFET bağlantısı görseldeki düğmenin üstünde, ekranda ve tıklanabilir");
