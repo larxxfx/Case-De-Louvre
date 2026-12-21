@@ -45,5 +45,8 @@ main .c3d .c3d__media{margin:0;border-radius:16.5px 16.5px 0 0;overflow:hidden;i
 main .c3d .c3d__media::after{content:"";position:absolute;inset:6px 6px 0;z-index:2;border:1px solid rgba(240,214,166,.58);border-bottom:0;border-radius:11px 11px 0 0;box-shadow:inset 0 0 0 1px rgba(26,4,7,.18);pointer-events:none}
 main .c3d .c3d__text{margin:0;border-radius:0 0 16.5px 16.5px}
 main .c3d .c3d__thumb{position:relative;aspect-ratio:4/3;margin:0;border-radius:13px 13px 0 0;overflow:hidden;isolation:isolate}
-main .c3d .c3d__thumb:not(.c3d__thumb--ikon) picture,main .c3d .c3d__thumb:not(.c3d__thumb--ikon) img{object-fit:cover}
-main .c3d .c3d__thumb:not(.c3d__thumb--ikon)::after{content:"";position:absolute;inset:5px 5px 0;border:1px solid rgba(240,214,166,.5);border-bottom:0;border-radius:9px 9px 0 0;pointer-events:none}
+/* fotoğraf kırpılmaz (ürün kesilmesin): kendi bulanık kopyası yanları doldurur, koyu boşluk kalmaz */
+main .c3d .c3d__thumb>picture,main .c3d .c3d__thumb>picture img,main .c3d .c3d__thumb>img{position:relative;z-index:1;object-fit:contain}
+.c3d__thumb-zemin{position:absolute;inset:-14%;z-index:0;filter:blur(16px) brightness(.9) saturate(1.05);transform:translateZ(0)}
+.c3d__thumb-zemin picture,.c3d__thumb-zemin img{display:block;width:100%;height:100%;object-fit:fill}
+main .c3d .c3d__thumb:not(.c3d__thumb--ikon)::after{content:"";position:absolute;z-index:2;inset:5px 5px 0;border:1px solid rgba(240,214,166,.5);border-bottom:0;border-radius:9px 9px 0 0;pointer-events:none}

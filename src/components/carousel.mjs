@@ -43,7 +43,7 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
       // Kartın görseli: o modelin ilk ürününün gerçek fotoğrafı (başka modelin görseli kullanılmaz)
       const lead = items.find((p) => media[p.slug]?.photos[0]);
       const thumb = lead ? productImage({ ...lead, name: "" }, { ...media[lead.slug].photos[0], alt: "" }, { sizes: "96px" }) : "";
-      return `<button type="button" class="c3d__tab" role="tab" id="c3d-tab-${c.id}" aria-controls="c3d-${c.id}" aria-selected="${c.id === first}" tabindex="${c.id === first ? 0 : -1}" data-c3d-tab="${c.id}"><span class="c3d__thumb" aria-hidden="true">${thumb}</span><span class="c3d__model"><span lang="en">${esc(c.label)}</span><span class="c3d__count">${n} ürün</span></span><span class="isik" aria-hidden="true"></span></button>`;
+      return `<button type="button" class="c3d__tab" role="tab" id="c3d-tab-${c.id}" aria-controls="c3d-${c.id}" aria-selected="${c.id === first}" tabindex="${c.id === first ? 0 : -1}" data-c3d-tab="${c.id}"><span class="c3d__thumb" aria-hidden="true">${thumb ? `<span class="c3d__thumb-zemin">${thumb}</span>` : ""}${thumb}</span><span class="c3d__model"><span lang="en">${esc(c.label)}</span><span class="c3d__count">${n} ürün</span></span><span class="isik" aria-hidden="true"></span></button>`;
     })
     .join("");
   // Aksesuar kutusu (21 Aralık 2026, sahibin isteği): mağazada aksesuar ürünü yokken de model şeridinde durur; paneli
