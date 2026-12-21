@@ -185,11 +185,15 @@
     var kucuk = matchMedia("(pointer: coarse), (max-width: 820px)").matches;
     // 60 fps hedeflenir; cihaz yetişemiyorsa (ortalama kare aralığı > 24 ms) düzenli 30 fps'e iner: düzensiz atlanan kare
     // yerine eşit aralıklı kareler takılma hissi vermez. Faz zamana bağlı olduğu için hız iki durumda da aynıdır.
-    var maxFps = 60, olcek = kucuk ? 0.75 : 1, yavasKare = 0;
+    // data-kumas-fps="30": içerikle yan yana duran büyük bölümler (ör. ÜRÜNLER) baştan 30 fps; yavaş kumaş için yeterli,
+    // döner vitrin sürüklenirken ana iş parçacığına yer kalır. Piksel bütçesi: tuval en çok MAXPX piksel (kumaş yumuşak,
+    // doku zaten büyütülüyor), büyük bölümler telefonda ve tablette GPU'yu boğmaz.
+    var maxFps = el.dataset.kumasFps === "30" ? 30 : 60, olcek = kucuk ? 0.75 : 1, yavasKare = 0, MAXPX = kucuk ? 6e5 : 12e5;
     var on = false, vis = !document.hidden, raf = 0, last = 0, last0 = 0, iw = 1, ih = 1, ready = false;
     var resize = function () {
       pos = getComputedStyle(img).objectPosition.split(" ").map(function (x) { return parseFloat(x) / 100; }); // odak noktası ekran boyutuna göre
       var r = el.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, kucuk ? 1.5 : 2) * olcek;
+      var px = r.width * r.height * dpr * dpr; if (px > MAXPX) dpr *= Math.sqrt(MAXPX / px);
       cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
       gl.viewport(0, 0, cv.width, cv.height);
     };
