@@ -37,7 +37,7 @@ export function collectionsSection({ products, media }) {
           <span class="card__title" lang="en">${esc(a.label)}</span>
           <span class="card__series">${n} ürün</span>
         </span>
-        ${icon("arrowRight", "card__arrow")}
+        ${icon("arrowRight", "card__arrow")}<span class="isik" aria-hidden="true"></span>
       </a>
     </li>`;
   }).join("\n    ");

@@ -42,18 +42,18 @@
     var n = ogeler.length;
     if (!n) return;
     var w = dunya.clientWidth;
-    var rx = w * 0.31, ry = w * 0.04;
+    var rx = w * 0.25, ry = w * 0.036; // mermerin üst yüzeyi (kaide görselinin elipsi)
     for (var i = 0; i < n; i++) {
       var a = aci + (i * Math.PI * 2) / n;
       var z = Math.cos(a); // 1 önde, -1 arkada
       var t = (z + 1) / 2;
       var x = Math.sin(a) * rx;
       var y = z * ry;
-      var s = 0.56 + 0.44 * t;
+      var s = 0.66 + 0.34 * t;
       var el = ogeler[i];
       el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + s.toFixed(3) + ")";
       el.style.zIndex = String(Math.round(t * 100));
-      el.style.opacity = (0.5 + 0.5 * t).toFixed(3);
+      el.style.opacity = (0.62 + 0.38 * t).toFixed(3);
       el.classList.toggle("sr-on", t > 0.92);
     }
   }
@@ -94,7 +94,7 @@
       kok.classList.add("sr--surukle");
     }
     if (!kaydi) return;
-    var rx = dunya.clientWidth * 0.31;
+    var rx = dunya.clientWidth * 0.25;
     var simdi = performance.now();
     var adim = (e.clientX - surukle.son) / rx;
     hiz = -adim / Math.max(8, simdi - surukle.t);

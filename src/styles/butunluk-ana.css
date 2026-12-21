@@ -46,9 +46,10 @@ html.c3d-hareket .kup__huzme,html.c3d-hareket .kup__toz,html.c3d-hareket .kup__z
 @media (max-width:700px){.order{text-align:center}.order .step{display:flex;border-radius:120px 120px 16px 16px}.order .step__icon{grid-row:auto;width:68px;height:68px}.order .step__no{align-self:center}.order .step__text{align-self:center}}
 @media (prefers-reduced-motion:reduce){.order .step__icon::after{animation:none}.order .step{transition:none}}
 /* Sunum görseli (Hakkımızda): kenarları zemine erir, dikdörtgen çerçeve görünmez */
-.ambalaj__gorsel img{border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 3%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+/* 21 Aralık 2026 (sahibin notu "Koleksiyonlar ile Hakkımızda arasında geçiş olmasın"): köşeler ve kenarlar zemine daha geniş erir */
+.ambalaj__gorsel img{border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),radial-gradient(ellipse 74% 96% at 50% 50%,#000 70%,transparent 100%);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),radial-gradient(ellipse 74% 96% at 50% 50%,#000 70%,transparent 100%);mask-composite:intersect,intersect}
 /* Kış teması .kup'a kendi radyal zeminini verir (assets/kis.css); bölümün üst ve alt kenarında bant yapıyordu.
    Zemin şeffaf; sıcak ışığı kup__zemin-isik ve kumaş taşır. */
 main section.home-products.kup{background:transparent}
 /* Aksesuar kutuları kılıflardan geniş: kaidede daha küçük durur */
-.sr__halka[data-sr-halka="aksesuar"] .sr__urun{width:36%;margin-left:-18%}
+.sr__halka[data-sr-halka="aksesuar"] .sr__urun{width:32%;margin-left:-16%}

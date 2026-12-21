@@ -5,7 +5,7 @@ import { fabricBg } from "./fabric.mjs";
 import { site } from "../data/site.mjs";
 
 // Koleksiyon Showroom'u (21 Aralık 2026, sahibin örnek görseline göre): sitenin ilk bölümü.
-// Solda başlık ve düğme, ortada mermer kaide ve üstünde dönen bir halka halinde o modelin gerçek ürünleri, sağda (telefonda
+// Solda başlık ve düğme, ortada mermer kaide ve üstünde, mermerin üzerinde duran ve yavaşça dönen o modelin gerçek ürünleri, sağda (telefonda
 // kaidenin altında) model seçici. Seçilen model kaidedeki ürünleri değiştirir; ürüne dokununca Shopier'deki sayfası açılır.
 // Ürün görselleri ürünlerin Shopier fotoğraflarıdır; yalnızca keten zemin kesilmiştir (tools/prepare_havada.py).
 // Dönen şey halkadır: her ürün tek bir fotoğraftır ve hep izleyiciye bakar, ürünün kendisi 360° çevrilmez (arka yüz uydurulmaz).
@@ -45,7 +45,7 @@ export function showroomHero({ products }) {
   const secici = modeller
     .map((m) => `<button type="button" class="sr__model" data-sr-model="${m.id}" data-sr-label="${esc(m.label)}" aria-pressed="${m === aktif}">
           <span class="sr__model-foto" aria-hidden="true">${gorsel(m.urunler[0].slug, "64px", true)}</span>
-          <span class="sr__model-ad" lang="en">${esc(m.label)}</span>
+          <span class="sr__model-ad" lang="en">${esc(m.label)}</span><span class="isik" aria-hidden="true"></span>
         </button>`)
     .join("\n        ");
   return `<section class="hv sr" aria-labelledby="hero-title" data-sr>
@@ -60,7 +60,6 @@ export function showroomHero({ products }) {
     </div>
     <div class="sr__sahne" data-sr-sahne>
       <div class="sr__dunya">
-        <svg class="sr__yorunge" viewBox="0 0 600 120" aria-hidden="true" focusable="false"><ellipse cx="300" cy="60" rx="286" ry="46" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><path d="M28 74 l-10 -2 l6 -8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M572 46 l10 2 l-6 8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         ${modeller.map(halka).join("\n        ")}
 ${aksesuarVar ? "" : `        <div class="sr__bos" data-sr-halka="aksesuar" hidden>
           <span class="sr__bos-fleur" aria-hidden="true">${icon("fleur")}</span>

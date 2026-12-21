@@ -82,9 +82,9 @@ html.sepet-acik{overflow:hidden}
 .sepet-yuzen{position:fixed;z-index:150;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:74px;height:74px;border:1.5px solid rgba(236,208,154,.8);border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a1020,#24060c 70%);color:#f0dcb6;box-shadow:0 16px 36px -10px rgba(0,0,0,.8),0 0 0 6px rgba(216,178,122,.08);cursor:pointer;contain:layout paint;will-change:transform;animation:yuzen-gir .45s cubic-bezier(.2,.8,.2,1)}
 .sepet-yuzen[hidden]{display:none}
 .sepet-yuzen svg{width:32px;height:32px;stroke-width:1.4}
-.sepet-yuzen__adet{position:absolute;top:-2px;right:-2px;display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:linear-gradient(135deg,#ecd09a,#c19555);color:#22050b;font-size:14px;font-weight:600}
+.sepet-yuzen__adet{position:absolute;top:0;right:0;display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border:2px solid #24060c;border-radius:13px;box-shadow:0 4px 10px rgba(0,0,0,.45);line-height:1;background:linear-gradient(135deg,#ecd09a,#c19555);color:#22050b;font-size:14px;font-weight:600}
 @keyframes yuzen-gir{from{opacity:0;transform:translateY(16px) scale(.9)}}
 html.sepet-acik .sepet-yuzen{visibility:hidden}
-.sepet-yuzen:not(.is-dolu) .sepet-yuzen__adet{background:rgba(216,178,122,.25);color:#f1e1c3}
+.sepet-yuzen:not(.is-dolu) .sepet-yuzen__adet{display:none}
 .sepet-yuzen:hover{border-color:#f0d49c;box-shadow:0 16px 36px -10px rgba(0,0,0,.8),0 0 0 8px rgba(216,178,122,.14)}
-@media (max-width:600px){.sepet-yuzen{width:64px;height:64px}.sepet-yuzen svg{width:28px;height:28px}}
+@media (max-width:600px){.sepet-yuzen{width:64px;height:64px}.sepet-yuzen svg{width:28px;height:28px}.sepet-yuzen__adet{min-width:24px;height:24px;font-size:13px}}

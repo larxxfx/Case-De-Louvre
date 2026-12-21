@@ -1,4 +1,5 @@
-// Kış teması: tüm sayfada üstten yağan kar (yalnızca season.aktif iken sayfaya eklenir).
+// Kış teması: tüm sayfada üstten yağan kar (yalnızca season.aktif iken sayfaya eklenir). 21 Aralık 2026, sahibin notu:
+// "sona kadar kış teması, yağan kar": kar daha sık ve daha belirgin.
 // Tek, sabit konumlu, tıklamayı geçiren bir canvas; içerik üstünde ama çok seyrek, küçük ve yarı saydam taneler.
 // Mobilde daha az tane, çözünürlük sınırlı; sekme gizliyken durur; "hareketi azalt" tercihinde hiç çalışmaz.
 (function () {
@@ -16,17 +17,17 @@
   var small = matchMedia("(max-width: 700px), (pointer: coarse)").matches;
   // katman: [oran, yarıçap aralığı (px), hız (px/sn), saydamlık]  arka → ön
   var LAYERS = [
-    [0.55, [0.6, 1.2], [14, 24], 0.35],
-    [0.35, [1.1, 1.9], [26, 40], 0.5],
-    [0.08, [2.0, 3.0], [42, 60], 0.6],
-    [0.02, [4.5, 7.0], [70, 95], 0.28], // en öndeki, kameraya yakın, yumuşak (odak dışı) taneler
+    [0.5, [0.7, 1.3], [14, 24], 0.5],
+    [0.34, [1.2, 2.1], [26, 40], 0.66],
+    [0.12, [2.1, 3.2], [42, 60], 0.78],
+    [0.04, [4.5, 7.0], [70, 95], 0.34], // en öndeki, kameraya yakın, yumuşak (odak dışı) taneler
   ];
   // Rüzgâr: yavaş değişen, hafif yan esinti; ön katmanlar daha çok etkilenir.
   var windT = Math.random() * 100;
   function wind(t) { return Math.sin(t * 0.11) * 10 + Math.sin(t * 0.37 + 1.3) * 6 + 8; }
   // Giriş ekranında kar daha belirgin
   var boost = document.querySelector(".giris") ? 1.9 : 1;
-  function count() { var area = (W * H) / (1440 * 900); return Math.round((small ? 34 : 70) * boost * Math.min(1.4, Math.max(0.5, area))); }
+  function count() { var area = (W * H) / (1440 * 900); return Math.round((small ? 56 : 115) * boost * Math.min(1.4, Math.max(0.5, area))); }
   function make(fromTop) {
     var r = Math.random(), acc = 0, L = LAYERS[0];
     for (var i = 0; i < LAYERS.length; i++) { acc += LAYERS[i][0]; if (r <= acc) { L = LAYERS[i]; break; } }
@@ -66,6 +67,8 @@
   function frame(t) {
     raf = requestAnimationFrame(frame);
     var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+    // Ürün vitrini sürüklenirken kar çizilmez: parmak altındaki vitrin akıcı kalsın (iPad)
+    if (document.documentElement.classList.contains("c3d-hareket")) return;
     ctx.clearRect(0, 0, W, H);
     if (hidden()) { stop(); waitShown(); return; }
     if (dirty || t - holesAt > 400) { measure(t); dirty = false; }

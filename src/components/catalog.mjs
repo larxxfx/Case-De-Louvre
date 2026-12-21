@@ -57,7 +57,7 @@ export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
       <${h} class="pcard__name">${nameHtml(p)}</${h}>
       ${priceHtml(p, "pcard__price").replace(/<p /, "<span ").replace(/<\/p>$/, "</span>")}
       <span class="pcard__cta">${p.source === "shopier" ? `Shopier’de Satın Al ${icon("arrowUpRight")}` : `Detayları incele ${icon("arrowRight")}`}</span>${urunLinkNot(p)}
-    </span>
+    </span><span class="isik" aria-hidden="true"></span>
   </a>${sepeteEkle(p, "pcard__sepet")}
 </li>`;
 }
