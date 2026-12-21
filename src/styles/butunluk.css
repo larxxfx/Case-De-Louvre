@@ -19,7 +19,7 @@ main section.kup .kup__deko--kadife-sag{-webkit-mask-image:linear-gradient(0deg,
    transform ve opacity hareket eder (akıcı, pil dostu); hareket azaltma ayarında durağan kalır. */
 .home-products>.kz{--ortu:.34}
 .kup__sahne{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.kup__huzme{position:absolute;top:-20%;left:50%;width:34vw;max-width:520px;height:130%;transform-origin:50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(255,222,168,.16),rgba(255,206,140,.05) 55%,transparent 85%);mix-blend-mode:screen;filter:blur(18px);will-change:transform;animation:kup-salin 14s ease-in-out infinite alternate}
+.kup__huzme{position:absolute;top:-20%;left:50%;width:34vw;max-width:520px;height:130%;transform-origin:50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(255,222,168,.11),rgba(255,206,140,.035) 55%,transparent 85%);will-change:transform;animation:kup-salin 14s ease-in-out infinite alternate}
 .kup__huzme--1{margin-left:-48vw;transform:rotate(-24deg)}
 .kup__huzme--2{margin-left:-17vw;width:26vw;opacity:.8;animation-duration:17s;animation-delay:-6s}
 .kup__huzme--3{margin-left:16vw;animation-duration:12s;animation-delay:-3s;animation-direction:alternate-reverse}
