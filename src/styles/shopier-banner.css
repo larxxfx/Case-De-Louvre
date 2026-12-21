@@ -33,3 +33,7 @@
 .promo__media--ikili a{display:block;min-height:0;overflow:hidden;background:var(--wine)}
 .promo__media--ikili img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 @media (max-width:900px){.promo__media--ikili{aspect-ratio:664/300}.promo__media--ikili img{height:100%;aspect-ratio:auto}}
+/* Stüdyo çekimi (21 Aralık 2026): fotoğraf 1448:1086; sütun 1448:1000 oranında, ürün (y %11–%76) her ekranda tam görünür */
+.promo__media--studyo{aspect-ratio:1448/1000}
+.promo__media--studyo img{object-position:50% 45%}
+@media (max-width:900px){.promo__media--studyo img{aspect-ratio:1448/1000}}

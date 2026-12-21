@@ -66,3 +66,6 @@ body .pdp{padding-top:calc(211px + clamp(24px,2.2vw,36px))}
 .site-header{top:var(--duyuru-h)}
 @media (max-width:600px){:root{--duyuru-h:34px}.duyuru{font-size:13.5px;gap:8px;letter-spacing:0}.duyuru::before,.duyuru::after{flex-basis:18px}.duyuru .duyuru__ikon{width:18px;height:18px}}
 @media (max-width:360px){.duyuru{font-size:12.5px}.duyuru::before,.duyuru::after{display:none}}
+/* Hareketli kumaş menü yüzeyi (21 Aralık 2026): kumaş katmanı başlığın altında, koyu örtüyle menü metinleri okunur */
+.site-header{isolation:isolate}
+.kz--ust{--fx:50%;--fy:42%;--fxt:40%;--fyt:40%;--fxm:34%;--fym:40%;--ortu:.5}

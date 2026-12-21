@@ -17,6 +17,7 @@
   var PRESETS = {
     giris: { amp: 0.0065, frek: 1.15, isik: 0.42, kis: 1.0 },
     anagiris: { amp: BANT.amp, frek: BANT.frek, isik: 0.5, kis: 1.0 },
+    ust: { amp: BANT.amp, frek: BANT.frek, isik: 0.42, kis: 0.85, olcek: 1.2, ky: -0.08 },
     katalog: { amp: BANT.amp, frek: BANT.frek, isik: 0.3, kis: 0.72, olcek: 1.15, ky: 0.06 },
     showroom: { amp: 0.009, frek: 0.85, isik: 0.3, kis: 0.62, ayna: 1, olcek: 1.05 },
     urun: { amp: BANT.amp, frek: BANT.frek, isik: 0.26, kis: 0.6, olcek: 1.35, kx: 0.12, ky: 0.08 },

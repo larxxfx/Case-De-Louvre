@@ -150,6 +150,7 @@
 
   var made = {};
   function init(panel) {
+    if (!panel.querySelector("[data-c3d]")) return; // ürünü olmayan kutu (Aksesuar): döner vitrin yok
     if (made[panel.id]) return made[panel.id].measure();
     made[panel.id] = Carousel(panel.querySelector("[data-c3d]"), panel.querySelector("[data-c3d-status]"));
   }

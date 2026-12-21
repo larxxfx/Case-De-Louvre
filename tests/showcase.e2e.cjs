@@ -44,7 +44,7 @@ const ov = (a, b) => !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.botto
         n: kartlar.length,
         href: kartlar.map((k) => k.querySelector("a").getAttribute("href")),
         ad: kartlar.map((k) => k.querySelector(".hv__kart-ad").textContent.trim()),
-        foto: kartlar.map((k) => r(k.querySelector(".hv__kart-foto"))),
+        foto: kartlar.map((k) => r(k.querySelector(".hv__kart-foto, .hv__havada"))),
         vitrin: r(document.querySelector(".hv__kartlar")),
         metin: [...document.querySelectorAll(".hv__metin > *")].map(r),
         brand: r(document.querySelector(".brand")),

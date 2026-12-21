@@ -5,3 +5,14 @@
 .home-products .toolbar{top:0}
 .home-products__all{margin-top:clamp(28px,3vw,40px);text-align:center}
 .home-products__all .btn{gap:10px}
+/* ÜRÜNLER bölümü (21 Aralık 2026): zeminde hareketli kumaş; kış dekorları kumaşın üstünde */
+.home-products{isolation:isolate}
+.home-products>.kz{--ortu:.5}
+.kup>.kz{z-index:0}
+/* Aksesuar kutusu: ürün yokken de şeritte; paneli Shopier mağazasına bağlanır */
+.c3d__thumb--ikon{display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.c3d__thumb--ikon .icon{width:42%;height:42%;stroke-width:1.2}
+.c3d__panel--bos{padding:clamp(40px,6vw,80px) var(--pad);text-align:center}
+.c3d__bos-metin{font-family:var(--serif);font-style:italic;font-size:clamp(17px,1.5vw,21px);color:var(--cream-muted)}
+.c3d__bos-cta{margin-top:20px}
+.c3d__bos-cta .btn{gap:10px}
