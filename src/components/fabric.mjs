@@ -8,6 +8,7 @@ const set = (e) => W.map((w) => `assets/kumas/kadife-${w}.${e} ${w}w`).join(", "
 // Dikey ekranda kumaş, yüksekliğin iki katı genişlikte bir kesitten gelir (görsel 2:1)
 const SIZES = "(max-aspect-ratio: 1/1) 200vh, 100vw";
 
-export function fabricBg(preset, { eager = false, cls = "", fps = 0 } = {}) {
-  return `<div class="kz kz--${preset}${cls ? " " + cls : ""}" data-kumas="${preset}"${fps ? ` data-kumas-fps="${fps}"` : ""} aria-hidden="true"><picture><source type="image/avif" srcset="${set("avif")}" sizes="${SIZES}"><source type="image/webp" srcset="${set("webp")}" sizes="${SIZES}"><img src="assets/kumas/kadife-1200.jpg" srcset="${set("jpg")}" sizes="${SIZES}" alt="" width="1774" height="887" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture></div>`;
+export function fabricBg(preset, { eager = false, cls = "", fps = 0, sabit = false } = {}) {
+  // sabit: true → yalnızca durağan kadife fotoğrafı; kumas-gl.js bu katmana hareket çizmez (data-kumas yok)
+  return `<div class="kz kz--${preset}${sabit ? " kz--sabit" : ""}${cls ? " " + cls : ""}"${sabit ? "" : ` data-kumas="${preset}"`}${fps ? ` data-kumas-fps="${fps}"` : ""} aria-hidden="true"><picture><source type="image/avif" srcset="${set("avif")}" sizes="${SIZES}"><source type="image/webp" srcset="${set("webp")}" sizes="${SIZES}"><img src="assets/kumas/kadife-1200.jpg" srcset="${set("jpg")}" sizes="${SIZES}" alt="" width="1774" height="887" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture></div>`;
 }

@@ -49,7 +49,7 @@ export function showroomHero({ products }) {
         </button>`)
     .join("\n        ");
   return `<section class="hv sr" aria-labelledby="hero-title" data-sr>
-  ${fabricBg("anagiris", { eager: true })}
+  ${fabricBg("anagiris", { eager: true, sabit: true })}
   <div class="sr__icerik">
     <div class="sr__metin hv__metin hero__content">
       <p class="eyebrow sr__ust">SHOWROOM</p>
