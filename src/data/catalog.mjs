@@ -129,7 +129,7 @@ const all = build();
 
 // ── Shopier kataloğu (21 Aralık 2026, marka sahibinin kararı: "Shopier'e göre kur") ───────────────────────────────────
 // Sitede yalnızca Shopier mağazasındaki (shopier.com/casedeluevra) ürünler gösterilir: ad, fiyat, ürün bağlantısı ve
-// fotoğraf Shopier'deki ürün sayfasından alındı (src/data/shopier-urunler.json; 96 ürün, 21 Aralık 2026'da hepsi stokta).
+// fotoğraf Shopier'deki ürün sayfasından alındı (src/data/shopier-urunler.json; 102 ürün: 96 kılıf, 5 Terea kutusu ve 1 aparat, 21 Aralık 2026).
 // Fotoğraflar Shopier'in görsel sunucusundan gösterilir (cdn.shopier.app; _headers img-src). Ürün adındaki model öneki
 // ("I PRIME - ", "ILUMA I - ", "I ONE - ") koleksiyonu belirler ve sitede ayrıca gösterildiği için addan çıkarılır.
 // Eski tedarikçi kataloğu (IQASE) yalnızca CDL_KATALOG=eski ile derlenir (eski testler); yayında eski ürün adresleri
@@ -140,18 +140,20 @@ const ONEK = [
   [/^I PRIME\s*-\s*/i, "iluma-i-prime"],
   [/^ILUMA\s*[Iİ]\s*-\s*/i, "iluma-i"],
   [/^I ONE\s*-\s*/i, "iluma-i-one"],
+  // 21 Aralık 2026: Shopier'deki BOX (Terea kutusu) ve PRATİK APARAT ürünleri; adları olduğu gibi kalır
+  [/\bBOX$|^TEREA\b/i, "aksesuar", false],
 ];
 function shopierKatalog() {
   const seen = new Set();
   return shopierUrunler.map((u) => {
     const eslesme = ONEK.find(([r]) => r.test(u.ad));
     if (!eslesme) throw new Error(`Shopier ürününün modeli anlaşılamadı: ${u.ad}`);
-    const [r, collection] = eslesme;
+    const [r, collection, onekVar = true] = eslesme;
     let slug = slugify(u.ad.replace("İ", "I"));
     if (seen.has(slug)) slug = `${slug}-${u.id}`;
     seen.add(slug);
     return {
-      slug, name: u.ad.replace(r, ""), fullName: u.ad, collection, source: "shopier", shopierId: u.id,
+      slug, name: onekVar ? u.ad.replace(r, "") : u.ad, fullName: u.ad, collection, source: "shopier", shopierId: u.id,
       price: u.fiyat, oldPrice: null, stock: "in", shopierUrl: `https://www.shopier.com/casedeluevra/${u.id}`,
       description: null, materials: null, gorsel: `${SHOPIER_GORSEL}${u.gorsel}.webp`,
     };

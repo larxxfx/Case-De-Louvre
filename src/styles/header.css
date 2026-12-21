@@ -60,12 +60,7 @@ body .pdp{padding-top:calc(211px + clamp(24px,2.2vw,36px))}
 
 /* Üst duyuru bandı: ücretsiz kargo. Akışta en üstte; başlık (absolute) bandın altından başlar */
 :root{--duyuru-h:40px}
-.duyuru{position:relative;z-index:21;display:flex;align-items:center;justify-content:center;gap:10px;height:var(--duyuru-h);margin:0;padding:0 var(--pad);background:#3a0a12;border-bottom:1px solid rgba(201,160,102,.45);font-family:var(--serif);font-size:16px;letter-spacing:.02em;color:#e7c992;white-space:nowrap}
-.duyuru::before,.duyuru::after{content:"";flex:0 1 110px;height:1px;background:rgba(201,160,102,.6)}
-.duyuru .duyuru__ikon{flex:none;width:22px;height:22px;stroke-width:1.4;color:#d8b27a}
 .site-header{top:var(--duyuru-h)}
-@media (max-width:600px){:root{--duyuru-h:34px}.duyuru{font-size:13.5px;gap:8px;letter-spacing:0}.duyuru::before,.duyuru::after{flex-basis:18px}.duyuru .duyuru__ikon{width:18px;height:18px}}
-@media (max-width:360px){.duyuru{font-size:12.5px}.duyuru::before,.duyuru::after{display:none}}
 /* Hareketli kumaş menü yüzeyi (21 Aralık 2026): kumaş katmanı başlığın altında, koyu örtüyle menü metinleri okunur */
 .site-header{isolation:isolate}
 .kz--ust{--fx:50%;--fy:42%;--fxt:40%;--fyt:40%;--fxm:34%;--fym:40%;--ortu:.5}

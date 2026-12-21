@@ -49,6 +49,7 @@ export function homePage({ css, js, products, media, butik = false }) {
     main: `${(products.some((p) => p.source === "shopier") && showroomHero({ products })) || heroVitrin({ urunler: heroUrunler, media })}
 <section class="home-products${season.aktif ? " kup" : ""}" id="tum-urunler" aria-labelledby="home-products-title">
   ${fabricBg("katalog", { fps: 30 })}
+  <div class="kup__sahne" aria-hidden="true"><i class="kup__huzme kup__huzme--1"></i><i class="kup__huzme kup__huzme--2"></i><i class="kup__huzme kup__huzme--3"></i><i class="kup__toz"></i><i class="kup__toz kup__toz--2"></i><i class="kup__zemin-isik"></i></div>
 ${season.aktif ? kupDeko() : ""}  <div class="container">
     ${season.aktif ? `<span class="kup__fleur" aria-hidden="true">${icon("fleur")}</span>` : ""}<h2 class="section-rule" id="home-products-title"><span>ÜRÜNLER</span></h2>
     <p class="home-products__sub">Koleksiyonumuz: ${products.length} ürün. Modelinizi seçin, ürünleri çevirerek gezin; öndeki ürüne dokununca Shopier’deki sayfası açılır.</p>

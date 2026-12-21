@@ -1,4 +1,5 @@
 // Katalog ve ürün detay sayfası bileşenleri.
+import { sepeteEkle } from "./sepet.mjs";
 import { SHOPIER_STORE, site } from "../data/site.mjs";
 import { collections, collectionOf } from "../data/catalog.mjs";
 import { esc, ext, urunLink, urunLinkNot } from "./util.mjs";
@@ -57,7 +58,7 @@ export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
       ${priceHtml(p, "pcard__price").replace(/<p /, "<span ").replace(/<\/p>$/, "</span>")}
       <span class="pcard__cta">${p.source === "shopier" ? `Shopier’de Satın Al ${icon("arrowUpRight")}` : `Detayları incele ${icon("arrowRight")}`}</span>${urunLinkNot(p)}
     </span>
-  </a>
+  </a>${sepeteEkle(p, "pcard__sepet", { ikon: false })}
 </li>`;
 }
 

@@ -1,4 +1,8 @@
 {
+  "gumus-desenli-box": [
+    640,
+    509
+  ],
   "i-one-bej-ekose-desenli-kilif": [
     640,
     570
@@ -58,5 +62,21 @@
   "iluma-i-pop-art-portre-desenli-kilif": [
     640,
     530
+  ],
+  "pembe-leopar-box": [
+    640,
+    457
+  ],
+  "sari-leopar-box": [
+    640,
+    503
+  ],
+  "siyah-karbon-box": [
+    640,
+    498
+  ],
+  "yesil-noktali-box": [
+    640,
+    489
   ]
 }

@@ -44,9 +44,11 @@ const minifyJs = (s) => s.replace(/^\s*\/\/.*$/gm, "").replace(/\n\s*/g, "\n").t
 const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(`styles/${n}.css`)))).join("\n"));
 // Kış teması açıkken (butik sayfaları hariç) her sayfaya kar betiği eklenir; kapalıyken hiç eklenmez.
 const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique") || n === "showroom") ? [...names, "season-snow"] : names);
-const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
+// Sepet (21 Aralık 2026): menüsü olan her sayfada üst şerit ve sepet paneli çalışır (src/scripts/sepet.js).
+const sepetli = (names) => (names.includes("menu") && !names.includes("sepet") ? [...names, "sepet"] : names);
+const js = async (names) => (await Promise.all(withSeason(sepetli(names.filter((n) => n !== "kargo"))).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
-const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "kargo", "premium"];
+const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "sepet", "premium", "butunluk"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
 const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);

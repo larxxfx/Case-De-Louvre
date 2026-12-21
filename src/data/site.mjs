@@ -85,9 +85,9 @@ export const order = {
   title: "NASIL SİPARİŞ VERİRİM?",
   text: "Siparişlerinizi güvenle Shopier üzerinden oluşturabilirsiniz.",
   steps: [
-    { no: "01", icon: "cursor", text: "Web sitemizden beğendiğiniz kılıfı inceleyin." },
-    { no: "02", icon: "bag", text: "Shopier sayfamıza yönlenerek siparişinizi oluşturun." },
-    { no: "03", icon: "box", text: "Siparişiniz özenle hazırlanarak kargoya verilir." },
+    { no: "01", icon: "cursor", title: "Keşfedin", text: "Web sitemizden beğendiğiniz kılıfı inceleyin." },
+    { no: "02", icon: "bag", title: "Shopier’de Sipariş", text: "Shopier sayfamıza yönlenerek siparişinizi oluşturun." },
+    { no: "03", icon: "box", title: "Özenle Teslimat", text: "Siparişiniz özenle hazırlanarak kargoya verilir." },
   ],
 };
 

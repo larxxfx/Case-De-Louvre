@@ -2,6 +2,7 @@
 // Her model yalnızca kendi koleksiyonundaki ürünleri gösterir (src/data/catalog.mjs).
 // Bu, ürünler arasında gezinmek içindir; tek ürünün 360° incelemesi ürün sayfasında ayrıdır.
 // JS yoksa gizli kalır; altındaki katalog listesi tüm ürünleri gösterir.
+import { sepetVerisi } from "./sepet.mjs";
 import { collections } from "../data/catalog.mjs";
 import { productImage, PRODUCTS } from "./catalog.mjs";
 import { esc, urunLink, urunLinkNot } from "./util.mjs";
@@ -18,7 +19,7 @@ function cardImage(p, photo) {
 }
 
 function card(p, photo, c, base) {
-  return `<li class="c3d__card" data-c3d-card>
+  return `<li class="c3d__card" data-c3d-card${sepetVerisi(p)}>
   <a class="c3d__link" ${urunLink(p, base)} tabindex="-1" draggable="false">
     <span class="c3d__media">${cardImage(p, photo)}</span>
     <span class="c3d__text">
@@ -57,14 +58,15 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
     .map((c) => {
       const items = products.filter((p) => p.collection === c.id);
       return `<div class="c3d__panel" role="tabpanel" id="c3d-${c.id}" aria-labelledby="c3d-tab-${c.id}"${c.id === first ? "" : " hidden"} data-c3d-panel>
-  <div class="c3d__stage" data-c3d tabindex="0" role="group" aria-roledescription="döner vitrin" aria-label="${esc(c.label)} uyumlu kılıflar, ${items.length} ürün. Sağ ve sol ok tuşlarıyla gezin, Enter ile ürünü açın.">
+  <div class="c3d__stage" data-c3d tabindex="0" role="group" aria-roledescription="döner vitrin" aria-label="${esc(c.label)}${c.id === "aksesuar" ? "" : " uyumlu kılıflar"}, ${items.length} ürün. Sağ ve sol ok tuşlarıyla gezin, Enter ile ürünü açın.">
     <ul class="c3d__ring">${items.map((p) => card(p, media[p.slug]?.photos[0], c, base)).join("")}</ul>
   </div>
   <div class="c3d__nav">
     <button type="button" class="c3d__btn" data-c3d-prev aria-label="Önceki ürün">${icon("arrowRight")}</button>
     <p class="c3d__status" aria-live="polite" data-c3d-status></p>
     <button type="button" class="c3d__btn" data-c3d-next aria-label="Sonraki ürün">${icon("arrowRight")}</button>
-  </div>
+  </div>${items.some((p) => sepetVerisi(p)) ? `
+  <p class="c3d__sepet"><button type="button" class="sepete-ekle" data-sepet-ekle>${icon("bag")}<span data-sepet-etiket>Sepete Ekle</span><span class="sr-only"> (ortadaki ürün)</span></button></p>` : ""}
 </div>`;
     })
     .join("\n");
