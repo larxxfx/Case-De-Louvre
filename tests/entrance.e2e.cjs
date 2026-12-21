@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Giriş ekranı (/, iki giriş görseli) ve mağaza yönlendirmesi: KOLEKSİYONU KEŞFET → /magaza/, geri tuşu, derin bağlantılar;
-// telefon/tablet/masaüstünde görsel tam yükseklikte, kapı ve yazılar kesilmiyor, düğme görseldeki yerinde ve tıklanabilir. Önce: node tools/build.mjs
+// telefon/tablet/masaüstünde görsel ekranı tam kapak dolduruyor, kapı ve yazılar kesilmiyor, düğme görseldeki yerinde ve tıklanabilir. Önce: node tools/build.mjs
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium, devices } = require("playwright");
 const DIST = path.join(__dirname, "..", "dist");
@@ -37,7 +37,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
         img: img.complete && img.naturalWidth > 0, metin: document.body.innerText.replace(/\s+/g, " "),
         yatay, oran: Math.abs(ir.width / ir.height - G[0] / G[1]) < 0.01, // esneme yok
         dolu: (ir.top <= 0.5 && ir.bottom >= innerHeight - 0.5) || (ir.left <= 0.5 && ir.right >= innerWidth - 0.5), // en az bir yönde tam
-        tam: ir.left >= -1 && ir.top >= -1 && ir.right <= innerWidth + 1 && ir.bottom <= innerHeight + 1, // yakınlaştırma ve kırpma yok
+        tam: ir.left <= 0.5 && ir.top <= 0.5 && ir.right >= innerWidth - 0.5 && ir.bottom >= innerHeight - 0.5, // tam kapak: kenarda boşluk yok
         kapi: ir.left + g[0] * sx >= -1 && ir.left + g[2] * sx <= innerWidth + 1 && ir.top + g[1] * sy >= -1 && ir.top + g[3] * sy <= innerHeight + 1,
         dugmeEkranda: br.top >= 0 && br.bottom <= innerHeight && br.left >= 0 && br.right <= innerWidth,
         dugmeUstunde: gx >= br.left && gx <= br.right && gy >= br.top && gy <= br.bottom, tiklanir: ust === document.querySelector(".cephe__btn"),
@@ -47,7 +47,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(k.img, `giriş görseli yüklendi (${k.yatay ? "yatay" : "dikey"})`);
     ok(k.yatay === (await p.evaluate(() => innerWidth >= innerHeight)), "ekran yönüne uygun görsel seçildi");
     ok(k.oran && k.dolu, "görsel esnemeden ekranı dolduruyor");
-    ok(k.tam, "görselin tamamı ekranda: yakınlaştırma ve kırpma yok");
+    ok(k.tam, "görsel ekranı kenardan kenara dolduruyor: kenarda boşluk yok");
     ok(k.kapi, "tente, marka adı, slogan ve düğme bütünüyle ekranda");
     ok(["CASE DE LUEVRA", "Lüks Aksesuarların Yeni Adresi", "KOLEKSİYONU KEŞFET"].every((t) => k.metin.includes(t)), "metinler erişilebilir HTML'de var");
     ok(k.dugmeEkranda && k.dugmeUstunde && k.tiklanir, "KOLEKSİYONU KEŞFET bağlantısı görseldeki düğmenin üstünde, ekranda ve tıklanabilir");
