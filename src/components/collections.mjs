@@ -2,20 +2,24 @@ import { esc } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { productImage } from "./catalog.mjs";
 
-// Üç cihaz ailesi (16 Aralık 2026): ILUMA PRIME (geniş dikdörtgen tutucu), ILUMA (oval kapaklı tutucu), ILUMA ONE (tek
+// Üç cihaz ailesi ve aksesuarlar (16 / 21 Aralık 2026): ILUMA PRIME (geniş dikdörtgen tutucu), ILUMA (oval kapaklı tutucu), ILUMA ONE (tek
 // parça çubuk). Her kartın görseli o aileden gerçek bir ürün çekimi (kırpılmaz, oranı 3:2); kart katalogda ilgili modeli açar.
 // Sayılar katalogdan hesaplanır (i serisi kendi ailesine dahil).
 const AILELER = [
-  { id: "iluma-prime", label: "ILUMA PRIME", uyeler: ["iluma-prime", "iluma-i-prime"], foto: "iluma-prime-kilif-a-17" },
-  { id: "iluma", label: "ILUMA", uyeler: ["iluma", "iluma-i"], foto: "iluma-yilan-desenli-deri-kilif-b-4" },
-  { id: "iluma-one", label: "ILUMA ONE", uyeler: ["iluma-one", "iluma-i-one"], foto: "iluma-one-cizgili-kumas-kilif-c-34" },
+  // 21 Aralık 2026: katalog Shopier mağazasıyla aynı (i serisi). Kart görseli o modelin Shopier'deki bir ürünü.
+  { id: "iluma-i-prime", label: "ILUMA i PRIME", uyeler: ["iluma-i-prime", "iluma-prime"], foto: ["i-prime-bordo-kapitone-deri-kilif", "iluma-prime-kilif-a-17"] },
+  { id: "iluma-i", label: "ILUMA i", uyeler: ["iluma-i", "iluma"], foto: ["iluma-i-koyu-kahve-gravur-ayicik-kilif-ve-kutu-seti", "iluma-yilan-desenli-deri-kilif-b-4"] },
+  { id: "iluma-i-one", label: "ILUMA i ONE", uyeler: ["iluma-i-one", "iluma-one"], foto: ["i-one-bej-ekose-desenli-kilif", "iluma-one-cizgili-kumas-kilif-c-34"] },
+  // foto: önce Shopier kataloğundaki, sonra eski katalogdaki (CDL_KATALOG=eski) seçili çekim.
+  // Aksesuarlar yalnızca eski katalogda vardır; ürünü olmayan kart çizilmez.
+  { id: "aksesuar", label: "AKSESUARLAR", uyeler: ["aksesuar"], foto: ["iqos-deri-kutu-d-7"] },
 ];
 
 export function collectionsSection({ products, media }) {
   const cards = AILELER.map((a) => {
     const aile = products.filter((x) => a.uyeler.includes(x.collection));
     // seçilen çekim yoksa ailenin fotoğraflı ilk ürünü (başka ailenin görseli asla kullanılmaz)
-    const p = [aile.find((x) => x.slug === a.foto), ...aile].find((x) => x && media[x.slug]?.photos[0]);
+    const p = [...a.foto.map((f) => aile.find((x) => x.slug === f)), ...aile].find((x) => x && media[x.slug]?.photos[0]);
     const ph = p && media[p.slug].photos[0];
     const n = aile.length;
     if (!n) return "";

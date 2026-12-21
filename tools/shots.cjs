@@ -28,7 +28,7 @@ const PAGES = [
   { name: "anasayfa", url: "magaza/" },
   { name: "katalog", url: "urunler/" },
   ...(fs.existsSync(path.join(__dirname, "..", "dist", "butik", "index.html")) ? [{ name: "butik", url: "butik/" }] : []),
-  { name: "urun", url: "urunler/iluma-prime-renkli-desenli-kilif-a-5/" },
+  { name: "urun", url: "urunler/i-prime-bordo-kapitone-deri-kilif/" },
 ];
 
 const server = http.createServer((req, res) => {

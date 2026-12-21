@@ -1,7 +1,7 @@
 // Katalog ve ürün detay sayfası bileşenleri.
 import { SHOPIER_STORE, site } from "../data/site.mjs";
 import { collections, collectionOf } from "../data/catalog.mjs";
-import { esc, ext } from "./util.mjs";
+import { esc, ext, urunLink, urunLinkNot } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { monogram } from "./monogram.mjs";
 
@@ -32,6 +32,10 @@ export function productImage(p, photo, { sizes, eager = false, cls = "" } = {}) 
   if (!photo) {
     return `<div class="ph ${cls}" role="img" aria-label="${esc(p.name)}: ürün fotoğrafı yakında">${monogram("ph__mono")}<span class="ph__text">Fotoğraf yakında</span></div>`;
   }
+  if (photo.remote) {
+    // Shopier fotoğrafı (sahibin kendi çekimi, cdn.shopier.app): tek kaynak, kare kadrajda
+    return `<picture class="${cls}"><img src="${esc(photo.remote)}" width="${photo.size[0]}" height="${photo.size[1]}" alt="${esc(p.fullName || p.name)}${photo.alt ? `, ${esc(photo.alt)}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer"></picture>`;
+  }
   const base = `${PRODUCTS}/${p.slug}/photos/${photo.name}`;
   const set = (e) => photo.widths.map((w) => `${base}-${w}.${e} ${w}w`).join(", ");
   const fallback = photo.widths[Math.floor(photo.widths.length / 2)];
@@ -45,13 +49,13 @@ export function productCard(p, media, { headingLevel = 3, base = "" } = {}) {
   const c = collectionOf(p);
   const h = `h${headingLevel}`;
   return `<li class="pcard${p.stock === "out" ? " pcard--out" : ""}${p.source === "iqase" && !p.yeniFoto ? " pcard--studio" : ""}" data-collection="${c.id}" data-name="${esc(p.name.toLocaleLowerCase("tr"))}"${p.code ? ` data-ara="${esc(`${p.name} ${p.code}`.toLocaleLowerCase("tr"))}"` : ""} data-price="${p.price ?? ""}">
-  <a class="pcard__link" href="${base}${p.slug}/">
+  <a class="pcard__link" ${urunLink(p, base)}>
     <span class="pcard__media">${productImage(p, media.photos[0], { sizes: "(max-width: 340px) calc(100vw - 40px), (max-width: 560px) calc(50vw - 26px), (max-width: 1000px) 45vw, 300px" })}${stockBadge(p)}${media.spin ? `<span class="pcard__360">360°</span>` : ""}</span>
     <span class="pcard__body">
       <span class="pcard__collection">${esc(c.label)}</span>
       <${h} class="pcard__name">${nameHtml(p)}</${h}>
       ${priceHtml(p, "pcard__price").replace(/<p /, "<span ").replace(/<\/p>$/, "</span>")}
-      <span class="pcard__cta">Detayları incele ${icon("arrowRight")}</span>
+      <span class="pcard__cta">${p.source === "shopier" ? `Shopier’de Satın Al ${icon("arrowUpRight")}` : `Detayları incele ${icon("arrowRight")}`}</span>${urunLinkNot(p)}
     </span>
   </a>
 </li>`;
@@ -84,10 +88,10 @@ export function orderButton(p) {
   if (p.stock === "out")
     return `<button class="btn btn--cream order-btn" type="button" disabled>${icon("bag")}<span>Tükendi</span></button><p class="order-note">Bu ürün şu anda stokta yok.</p>`;
   if (notListed(p))
-    return `<a class="btn btn--outline order-btn" ${ext(site.instagram.url)}>${icon("bag")}<span>Instagram’dan Bilgi Al</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Bu model henüz Shopier mağazamıza eklenmedi; fiyat ve renk seçenekleri için Instagram’dan ya da <a href="mailto:${site.email}">${site.email}</a> adresinden bize yazın.</p>`;
+    return `<a class="btn btn--outline order-btn" ${ext(site.instagram.url)}>${icon("bag")}<span>Instagram’dan Bilgi Al</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a><p class="order-note">Bu model henüz Shopier mağazamıza eklenmedi; fiyat ve renk seçenekleri için Instagram’dan ya da <a href="mailto:${site.email}">${site.email}</a> adresinden bize yazın.</p>`;
   if (p.shopierUrl)
-    return `<a class="btn btn--cream order-btn" ${ext(p.shopierUrl)}>${icon("bag")}<span>Shopier’de Sipariş Ver</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Ödeme ve teslimat Shopier üzerinden güvenle yapılır.</p>`;
-  return `<a class="btn btn--outline order-btn" ${ext(SHOPIER_STORE)}>${icon("bag")}<span>Shopier Mağazasında İncele</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a><p class="order-note">Bu ürünün Shopier bağlantısı yakında eklenecek; şimdilik mağaza sayfasında bulabilirsiniz.</p>`;
+    return `<a class="btn btn--cream order-btn" ${ext(p.shopierUrl)}>${icon("bag")}<span>Shopier’de Sipariş Ver</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a><p class="order-note">Ödeme ve teslimat Shopier üzerinden güvenle yapılır.</p>`;
+  return `<a class="btn btn--outline order-btn" ${ext(SHOPIER_STORE)}>${icon("bag")}<span>Shopier Mağazasında İncele</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a><p class="order-note">Bu ürünün Shopier bağlantısı yakında eklenecek; şimdilik mağaza sayfasında bulabilirsiniz.</p>`;
 }
 
 export function gallery(p, media) {

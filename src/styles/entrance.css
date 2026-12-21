@@ -1,17 +1,26 @@
-/* Giriş ekranı (/): mağaza cephesi görseli (1086x1448, 3:4). Görsel daima ekran yüksekliğinde:
-   dikey ve dar ekranda yanlardan kırpılır (kapı, yazılar, düğme ortada kalır); yatay ekranda ortada, iki yan bordo kadife. */
-html,body{height:100%;background:#1a0507}
-.cephe{position:relative;height:100vh;height:100svh;overflow:hidden;background:#1a0507 url(assets/img/velvet-a-1150.jpg) center/cover}
-.cephe::before{content:"";position:absolute;inset:0;background:rgba(14,2,5,.55)}
-.cephe__sahne{position:absolute;left:50%;top:0;height:100%;aspect-ratio:1086/1448;transform:translateX(-50%);background:#2a0c0e}
+/* Giriş ekranı (/): marka sahibinin iki giriş görseli. Dikey ekran (en/boy < 1): dikey görsel 1086×1448; yatay ekran: yatay
+   görsel 1448×1086 (entrance.mjs <picture media>). Ölçek (--s, kaynak pikseli başına ekran boyu):
+     s = min( max(ekranG / G, ekranY / Y)  ← "cover": ekranı doldur, kenarlardan kırp
+            , ekranG / güvenliG, ekranY / güvenliY )  ← tente, marka adı, slogan ve düğme her zaman bütünüyle ekranda
+   Konum: güvenli alanın merkezi ekranın ortasına getirilir, ama görsel ekranı dolduruyorsa kenarında boşluk bırakmaz;
+   doldurmuyorsa ortalanır ve kalan kenarlarda aynı görselin bulanık hâli görünür. Görsel hiçbir ekranda esnemez. */
+html,body{height:100%;background:#1a0507;overflow:hidden}
+.cephe{--vh:100vh;--W:1086;--H:1448;--cx:543;--cy:600;--gw:600;--gh:880;--zemin:url(assets/img/giris-kapi-dikey-zemin.jpg);
+  position:relative;height:100vh;overflow:hidden;background:#1a0507}
+@supports (height:100dvh){.cephe{--vh:100dvh;height:100dvh}}
+@media (min-aspect-ratio:1/1){.cephe{--W:1448;--H:1086;--cx:724;--cy:450;--gw:660;--gh:720;--zemin:url(assets/img/giris-kapi-yatay-zemin.jpg)}}
+.cephe__zemin{position:absolute;inset:-60px;background:#1a0507 var(--zemin) center/cover no-repeat;filter:blur(26px) brightness(.5) saturate(1.1);transform:translateZ(0)}
+.cephe__sahne{--s:min(max(calc(100vw / var(--W)),calc(var(--vh) / var(--H))),calc(100vw / var(--gw)),calc(var(--vh) / var(--gh)));
+  --gx:calc(100vw - var(--s) * var(--W));--gy:calc(var(--vh) - var(--s) * var(--H));
+  position:absolute;width:calc(var(--s) * var(--W));height:calc(var(--s) * var(--H));
+  left:calc(max(min(0px,50vw - var(--cx) * var(--s)),var(--gx)) - max(0px,var(--gx) / 2));
+  top:calc(max(min(0px,var(--vh) / 2 - var(--cy) * var(--s)),var(--gy)) - max(0px,var(--gy) / 2));
+  background:#2a0c0e;box-shadow:0 0 90px 30px rgba(10,1,3,.55)}
 .cephe__foto,.cephe__foto img{display:block;width:100%;height:100%}
-.cephe__foto img{object-fit:cover}
-/* yatay ekranda görselin kenarı kadifeye karışır (sert dikey çizgi kalmaz) */
-@media (min-aspect-ratio:3/4){.cephe__sahne{box-shadow:0 0 0 1px rgba(201,160,102,.35),0 40px 120px rgba(0,0,0,.7)}}
-/* Görseldeki "MAĞAZAYA GİR" düğmesinin tam üstünde gerçek bağlantı (görsel oranına göre) */
-.cephe__btn{position:absolute;left:31.6%;top:70.1%;width:36.8%;height:max(5.2%,44px);transform:translateY(-50%);border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease,background-color .25s ease}
-.cephe__btn:hover{background:rgba(255,236,200,.08);box-shadow:0 0 0 1px rgba(201,160,102,.7)}
+.cephe__foto img{object-fit:fill}
+/* Görseldeki "KOLEKSİYONU KEŞFET" düğmesinin tam üstünde gerçek bağlantı (görsel oranına göre) */
+.cephe__btn{position:absolute;left:28.2%;top:64.1%;width:43.6%;height:5.8%;min-height:44px;border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease,background-color .25s ease}
+@media (min-aspect-ratio:1/1){.cephe__btn{left:34.2%;top:62.4%;width:32%;height:7.2%}}
+.cephe__btn:hover{background:rgba(255,236,200,.08);box-shadow:0 0 0 1px rgba(201,160,102,.75)}
 .cephe__btn:focus-visible{outline:2px solid #f4dfb4;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.cephe__btn{transition:none}}
-/* yatay ekranda cephe biraz büyür (alttaki basamaklar ve üstteki çelenk hafif kırpılır), tente ve düğme görünür kalır */
-@media (min-aspect-ratio:3/4){.cephe__sahne{height:116%;top:-4%}}

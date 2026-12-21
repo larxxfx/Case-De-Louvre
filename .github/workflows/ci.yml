@@ -35,12 +35,15 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install "pillow>=11.3"
       - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
-      - run: node tests/catalog.e2e.cjs
-      - run: node tools/build.mjs && node tests/showcase.e2e.cjs && node tests/carousel.e2e.cjs && node tests/season.e2e.cjs && node tests/entrance.e2e.cjs && BUTIK=1 node tools/build.mjs && node tests/boutique.e2e.cjs
+      # Eski tedarikçi kataloğuna bağlı testler (ürün kodları, yerel fotoğraflar): CDL_KATALOG=eski ile
+      - run: CDL_KATALOG=eski node tests/catalog.e2e.cjs
+      - run: CDL_KATALOG=eski node tools/build.mjs && CDL_KATALOG=eski node tests/carousel.e2e.cjs && CDL_KATALOG=eski node tests/kod.e2e.cjs && CDL_KATALOG=eski node tests/gorsel.e2e.cjs && CDL_KATALOG=eski BUTIK=1 node tools/build.mjs && CDL_KATALOG=eski node tests/boutique.e2e.cjs
+      - run: CDL_KATALOG=eski DENEYIM=1 node tools/build.mjs && CDL_KATALOG=eski node tests/deneyim.e2e.cjs
+      - run: CDL_KATALOG=eski SHOWROOM=1 node tools/build.mjs && CDL_KATALOG=eski node tests/showroom.e2e.cjs && CDL_KATALOG=eski node tests/showroom-kaydirma.e2e.cjs && CDL_KATALOG=eski node tests/showroom-katalog.e2e.cjs
+      # Yayındaki Shopier kataloğu (21 Aralık 2026)
+      - run: node tools/build.mjs && node tests/showcase.e2e.cjs && node tests/season.e2e.cjs && node tests/entrance.e2e.cjs
       - run: node tests/viewer360.perf.cjs
-      - run: node tools/build.mjs && node tests/quality.audit.cjs && node tests/kod.e2e.cjs && node tests/gorsel.e2e.cjs
-      - run: DENEYIM=1 node tools/build.mjs && node tests/deneyim.e2e.cjs
+      - run: node tools/build.mjs && node tests/quality.audit.cjs
       - run: KUMAS=1 node tools/build.mjs && node tests/kumas.e2e.cjs
-      - run: SHOWROOM=1 node tools/build.mjs && node tests/showroom.e2e.cjs && node tests/showroom-kaydirma.e2e.cjs && node tests/showroom-katalog.e2e.cjs
       # playwright ile birlikte: tek başına --no-save kurulumu önceki --no-save paketleri (playwright) kaldırır
       - run: npm install --no-save playwright@1 axe-core@4.14.1 && DENEYIM=1 node tools/build.mjs && node tests/a11y.e2e.cjs

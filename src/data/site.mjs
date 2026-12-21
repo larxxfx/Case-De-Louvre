@@ -1,7 +1,8 @@
 // Menü bağlantıları site köküne göredir; derleme her sayfanın derinliğine göre önek ekler.
 // Sitenin tüm içeriği tek yerde. Metinler tasarım brief'indeki gibidir.
 
-export const SHOPIER_STORE = "https://www.shopier.com/casedelouvre";
+// 21 Aralık 2026: Shopier mağazası casedeluevra adresine taşındı (eski casedelouvre adresi "Dükkan sayfası aktif değil").
+export const SHOPIER_STORE = "https://www.shopier.com/casedeluevra";
 
 export const site = {
   lang: "tr",
@@ -94,7 +95,7 @@ export const banner = {
   title: "SHOPIER’DA SATIŞ",
   text: "Tüm ürünlerimizi Shopier mağazamız üzerinden inceleyebilir ve sipariş verebilirsiniz.",
   cta: { label: "SHOPIER MAĞAZAMIZA GİT", href: SHOPIER_STORE },
-  alt: "Bordo kadife ve koyu mermer üzerinde leopar desenli kılıf ile kahverengi deri kılıf",
+  alt: "Solda mermer kaide üzerinde kırmızı kapitone ILUMA PRIME kılıf, sağda taş zemin üzerinde taba dikişli deri ILUMA kılıf seti",
 };
 
 // Dijital butik (/butik/). Marka adı hukuki inceleme bitene kadar geçicidir: yalnızca buradan değişir.

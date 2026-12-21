@@ -1,5 +1,6 @@
 // Bütün sayfaların ortak iskeleti: head (SEO, yazı tipleri, CSS), header, footer, betikler.
 import { duyuruBandi } from "./components/duyuru.mjs";
+import { kargoBar, SECIM_LISTESI } from "./components/kargo-bar.mjs";
 import { site } from "./data/site.mjs";
 import { esc } from "./components/util.mjs";
 import { monogramSymbol } from "./components/monogram.mjs";
@@ -49,6 +50,7 @@ ${bare ? "" : header({ root, current })}
 ${main}
 </main>
 ${bare ? "" : footer({ root })}
+${bare || !SECIM_LISTESI ? "" : kargoBar()}
 <script>${js}</script>
 </body>
 </html>

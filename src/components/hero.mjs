@@ -1,7 +1,7 @@
 import { hero } from "../data/site.mjs";
 import { season } from "../data/season.mjs";
 import { site } from "../data/site.mjs";
-import { esc, ext, picture } from "./util.mjs";
+import { esc, ext, picture, urunLink, urunLinkNot } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { fabricBg } from "./fabric.mjs";
 import { productImage } from "./catalog.mjs";
@@ -67,20 +67,35 @@ ${showcase(media)}
 ${season.aktif ? seasonCopy() : `    <p class="eyebrow hero__eyebrow">${esc(hero.eyebrow)}</p>
     <h1 class="hero__title" id="hero-title">${hero.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h1>
     <p class="hero__slogan">“${esc(site.slogan)}”</p>
-    <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a>`}
+    <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a>`}
     <p class="hero__note">${esc(hero.note)}</p>
   </div>
 </section>`;
 }
 
-// Vitrin hero (16 Aralık 2026): mermer kaide ve havada duran ürün yok. Zemin: sahibin bordo kadife fotoğrafı (yaşayan
-// kumaş, fabric.mjs). Sağda gerçek bir ürün çekimi (ürün kendi sahnesinde, kesilmez, yeniden çizilmez) ince şampanya
-// altın çerçevede; metinler ve logo ürünün üstüne binmez. Telefon/dikey tablette metin üstte, fotoğraf altta.
-export function heroVitrin({ product, media }) {
+// Vitrin hero (21 Aralık 2026): zemin sahibin bordo kadife fotoğrafı üzerinde yaşayan kumaş (fabric.mjs, kumas-gl.js; bütün
+// sayfalarda aynı saat ve aynı ritim). Sağda (telefon ve dikey tablette metnin altında) tek ürün yerine üç gerçek ürün çekimi:
+// ortadaki önde ve büyük, yandakiler hafif arkada. Her kart ürünün kendi sayfasına gider. Fotoğraflar kırpılmaz, yeniden
+// çizilmez; ince şampanya altını çerçevede, 4:5 kadrajda ürün ortada durur. Kartlar çok yavaş, birbirinden bağımsız süzülür
+// (yalnızca transform; azaltılmış harekette durur). Metinler ve logo kartların üstüne binmez.
+export function heroVitrin({ urunler = [], media = {} }) {
   const copy = season.aktif ? seasonCopy() : `    <p class="eyebrow hero__eyebrow">${esc(hero.eyebrow)}</p>
     <h1 class="hero__title" id="hero-title">${hero.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h1>
     <p class="hero__slogan">“${esc(site.slogan)}”</p>
-    <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only">(yeni sekmede açılır)</span></a>`;
+    <a class="btn btn--cream hero__cta" ${ext(hero.cta.href)}>${icon("bag", "hero__cta-bag")}<span>${esc(hero.cta.label)}</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a>`;
+  const kartlar = urunler
+    .map((p, i) => {
+      const ph = media[p.slug]?.photos?.[0];
+      if (!ph) return "";
+      const yer = ["sol", "orta", "sag"][i] || "sag";
+      return `<li class="hv__kart hv__kart--${yer}">
+        <a class="hv__kart-link" ${urunLink(p, "urunler/")}>
+          <span class="hv__kart-foto">${productImage(p, ph, { sizes: yer === "orta" ? "(max-width: 900px) 40vw, 260px" : "(max-width: 900px) 32vw, 210px", eager: true })}</span>
+          <span class="hv__kart-ad">${esc(p.name)}</span>${urunLinkNot(p)}
+        </a>
+      </li>`;
+    })
+    .join("\n      ");
   return `<section class="hv" aria-labelledby="hero-title">
   ${fabricBg("anagiris", { eager: true })}
   <div class="hv__icerik">
@@ -88,13 +103,12 @@ export function heroVitrin({ product, media }) {
 ${copy}
       <p class="hero__note">${esc(hero.note)}</p>
     </div>
-    <figure class="hv__kaide">
-      <picture>
-        <source type="image/avif" srcset="assets/img/vitrin-kaide-820.avif 820w, assets/img/vitrin-kaide-600.avif 600w" sizes="(max-width: 900px) min(88vw, 560px), min(44vw, 640px)">
-        <source type="image/webp" srcset="assets/img/vitrin-kaide-820.webp 820w, assets/img/vitrin-kaide-600.webp 600w" sizes="(max-width: 900px) min(88vw, 560px), min(44vw, 640px)">
-        <img src="assets/img/vitrin-kaide-820.jpg" srcset="assets/img/vitrin-kaide-820.jpg 820w, assets/img/vitrin-kaide-600.jpg 600w" sizes="(max-width: 900px) min(88vw, 560px), min(44vw, 640px)" width="820" height="795" alt="Teşhir: bordo kadife önünde, CL monogramlı bordo mermer kaide ve ince altın kemer altında kılıf" fetchpriority="high">
-      </picture>
-    </figure>
+    <div class="hv__vitrin">
+      <h2 class="sr-only">Öne çıkan ürünler</h2>
+      <ul class="hv__kartlar">
+      ${kartlar}
+      </ul>
+    </div>
   </div>
 </section>`;
 }

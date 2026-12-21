@@ -19,8 +19,8 @@
 @media (max-width:700px){.promo__media img{aspect-ratio:400/198}.promo__cta{font-size:13.5px;letter-spacing:.06em;padding:0 18px}}
 
 /* Ürün fotoğrafı (referans tasarım): masaüstünde solda kendi sütununda; tablet ve telefonda üstte, kırpılmadan */
-.promo__media--foto{position:relative;inset:auto;z-index:0;grid-column:1;grid-row:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent);mask-image:linear-gradient(90deg,#000 76%,transparent)}
-.promo__media--foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.promo__media--foto{position:relative;inset:auto;z-index:0;grid-column:1;grid-row:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.promo__media--foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .promo:has(.promo__media--foto) .promo__content{grid-row:1}
 @media (max-width:900px){
   .promo:has(.promo__media--foto){grid-template-columns:1fr}
@@ -28,3 +28,8 @@
   .promo__media--foto img{height:auto;aspect-ratio:664/244}
   .promo:has(.promo__media--foto) .promo__content{grid-row:auto}
 }
+/* İki Shopier ürünü yan yana (21 Aralık 2026): aralarında ince şampanya altını çizgi, kare fotoğraflar ortadan kırpılır */
+.promo__media--ikili{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(205,170,118,.75)}
+.promo__media--ikili a{display:block;min-height:0;overflow:hidden;background:var(--wine)}
+.promo__media--ikili img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@media (max-width:900px){.promo__media--ikili{aspect-ratio:664/300}.promo__media--ikili img{height:100%;aspect-ratio:auto}}

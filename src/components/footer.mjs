@@ -3,6 +3,7 @@ import { site } from "../data/site.mjs";
 import { esc, ext } from "./util.mjs";
 import { icon } from "./icons.mjs";
 import { monogram } from "./monogram.mjs";
+import { YASAL } from "../data/yasal.mjs";
 
 // Sade alt bilgi: logo, slogan etiketi, Instagram, iletişim e-postası ve Shopier.
 export function footer({ root = "" } = {}) {
@@ -16,7 +17,10 @@ export function footer({ root = "" } = {}) {
     <ul class="site-footer__links">
       ${site.instagram ? `<li><a ${ext(site.instagram.url)}>${icon("instagram")}<span>${esc(site.instagram.handle)}</span><span class="sr-only">Instagram (yeni sekmede açılır)</span></a></li>` : ""}
       ${site.email ? `<li><a href="mailto:${esc(site.email)}">${icon("mail")}<span>${esc(site.email)}</span><span class="sr-only"> (e-posta ile iletişim)</span></a></li>` : ""}
-      <li><a ${ext(site.shopier.url)}>${icon("bag")}<span>${esc(site.shopier.label)}</span><span class="sr-only">(yeni sekmede açılır)</span></a></li>
+      <li><a ${ext(site.shopier.url)}>${icon("bag")}<span>${esc(site.shopier.label)}</span><span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+    </ul>
+    <ul class="site-footer__yasal" aria-label="Şartlar ve koşullar">
+      ${YASAL.map((y) => `<li><a href="${root}bilgi/${y.slug}/">${esc(y.baslik)}</a></li>`).join("")}
     </ul>
   </div>
   <p class="site-footer__legal container"><span>© 2026 CASE DE LUEVRA. Tüm hakları saklıdır.</span> <span>CASE DE LUEVRA bağımsız bir aksesuar markasıdır. IQOS, Philip Morris Products S.A.’nın tescilli markasıdır; sitede yalnızca ürünlerin uyumlu olduğu cihazları belirtmek için anılır.</span></p>

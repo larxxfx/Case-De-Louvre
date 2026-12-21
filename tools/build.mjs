@@ -17,6 +17,8 @@ import { kumasPage } from "../src/pages/kumas.mjs";
 import { entrancePage } from "../src/pages/entrance.mjs";
 import { boutiqueProtoPage } from "../src/pages/boutique-proto.mjs";
 import { notFoundPage } from "../src/pages/notfound.mjs";
+import { yasalDizinPage, yasalPage } from "../src/pages/yasal.mjs";
+import { YASAL, SATICI_EKSIK } from "../src/data/yasal.mjs";
 import { experiencePage, EXPERIENCE_SLUG } from "../src/pages/experience.mjs";
 import { products, curated, gizli, tasinan } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
@@ -44,7 +46,7 @@ const css = async (names) => minifyCss((await Promise.all(names.map((n) => read(
 const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("boutique") || n === "showroom") ? [...names, "season-snow"] : names);
 const js = async (names) => (await Promise.all(withSeason(names).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
-const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin"];
+const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "kargo"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
 const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);
@@ -53,7 +55,9 @@ const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
 
 // Ürün medyası (fotoğraflar, 360° kareler) klasörlerden okunur.
-const media = Object.fromEntries(products.map((p) => [p.slug, productMedia(PRODUCTS_DIR, p.slug)]));
+// Shopier ürünleri: tek fotoğraf, Shopier'in görsel sunucusundan (remote). Boyut bilinmez; kadrajlar CSS ile kare tutulur.
+const shopierMedia = (p) => ({ photos: [{ name: "01", remote: p.gorsel, widths: [1000], size: [1000, 1000] }], spin: null, problems: [] });
+const media = Object.fromEntries(products.map((p) => [p.slug, p.source === "shopier" ? shopierMedia(p) : productMedia(PRODUCTS_DIR, p.slug)]));
 const problems = Object.values(media).flatMap((m) => m.problems);
 
 await rm(DIST, { recursive: true, force: true });
@@ -104,8 +108,8 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: "" }));
-await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "akis"]), products, media, butik: BUTIK }));
-await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel"]), products, media, butik: BUTIK }));
+await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "carousel", "akis", "kargo"]), products, media, butik: BUTIK }));
+await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel", "kargo"]), products, media, butik: BUTIK }));
 if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
   await out("butik/prototip", boutiqueProtoPage({ css: BOUTIQUE_CSS, js: await js(["boutique-proto"]) }));
@@ -128,22 +132,28 @@ if (SHOWROOM) for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), s
 if (SHOWROOM && SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
 // Deneyim prototipi sahibin ürününe (EXPERIENCE_SLUG) göre kurulu; ürün fotoğraf beklerken üretilmez
 if (DENEYIM && curated.some((p) => p.slug === EXPERIENCE_SLUG)) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
-const productJs = await js(["menu", "gallery", "viewer360", "product-motion"]);
+const productJs = await js(["menu", "gallery", "viewer360", "product-motion", "kargo"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
+
+// Şartlar ve koşullar (/bilgi/): satıcı bilgileri tamamlanana kadar noindex ve site haritası dışında.
+const YASAL_CSS = await css([...BASE, "catalog", "yasal"]), YASAL_JS = await js(["menu", "kargo"]);
+await out("bilgi", yasalDizinPage({ css: YASAL_CSS, js: YASAL_JS }));
+for (const sayfa of YASAL) await out(`bilgi/${sayfa.slug}`, yasalPage({ css: YASAL_CSS, js: YASAL_JS, sayfa }));
+if (SATICI_EKSIK.length) problems.push(`Şartlar ve koşullar: satıcı bilgisi eksik (${SATICI_EKSIK.join(", ")}); sayfalar noindex`);
 
 // Cloudflare Pages: 404.html varsa bilinmeyen adresler 404 döner (yoksa ana sayfa 200 ile sunulur).
 await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) }));
 // Fotoğrafı beklenen (şimdilik gösterilmeyen) ürünlerin eski adresleri 404 yerine katalog sayfasına gider.
 // Geçici (302): ürün yeni fotoğrafıyla döndüğünde adres yeniden kendi sayfasını açar.
-await writeFile(join(DIST, "_redirects"), [
+await writeFile(join(DIST, "_redirects"), [...new Set([
   ...Object.entries(tasinan).flatMap(([eski, yeni]) => [`/urunler/${eski}/ /urunler/${yeni}/ 301`, `/urunler/${eski} /urunler/${yeni}/ 301`]),
   ...gizli.flatMap((p) => [`/urunler/${p.slug}/ /urunler/ 302`, `/urunler/${p.slug} /urunler/ 302`]),
   ...(SHOWROOM ? [] : ["/showroom /magaza/ 302", "/showroom/* /magaza/ 302"]),
-].join("\n") + "\n");
+])].join("\n") + "\n"); // aynı kaynak iki kez yazılmaz (Cloudflare yinelenen kuralı reddedebilir)
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
-  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...(SHOWROOM ? SR_PAGES.map((pg) => pg.path) : []), ...products.map((p) => `urunler/${p.slug}/`)].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
+  const urls = ["", "magaza/", ...(BUTIK ? ["butik/"] : []), "urunler/", ...(SHOWROOM ? SR_PAGES.map((pg) => pg.path) : []), ...products.map((p) => `urunler/${p.slug}/`), ...(SATICI_EKSIK.length ? [] : ["bilgi/", ...YASAL.map((y) => `bilgi/${y.slug}/`)])].map((u) => `<url><loc>${new URL(u, site.url).href}</loc></url>`);
   await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`);
 }
 

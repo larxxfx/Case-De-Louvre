@@ -24,3 +24,28 @@
 .hv__kaide picture,.hv__kaide img{display:block;width:100%;height:auto}
 .hv__kaide img{-webkit-mask-image:radial-gradient(ellipse 70% 68% at 50% 52%,#000 55%,transparent 98%);mask-image:radial-gradient(ellipse 70% 68% at 50% 52%,#000 55%,transparent 98%)}
 @media (max-width:900px),(orientation:portrait) and (max-width:1100px){.hv__kaide{justify-self:center;width:min(88vw,560px)}}
+/* Üçlü ürün vitrini (21 Aralık 2026): ortadaki kart önde ve büyük, yandakiler hafif arkada ve eğik. Kartlar 4:5 çerçevede,
+   ürün fotoğrafı kadrajı doldurur (ürün ortada). Süzülme yalnızca transform ile (birleştirici katmanında, akıcı). */
+.hv__vitrin{justify-self:end;width:min(46vw,640px,max(340px,calc((100svh - 320px) * 1.6)))}
+.hv__kartlar{display:flex;align-items:center;justify-content:center;margin:0;padding:0;list-style:none}
+.hv__kart{position:relative;flex:0 0 auto}
+.hv__kart--orta{width:40%;z-index:2}
+.hv__kart--sol,.hv__kart--sag{width:31%;z-index:1}
+.hv__kart--sol{margin-right:-3%;transform:translateY(7%) rotate(-3.5deg)}
+.hv__kart--sag{margin-left:-3%;transform:translateY(7%) rotate(3.5deg)}
+.hv__kart-link{display:block;color:inherit;text-decoration:none;border-radius:6px;animation:hv-suz 9s ease-in-out infinite;will-change:transform}
+.hv__kart--sol .hv__kart-link{animation-delay:-3s}
+.hv__kart--sag .hv__kart-link{animation-delay:-6s}
+@keyframes hv-suz{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+.hv__kart-foto{display:block;aspect-ratio:4/5;padding:clamp(5px,.55vw,9px);border:1px solid rgba(210,174,121,.62);border-radius:4px;background:rgba(18,3,6,.66);box-shadow:0 44px 80px -40px rgba(0,0,0,.92);transition:border-color .4s ease}
+.hv__kart-foto picture,.hv__kart-foto img{display:block;width:100%;height:100%}
+.hv__kart-foto img{object-fit:contain;object-position:50% 50%}
+.hv__kart-link:hover .hv__kart-foto{border-color:rgba(232,200,148,.95)}
+.hv__kart-link:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.hv__kart-ad{display:block;margin-top:12px;padding-inline:4px;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(12.5px,1vw,15px);line-height:1.25;color:var(--cream-muted)}
+.hv__kart--orta .hv__kart-ad{color:#EADCC6}
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){
+  .hv__vitrin{justify-self:center;width:min(94vw,560px)}
+  .hv__kart-ad{font-size:clamp(11.5px,3.1vw,14px);margin-top:9px}
+}
+@media (prefers-reduced-motion:reduce){.hv__kart-link{animation:none}}
