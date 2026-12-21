@@ -68,3 +68,5 @@
   .sr__baslik{font-size:clamp(42px,12vw,60px)}
 }
 @media (prefers-reduced-motion:reduce){.sr__halka,.sr__model{transition:none}}
+.sr__ipucu span{white-space:nowrap}
+@media (max-width:1240px){.sr__ipucu{letter-spacing:.16em}}

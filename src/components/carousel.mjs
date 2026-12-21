@@ -2,6 +2,7 @@
 // Her model yalnızca kendi koleksiyonundaki ürünleri gösterir (src/data/catalog.mjs).
 // Bu, ürünler arasında gezinmek içindir; tek ürünün 360° incelemesi ürün sayfasında ayrıdır.
 // JS yoksa gizli kalır; altındaki katalog listesi tüm ürünleri gösterir.
+import { sepetVerisi } from "./sepet.mjs";
 import { collections } from "../data/catalog.mjs";
 import { productImage, PRODUCTS } from "./catalog.mjs";
 import { esc, urunLink, urunLinkNot } from "./util.mjs";
@@ -18,7 +19,7 @@ function cardImage(p, photo) {
 }
 
 function card(p, photo, c, base) {
-  return `<li class="c3d__card" data-c3d-card>
+  return `<li class="c3d__card" data-c3d-card${sepetVerisi(p)}>
   <a class="c3d__link" ${urunLink(p, base)} tabindex="-1" draggable="false">
     <span class="c3d__media">${cardImage(p, photo)}</span>
     <span class="c3d__text">
@@ -64,7 +65,8 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
     <button type="button" class="c3d__btn" data-c3d-prev aria-label="Önceki ürün">${icon("arrowRight")}</button>
     <p class="c3d__status" aria-live="polite" data-c3d-status></p>
     <button type="button" class="c3d__btn" data-c3d-next aria-label="Sonraki ürün">${icon("arrowRight")}</button>
-  </div>
+  </div>${items.some((p) => sepetVerisi(p)) ? `
+  <p class="c3d__sepet"><button type="button" class="sepete-ekle" data-sepet-ekle>${icon("bag")}<span data-sepet-etiket>Sepete Ekle</span><span class="sr-only">: ortadaki ürün</span></button></p>` : ""}
 </div>`;
     })
     .join("\n");

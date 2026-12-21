@@ -1,0 +1,54 @@
+/* Kesintisiz akış (21 Aralık 2026, sahibin notu: "her sayfada geçiş izi var kaldır", "şu katman işaretli kaldır").
+   Bütün bölümler aynı koyu şarap zemininin (main) üstünde durur; kendi zemini, kumaşı ya da görseli olan her katman
+   üst ve alt kenarında bu zemine erir. Bölümler arasında çizgi, bant ya da renk kırılması kalmaz. */
+.site-header{border-bottom:0}
+.site-header>.kz{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.site-footer{border-top:0;background:linear-gradient(180deg,var(--wine-deep),#120507)}
+.home-products,.ambalaj,.promo-wrap,.order,.collections,.kis-kampanya,.presentation{background:transparent}
+main>section>.kz,main>div>.kz{-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+main>.hv>.kz{-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent);mask-image:linear-gradient(180deg,#000 76%,transparent)}
+.collections::before{background:linear-gradient(180deg,var(--wine-deep) 0%,rgba(25,3,7,.45) 26%,rgba(25,3,7,.45) 74%,var(--wine-deep) 100%)}
+.order::before{background:linear-gradient(180deg,var(--wine-deep) 0%,rgba(25,3,7,.55) 25%,rgba(25,3,7,.68) 65%,var(--wine-deep) 100%)}
+main .kup__deko{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+
+/* Ürünler sahnesi (sahibin notu: "bu arka banner çok sade, hareketli güzel olsun"): kumaşın üstünde yavaşça salınan
+   altın ışık huzmeleri, yükselen ince altın tozu ve vitrinin altında nefes alan sıcak bir zemin ışığı. Yalnızca
+   transform ve opacity hareket eder (akıcı, pil dostu); hareket azaltma ayarında durağan kalır. */
+.home-products>.kz{--ortu:.34}
+.kup__sahne{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.kup__huzme{position:absolute;top:-20%;left:50%;width:34vw;max-width:520px;height:130%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,222,168,.2),rgba(255,206,140,.07) 45%,transparent 80%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mix-blend-mode:screen;filter:blur(6px);will-change:transform;animation:kup-salin 14s ease-in-out infinite alternate}
+.kup__huzme--1{margin-left:-48vw;transform:rotate(-24deg)}
+.kup__huzme--2{margin-left:-17vw;width:26vw;opacity:.8;animation-duration:17s;animation-delay:-6s}
+.kup__huzme--3{margin-left:16vw;animation-duration:12s;animation-delay:-3s;animation-direction:alternate-reverse}
+@keyframes kup-salin{0%{transform:rotate(-18deg);opacity:.55}50%{opacity:1}100%{transform:rotate(16deg);opacity:.7}}
+.kup__toz{position:absolute;left:0;right:0;top:0;height:200%;background-image:radial-gradient(1.6px 1.6px at 12% 18%,rgba(255,226,170,.9),transparent 60%),radial-gradient(1.2px 1.2px at 34% 62%,rgba(255,226,170,.7),transparent 60%),radial-gradient(2px 2px at 58% 30%,rgba(255,236,196,.85),transparent 60%),radial-gradient(1.3px 1.3px at 76% 72%,rgba(255,226,170,.7),transparent 60%),radial-gradient(1.8px 1.8px at 90% 12%,rgba(255,236,196,.8),transparent 60%),radial-gradient(1.1px 1.1px at 46% 88%,rgba(255,226,170,.6),transparent 60%);background-size:420px 420px;opacity:.75;will-change:transform;animation:kup-toz 38s linear infinite}
+.kup__toz--2{background-size:290px 290px;opacity:.45;animation-duration:26s;animation-delay:-11s}
+@keyframes kup-toz{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.kup__zemin-isik{position:absolute;left:50%;bottom:6%;width:min(110vw,1300px);height:46%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 60%,rgba(214,150,90,.3),rgba(140,40,55,.18) 50%,transparent 75%);animation:kup-nefes 7s ease-in-out infinite alternate}
+@keyframes kup-nefes{from{opacity:.55;transform:translateX(-50%) scale(.94)}to{opacity:1;transform:translateX(-50%) scale(1.04)}}
+html.c3d-hareket .kup__huzme,html.c3d-hareket .kup__toz,html.c3d-hareket .kup__zemin-isik{animation-play-state:paused}
+@media (max-width:700px){.kup__huzme{width:60vw}.kup__huzme--1{margin-left:-70vw}.kup__huzme--2{margin-left:-30vw;width:44vw}.kup__huzme--3{margin-left:10vw}}
+@media (prefers-reduced-motion:reduce){.kup__huzme,.kup__toz,.kup__zemin-isik{animation:none}}
+
+/* Nasıl Sipariş Veririm? (sahibin notu: "daha kaliteli olsun"): kemerli altın çerçeveli kartlar, büyük italik numaralar,
+   çift halkalı ikon, adımlar arasında zambak bağlantı. */
+.order{padding:clamp(54px,5.4vw,88px) 0 clamp(56px,5.6vw,90px)}
+.order__fleur{margin:0 auto 12px;width:30px;color:#d8b27a}.order__fleur svg{width:30px;height:30px;stroke-width:1.2}
+.order__title{letter-spacing:.3em}
+.order__text{margin-top:14px}
+.order__steps{grid-template-columns:repeat(3,minmax(0,330px));column-gap:clamp(34px,4.4vw,64px);margin-top:clamp(38px,3.8vw,58px);text-align:center}
+.order .step{display:flex;flex-direction:column;align-items:center;padding:clamp(34px,3vw,44px) clamp(20px,2vw,30px) clamp(28px,2.6vw,36px);border:1px solid rgba(216,178,122,.42);border-radius:160px 160px 18px 18px;background:radial-gradient(90% 60% at 50% 0,rgba(150,36,54,.32),transparent 70%),linear-gradient(180deg,rgba(40,7,13,.82),rgba(22,3,7,.9));box-shadow:inset 0 0 0 5px rgba(22,3,7,.9),inset 0 0 0 6px rgba(216,178,122,.22),0 30px 60px -30px rgba(0,0,0,.95);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .5s}
+.order .step:hover{transform:translateY(-6px);border-color:rgba(236,208,154,.75);box-shadow:inset 0 0 0 5px rgba(22,3,7,.9),inset 0 0 0 6px rgba(236,208,154,.35),0 40px 70px -30px rgba(0,0,0,1),0 0 40px -16px rgba(216,178,122,.35)}
+.order .step+.step::before{display:none}
+.step__bag{position:absolute;top:50%;left:calc(-1 * clamp(34px,4.4vw,64px));width:clamp(34px,4.4vw,64px);display:grid;place-items:center;color:#d8b27a;transform:translateY(-50%)}
+.step__bag::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(216,178,122,.7),transparent)}
+.step__bag svg{position:relative;width:18px;height:18px;padding:3px;box-sizing:content-box;background:#1c0409;border-radius:50%}
+.order .step__no{margin:0 0 6px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(44px,4.2vw,60px);line-height:1;letter-spacing:.02em;background:linear-gradient(180deg,#f3dcae,#b98b4e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.order .step__icon{position:relative;width:78px;height:78px;margin-top:6px;border:1px solid rgba(216,178,122,.65);background:radial-gradient(closest-side,rgba(216,178,122,.14),rgba(25,3,7,.6));color:#efd9b0;font-size:28px}
+.order .step__icon::after{content:"";position:absolute;inset:-7px;border:1px dashed rgba(216,178,122,.38);border-radius:50%;animation:step-halka 40s linear infinite}
+@keyframes step-halka{to{transform:rotate(360deg)}}
+.step__baslik{margin:18px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(21px,1.8vw,25px);letter-spacing:.03em;color:#f2e4c9}
+.order .step__text{margin-top:8px;max-width:26ch;font-size:15.5px;line-height:1.55;color:var(--cream-muted)}
+@media (max-width:860px){.order__steps{grid-template-columns:minmax(0,420px);row-gap:46px;margin-inline:auto;justify-content:center}.step__bag{top:calc(-1 * 46px);left:50%;width:46px;height:46px;transform:translateX(-50%)}.step__bag::before{left:50%;right:auto;top:4px;bottom:4px;width:1px;height:auto;background:linear-gradient(180deg,transparent,rgba(216,178,122,.7),transparent)}}
+@media (max-width:700px){.order{text-align:center}.order .step{display:flex;border-radius:120px 120px 16px 16px}.order .step__icon{grid-row:auto;width:68px;height:68px}.order .step__no{align-self:center}.order .step__text{align-self:center}}
+@media (prefers-reduced-motion:reduce){.order .step__icon::after{animation:none}.order .step{transition:none}}

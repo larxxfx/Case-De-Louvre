@@ -1,6 +1,5 @@
 // Bütün sayfaların ortak iskeleti: head (SEO, yazı tipleri, CSS), header, footer, betikler.
-import { duyuruBandi } from "./components/duyuru.mjs";
-import { kargoBar, SECIM_LISTESI } from "./components/kargo-bar.mjs";
+import { sepetSeridi, sepetPaneli } from "./components/sepet.mjs";
 import { site } from "./data/site.mjs";
 import { esc } from "./components/util.mjs";
 import { monogramSymbol } from "./components/monogram.mjs";
@@ -44,13 +43,13 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <body>
 ${monogramSymbol()}
 <a class="skip-link" href="#main">İçeriğe geç</a>
-${bare ? "" : duyuruBandi()}
+${bare ? "" : sepetSeridi()}
 ${bare ? "" : header({ root, current })}
 <main id="main">
 ${main}
 </main>
 ${bare ? "" : footer({ root })}
-${bare || !SECIM_LISTESI ? "" : kargoBar()}
+${bare ? "" : sepetPaneli({ root })}
 <script>${js}</script>
 </body>
 </html>

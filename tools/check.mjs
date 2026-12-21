@@ -60,7 +60,9 @@ function common(path, html) {
   if (!/<html lang="tr">/.test(html)) fail(`${where}: html lang="tr" değil`);
   for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g))
     if (!/rel="noopener noreferrer"/.test(m[0])) fail(`${where}: target=_blank rel eksik`);
-  if (/<form\b|checkout|sepete ekle|add to cart|kart numarası|type="password"/i.test(html)) fail(`${where}: ödeme/sepet öğesi bulundu`);
+  // 21 Aralık 2026: sitede ödeme yok. "Sepete Ekle" yalnızca bu sitedeki sepet listesine ekler (components/sepet.mjs);
+  // satın alma her ürünün Shopier sayfasında yapılır. Form, ödeme ve kart alanı yasak kalır.
+  if (/<form\b|checkout|add to cart|kart numarası|type="password"/i.test(html)) fail(`${where}: ödeme öğesi bulundu`);
   for (const t of ["<title>", 'name="description"', 'property="og:image"', "application/ld+json"])
     if (!html.includes(t)) fail(`${where}: SEO öğesi eksik: ${t}`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
