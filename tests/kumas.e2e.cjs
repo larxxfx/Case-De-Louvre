@@ -30,7 +30,7 @@ const fark = (p, a, b, kutular) => p.evaluate(async ([a, b, kutular]) => {
   await new Promise((r) => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/`;
   const b = await chromium.launch(GL);
-  // Mağaza vitrini (/magaza/): yaşayan kumaş zemini ve üstünde dolaşan kadife kurdele (giriş artık durağan cephe görseli)
+  // Mağaza vitrini (/magaza/): yaşayan kumaş zemini; çapraz kadife kurdele 21 Aralık 2026'da kaldırıldı
   for (const [name, opts] of [["masaustu", { viewport: { width: 1440, height: 900 } }], ["iphone-15", devices["iPhone 15"]], ["ipad-dikey", devices["iPad (gen 7)"]], ["ipad-yatay", devices["iPad (gen 7) landscape"]]]) {
     console.log(name);
     const p = await b.newPage(opts);
@@ -40,14 +40,14 @@ const fark = (p, a, b, kutular) => p.evaluate(async ([a, b, kutular]) => {
     await p.waitForTimeout(1500);
     await p.addStyleTag({ content: ".season-snow-canvas{display:none!important}.kumas-gl{transition:none!important}" });
     ok(await p.evaluate(() => document.querySelector(".hv [data-kumas]").classList.contains("kumas-hazir")), "vitrin: kumaş tuvali çizildi");
-    // kurdele: aynı kumaş fazında iki farklı kurdele zamanı → vitrin zemininde fark var
+    // kumaş: iki farklı kumaş fazı → vitrin zemininde fark var (kumaş hareket ediyor)
     const kutu = await p.evaluate(() => { const r = document.querySelector(".hv").getBoundingClientRect(); return [0, Math.max(0, r.top), innerWidth, Math.min(innerHeight, r.bottom) - Math.max(0, r.top)]; });
-    await p.evaluate(() => { document.querySelectorAll("[data-kumas]").forEach((e) => (e._kumasFaz = 0.3)); window._kurdeleT = 0; }); await p.waitForTimeout(500); const s1 = await p.screenshot();
-    await p.evaluate(() => { window._kurdeleT = 40; }); await p.waitForTimeout(500); const s2 = await p.screenshot();
+    await p.evaluate(() => { document.querySelectorAll("[data-kumas]").forEach((e) => (e._kumasFaz = 0.3)); }); await p.waitForTimeout(500); const s1 = await p.screenshot();
+    await p.evaluate(() => { document.querySelectorAll("[data-kumas]").forEach((e) => (e._kumasFaz = 0.62)); }); await p.waitForTimeout(500); const s2 = await p.screenshot();
     const [fK] = await fark(p, s1, s2, [kutu]);
-    ok(fK > 0.3, `kadife kurdele hareket ediyor (fark ${fK.toFixed(2)})`);
+    ok(fK > 0.3, `kadife zemin hareket ediyor (fark ${fK.toFixed(2)})`);
     const ust = await p.evaluate(() => { const n = document.querySelector(".hv .hero__cta, .hv a.btn"), r = n.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return top && (top === n || n.contains(top)); });
-    ok(ust, "vitrin düğmesi kumaşın ve kurdelenin üstünde, tıklanabilir");
+    ok(ust, "vitrin düğmesi kumaşın üstünde, tıklanabilir");
     ok(errors.length === 0, `sayfa hatası yok ${errors.join(" | ")}`);
     await p.close();
   }
@@ -71,7 +71,7 @@ const fark = (p, a, b, kutular) => p.evaluate(async ([a, b, kutular]) => {
     const kare = (i) => p.evaluate((i) => document.querySelectorAll(".ks__sahne .kz")[i]._kumasKare || 0, i);
     const yeniKare = async (i) => { const k0 = await kare(i); await p.waitForFunction(([i, k0]) => (document.querySelectorAll(".ks__sahne .kz")[i]._kumasKare || 0) > k0 + 1, [i, k0], { timeout: 15000 }); };
     await p.waitForTimeout(600); // kaydırmadan sonra görünürlük gözlemcisi
-    await p.evaluate((i) => { window._kurdeleT = 0; document.querySelectorAll(".ks__sahne .kz")[i]._kumasFaz = 0; }, i); await yeniKare(i); const a = await p.screenshot();
+    await p.evaluate((i) => { document.querySelectorAll(".ks__sahne .kz")[i]._kumasFaz = 0; }, i); await yeniKare(i); const a = await p.screenshot();
     await p.evaluate((i) => { document.querySelectorAll(".ks__sahne .kz")[i]._kumasFaz = 0.99999; }, i); await yeniKare(i); const c = await p.screenshot();
     const [d] = await fark(p, a, c, [[0, 0, 1280, 800]]);
     ok(d < 0.05, `${ks[i][0]}: döngü dikişi görünmüyor (ortalama fark ${d.toFixed(3)})`);

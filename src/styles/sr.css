@@ -71,3 +71,24 @@
 @media (prefers-reduced-motion:reduce){.sr__halka,.sr__model{transition:none}}
 @media (min-width:701px){.sr__ipucu span{white-space:nowrap}}
 @media (min-width:701px) and (max-width:1240px){.sr__ipucu{letter-spacing:.16em}}
+
+/* Kış dekorları (21 Aralık 2026, Emir: "bu sayfaya kış teması, kış ağaç, kar detayları; showroom asla bozma").
+   Yalnızca süs katmanı: tıklamayı geçirir, ekran okuyuculardan gizli, Showroom'un ızgarasına ve döndürmesine dokunmaz. */
+.sr__kis-kose{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sr__kis{position:absolute;display:block;height:auto;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none}
+.sr__kis--sol-ust{left:0;top:clamp(112px,11vw,140px);width:clamp(150px,17vw,300px)}
+.sr__kis--sag-ust{right:0;top:clamp(118px,11.5vw,150px);width:clamp(170px,19vw,330px)}
+.sr__kis-kaide{position:absolute;inset:0;z-index:1;pointer-events:none}
+.sr__kis--sol-alt{left:-13%;bottom:-7%;width:31%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.sr__kis--sag-alt{right:-5%;bottom:-6%;width:29%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+/* fenerin mum ışığı: kaidenin soluna ılık, çok hafif titreyen bir hale */
+.sr__kis-isik{position:absolute;left:-14%;bottom:4%;width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,110,.34),rgba(255,160,80,.12) 55%,transparent);mix-blend-mode:screen;animation:sr-mum 3.4s ease-in-out infinite}
+@keyframes sr-mum{0%,100%{opacity:.82;transform:scale(1)}22%{opacity:1;transform:scale(1.04)}48%{opacity:.74;transform:scale(.98)}71%{opacity:.95;transform:scale(1.02)}}
+@media (max-width:700px){
+  .sr__kis--sol-ust{top:112px;width:26vw}
+  .sr__kis--sag-ust{top:116px;width:28vw}
+  .sr__kis--sol-alt{left:-5%;width:30%}
+  .sr__kis--sag-alt{right:-3%;width:27%}
+  .sr__kis-isik{left:-6%}
+}
+@media (prefers-reduced-motion:reduce){.sr__kis-isik{animation:none}}
