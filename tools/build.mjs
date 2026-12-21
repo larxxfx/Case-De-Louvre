@@ -51,7 +51,7 @@ const js = async (names) => (await Promise.all(withSeason(sepetli(names.filter((
 const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "sepet", "premium", "butunluk"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
-const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", ...SEASON_CSS]);
+const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "butunluk-ana", ...SEASON_CSS]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);

@@ -11,7 +11,7 @@ export function header({ root = "", current = "" } = {}) {
     .join("");
   // 21 Aralık 2026 (sahibin isteği): menü yüzeyi de hareketli kumaş; aynı saat ve ritim (kumas-gl.js "ust").
   return `<header class="site-header" id="anasayfa">
-  ${fabricBg("ust", { eager: true })}
+  ${fabricBg("ust", { eager: true, sabit: true })}
   <div class="site-header__inner">
     <button class="site-header__menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="i-open">${icon("menu")}</span><span class="i-close">${icon("close")}</span>
