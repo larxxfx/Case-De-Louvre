@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { esc, urunLink } from "./util.mjs";
 import { icon } from "./icons.mjs";
+import { fabricBg } from "./fabric.mjs";
 import { site } from "../data/site.mjs";
 
 // Koleksiyon Showroom'u (21 Aralık 2026, sahibin örnek görseline göre): sitenin ilk bölümü.
@@ -48,7 +49,7 @@ export function showroomHero({ products }) {
         </button>`)
     .join("\n        ");
   return `<section class="hv sr" aria-labelledby="hero-title" data-sr>
-  <div class="sr__zemin" aria-hidden="true"></div>
+  ${fabricBg("anagiris", { eager: true })}
   <div class="sr__icerik">
     <div class="sr__metin hv__metin hero__content">
       <p class="eyebrow sr__ust">SHOWROOM</p>

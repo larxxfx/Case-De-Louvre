@@ -44,7 +44,6 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 ${monogramSymbol()}
 <a class="skip-link" href="#main">İçeriğe geç</a>
 ${bare ? "" : sepetSeridi()}
-${bare ? "" : `<div class="neon" aria-hidden="true"></div>`}
 ${bare ? "" : header({ root, current })}
 <main id="main">
 ${main}

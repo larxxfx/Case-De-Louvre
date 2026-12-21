@@ -1,6 +1,6 @@
 /* Ana sayfa tek akış (16 Aralık 2026): bölümler kutu kutu değil, ortak koyu şarap zemin üzerinde. Kadife katmanların üst ve
    alt kenarı zemine yumuşakça karışır (maske; görünür bir renk geçişi değil), bölüm arası çizgiler kaldırıldı. */
-main{background:transparent}
+main{background:var(--wine-deep)}
 .home-products,.promo-wrap{background:transparent}
 .collections,.order{background:transparent}
 .sunum{border-top:0;border-bottom:0}
