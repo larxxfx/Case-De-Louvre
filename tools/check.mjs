@@ -86,7 +86,8 @@ common("magaza", home);
 const homeText = textOf(home);
 const required = [
   site.brand, site.established, hero.note,
-  ...(season.aktif ? [...season.titleLines, season.sub, season.cta.label] : [site.slogan, ...hero.titleLines, hero.cta.label]),
+  // Shopier kataloğunda giriş Koleksiyon Showroom'u (components/showroom-hero.mjs, 21 Aralık 2026); eski katalogda sezon/hero metni
+  ...(home.includes(`class="hv sr"`) ? ["SHOWROOM", "Koleksiyon", "Showroom’u", "Showroom’a Gir", "Koleksiyonu döndürerek inceleyin"] : season.aktif ? [...season.titleLines, season.sub, season.cta.label] : [site.slogan, ...hero.titleLines, hero.cta.label]),
   about.text,
   // Koleksiyonlar: üç cihaz ailesi kartı (components/collections.mjs), katalogda ilgili modeli açar
   "ILUMA i PRIME", "ILUMA i ONE", "Her Sipariş,", "Özel Bir Sunum",

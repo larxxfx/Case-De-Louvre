@@ -1,7 +1,7 @@
 import { site, products as homeCards } from "../data/site.mjs";
 import { layout } from "../layout.mjs";
 import { heroVitrin } from "../components/hero.mjs";
-import { ayricalikSection } from "../components/ayricalik.mjs";
+import { showroomHero } from "../components/showroom-hero.mjs";
 // Giriş vitrinindeki ürünler (21 Aralık 2026, sırayla sol · orta · sağ): Shopier kataloğundan üç modelden birer ürün.
 // Eski katalogla derlenirse (CDL_KATALOG=eski) eski seçki kullanılır.
 const HERO_URUNLER = ["iluma-i-koyu-kahve-gravur-ayicik-kilif-ve-kutu-seti", "i-prime-bordo-kapitone-deri-kilif", "i-one-bej-ekose-desenli-kilif"];
@@ -46,8 +46,7 @@ export function homePage({ css, js, products, media, butik = false }) {
         },
       ],
     },
-    main: `${heroVitrin({ urunler: heroUrunler, media })}
-${ayricalikSection()}
+    main: `${(products.some((p) => p.source === "shopier") && showroomHero({ products })) || heroVitrin({ urunler: heroUrunler, media })}
 <section class="home-products${season.aktif ? " kup" : ""}" id="tum-urunler" aria-labelledby="home-products-title">
   ${fabricBg("katalog", { fps: 30 })}
 ${season.aktif ? kupDeko() : ""}  <div class="container">
