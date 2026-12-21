@@ -165,7 +165,7 @@ export const products = ESKI ? all.filter(gosterilir) : shopierKatalog();
 /** Modeli görsele göre düzeltilince adresi değişen ürünler: eski adres → yeni adres (kalıcı yönlendirme) */
 export const tasinan = ESKI ? { "iluma-prime-kilif-c-7": "iluma-one-kilif-c-7" } : {};
 /** Sitede gösterilmeyen ürünler (adresleri katalog sayfasına yönlendirilir). Shopier kataloğunda: eski tedarikçi ürünleri. */
-export const gizli = ESKI ? all.filter((p) => !gosterilir(p)) : [...all, { slug: "iluma-one-kilif-c-7" }].filter((p) => !products.some((x) => x.slug === p.slug));
+export const gizli = ESKI ? all.filter((p) => !gosterilir(p)) : [...all, { slug: "iluma-prime-kilif-c-7" }].filter((p) => !products.some((x) => x.slug === p.slug));
 /** Sahibin seçtiği ürünler (butik/deneyim prototipleri). Shopier kataloğunda bütün ürünler. */
 export const curated = ESKI ? all.filter((p) => p.source === "owner" && gosterilir(p)) : products;
 export const collectionOf = (p) => collections.find((c) => c.id === p.collection);

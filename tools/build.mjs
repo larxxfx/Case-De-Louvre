@@ -145,11 +145,11 @@ if (SATICI_EKSIK.length) problems.push(`Şartlar ve koşullar: satıcı bilgisi 
 await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) }));
 // Fotoğrafı beklenen (şimdilik gösterilmeyen) ürünlerin eski adresleri 404 yerine katalog sayfasına gider.
 // Geçici (302): ürün yeni fotoğrafıyla döndüğünde adres yeniden kendi sayfasını açar.
-await writeFile(join(DIST, "_redirects"), [
+await writeFile(join(DIST, "_redirects"), [...new Set([
   ...Object.entries(tasinan).flatMap(([eski, yeni]) => [`/urunler/${eski}/ /urunler/${yeni}/ 301`, `/urunler/${eski} /urunler/${yeni}/ 301`]),
   ...gizli.flatMap((p) => [`/urunler/${p.slug}/ /urunler/ 302`, `/urunler/${p.slug} /urunler/ 302`]),
   ...(SHOWROOM ? [] : ["/showroom /magaza/ 302", "/showroom/* /magaza/ 302"]),
-].join("\n") + "\n");
+])].join("\n") + "\n"); // aynı kaynak iki kez yazılmaz (Cloudflare yinelenen kuralı reddedebilir)
 
 if (site.url) {
   await writeFile(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", site.url).href}\n`);
