@@ -14,7 +14,7 @@
 
 /* Lookbook dergisi (22 Aralık 2026): masada açık duran katalog. Kitap hafif eğik durur (rotateX); yapraklar sırttan
    (orta çizgi) rotateY ile çevrilir. Açı JS'ten gelir (--a), gölge ve ışık açıya göre değişir (--g). */
-.dergi__sahne{position:relative;margin:clamp(8px,2vw,24px) auto 0;max-width:1120px;perspective:2400px;perspective-origin:50% 0;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dergi__sahne{position:relative;margin:clamp(8px,2vw,24px) auto 0;max-width:min(940px,calc((100svh - 150px) * 1.5));perspective:2400px;perspective-origin:50% 0;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .dergi__sahne:focus-visible{outline:2px solid #f4dfb4;outline-offset:8px;border-radius:6px}
 .dergi__kitap{position:relative;aspect-ratio:3/2;transform:rotateX(16deg);transform-origin:50% 100%;transform-style:preserve-3d;cursor:grab}
 .dergi__kitap:active{cursor:grabbing}
@@ -27,7 +27,10 @@
 .dergi__sayfa,.dergi__yuz{background:#f4ece0}
 .dergi__sayfa--sol,.dergi__yuz--arka{box-shadow:inset -18px 0 26px -16px rgba(40,10,10,.55)}
 .dergi__sayfa--sag,.dergi__yuz--on{box-shadow:inset 18px 0 26px -16px rgba(40,10,10,.5)}
-.dergi__yuz::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--g,0);background:linear-gradient(90deg,rgba(20,4,8,.55),rgba(20,4,8,.1) 60%,rgba(255,240,220,.15))}
+.dergi__sayfa::before,.dergi__yuz::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.dergi__sayfa--sol::before,.dergi__yuz--arka::before{background:linear-gradient(270deg,rgba(30,6,10,.5),rgba(30,6,10,.12) 5%,transparent 14%)}
+.dergi__sayfa--sag::before,.dergi__yuz--on::before{background:linear-gradient(90deg,rgba(30,6,10,.42),rgba(30,6,10,.1) 5%,transparent 14%)}
+.dergi__yuz::after{z-index:2;content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--g,0);background:linear-gradient(90deg,rgba(20,4,8,.55),rgba(20,4,8,.1) 60%,rgba(255,240,220,.15))}
 .dergi__foto,.dergi__foto img{display:block;width:100%;height:100%}
 .dergi__foto img{object-fit:cover}
 .dergi__yazi{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(14px,4.4%,48px) clamp(14px,7%,72px);color:#2a0910;
