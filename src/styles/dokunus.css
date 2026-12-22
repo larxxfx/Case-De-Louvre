@@ -4,7 +4,7 @@
    3) Büyük başlıklarda dar, küçük metinlerde geniş harf aralığı; büyük başlıkta sıkı satır aralığı.
    4) Saydam katmanlar ve azaltılmış hareket/saydamlık tercihleri.
    Showroom (.sr) bu kurallardan muaftır, olduğu gibi kalır. */
-a,button,[role="tab"],summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:not(.sr *),button:not(.sr *),[role="tab"]:not(.sr *),summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* 1) Basınca anında, hafif içe göçme; bırakınca yumuşakça geri gelir */
 :where(.btn,.sepet-yuzen,.sepet__kapat,.pcard__sepet):not(.sr *){transition-duration:.32s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
@@ -14,7 +14,7 @@ a,button,[role="tab"],summary{touch-action:manipulation;-webkit-tap-highlight-co
 
 /* 2) Sepet paneli: iOS sayfa eğrisiyle sağdan gelir, sağa gider. Parmakla sağa çekilerek kapatılabilir (sepet.js); çekerken
    panel parmağa 1:1 eşlik eder, bırakınca hızı ve gidişi hesaba katılarak ya kapanır ya yerine döner. */
-.sepet__panel{transition:transform .5s cubic-bezier(.32,.72,0,1);touch-action:pan-y}
+.sepet__panel{transition:transform .5s cubic-bezier(.32,.72,0,1);touch-action:pan-y pinch-zoom}
 .sepet__ortu{transition:opacity .5s cubic-bezier(.32,.72,0,1)}
 .sepet.is-cekiliyor .sepet__panel,.sepet.is-cekiliyor .sepet__ortu{transition:none}
 /* 4) Saydamlık: açık katman başka açık katmanın üstüne binmez; tercih edilirse buzlu/düz yüzey */
@@ -24,7 +24,7 @@ a,button,[role="tab"],summary{touch-action:manipulation;-webkit-tap-highlight-co
 }
 /* Azaltılmış hareket: içe göçme yerine yalnızca renk/saydamlık; kayan panel yerine kısa geçiş */
 @media (prefers-reduced-motion:reduce){
-  :where(.btn,.sepet-yuzen,.sepet__kapat,.pcard__sepet):active{transform:none}
+  .btn:not(.sr *):active,.sepet-yuzen:active,.sepet__kapat:active,.pcard__sepet:active{transform:none!important}
   .sepet__panel{transition:opacity .2s ease;transform:none!important;opacity:0}
   .sepet.is-acik .sepet__panel{opacity:1}
 }
