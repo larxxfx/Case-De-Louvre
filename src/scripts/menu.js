@@ -16,7 +16,9 @@
   }
   // Henüz yüklenmemiş fotoğraflar yüklenince yumuşakça belirir. Showroom ve döner vitrin hariç: orada kartlar sürüklenirken
   // aynı anda birçok fotoğrafın saydamlık geçişi tableti yavaşlatıyordu. Yüklenemezse görünür kalır.
-  Array.prototype.forEach.call(document.querySelectorAll('main img[loading="lazy"]'), function (img) {
+  // Döner vitrinli sayfalarda hiç uygulanmaz: vitrin sürüklenirken alttaki ızgaranın fotoğrafları yüklenip aynı anda solarsa
+  // tablette kare kaybı oluyordu.
+  if (!document.querySelector("[data-c3d]")) Array.prototype.forEach.call(document.querySelectorAll('main img[loading="lazy"]'), function (img) {
     if (img.complete || img.closest(".sr, .c3d, [data-c3d], [data-dergi]")) return;
     img.classList.add("yuk");
     function bitti() {
