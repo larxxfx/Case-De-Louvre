@@ -171,7 +171,11 @@ for (const sayfa of YASAL) await out(`bilgi/${sayfa.slug}`, yasalPage({ css: YAS
 if (SATICI_EKSIK.length) problems.push(`Şartlar ve koşullar: satıcı bilgisi eksik (${SATICI_EKSIK.join(", ")}); sayfalar noindex`);
 
 // Cloudflare Pages: 404.html varsa bilinmeyen adresler 404 döner (yoksa ana sayfa 200 ile sunulur).
-await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) }));
+{
+  let h404 = notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) });
+  if (h404.includes("data-cam")) h404 = h404.replace("</head>", `<link rel="stylesheet" href="/${CAM_SRC}">\n</head>`);
+  await writeFile(join(DIST, "404.html"), h404);
+}
 // Fotoğrafı beklenen (şimdilik gösterilmeyen) ürünlerin eski adresleri 404 yerine katalog sayfasına gider.
 // Geçici (302): ürün yeni fotoğrafıyla döndüğünde adres yeniden kendi sayfasını açar.
 await writeFile(join(DIST, "_redirects"), [...new Set([

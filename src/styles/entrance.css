@@ -67,3 +67,6 @@ html,body{height:100%;background:#1a0507;overflow:hidden}
 @keyframes cephe-parilti{0%{transform:translate3d(-130%,0,0) skewX(-18deg)}30%,100%{transform:translate3d(330%,0,0) skewX(-18deg)}}
 @media (prefers-reduced-motion:reduce){.cephe__canli i,.cephe__btn-parilti{animation:none}.cephe__suzme,.cephe__btn-parilti{display:none}}
 .cephe__btn:active{background:rgba(255,236,200,.14);box-shadow:0 0 0 1px rgba(201,160,102,.9),0 0 30px rgba(244,223,180,.4);transition-duration:.06s}
+/* Sayfalar arası geçişe giriş sayfası da katılır (cam.css ile aynı): mağazaya geçiş yumuşak bir solmayla olur */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
