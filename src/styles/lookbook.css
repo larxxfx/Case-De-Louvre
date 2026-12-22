@@ -21,7 +21,8 @@
 .dergi__kitap::after{content:"";position:absolute;left:4%;right:4%;bottom:-5%;height:12%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.65),transparent 72%);filter:blur(8px);transform:translateZ(-2px);pointer-events:none}
 .dergi__sayfa,.dergi__yaprak{position:absolute;top:0;bottom:0;width:50%}
 .dergi__sayfa--sol{left:0}.dergi__sayfa--sag,.dergi__yaprak{left:50%}
-.dergi__yaprak{transform-origin:0 50%;transform:rotateY(calc(var(--a,0) * 1deg));transform-style:preserve-3d;will-change:transform}
+.dergi__sayfa{transform:translateZ(-1px)}
+.dergi__yaprak{transform-origin:0 50%;transform:translateZ(calc(var(--z,1) * 1px)) rotateY(calc(var(--a,0) * 1deg));transform-style:preserve-3d;will-change:transform}
 .dergi__yuz{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .dergi__yuz--arka{transform:rotateY(180deg)}
 .dergi__sayfa,.dergi__yuz{background:#f4ece0}

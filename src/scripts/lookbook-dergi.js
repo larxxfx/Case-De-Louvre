@@ -17,7 +17,7 @@
   function sirala() {
     var cevrili = 0;
     for (var i = 0; i < n; i++) if (H[i] === -180) cevrili++;
-    for (i = 0; i < n; i++) yap[i].style.zIndex = raf[i] || (A[i] !== H[i]) ? 50 : (H[i] === -180 ? i + 1 : n - i + 1);
+    for (i = 0; i < n; i++) yap[i].style.setProperty("--z", raf[i] || A[i] !== H[i] ? 4 : (H[i] === -180 ? i + 1 : n - i) * 0.5);
     if (sayac) sayac.textContent = cevrili + 1 + " / " + (n + 1);
     if (geri) geri.disabled = cevrili === 0;
     if (ileri) ileri.disabled = cevrili === n;
@@ -64,7 +64,7 @@
       if (i0 < 0) { id = null; return; }
       cancelAnimationFrame(raf[i0]); raf[i0] = 0; a0 = A[i0]; x0 = e.clientX; dx = 0;
       try { kitap.setPointerCapture(id); } catch (_) {}
-      yap[i0].style.zIndex = 50;
+      yap[i0].style.setProperty("--z", 4);
     }
     var a = a0 + (dx / w) * 180;
     A[i0] = a > 0 ? a * 0.25 : a < -180 ? -180 + (a + 180) * 0.25 : a;
