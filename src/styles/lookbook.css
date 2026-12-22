@@ -1,0 +1,30 @@
+/* Lookbook (22 Aralık 2026): dergi sayfası gibi tek büyük fotoğraf, altında iki satırlık hikâye */
+.lookbook{position:relative;padding:clamp(56px,7vw,110px) 0 clamp(48px,6vw,90px)}
+.lookbook__ic{max-width:1180px}
+.lookbook__ust{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(216,178,122,.32);
+  font-family:var(--caps);font-size:12px;letter-spacing:.34em;color:var(--gold)}
+.lookbook__sayi{letter-spacing:.24em;color:rgba(236,217,182,.7)}
+.lookbook__kare{position:relative;margin:0;padding:10px;border:1px solid rgba(216,178,122,.38);box-shadow:0 30px 70px rgba(8,0,3,.55)}
+.lookbook__kare::before{content:"";position:absolute;inset:4px;border:1px solid rgba(216,178,122,.18);pointer-events:none}
+.lookbook__foto,.lookbook__foto img{display:block;width:100%;height:auto}
+.lookbook__foto img{aspect-ratio:1633/600;object-fit:cover}
+.lookbook__hikaye{max-width:720px;margin:clamp(26px,3.4vw,44px) auto 0;text-align:center}
+.lookbook__fleur{display:inline-block;width:18px;height:18px;color:var(--gold)}
+.lookbook__baslik{margin:10px 0 14px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1.1;color:#f1e3c8}
+.lookbook__hikaye p{margin:0;font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:rgba(241,227,200,.86)}
+.lookbook__hikaye p+p{margin-top:4px}
+@media (max-width:700px){.lookbook__foto img{aspect-ratio:815/600}.lookbook__kare{padding:7px}.lookbook__ust{font-size:10.5px;letter-spacing:.26em}}
+
+/* Piyano müziği düğmesi (muzik.js): sepet düğmesinin solunda, kapalı başlar */
+.muzik{position:fixed;z-index:150;right:calc(max(16px,env(safe-area-inset-right)) + 86px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 13px);
+  display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(236,208,154,.6);border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle at 30% 25%,#4a0d1a,#1e0409);color:#ecd09a;box-shadow:0 10px 26px rgba(8,0,3,.5)}
+.muzik .icon{width:20px;height:20px;font-size:20px}
+.muzik:hover{border-color:#f0d49c}
+.muzik:focus-visible{outline:2px solid #f4dfb4;outline-offset:3px}
+.muzik__dalga{position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(236,208,154,.5);opacity:0;pointer-events:none}
+.muzik.is-acik{color:#22050b;background:radial-gradient(circle at 30% 25%,#f3d9a4,#b98b4e)}
+.muzik.is-acik .muzik__dalga{animation:muzik-dalga 2.4s ease-out infinite}
+@keyframes muzik-dalga{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+@media (max-width:600px){.muzik{right:calc(max(16px,env(safe-area-inset-right)) + 74px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 10px);width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.muzik.is-acik .muzik__dalga{animation:none;opacity:.5}}

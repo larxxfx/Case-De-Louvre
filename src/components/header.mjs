@@ -1,3 +1,4 @@
+import { sepetSeridi } from "./sepet.mjs";
 import { site, nav } from "../data/site.mjs";
 import { esc, ext } from "./util.mjs";
 import { icon } from "./icons.mjs";
@@ -29,5 +30,6 @@ export function header({ root = "", current = "" } = {}) {
       <span class="sr-only"> (yeni sekmede açılır)</span>
     </a>
   </div>
+  ${sepetSeridi()}
 </header>`;
 }

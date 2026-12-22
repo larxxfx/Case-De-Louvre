@@ -15,3 +15,18 @@ main{background:var(--wine-deep)}
 main .kup{background:transparent}
 main .kup__deko--cam-sol,main .kup__deko--cam-sag{-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}
 main .kup__deko--kadife-sol,main .kup__deko--kadife-sag{-webkit-mask-image:linear-gradient(0deg,transparent,#000 30%);mask-image:linear-gradient(0deg,transparent,#000 30%)}
+
+/* Kadife perde (22 Aralık 2026): bölüm ekrana girerken ortadan aralanır (akis.js). İki kanat bordo kadife gibi kıvrımlı,
+   iç kenarlarında ince altın şerit; yalnızca transform canlanır, perde açılınca sayfadan kaldırılır. */
+.perde{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.perde__kanat{position:absolute;top:0;bottom:0;width:50.5%;will-change:transform;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 22px,rgba(255,200,190,.06) 40px,rgba(0,0,0,0) 58px,rgba(0,0,0,.28) 80px),
+    linear-gradient(180deg,#4a0a17,#2b050d 70%,#1c0308);
+  transition:transform 1.35s cubic-bezier(.65,.02,.2,1)}
+.perde__kanat--sol{left:0;box-shadow:inset -2px 0 0 rgba(216,178,122,.55),12px 0 30px rgba(0,0,0,.5)}
+.perde__kanat--sag{right:0;box-shadow:inset 2px 0 0 rgba(216,178,122,.55),-12px 0 30px rgba(0,0,0,.5)}
+.perde--acik .perde__kanat--sol{transform:translate3d(-104%,0,0)}
+.perde--acik .perde__kanat--sag{transform:translate3d(104%,0,0)}
+@media (prefers-reduced-motion:reduce){.perde{display:none}}
+/* Altın parıltı izi (altin-iz.js): sayfanın üstünde, tıklamayı engellemez */
+.altin-iz{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}

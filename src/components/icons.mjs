@@ -21,6 +21,7 @@ const P = {
   instagram:
     '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01" stroke-width="2" stroke-linecap="round"/>',
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  music: '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
   truck: '<path d="M2.8 6.5h11v9.2h-11z"/><path d="M13.8 9.5h3.9l2.8 3.1v3.1h-6.7"/><circle cx="6.6" cy="16.9" r="1.8"/><circle cx="16.9" cy="16.9" r="1.8"/>',
   menu: '<path d="M4 7.5h16M4 12h16M4 16.5h16"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',

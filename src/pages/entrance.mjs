@@ -45,10 +45,11 @@ export function entrancePage({ css, js }) {
       <source type="image/webp" srcset="${set(DIKEY.ad, DIKEY.w, "webp")}" sizes="${DIKEY_SIZES}">
       <img src="${IMG}/${DIKEY.ad}-768.jpg" srcset="${set(DIKEY.ad, DIKEY.w, "jpg")}" sizes="${DIKEY_SIZES}" width="1024" height="1536" alt="" fetchpriority="high" decoding="async">
     </picture>
+    <div class="cephe__canli" aria-hidden="true"><i class="cephe__kapi-isik"></i><i class="cephe__fener cephe__fener--sol"></i><i class="cephe__fener cephe__fener--sag"></i><i class="cephe__suzme"></i></div>
     <div class="cephe__metin">
       <h1 id="cephe-title" class="sr-only">CASE DE LUEVRA</h1>
       <p class="sr-only">Lüks Aksesuarların Yeni Adresi</p>
-      <a class="cephe__btn" href="magaza/"><span class="sr-only">MAĞAZAYA GİR</span></a>
+      <a class="cephe__btn" href="magaza/"><span class="cephe__btn-parilti" aria-hidden="true"></span><span class="sr-only">MAĞAZAYA GİR</span></a>
     </div>
   </div>
   <div class="cephe__kar cephe__kar--uzak" aria-hidden="true"></div>
