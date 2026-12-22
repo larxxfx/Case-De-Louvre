@@ -1,10 +1,9 @@
 /* Dokunuş ve his, ana sayfaya özel kısım (dokunus.css ile birlikte). Showroom (.sr) muaf. */
-:where(.muzik,.card__link,.lookbook__kare,.kis-vitrin figure){transition-property:transform,box-shadow,background-color,border-color,opacity;transition-duration:.32s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
-.muzik:active{transform:scale(.92);transition-duration:.08s}
+:where(.card__link,.lookbook__kare,.kis-vitrin figure){transition-property:transform,box-shadow,background-color,border-color,opacity;transition-duration:.32s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
 :where(.c3d__btn,.c3d__tab,.c3d__sepet):active{transform:scale(.96);transition-duration:.08s}
-@media (prefers-contrast:more){.btn:not(.sr *),.sepet-yuzen,.muzik{border-color:#f0d49c}}
+@media (prefers-contrast:more){.btn:not(.sr *),.sepet-yuzen{border-color:#f0d49c}}
 :where(.card__link,.lookbook__kare,.kis-vitrin figure):active{transform:scale(.985);transition-duration:.1s}
-@media (prefers-reduced-motion:reduce){.muzik:active,.card__link:active,.lookbook__kare:active,.kis-vitrin figure:active,.c3d__btn:active,.c3d__tab:active,.c3d__sepet:active{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.card__link:active,.lookbook__kare:active,.kis-vitrin figure:active,.c3d__btn:active,.c3d__tab:active,.c3d__sepet:active{transform:none!important}}
 /* Kargo notu (telefon) sepet düğmesinden doğar: kökü sepetin olduğu sağ alt köşe */
 @media (max-width:900px){.site-header .duyuru{transform-origin:calc(100% - 33px) calc(100% + 8px)}}
 

@@ -63,8 +63,7 @@ ${lookbookSection()}
 ${collectionsSection({ products, media })}
 ${presentationSection()}
 ${orderStepsSection()}
-${shopierBannerSection({ products, media })}
-<button class="muzik" type="button" data-muzik aria-pressed="false" aria-label="Piyano müziği">${icon("music")}<span class="muzik__dalga" aria-hidden="true"></span></button>`,
+${shopierBannerSection({ products, media })}`,
   });
   // Sayfa /magaza/ altında: ürün ve butik bağlantıları köke göre (../urunler/...)
   return html.replace(/href="(urunler\/|butik\/)/g, 'href="../$1');

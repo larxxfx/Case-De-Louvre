@@ -16,33 +16,31 @@ main .kup{background:transparent}
 main .kup__deko--cam-sol,main .kup__deko--cam-sag{-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}
 main .kup__deko--kadife-sol,main .kup__deko--kadife-sag{-webkit-mask-image:linear-gradient(0deg,transparent,#000 30%);mask-image:linear-gradient(0deg,transparent,#000 30%)}
 
-/* Kadife sahne perdesi (22 Aralık 2026, sahibin isteği: "hareketli sahne perdesi, bizim kumaştan"): bölüm ekrana girerken
-   (akis.js) iki kanat hafifçe dalgalanıp kenarlara toplanarak açılır, üstteki altın saçaklı perde başlığı yukarı çekilir.
-   Doku sitenin kadifesinden üretildi (tools/prepare_perde.py). Kıvrımların üstünden ışık geçer. Yalnızca transform ve
-   opacity canlanır; perde açılınca sayfadan kaldırılır, tıklamayı ve dokunmayı engellemez. */
-.perde{position:absolute;left:0;right:0;top:0;height:min(100%,118vh);z-index:6;pointer-events:none;overflow:hidden}
-.perde__kanat{position:absolute;top:0;bottom:0;width:51%;will-change:transform,opacity;
-  background:#4a0a17 url(assets/img/perde-kadife.webp) 0 0/auto 100% repeat-x;
+/* Kadife sahne perdesi (22 Aralık 2026, sahibin isteği: "yukarıdan aşağıya sahne perdesi gibi çapraz açılsın", gerçek kumaş).
+   Yalnızca Lookbook ve Koleksiyonlar (akis.js). Doku sitenin kendi kadife fotoğrafından (tools/prepare_lookbook_perde.py):
+   kıvrımlar üst dış köşeye doğru akar. Kanatlar tiyatro perdesi gibi alt iç köşeden kalkıp çapraz biçimde üst dış köşede
+   toplanır; sağ kanat soldakinin aynasıdır. Perde açılınca sayfadan kaldırılır, tıklamayı ve dokunmayı engellemez. */
+.perde{position:absolute;left:0;right:0;top:0;height:min(100%,110vh);z-index:6;pointer-events:none;overflow:hidden}
+.perde__kanat{position:absolute;top:0;bottom:0;left:0;width:50.6%;filter:drop-shadow(10px 6px 18px rgba(0,0,0,.6))}
+.perde__kanat--sag{left:auto;right:0;transform:scaleX(-1)}
+.perde__kanat b{position:absolute;inset:0;display:block;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);will-change:clip-path;
+  background:#3a0711 url(assets/img/perde-kadife.webp) 100% 0/cover no-repeat;
   background-image:image-set(url(assets/img/perde-kadife.webp) type("image/webp"),url(assets/img/perde-kadife.jpg) type("image/jpeg"))}
-.perde__kanat::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,0,3,.55),rgba(10,0,3,0) 22%,rgba(10,0,3,0) 78%,rgba(10,0,3,.5))}
-.perde__kanat::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,214,200,.16) 50%,transparent);transform:translate3d(-120%,0,0)}
-.perde__kanat--sol{left:0;transform-origin:0 50%;box-shadow:inset -3px 0 0 rgba(216,178,122,.6),16px 0 40px rgba(0,0,0,.55)}
-.perde__kanat--sag{right:0;transform-origin:100% 50%;box-shadow:inset 3px 0 0 rgba(216,178,122,.6),-16px 0 40px rgba(0,0,0,.55)}
-.perde__ust{position:absolute;left:-2%;right:-2%;top:0;height:clamp(44px,6vw,84px);z-index:2;will-change:transform;
-  background:#3a0812 url(assets/img/perde-kadife.webp) 0 0/320px auto repeat-x;
-  box-shadow:0 10px 24px rgba(0,0,0,.55);border-bottom:2px solid #c99a5c}
-.perde__ust::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,0,3,.35),rgba(255,210,180,.06) 60%,rgba(10,0,3,.25))}
-.perde__ust::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;
-  background:repeating-linear-gradient(90deg,#e3c48f 0 1px,rgba(201,154,92,.85) 1px 2px,transparent 2px 5px);
-  -webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35))}
-.perde--acik .perde__kanat--sol{animation:perde-sol 1.75s cubic-bezier(.62,.02,.24,1) forwards}
-.perde--acik .perde__kanat--sag{animation:perde-sag 1.75s cubic-bezier(.62,.02,.24,1) forwards}
-.perde--acik .perde__kanat::after{animation:perde-isik 1.4s ease-in-out forwards}
-.perde--acik .perde__ust{animation:perde-ust 1.75s cubic-bezier(.55,.05,.3,1) forwards}
-@keyframes perde-sol{0%{transform:none;opacity:1}22%{transform:translate3d(-2%,0,0) scaleX(.97) skewY(.5deg)}48%{transform:translate3d(-4%,0,0) scaleX(.7) skewY(-.4deg)}86%{opacity:1}100%{transform:translate3d(-8%,0,0) scaleX(.12);opacity:0}}
-@keyframes perde-sag{0%{transform:none;opacity:1}22%{transform:translate3d(2%,0,0) scaleX(.97) skewY(-.5deg)}48%{transform:translate3d(4%,0,0) scaleX(.7) skewY(.4deg)}86%{opacity:1}100%{transform:translate3d(8%,0,0) scaleX(.12);opacity:0}}
-@keyframes perde-isik{to{transform:translate3d(260%,0,0)}}
-@keyframes perde-ust{0%,40%{transform:none}100%{transform:translate3d(0,-120%,0)}}
+.perde__kanat b::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,0,4,.5),rgba(12,0,4,0) 26%),linear-gradient(90deg,rgba(12,0,4,.35),rgba(12,0,4,0) 30%,rgba(12,0,4,0) 86%,rgba(255,206,190,.08) 97%,rgba(201,154,92,.55))}
+.perde__ust{position:absolute;left:0;right:0;top:0;height:clamp(40px,5.4vw,76px);
+  background:#2e050d url(assets/kumas/kadife-800.webp) 50% 30%/640px auto repeat-x;
+  box-shadow:0 12px 26px rgba(0,0,0,.6);border-bottom:1px solid rgba(216,178,122,.7)}
+.perde__ust::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,0,4,.55),rgba(12,0,4,.05) 70%,rgba(12,0,4,.3))}
+.perde--acik .perde__kanat b{animation:perde-kalk 2s cubic-bezier(.6,.02,.22,1) forwards}
+.perde--acik .perde__ust{animation:perde-ust 2s cubic-bezier(.55,.05,.3,1) forwards}
+.perde--acik .perde__kanat{animation:perde-son 2s linear forwards}
+@keyframes perde-kalk{
+  0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  12%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  55%{clip-path:polygon(0 0,100% 0,52% 100%,0 100%)}
+  100%{clip-path:polygon(0 0,26% 0,0 38%,0 100%)}}
+@keyframes perde-son{0%,80%{opacity:1}100%{opacity:0}}
+@keyframes perde-ust{0%,55%{transform:none}100%{transform:translate3d(0,-115%,0)}}
 @media (prefers-reduced-motion:reduce){.perde{display:none}}
 /* Altın parıltı izi (altin-iz.js): sayfanın üstünde, tıklamayı engellemez */
 .altin-iz{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
