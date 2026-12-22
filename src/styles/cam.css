@@ -75,3 +75,20 @@ body{font-weight:300}
 :is([class*="price"],[class*="fiyat"]){font-weight:400}
 /* Cormorant'ın eski stil rakamları (8o1) fiyat ve tutarlarda karışık duruyordu: her yerde düz rakam */
 body{font-variant-numeric:lining-nums}
+
+/* El işi tipografi (22 Aralık 2026, sahibin isteği: "hazır şablon gibi değil, özenle tasarlanmış").
+   Bölüm başlıkları büyük harf ve geniş aralıkla değil, Showroom başlığı gibi ince italik serif;
+   küçük etiketler de büyük harf yerine italik. Başlık yanlarındaki süs çizgileri kalktı. */
+.section-rule,.order__title,.promo__title,.promo--lux .promo__title,.kup .section-rule{font-family:var(--serif);font-style:italic;font-weight:300;text-transform:none;letter-spacing:-.012em;margin-right:0;padding-left:0;line-height:1.05;font-size:clamp(34px,3.8vw,56px);color:#EBD9B8;gap:0}
+.section-rule span,.promo__title span{margin-right:0}
+.section-rule::before,.section-rule::after,.kup .section-rule::before,.kup .section-rule::after{content:none}
+.cgroup .section-rule,.related .section-rule{font-size:clamp(28px,3vw,40px);letter-spacing:-.01em;white-space:normal}
+.cgroup .section-rule span,.related .section-rule span{margin-right:0}
+.eyebrow,.sr__ipucu,.lookbook__ust,.kis-kampanya__eyebrow,.site-footer__tag,.dergi__no,.duyuru__mesaj{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:.01em}
+.eyebrow,.kis-kampanya__eyebrow,.lookbook__ust{font-size:clamp(17px,1.3vw,20px);line-height:1.3}
+.sr__ipucu{font-size:16px}
+.site-footer__tag{font-size:16px}
+.dergi__no{font-size:clamp(11px,1.05vw,14px);letter-spacing:.01em}
+.duyuru__mesaj{font-size:15px;line-height:1.3}
+.lookbook__ust span{margin-right:0}
+@media (max-width:700px){.lookbook__ust{font-size:16px;letter-spacing:.01em}.sr__ipucu{font-size:15px;letter-spacing:.01em}.order__title{font-size:clamp(30px,8vw,40px)}}

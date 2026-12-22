@@ -41,7 +41,7 @@ function seasonCopy() {
   return `${season.eyebrow ? `    <p class="eyebrow hero__eyebrow">${esc(season.eyebrow)}</p>` : ""}
     <h1 class="hero__title" id="hero-title">${season.titleLines.map((l) => `<span>${esc(l)}</span>`).join(" ")}</h1>
     <p class="hero__slogan">${esc(season.sub)}</p>
-    <a class="btn btn--cream hero__cta" href="${season.cta.href}"><span>${esc(season.cta.label)}</span>${icon("arrowRight")}</a>`;
+    <a class="btn btn--cream hero__cta" href="${season.cta.href}"><span>${esc(season.cta.label)}</span></a>`;
 }
 
 export function heroSection({ showcase: media } = {}) {

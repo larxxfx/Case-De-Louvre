@@ -18,7 +18,7 @@ const AILELER = [
   // foto: önce Shopier kataloğundaki, sonra eski katalogdaki (CDL_KATALOG=eski) seçili çekim.
   // Dördüncü kart (21 Aralık 2026, sahibin isteği): Shopier'deki Terea kutuları (BOX) ve aparat. Görseli diğer üç kartla
   // aynı stüdyo çekimi (açık Terea kutusu); ürünü olmayan kart çizilmez.
-  { id: "aksesuar", label: "AKSESUAR · BOX", uyeler: ["aksesuar"], ilk: "iqos-kutu-d-4", foto: ["iqos-deri-kutu-d-7"] },
+  { id: "aksesuar", label: "Aksesuar ve kutu", uyeler: ["aksesuar"], ilk: "iqos-kutu-d-4", foto: ["iqos-deri-kutu-d-7"] },
 ];
 
 export function collectionsSection({ products, media }) {
@@ -43,7 +43,7 @@ export function collectionsSection({ products, media }) {
   }).join("\n    ");
   return `<section class="collections" id="koleksiyonlar" aria-labelledby="collections-title">
   <div class="container">
-    <h2 class="section-rule" id="collections-title"><span>KOLEKSİYONLAR</span></h2>
+    <h2 class="section-rule" id="collections-title"><span>Koleksiyonlar</span></h2>
     <ul class="collections__grid" id="urunler">
     ${cards}
     </ul>

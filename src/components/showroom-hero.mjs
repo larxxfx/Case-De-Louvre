@@ -61,10 +61,9 @@ export function showroomHero({ products }) {
   ${kisKose()}
   <div class="sr__icerik">
     <div class="sr__metin hv__metin hero__content">
-      <p class="eyebrow sr__ust">SHOWROOM</p>
       <h1 class="hero__title sr__baslik" id="hero-title"><span>Koleksiyon</span> <span>Showroom’u</span></h1>
       <p class="sr__alt">Modelinizi seçin, kaideyi çevirerek <span data-sr-adi>${esc(aktif.label)}</span> koleksiyonunu yakından inceleyin. Beğendiğiniz ürüne dokunun, Shopier’de açılsın.</p>
-      <a class="btn btn--altin hero__cta sr__cta" href="urunler/#${aktif.id}" data-sr-cta><span>Showroom’a Gir</span>${icon("arrowRight")}</a>
+      <a class="btn btn--altin hero__cta sr__cta" href="urunler/#${aktif.id}" data-sr-cta><span>Tüm kılıfları gör</span></a>
       <p class="hero__note">Tüm siparişler Shopier üzerinden güvenle alınmaktadır.</p>
     </div>
     <div class="sr__sahne" data-sr-sahne>

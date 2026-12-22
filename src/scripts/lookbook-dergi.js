@@ -24,11 +24,10 @@
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function adres(u) { return /^https?:/.test(u) ? u : kok + u; }
-  function no(k) { var t = String(k); return (t.length < 3 ? "00".slice(t.length - 1) : "") + t; }
   function solHtml(k) {
     if (k === 0 || !U[k - 1]) return KAPAK_SOL;
     var u = U[k - 1];
-    return '<div class="dergi__vitrin"><p class="dergi__no">N° ' + no(k) + " · " + esc(u[1]) + '</p><figure class="dergi__cerceve"><img src="' + esc(adres(u[4])) +
+    return '<div class="dergi__vitrin"><p class="dergi__no">' + esc(u[1]) + '</p><figure class="dergi__cerceve"><img src="' + esc(adres(u[4])) +
       '" width="1000" height="1000" alt="' + esc(u[1] + " " + u[0]) + '" decoding="async" draggable="false"></figure></div>';
   }
   function sagHtml(k) {

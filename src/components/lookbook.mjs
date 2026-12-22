@@ -37,10 +37,10 @@ export function lookbookSection(products = [], media = {}) {
   const liste = lookbookUrunler(products, media);
   const n = liste.length;
   const kapakFoto = `<picture class="dergi__foto"><source type="image/avif" srcset="${IMG}/lookbook-sayfa-1-420.avif 420w, ${IMG}/lookbook-sayfa-1-840.avif 840w" sizes="(min-width:1200px) 540px, 46vw"><source type="image/webp" srcset="${IMG}/lookbook-sayfa-1-420.webp 420w, ${IMG}/lookbook-sayfa-1-840.webp 840w" sizes="(min-width:1200px) 540px, 46vw"><img src="${IMG}/lookbook-sayfa-1-840.jpg" width="840" height="1120" alt="Traverten taş üzerinde siyah deri çanta; arkada kurumuş kırmızı yapraklar ve bordo kadife" loading="lazy" decoding="async" draggable="false"></picture>`;
-  const kapakYazi = `<div class="dergi__yazi"><p class="dergi__no">N° 01 · KIŞ</p><span class="dergi__fleur" aria-hidden="true">${icon("fleur")}</span>` +
+  const kapakYazi = `<div class="dergi__yazi"><span class="dergi__fleur" aria-hidden="true">${icon("fleur")}</span>` +
     `<h2 class="dergi__baslik" id="lookbook-title">Sessiz Bir Zarafet</h2><p class="dergi__metin">Kadifenin sıcaklığı, altının yumuşak ışığı ve iyi bir dikişin sakinliği.</p>` +
     (n ? `<p class="dergi__ipucu">Sayfayı çevirin: koleksiyonun ${n} parçası bu katalogda.</p>` : "") +
-    `<a class="dergi__cta" href="../urunler/"><span>Koleksiyonu Keşfet</span>${icon("arrowRight")}</a><p class="dergi__marka">CASE DE LUEVRA</p></div>`;
+    `<a class="dergi__cta" href="../urunler/"><span>Koleksiyonu Keşfet</span></a><p class="dergi__marka">CASE DE LUEVRA</p></div>`;
   // Koleksiyon düğmeleri: o koleksiyonun ilk ürün sayfasına (yayın numarası = ürün sırası + 1)
   const gruplar = SIRA.map((id) => ({ c: collections.find((x) => x.id === id), ilk: liste.findIndex((p) => p.collection === id), adet: liste.filter((p) => p.collection === id).length }))
     .filter((g) => g.c && g.ilk >= 0);
@@ -49,7 +49,7 @@ export function lookbookSection(products = [], media = {}) {
     : "";
   return `<section class="lookbook dergi" id="lookbook" aria-labelledby="lookbook-title">
   <div class="container lookbook__ic">
-    <p class="lookbook__ust"><span>LOOKBOOK</span><span class="lookbook__sayi">N° 01 · KIŞ</span></p>
+    <p class="lookbook__ust"><span>Kış lookbook’u</span></p>
     ${secici}
     <div class="dergi__sahne" data-dergi data-dergi-veri="{{LOOKBOOK_VERI}}" data-dergi-adet="${n}" tabindex="0" role="group" aria-roledescription="katalog" aria-label="Lookbook kataloğu. Sayfaları çevirmek için sürükleyin ya da sağ ve sol ok tuşlarını kullanın.">
       <div class="dergi__kitap">

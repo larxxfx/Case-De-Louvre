@@ -15,7 +15,7 @@ export const site = {
   brand: "CASE DE LUEVRA",
   established: "PARIS",
   slogan: "Elegance is not just a style, it’s a statement.",
-  tagline: "PREMIUM KILIF KOLEKSİYONU",
+  tagline: "IQOS ILUMA için kılıf ve aksesuar",
   // Marka sahibi 9 Aralık 2026'da doğruladı (paylaşım bağlantısındaki izleme parametresi atıldı).
   instagram: { handle: "casedeluevra", url: "https://www.instagram.com/casedeluevra/" },
   // İletişim e-postası (marka sahibi verdi, 10 Aralık 2026).
@@ -54,7 +54,7 @@ export const hero = {
 // Hakkımızda: marka sahibinin verdiği metin (11 Aralık 2026). Üretim/malzeme iddiası eklenmez.
 // (Hero altındaki dört özellik şeridi aynı talimatla kaldırıldı.)
 export const about = {
-  title: "HAKKIMIZDA",
+  title: "Hakkımızda",
   text: "CASE DE LUEVRA, günlük aksesuarlarınıza zarafet katan özgün tasarımları ve seçkin koleksiyonları bir araya getirir. İnce işçilik ve zamansız stil anlayışıyla hazırlanan ürünlerimiz, kişisel tarzınıza eşlik eder.",
 };
 
@@ -82,19 +82,19 @@ export const products = [
 ];
 
 export const order = {
-  title: "NASIL SİPARİŞ VERİRİM?",
-  text: "Siparişlerinizi güvenle Shopier üzerinden oluşturabilirsiniz.",
+  title: "Nasıl sipariş verilir?",
+  text: "Üç adımda: sitede seçin, Shopier’de ödeyin, kutusunda teslim alın.",
   steps: [
-    { no: "01", icon: "cursor", title: "Keşfedin", text: "Web sitemizden beğendiğiniz kılıfı inceleyin." },
-    { no: "02", icon: "bag", title: "Shopier’de Sipariş", text: "Shopier sayfamıza yönlenerek siparişinizi oluşturun." },
-    { no: "03", icon: "box", title: "Özenle Teslimat", text: "Siparişiniz özenle hazırlanarak kargoya verilir." },
+    { no: "01", icon: "cursor", title: "Seçin", text: "Modelinize uygun kılıfı bulun; ürüne dokununca Shopier sayfası açılır." },
+    { no: "02", icon: "bag", title: "Shopier’de ödeyin", text: "Siparişinizi Shopier’in güvenli ödeme sayfasında tamamlayın." },
+    { no: "03", icon: "box", title: "Kutusunda teslim alın", text: "Siparişiniz markamıza özel kutusunda hazırlanıp kargoya verilir." },
   ],
 };
 
 export const banner = {
-  title: "SHOPIER’DE SATIŞ",
-  text: "Tüm ürünlerimizi Shopier mağazamız üzerinden inceleyebilir ve sipariş verebilirsiniz.",
-  cta: { label: "SHOPIER MAĞAZAMIZA GİT", href: SHOPIER_STORE },
+  title: "Siparişler Shopier’de",
+  text: "Ödeme ve kargo Shopier üzerinden yapılır. Koleksiyonun tamamı mağazamızda.",
+  cta: { label: "Shopier mağazasını aç", href: SHOPIER_STORE },
   alt: "Bordo kadife fon önünde, taş kaide üzerinde dik duran bordo kapitone deri kılıf; yanda kuru çiçek ve altın kapaklı cam kutu",
 };
 
