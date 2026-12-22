@@ -11,16 +11,16 @@
   var st = d.createElement("style");
   st.textContent =
     ".perde-tam{position:fixed;inset:0;z-index:10001;pointer-events:none;overflow:hidden}" +
-    ".perde-tam__k{position:absolute;top:0;bottom:0;left:0;width:50.6%;filter:drop-shadow(12px 8px 22px rgba(0,0,0,.6))}" +
+    ".perde-tam__k{position:absolute;top:0;bottom:0;left:0;width:50.6%}" +
     ".perde-tam__k--sag{left:auto;right:0;transform:scaleX(-1)}" +
-    ".perde-tam__k b{position:absolute;inset:0;display:block;background:#3a0711 url(" + webp + ") 100% 0/cover no-repeat;" +
+    ".perde-tam__k b{position:absolute;inset:0;display:block;transform-origin:0 0;will-change:transform;background:#3a0711 url(" + webp + ") 100% 0/cover no-repeat;" +
     "background-image:image-set(url(" + webp + ") type(\"image/webp\"),url(" + jpg + ") type(\"image/jpeg\"))}" +
     ".perde-tam__k b::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,0,4,.45),rgba(12,0,4,0) 30%),linear-gradient(90deg,rgba(12,0,4,.3),rgba(12,0,4,0) 30%,rgba(12,0,4,0) 86%,rgba(255,206,190,.08) 97%,rgba(201,154,92,.55))}" +
     ".perde-tam--ac .perde-tam__k b{animation:pt-ac 1.9s cubic-bezier(.6,.02,.22,1) .15s both}" +
     ".perde-tam--ac .perde-tam__k{animation:pt-son 2.05s linear both}" +
     ".perde-tam--kapa .perde-tam__k b{animation:pt-kapa .75s cubic-bezier(.4,0,.2,1) both}" +
-    "@keyframes pt-ac{0%,8%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}55%{clip-path:polygon(0 0,100% 0,52% 100%,0 100%)}100%{clip-path:polygon(0 0,26% 0,0 38%,0 100%)}}" +
-    "@keyframes pt-kapa{0%{clip-path:polygon(0 0,26% 0,0 38%,0 100%)}55%{clip-path:polygon(0 0,100% 0,52% 100%,0 100%)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}" +
+    "@keyframes pt-ac{0%,8%{transform:none}55%{transform:rotate(-9deg) skewX(-10deg) scale(.86,.9)}100%{transform:rotate(-26deg) skewX(-16deg) scale(.34,.4)}}" +
+    "@keyframes pt-kapa{0%{transform:rotate(-26deg) skewX(-16deg) scale(.34,.4)}45%{transform:rotate(-9deg) skewX(-10deg) scale(.86,.9)}100%{transform:none}}" +
     "@keyframes pt-son{0%,85%{opacity:1}100%{opacity:0}}";
   d.head.appendChild(st);
   function perde(cls) {
