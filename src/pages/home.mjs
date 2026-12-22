@@ -59,7 +59,7 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
   </div>
 </section>
 ${seasonCampaignSection()}
-${lookbookSection()}
+${lookbookSection(products, media)}
 ${collectionsSection({ products, media })}
 ${presentationSection()}
 ${orderStepsSection()}

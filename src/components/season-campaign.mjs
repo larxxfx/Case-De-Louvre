@@ -26,7 +26,7 @@ export function seasonCampaignSection() {
       <p class="eyebrow kis-kampanya__eyebrow">${esc(k.eyebrow)}</p>
       <h2 class="kis-kampanya__title" id="kis-title">${esc(k.title)}</h2>
       <p class="kis-kampanya__text">${esc(k.text)}</p>
-      <a class="btn btn--outline kis-kampanya__cta" href="${k.cta.href}" data-perde-gecis><span>${esc(k.cta.label)}</span>${icon("arrowRight")}</a>
+      <a class="btn btn--outline kis-kampanya__cta" href="${k.cta.href}"><span>${esc(k.cta.label)}</span>${icon("arrowRight")}</a>
     </div>
   </div>
   <div class="container">
