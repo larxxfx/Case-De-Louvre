@@ -40,6 +40,6 @@
       requestAnimationFrame(function () { p.classList.add("perde--acik"); });
       setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 2300);
     });
-  }, { rootMargin: "0px 0px -14% 0px" });
+  }, { rootMargin: "0px 0px -35% 0px" });
   secs.forEach(function (s) { io.observe(s); });
 })();

@@ -1,6 +1,6 @@
 """Lookbook görseli ve sahne perdesi dokusu (22 Aralık 2026).
 
-Lookbook: iki ürünün stüdyo çekimi yan yana; telefonda sağ kare ayrı dosya.
+Lookbook dergisi: üç ürünün stüdyo çekiminden 3:4 sayfa görselleri.
 Perde: sitenin kendi kadife fotoğrafı (src/assets/kumas/kadife-1774.jpg) çapraz açıyla döndürülür; kıvrımlar perdenin
 üst dış köşesine doğru toplanır gibi akar. Sağ kanat CSS'te aynalanır, tek dosya yeter.
 """
@@ -18,24 +18,27 @@ def kaydet(im, ad):
     im.save(IMG / f"{ad}.avif", quality=58)
 
 
-# Lookbook (sahibin isteği: "ürün olsun"): iki ürünün kendi stüdyo çekimi yan yana (siyah deri çanta ve kırmızı deri kılıf).
-# Telefonda yalnızca sağ kare ayrı dosyadır; kesim CSS'te yapılmaz.
-def yarim(yol, w=816, h=600):
+# Lookbook dergisi (sahibin isteği: "ürün olsun", sayfaları çevrilen katalog): her sayfa bir ürünün kendi stüdyo
+# çekiminden 3:4 kesim; kesim burada yapılır, CSS'te kırpılmaz.
+def sayfa(yol, fx):
     im = Image.open(KOK / yol).convert("RGB")
-    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    t = (im.height - h) // 2
-    return im.crop((0, t, w, t + h))
+    W, H = im.size
+    th, tw = H, round(H * 3 / 4)
+    if tw > W:
+        tw, th = W, round(W * 4 / 3)
+    x, y = round((W - tw) * fx), (H - th) // 2
+    return im.crop((x, y, x + tw, y + th))
 
 
-sol = yarim("src/assets/products/iluma-canta-d-19/photos/01-1402.jpg")
-sag = yarim("src/assets/products/iluma-i-one-deri-kilif-c-60/photos/01-1402.jpg")
-ikili = Image.new("RGB", (1633, 600), (30, 5, 10))
-ikili.paste(sol, (0, 0))
-ikili.paste(sag, (817, 0))
-for w in (664, 1100, 1633):
-    kaydet(ikili.resize((w, round(w * 600 / 1633)), Image.LANCZOS), f"lookbook-urun-{w}")
-for w in (560, 815):
-    kaydet(sag.resize((w, round(w * 600 / 816)), Image.LANCZOS), f"lookbook-urun-sag-{w}")
+SAYFALAR = [
+    ("src/assets/products/iluma-canta-d-19/photos/01-1402.jpg", 0.42),
+    ("src/assets/products/iluma-i-one-deri-kilif-c-60/photos/01-1402.jpg", 0.55),
+    ("src/assets/products/iluma-i-one-kilif-c-20/photos/01-1122.jpg", 0.5),
+]
+for n, (yol, fx) in enumerate(SAYFALAR, 1):
+    im = sayfa(yol, fx)
+    for w in (420, 840):
+        kaydet(im.resize((w, round(w * 4 / 3)), Image.LANCZOS), f"lookbook-sayfa-{n}-{w}")
 
 kad = Image.open(KOK / "src/assets/kumas/kadife-1774.jpg").convert("RGB")
 ACI = -58

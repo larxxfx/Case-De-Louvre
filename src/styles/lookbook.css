@@ -4,14 +4,47 @@
 .lookbook__ust{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(216,178,122,.32);
   font-family:var(--caps);font-size:12px;letter-spacing:.34em;color:var(--gold)}
 .lookbook__sayi{letter-spacing:.24em;color:rgba(236,217,182,.7)}
-.lookbook__kare{position:relative;margin:0;padding:10px;border:1px solid rgba(216,178,122,.38);box-shadow:0 30px 70px rgba(8,0,3,.55)}
-.lookbook__kare::before{content:"";position:absolute;inset:4px;border:1px solid rgba(216,178,122,.18);pointer-events:none}
-.lookbook__foto,.lookbook__foto img{display:block;width:100%;height:auto}
-.lookbook__foto img{aspect-ratio:1633/600;object-fit:cover}
 .lookbook__hikaye{max-width:720px;margin:clamp(26px,3.4vw,44px) auto 0;text-align:center}
 .lookbook__fleur{display:inline-block;width:18px;height:18px;color:var(--gold)}
 .lookbook__baslik{margin:10px 0 14px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1.1;color:#f1e3c8}
 .lookbook__hikaye p{margin:0;font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:rgba(241,227,200,.86)}
 .lookbook__hikaye p+p{margin-top:4px}
-@media (max-width:700px){.lookbook__foto img{aspect-ratio:815/600}.lookbook__kare{padding:7px}.lookbook__ust{font-size:10.5px;letter-spacing:.26em}}
+@media (max-width:700px){.lookbook__ust{font-size:10.5px;letter-spacing:.26em}}
 
+
+/* Lookbook dergisi (22 Aralık 2026): masada açık duran katalog. Kitap hafif eğik durur (rotateX); yapraklar sırttan
+   (orta çizgi) rotateY ile çevrilir. Açı JS'ten gelir (--a), gölge ve ışık açıya göre değişir (--g). */
+.dergi__sahne{position:relative;margin:clamp(8px,2vw,24px) auto 0;max-width:1120px;perspective:2400px;perspective-origin:50% 0;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dergi__sahne:focus-visible{outline:2px solid #f4dfb4;outline-offset:8px;border-radius:6px}
+.dergi__kitap{position:relative;aspect-ratio:3/2;transform:rotateX(16deg);transform-origin:50% 100%;transform-style:preserve-3d;cursor:grab}
+.dergi__kitap:active{cursor:grabbing}
+.dergi__kitap::after{content:"";position:absolute;left:4%;right:4%;bottom:-5%;height:12%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.65),transparent 72%);filter:blur(8px);transform:translateZ(-2px);pointer-events:none}
+.dergi__sayfa,.dergi__yaprak{position:absolute;top:0;bottom:0;width:50%}
+.dergi__sayfa--sol{left:0}.dergi__sayfa--sag,.dergi__yaprak{left:50%}
+.dergi__yaprak{transform-origin:0 50%;transform:rotateY(calc(var(--a,0) * 1deg));transform-style:preserve-3d;will-change:transform}
+.dergi__yuz{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.dergi__yuz--arka{transform:rotateY(180deg)}
+.dergi__sayfa,.dergi__yuz{background:#f4ece0}
+.dergi__sayfa--sol,.dergi__yuz--arka{box-shadow:inset -18px 0 26px -16px rgba(40,10,10,.55)}
+.dergi__sayfa--sag,.dergi__yuz--on{box-shadow:inset 18px 0 26px -16px rgba(40,10,10,.5)}
+.dergi__yuz::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--g,0);background:linear-gradient(90deg,rgba(20,4,8,.55),rgba(20,4,8,.1) 60%,rgba(255,240,220,.15))}
+.dergi__foto,.dergi__foto img{display:block;width:100%;height:100%}
+.dergi__foto img{object-fit:cover}
+.dergi__yazi{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(14px,4.4%,48px) clamp(14px,7%,72px);color:#2a0910;
+  background:radial-gradient(120% 90% at 80% 10%,#fbf6ee,#efe4d3)}
+.dergi__no{margin:0 0 clamp(6px,1.4vw,18px);font:500 clamp(8px,.9vw,11px)/1 var(--sans,inherit);letter-spacing:.3em;color:#8a5a32}
+.dergi__fleur{width:clamp(12px,1.4vw,18px);height:clamp(12px,1.4vw,18px);color:#a8783e}
+.dergi__baslik{margin:clamp(6px,1.2vw,14px) 0 clamp(6px,1.2vw,14px);font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(18px,3.6vw,46px);line-height:1.04;letter-spacing:-.012em;color:#3a0a14}
+.dergi__metin{margin:0;max-width:26ch;font-family:var(--serif);font-size:clamp(11px,1.45vw,19px);line-height:1.45;color:#4a2a22}
+.dergi__marka{position:absolute;left:clamp(14px,7%,72px);bottom:clamp(10px,4%,34px);margin:0;font:500 clamp(7px,.75vw,10px)/1 var(--sans,inherit);letter-spacing:.34em;color:#a8783e}
+.dergi__cta{display:inline-flex;align-items:center;gap:.5em;margin-top:clamp(10px,1.8vw,24px);padding:.7em 1.1em;border:1px solid #a8783e;border-radius:999px;color:#3a0a14;font:500 clamp(10px,1.1vw,14px)/1 var(--sans,inherit);letter-spacing:.06em;text-decoration:none;background:rgba(255,255,255,.4)}
+.dergi__cta .icon{width:1.1em;height:1.1em}
+.dergi__cta:hover{background:#3a0a14;color:#f4dfb4}
+.dergi__kontrol{display:flex;align-items:center;justify-content:center;gap:18px;margin:clamp(22px,3vw,36px) 0 0}
+.dergi__ok{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(216,178,122,.55);background:rgba(34,5,11,.6);color:#f1e3c8;cursor:pointer;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .2s}
+.dergi__ok .icon{width:20px;height:20px}
+.dergi__ok:active{transform:scale(.92);transition-duration:.08s}
+.dergi__ok[disabled]{opacity:.35;cursor:default}
+.dergi__sayac{min-width:56px;text-align:center;font:500 13px/1 var(--sans,inherit);letter-spacing:.2em;color:rgba(241,227,200,.8)}
+@media (max-width:700px){.dergi__kitap{transform:rotateX(8deg)}.dergi__marka{display:none}}
+@media (prefers-reduced-motion:reduce){.dergi__kitap{transform:none}.dergi__yaprak{will-change:auto}}

@@ -17,6 +17,7 @@ const P = {
   box:
     '<path d="M12 3 20 7v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10M8 5l8 4"/>',
   arrowUpRight: '<path d="M7 17 17 7M8.5 7H17v8.5"/>',
+  arrowLeft: '<path d="M20.5 12h-17M10 5.5 3.5 12l6.5 6.5"/>',
   arrowRight: '<path d="M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5"/>',
   instagram:
     '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01" stroke-width="2" stroke-linecap="round"/>',
