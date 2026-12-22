@@ -14,9 +14,10 @@
       cam.toggleAttribute("inert", !acik);
     }).observe(head);
   }
-  // Henüz yüklenmemiş fotoğraflar yüklenince yumuşakça belirir (Showroom hariç). Yüklenemezse görünür kalır.
+  // Henüz yüklenmemiş fotoğraflar yüklenince yumuşakça belirir. Showroom ve döner vitrin hariç: orada kartlar sürüklenirken
+  // aynı anda birçok fotoğrafın saydamlık geçişi tableti yavaşlatıyordu. Yüklenemezse görünür kalır.
   Array.prototype.forEach.call(document.querySelectorAll('main img[loading="lazy"]'), function (img) {
-    if (img.complete || img.closest(".sr")) return;
+    if (img.complete || img.closest(".sr, .c3d, [data-c3d], [data-dergi]")) return;
     img.classList.add("yuk");
     function bitti() {
       img.classList.add("yuk-bitti"); img.classList.remove("yuk");
