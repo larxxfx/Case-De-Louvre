@@ -89,27 +89,28 @@ html.sepet-acik .sepet-yuzen{visibility:hidden}
 .sepet-yuzen:hover{border-color:#f0d49c;box-shadow:0 16px 36px -10px rgba(0,0,0,.8),0 0 0 8px rgba(216,178,122,.14)}
 @media (max-width:600px){.sepet-yuzen{width:64px;height:64px}.sepet-yuzen svg{width:28px;height:28px}.sepet-yuzen__adet{min-width:24px;height:24px;font-size:13px}}
 
-/* Ücretsiz kargo notu (22 Aralık 2026, sahibin isteği: "daha güzel bir yere daha güzel şekilde koy"): sayfanın tepesindeki
-   bordo bant kalktı. Not artık menü yüzeyinin alt kenarına, logonun tam altına asılı küçük bir mücevher etiketi gibi oturur:
-   ince altın çerçeve, iki yanında altın çizgi ve zambak, üstünden ara sıra geçen yumuşak parıltı. Dokununca sepet açılır;
-   ilerleme çizgisi etiketin alt kenarında kalır. */
+/* Ücretsiz kargo notu (22 Aralık 2026, sahibin ikinci notu: logonun altındaki etiket beğenilmedi). Sahnenin ortasında
+   durmaz. Masaüstünde ve yatay tablette menünün sağında, "Shopier’de İncele" düğmesinin hemen altında ince, altın çizgili
+   tek satır. Telefonda ve dikey tablette sayfa açılınca sağ altta, sepet düğmesinin üstünde birkaç saniye görünen zarif bir
+   not olarak belirir ve kendiliğinden kaybolur; aynı bilgi her zaman sepetin içinde. Dokununca sepet açılır. */
 :root{--duyuru-h:0px}
 @media (max-width:600px){:root{--duyuru-h:0px}}
-.site-header .duyuru{position:absolute;left:50%;top:100%;z-index:22;width:auto;max-width:calc(100vw - 2 * var(--pad));height:36px;padding:0 22px;gap:10px;
-  transform:translate(-50%,-50%);border:1px solid rgba(216,178,122,.55);border-radius:999px;overflow:hidden;
-  background:linear-gradient(180deg,#3a0a14,#24050c);box-shadow:0 8px 24px rgba(10,0,3,.55),inset 0 1px 0 rgba(255,232,196,.12);
-  font-family:var(--caps);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#ecd9b6;white-space:nowrap;justify-content:center}
-.site-header .duyuru::before,.site-header .duyuru::after{content:"";flex:none;width:18px;height:1px;background:linear-gradient(90deg,transparent,#d8b27a)}
-.site-header .duyuru::after{background:linear-gradient(90deg,#d8b27a,transparent)}
-.site-header .duyuru .duyuru__ikon{width:17px;height:17px}
-.site-header .duyuru__mesaj{position:relative}
-.duyuru__parilti{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
-.duyuru__parilti::before{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,240,210,.22),transparent);transform:translate3d(-120%,0,0) skewX(-20deg);animation:duyuru-parilti 7s ease-in-out 3s infinite}
-@keyframes duyuru-parilti{0%{transform:translate3d(-120%,0,0) skewX(-20deg)}28%,100%{transform:translate3d(420%,0,0) skewX(-20deg)}}
-.site-header .duyuru:hover{border-color:#e9c992}
-@media (max-width:600px){.site-header .duyuru{height:32px;padding:0 14px;gap:7px;font-size:10px;letter-spacing:.14em;justify-content:center}
-  .site-header .duyuru::before,.site-header .duyuru::after{width:10px}
-  .site-header .duyuru .duyuru__ikon{width:15px;height:15px}}
-@media (max-width:440px){.site-header .duyuru{font-size:9.4px;letter-spacing:.08em;padding:0 12px;gap:6px}.site-header .duyuru::before,.site-header .duyuru::after{display:none}}
-@media (max-width:350px){.site-header .duyuru{font-size:8.6px;letter-spacing:.04em;padding:0 10px}}
-@media (prefers-reduced-motion:reduce){.duyuru__parilti{display:none}}
+.site-header .duyuru{position:absolute;right:var(--pad);top:calc(max(env(safe-area-inset-top),0px) + 96px);left:auto;z-index:22;width:auto;height:auto;
+  padding:0 0 7px;gap:9px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;transform:none;
+  font-family:var(--caps);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#e4cfa8;white-space:nowrap;justify-content:flex-end}
+.site-header .duyuru::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;width:auto;background:linear-gradient(90deg,transparent,rgba(216,178,122,.7))}
+.site-header .duyuru::after{content:none}
+.site-header .duyuru .duyuru__ikon{width:15px;height:15px;color:#d8b27a}
+.site-header .duyuru .duyuru__ilerleme{display:none}
+.site-header .duyuru:hover,.site-header .duyuru:focus-visible{color:#f3dfb4}
+@media (max-width:1100px) and (min-width:901px){.site-header .duyuru{top:calc(max(env(safe-area-inset-top),0px) + 90px);font-size:9.5px;letter-spacing:.16em}}
+@media (max-width:900px){
+  .site-header .duyuru{position:fixed;top:auto;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 76px);
+    padding:9px 14px;gap:8px;border:1px solid rgba(216,178,122,.55);border-radius:14px;background:linear-gradient(180deg,#3a0a14,#22050b);
+    box-shadow:0 12px 30px rgba(8,0,3,.6);font-size:10px;letter-spacing:.12em;white-space:normal;max-width:min(78vw,300px);text-align:left;line-height:1.45;
+    opacity:0;visibility:hidden;transform:translate3d(0,10px,0);animation:kargo-not 7.2s ease 1.4s forwards}
+  .site-header .duyuru::before{content:none}
+  .site-header .duyuru::after{content:"";position:absolute;right:28px;top:100%;width:10px;height:10px;margin-top:-5px;background:#22050b;border-right:1px solid rgba(216,178,122,.55);border-bottom:1px solid rgba(216,178,122,.55);transform:rotate(45deg)}
+}
+@keyframes kargo-not{0%{opacity:0;visibility:visible;transform:translate3d(0,10px,0)}8%,86%{opacity:1;visibility:visible;transform:none}100%{opacity:0;visibility:hidden;transform:translate3d(0,6px,0)}}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.site-header .duyuru{animation:none;display:none}}

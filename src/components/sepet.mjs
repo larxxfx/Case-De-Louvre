@@ -13,7 +13,6 @@ export function sepetSeridi() {
   return `<button class="duyuru" type="button" data-sepet-ac aria-controls="sepet" aria-haspopup="dialog" data-esik="${UCRETSIZ_KARGO_ESIK_KURUS}">
   ${icon("truck", "duyuru__ikon")}<span class="duyuru__mesaj" data-sepet-mesaj>${esikMetni()}</span>
   <span class="sr-only">, sepet: <span data-sepet-adet>0</span> ürün, sepeti aç</span>
-  <span class="duyuru__parilti" aria-hidden="true"></span>
   <span class="duyuru__ilerleme" aria-hidden="true"><i data-sepet-cizgi></i></span>
 </button>`;
 }
