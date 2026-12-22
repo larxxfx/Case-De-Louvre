@@ -97,13 +97,13 @@ html.sepet-acik .sepet-yuzen{visibility:hidden}
 @media (max-width:600px){:root{--duyuru-h:0px}}
 .site-header .duyuru{position:absolute;right:var(--pad);top:calc(max(env(safe-area-inset-top),0px) + 96px);left:auto;z-index:22;width:auto;height:auto;
   padding:0 0 7px;gap:9px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;transform:none;
-  font-family:var(--caps);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#e4cfa8;white-space:nowrap;justify-content:flex-end}
+  font-family:var(--caps);font-size:10.5px;letter-spacing:.18em;line-height:1.55;text-transform:uppercase;color:#e4cfa8;white-space:normal;max-width:190px;text-align:right;justify-content:flex-end}
 .site-header .duyuru::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;width:auto;background:linear-gradient(90deg,transparent,rgba(216,178,122,.7))}
 .site-header .duyuru::after{content:none}
 .site-header .duyuru .duyuru__ikon{width:15px;height:15px;color:#d8b27a}
 .site-header .duyuru .duyuru__ilerleme{display:none}
 .site-header .duyuru:hover,.site-header .duyuru:focus-visible{color:#f3dfb4}
-@media (max-width:1100px) and (min-width:901px){.site-header .duyuru{top:calc(max(env(safe-area-inset-top),0px) + 90px);font-size:9.5px;letter-spacing:.16em}}
+@media (max-width:1100px) and (min-width:901px){.site-header .duyuru{top:calc(max(env(safe-area-inset-top),0px) + 90px);font-size:9.5px;letter-spacing:.14em;max-width:160px}}
 @media (max-width:900px){
   .site-header .duyuru{position:fixed;top:auto;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 76px);
     padding:9px 14px;gap:8px;border:1px solid rgba(216,178,122,.55);border-radius:14px;background:linear-gradient(180deg,#3a0a14,#22050b);
