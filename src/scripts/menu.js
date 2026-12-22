@@ -14,6 +14,17 @@
       cam.toggleAttribute("inert", !acik);
     }).observe(head);
   }
+  // Henüz yüklenmemiş fotoğraflar yüklenince yumuşakça belirir (Showroom hariç). Yüklenemezse görünür kalır.
+  Array.prototype.forEach.call(document.querySelectorAll('main img[loading="lazy"]'), function (img) {
+    if (img.complete || img.closest(".sr")) return;
+    img.classList.add("yuk");
+    function bitti() {
+      img.classList.add("yuk-bitti"); img.classList.remove("yuk");
+      setTimeout(function () { img.classList.remove("yuk-bitti"); }, 700);
+    }
+    img.addEventListener("load", bitti, { once: true });
+    img.addEventListener("error", bitti, { once: true });
+  });
   if (!btns.length || !nav) return;
   function set(open) {
     btns.forEach(function (b) { b.setAttribute("aria-expanded", String(open)); });

@@ -1,6 +1,8 @@
 /* Model vitrini: 3D dönen ürün kartları (scripts/carousel.js) */
 .c3d{margin:8px 0 56px}
 .c3d__title{margin-bottom:18px}
+/* Karışık harfli başlıkta geniş harf aralığı dağınık duruyordu: Bodoni için ölçülü aralık */
+.c3d__title span{letter-spacing:.06em}
 /* Model kartları: 7 model tek yatay şeritte; öndeki ortada ve belirgin, komşuların bir kısmı görünür */
 .c3d__models{--mw:clamp(150px,17vw,200px);position:relative;display:flex;align-items:center;gap:8px;margin:0 auto 10px;max-width:1180px}
 .c3d__tabs{position:relative;flex:1;min-width:0;display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px calc(50% - var(--mw) / 2) 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
@@ -46,7 +48,7 @@
 
 @media (max-width:600px){
   .c3d__stage{--w:min(62vw,280px)}
-  .c3d__title{letter-spacing:.22em;gap:12px;white-space:nowrap}.c3d__title span{margin-right:-.22em}.c3d__title::before,.c3d__title::after{flex-basis:32px}
+  .c3d__title{letter-spacing:.22em;gap:12px;white-space:nowrap}.c3d__title span{margin-right:-.06em}.c3d__title::before,.c3d__title::after{flex-basis:32px}
   .c3d__models{--mw:min(42vw,168px)}
   .c3d__mbtn{display:none}
   .c3d__model>span:first-child{font-size:12.5px;letter-spacing:.08em}

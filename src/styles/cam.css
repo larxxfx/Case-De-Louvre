@@ -45,3 +45,18 @@
   .js .site-nav,.js .site-nav li{transform:none!important;transition:opacity .2s ease,visibility 0s .2s}
   .js.menu-open .site-nav,.js.menu-open .site-nav li{transition:opacity .2s ease,visibility 0s}
 }
+/* Sayfalar arası geçiş (destekleyen tarayıcılarda): eski sayfa hafifçe geri çekilip söner, yenisi aynı yoldan belirir.
+   Sağ alttaki sepet düğmesi geçiş boyunca yerinde kalır. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.3s cubic-bezier(.32,.72,0,1) both vt-cik}
+::view-transition-new(root){animation:.45s cubic-bezier(.32,.72,0,1) both vt-gir}
+@keyframes vt-cik{to{opacity:0;transform:scale(.988)}}
+@keyframes vt-gir{from{opacity:0;transform:scale(1.008)}}
+.sepet-yuzen{view-transition-name:sepet-yuzen}
+/* Fotoğraflar yüklenince yumuşakça belirir (menu.js); Showroom muaf */
+.yuk{opacity:0}
+.yuk-bitti{transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  .yuk{opacity:1}
+}
