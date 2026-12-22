@@ -103,11 +103,23 @@ const KUMAS_SRC = `assets/kumas-gl.js?v=${createHash("sha1").update(KUMAS_JS).di
 // Sepeti parmakla çekip kapatma da ayrı dosyada (assets/sepet-cek.js?v=<özet>); yalnızca sepet paneli olan sayfalara eklenir.
 const CEK_JS = minifyJs(await read("scripts/sepet-cek.js"));
 const CEK_SRC = `assets/sepet-cek.js?v=${createHash("sha1").update(CEK_JS).digest("hex").slice(0, 10)}`;
+// Sayfa geçişi perdesi (assets/perde-gecis.js?v=<özet>): [data-perde-gecis] bağlantısı olan sayfalara ve perdenin açıldığı
+// sayfalara (mağaza, ürünler) eklenir. Açılan sayfanın head'ine, ilk karede perdeyi kapalı gösteren küçük bir kod girer.
+const GECIS_JS = minifyJs(await read("scripts/perde-gecis.js"));
+const GECIS_SRC = `assets/perde-gecis.js?v=${createHash("sha1").update(GECIS_JS).digest("hex").slice(0, 10)}`;
+const GECIS_HEDEF = ["magaza", "urunler"];
+// Lookbook dergisinin sayfa çevirme betiği (assets/lookbook-dergi.js?v=<özet>): yalnızca data-dergi olan sayfaya eklenir.
+const DERGI_JS = minifyJs(await read("scripts/lookbook-dergi.js"));
+const DERGI_SRC = `assets/lookbook-dergi.js?v=${createHash("sha1").update(DERGI_JS).digest("hex").slice(0, 10)}`;
 const out = async (path, html) => {
   await mkdir(join(DIST, path), { recursive: true });
   const kok = "../".repeat(path.split("/").filter(Boolean).length);
   if (html.includes("data-kumas=")) html = html.replace("</body>", `<script src="${kok}${KUMAS_SRC}" defer></script>\n</body>`);
   if (/data-sepet[\s>]/.test(html)) html = html.replace("</body>", `<script src="${kok}${CEK_SRC}" defer></script>\n</body>`);
+  const hedef = GECIS_HEDEF.includes(path);
+  if (hedef) html = html.replace("</head>", `<script>try{if(sessionStorage.getItem("cdl-perde")){sessionStorage.removeItem("cdl-perde");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("perde-gelis")}}catch(e){}</script><style>.perde-gelis::before,.perde-gelis::after{content:"";position:fixed;top:0;bottom:0;width:50.6%;z-index:10000;background:#3a0711 url(${kok}assets/img/perde-kadife.jpg) 100% 0/cover;animation:pg-guvence 0s 4s forwards}.perde-gelis::before{left:0}.perde-gelis::after{right:0;transform:scaleX(-1)}@keyframes pg-guvence{to{visibility:hidden}}</style>\n</head>`);
+  if (html.includes("data-dergi ")) html = html.replace("</body>", `<script src="${kok}${DERGI_SRC}" defer></script>\n</body>`);
+  if (hedef || html.includes("data-perde-gecis")) html = html.replace("</body>", `<script src="${kok}${GECIS_SRC}" defer></script>\n</body>`);
   html = surumle(html);
   await writeFile(join(DIST, path, "index.html"), html);
   pages.push({ path, kb: Buffer.byteLength(html) / 1024 });
@@ -129,6 +141,8 @@ if (SHOWROOM) await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "sh
 await cp(join(SRC, "assets", "kumas"), join(DIST, "assets", "kumas"), { recursive: true });
 await writeFile(join(DIST, "assets", "kumas-gl.js"), KUMAS_JS);
 await writeFile(join(DIST, "assets", "sepet-cek.js"), CEK_JS);
+await writeFile(join(DIST, "assets", "perde-gecis.js"), GECIS_JS);
+await writeFile(join(DIST, "assets", "lookbook-dergi.js"), DERGI_JS);
 // Kumaş sahneleri önizlemesi (/kumas/): önizleme derlemesinde (Workers Builds, main dışı dal) ya da KUMAS=1 ile; canlıya girmez.
 const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
 if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: await css(["tokens", "base", "kumas-gl", "kumas-zemin", "kumas-sahne"]), js: "" }));

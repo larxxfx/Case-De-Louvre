@@ -19,11 +19,11 @@ main .kup__deko--kadife-sol,main .kup__deko--kadife-sag{-webkit-mask-image:linea
 /* Kadife sahne perdesi (22 Aralık 2026, sahibin isteği: "yukarıdan aşağıya sahne perdesi gibi çapraz açılsın", gerçek kumaş).
    Yalnızca Lookbook ve Koleksiyonlar (akis.js). Doku sitenin kendi kadife fotoğrafından (tools/prepare_lookbook_perde.py):
    kıvrımlar üst dış köşeye doğru akar. Kanatlar tiyatro perdesi gibi alt iç köşeden kalkıp çapraz biçimde üst dış köşede
-   toplanır; sağ kanat soldakinin aynasıdır. Perde açılınca sayfadan kaldırılır, tıklamayı ve dokunmayı engellemez. */
+   toplanır (yalnızca transform: ekran kartı çizer, sayfa takılmaz); sağ kanat soldakinin aynasıdır. Perde açılınca sayfadan kaldırılır, tıklamayı ve dokunmayı engellemez. */
 .perde{position:absolute;left:0;right:0;top:0;height:min(100%,110vh);z-index:6;pointer-events:none;overflow:hidden}
-.perde__kanat{position:absolute;top:0;bottom:0;left:0;width:50.6%;filter:drop-shadow(10px 6px 18px rgba(0,0,0,.6))}
+.perde__kanat{position:absolute;top:0;bottom:0;left:0;width:50.6%}
 .perde__kanat--sag{left:auto;right:0;transform:scaleX(-1)}
-.perde__kanat b{position:absolute;inset:0;display:block;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);will-change:clip-path;
+.perde__kanat b{position:absolute;inset:0;display:block;transform-origin:0 0;will-change:transform;
   background:#3a0711 url(assets/img/perde-kadife.webp) 100% 0/cover no-repeat;
   background-image:image-set(url(assets/img/perde-kadife.webp) type("image/webp"),url(assets/img/perde-kadife.jpg) type("image/jpeg"))}
 .perde__kanat b::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,0,4,.5),rgba(12,0,4,0) 26%),linear-gradient(90deg,rgba(12,0,4,.35),rgba(12,0,4,0) 30%,rgba(12,0,4,0) 86%,rgba(255,206,190,.08) 97%,rgba(201,154,92,.55))}
@@ -35,10 +35,9 @@ main .kup__deko--kadife-sol,main .kup__deko--kadife-sag{-webkit-mask-image:linea
 .perde--acik .perde__ust{animation:perde-ust 2s cubic-bezier(.55,.05,.3,1) forwards}
 .perde--acik .perde__kanat{animation:perde-son 2s linear forwards}
 @keyframes perde-kalk{
-  0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-  12%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-  55%{clip-path:polygon(0 0,100% 0,52% 100%,0 100%)}
-  100%{clip-path:polygon(0 0,26% 0,0 38%,0 100%)}}
+  0%,12%{transform:none}
+  55%{transform:rotate(-9deg) skewX(-10deg) scale(.86,.9)}
+  100%{transform:rotate(-26deg) skewX(-16deg) scale(.34,.4)}}
 @keyframes perde-son{0%,80%{opacity:1}100%{opacity:0}}
 @keyframes perde-ust{0%,55%{transform:none}100%{transform:translate3d(0,-115%,0)}}
 @media (prefers-reduced-motion:reduce){.perde{display:none}}

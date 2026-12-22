@@ -1,7 +1,6 @@
 """Lookbook görseli ve sahne perdesi dokusu (22 Aralık 2026).
 
-Lookbook: sitedeki mağaza koridoru fotoğrafı (magaza-koridor-1536) tek büyük kare olarak; telefonda ortadan 4:5 kesilmiş
-ayrı dosya (koridor simetrik, kesim CSS'te yapılmaz).
+Lookbook dergisi: üç ürünün stüdyo çekiminden 3:4 sayfa görselleri.
 Perde: sitenin kendi kadife fotoğrafı (src/assets/kumas/kadife-1774.jpg) çapraz açıyla döndürülür; kıvrımlar perdenin
 üst dış köşesine doğru toplanır gibi akar. Sağ kanat CSS'te aynalanır, tek dosya yeter.
 """
@@ -19,15 +18,27 @@ def kaydet(im, ad):
     im.save(IMG / f"{ad}.avif", quality=58)
 
 
-kor = Image.open(IMG / "magaza-koridor-1536.jpg").convert("RGB")
-for w in (700, 1100, 1536):
-    kaydet(kor.resize((w, round(w * kor.height / kor.width)), Image.LANCZOS), f"lookbook-koridor-{w}")
-ch = kor.height
-cw = round(ch * 4 / 5)
-x0 = (kor.width - cw) // 2
-dik = kor.crop((x0, 0, x0 + cw, ch))
-for w in (560, 819):
-    kaydet(dik.resize((w, round(w * 5 / 4)), Image.LANCZOS), f"lookbook-koridor-dikey-{w}")
+# Lookbook dergisi (sahibin isteği: "ürün olsun", sayfaları çevrilen katalog): her sayfa bir ürünün kendi stüdyo
+# çekiminden 3:4 kesim; kesim burada yapılır, CSS'te kırpılmaz.
+def sayfa(yol, fx):
+    im = Image.open(KOK / yol).convert("RGB")
+    W, H = im.size
+    th, tw = H, round(H * 3 / 4)
+    if tw > W:
+        tw, th = W, round(W * 4 / 3)
+    x, y = round((W - tw) * fx), (H - th) // 2
+    return im.crop((x, y, x + tw, y + th))
+
+
+SAYFALAR = [
+    ("src/assets/products/iluma-canta-d-19/photos/01-1402.jpg", 0.42),
+    ("src/assets/products/iluma-i-one-deri-kilif-c-60/photos/01-1402.jpg", 0.55),
+    ("src/assets/products/iluma-i-one-kilif-c-20/photos/01-1122.jpg", 0.5),
+]
+for n, (yol, fx) in enumerate(SAYFALAR, 1):
+    im = sayfa(yol, fx)
+    for w in (420, 840):
+        kaydet(im.resize((w, round(w * 4 / 3)), Image.LANCZOS), f"lookbook-sayfa-{n}-{w}")
 
 kad = Image.open(KOK / "src/assets/kumas/kadife-1774.jpg").convert("RGB")
 ACI = -58
