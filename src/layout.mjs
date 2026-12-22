@@ -16,6 +16,7 @@ export function layout({ root = "", path = "", current = "", title, description,
 <html lang="${site.lang}">
 <head>
 <meta charset="utf-8">
+<script>/* Sayfalar arası geçiş: karşı sayfa geçişe katılmıyorsa tarayıcının iptali sayfa hatası sayılmasın */function vtS(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch&&p.catch(function(){})})}addEventListener("pagereveal",vtS);addEventListener("pageswap",vtS)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
