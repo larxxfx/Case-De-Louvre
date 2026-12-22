@@ -1,7 +1,6 @@
 """Lookbook görseli ve sahne perdesi dokusu (22 Aralık 2026).
 
-Lookbook: sitedeki mağaza koridoru fotoğrafı (magaza-koridor-1536) tek büyük kare olarak; telefonda ortadan 4:5 kesilmiş
-ayrı dosya (koridor simetrik, kesim CSS'te yapılmaz).
+Lookbook: iki ürünün stüdyo çekimi yan yana; telefonda sağ kare ayrı dosya.
 Perde: sitenin kendi kadife fotoğrafı (src/assets/kumas/kadife-1774.jpg) çapraz açıyla döndürülür; kıvrımlar perdenin
 üst dış köşesine doğru toplanır gibi akar. Sağ kanat CSS'te aynalanır, tek dosya yeter.
 """
@@ -19,15 +18,24 @@ def kaydet(im, ad):
     im.save(IMG / f"{ad}.avif", quality=58)
 
 
-kor = Image.open(IMG / "magaza-koridor-1536.jpg").convert("RGB")
-for w in (700, 1100, 1536):
-    kaydet(kor.resize((w, round(w * kor.height / kor.width)), Image.LANCZOS), f"lookbook-koridor-{w}")
-ch = kor.height
-cw = round(ch * 4 / 5)
-x0 = (kor.width - cw) // 2
-dik = kor.crop((x0, 0, x0 + cw, ch))
-for w in (560, 819):
-    kaydet(dik.resize((w, round(w * 5 / 4)), Image.LANCZOS), f"lookbook-koridor-dikey-{w}")
+# Lookbook (sahibin isteği: "ürün olsun"): iki ürünün kendi stüdyo çekimi yan yana (siyah deri çanta ve kırmızı deri kılıf).
+# Telefonda yalnızca sağ kare ayrı dosyadır; kesim CSS'te yapılmaz.
+def yarim(yol, w=816, h=600):
+    im = Image.open(KOK / yol).convert("RGB")
+    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    t = (im.height - h) // 2
+    return im.crop((0, t, w, t + h))
+
+
+sol = yarim("src/assets/products/iluma-canta-d-19/photos/01-1402.jpg")
+sag = yarim("src/assets/products/iluma-i-one-deri-kilif-c-60/photos/01-1402.jpg")
+ikili = Image.new("RGB", (1633, 600), (30, 5, 10))
+ikili.paste(sol, (0, 0))
+ikili.paste(sag, (817, 0))
+for w in (664, 1100, 1633):
+    kaydet(ikili.resize((w, round(w * 600 / 1633)), Image.LANCZOS), f"lookbook-urun-{w}")
+for w in (560, 815):
+    kaydet(sag.resize((w, round(w * 600 / 816)), Image.LANCZOS), f"lookbook-urun-sag-{w}")
 
 kad = Image.open(KOK / "src/assets/kumas/kadife-1774.jpg").convert("RGB")
 ACI = -58
