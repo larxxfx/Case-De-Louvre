@@ -1,5 +1,5 @@
 /* Dokunuş ve his, ana sayfaya özel kısım (dokunus.css ile birlikte). Showroom (.sr) muaf. */
-:where(.muzik,.card__link,.lookbook__kare,.kis-vitrin figure,.c3d__btn,.c3d__tab,.c3d__sepet){transition-property:transform,box-shadow,background-color,border-color,opacity;transition-duration:.32s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+:where(.muzik,.card__link,.lookbook__kare,.kis-vitrin figure){transition-property:transform,box-shadow,background-color,border-color,opacity;transition-duration:.32s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
 .muzik:active{transform:scale(.92);transition-duration:.08s}
 :where(.c3d__btn,.c3d__tab,.c3d__sepet):active{transform:scale(.96);transition-duration:.08s}
 @media (prefers-contrast:more){.btn:not(.sr *),.sepet-yuzen,.muzik{border-color:#f0d49c}}

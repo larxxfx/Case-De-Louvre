@@ -4,7 +4,7 @@
    3) Büyük başlıklarda dar, küçük metinlerde geniş harf aralığı; büyük başlıkta sıkı satır aralığı.
    4) Saydam katmanlar ve azaltılmış hareket/saydamlık tercihleri.
    Showroom (.sr) bu kurallardan muaftır, olduğu gibi kalır. */
-a:not(.sr *),button:not(.sr *),[role="tab"]:not(.sr *),summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body>:not(main) :is(a,button),main>:not(.sr) :is(a,button,[role="tab"],summary){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* 1) Basınca anında, hafif içe göçme; bırakınca yumuşakça geri gelir */
 :where(.btn,.sepet-yuzen,.sepet__kapat,.pcard__sepet):not(.sr *){transition-duration:.32s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
