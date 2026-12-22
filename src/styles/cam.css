@@ -72,3 +72,6 @@ body{font-weight:300}
 :is(.btn,button,[role="tab"],small,[class*="adet"],[class*="count"],[class*="rozet"],[class*="badge"],label,select,input){font-weight:400}
 :is(.brand__name,.cam__marka,.site-footer__brand span){font-family:var(--logo)}
 .brand__name,.cam__marka{font-weight:500}
+:is([class*="price"],[class*="fiyat"]){font-weight:400}
+/* Cormorant'ın eski stil rakamları (8o1) fiyat ve tutarlarda karışık duruyordu: her yerde düz rakam */
+body{font-variant-numeric:lining-nums}
