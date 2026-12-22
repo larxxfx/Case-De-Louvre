@@ -1,0 +1,30 @@
+/* Dokunuş ve his (22 Aralık 2026, Apple Design ilkeleri; sahibin isteği "siteye uygula").
+   1) Tepki dokunuşun ilk anında gelir (basınca, bırakınca değil); 300 ms dokunma gecikmesi yok.
+   2) Açılıp kapanan parçalar aynı yoldan gider ve yarıda tersine çevrilebilir (geçişler o anki değerden başlar).
+   3) Büyük başlıklarda dar, küçük metinlerde geniş harf aralığı; büyük başlıkta sıkı satır aralığı.
+   4) Saydam katmanlar ve azaltılmış hareket/saydamlık tercihleri.
+   Showroom (.sr) bu kurallardan muaftır, olduğu gibi kalır. */
+a,button,[role="tab"],summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* 1) Basınca anında, hafif içe göçme; bırakınca yumuşakça geri gelir */
+:where(.btn,.sepet-yuzen,.sepet__kapat,.pcard__sepet):not(.sr *){transition-duration:.32s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+:where(.btn,.sepet__kapat,.pcard__sepet):not(.sr *):active{transform:scale(.96);transition-duration:.08s}
+.sepet-yuzen:active{transform:scale(.92);transition-duration:.08s}
+.duyuru:active{opacity:.75}
+
+/* 2) Sepet paneli: iOS sayfa eğrisiyle sağdan gelir, sağa gider. Parmakla sağa çekilerek kapatılabilir (sepet.js); çekerken
+   panel parmağa 1:1 eşlik eder, bırakınca hızı ve gidişi hesaba katılarak ya kapanır ya yerine döner. */
+.sepet__panel{transition:transform .5s cubic-bezier(.32,.72,0,1);touch-action:pan-y}
+.sepet__ortu{transition:opacity .5s cubic-bezier(.32,.72,0,1)}
+.sepet.is-cekiliyor .sepet__panel,.sepet.is-cekiliyor .sepet__ortu{transition:none}
+/* 4) Saydamlık: açık katman başka açık katmanın üstüne binmez; tercih edilirse buzlu/düz yüzey */
+@media (prefers-reduced-transparency:reduce){
+  .sepet__ortu{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,1,3,.86)}
+  .site-header .duyuru{background:#22050b}
+}
+/* Azaltılmış hareket: içe göçme yerine yalnızca renk/saydamlık; kayan panel yerine kısa geçiş */
+@media (prefers-reduced-motion:reduce){
+  :where(.btn,.sepet-yuzen,.sepet__kapat,.pcard__sepet):active{transform:none}
+  .sepet__panel{transition:opacity .2s ease;transform:none!important;opacity:0}
+  .sepet.is-acik .sepet__panel{opacity:1}
+}
