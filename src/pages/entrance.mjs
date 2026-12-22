@@ -49,7 +49,7 @@ export function entrancePage({ css, js }) {
     <div class="cephe__metin">
       <h1 id="cephe-title" class="sr-only">CASE DE LUEVRA</h1>
       <p class="sr-only">Lüks Aksesuarların Yeni Adresi</p>
-      <a class="cephe__btn" href="magaza/" data-perde-gecis><span class="cephe__btn-parilti" aria-hidden="true"></span><span class="sr-only">MAĞAZAYA GİR</span></a>
+      <a class="cephe__btn" href="magaza/"><span class="cephe__btn-parilti" aria-hidden="true"></span><span class="sr-only">MAĞAZAYA GİR</span></a>
     </div>
   </div>
   <div class="cephe__kar cephe__kar--uzak" aria-hidden="true"></div>
