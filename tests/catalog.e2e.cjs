@@ -156,6 +156,8 @@ async function productTests(page, base, mobile) {
   await page.locator(".gallery__zoom").first().click();
   ok(await page.locator("[data-lightbox]").evaluate((d) => d.open), "fotoğraf büyütme penceresi açılıyor");
   await page.keyboard.press("Escape");
+  // Kapanış, fotoğrafın geldiği yere dönen kısa bir animasyonla biter (en çok ~0,5 sn)
+  await page.waitForFunction(() => !document.querySelector("[data-lightbox]").open, null, { timeout: 2000 }).catch(() => {});
   ok(!(await page.locator("[data-lightbox]").evaluate((d) => d.open)), "Escape ile kapanıyor");
 
   const spin = page.locator("[data-spin]");

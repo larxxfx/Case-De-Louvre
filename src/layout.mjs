@@ -16,6 +16,7 @@ export function layout({ root = "", path = "", current = "", title, description,
 <html lang="${site.lang}">
 <head>
 <meta charset="utf-8">
+<script>/* Sayfalar arası geçiş: karşı sayfa geçişe katılmıyorsa tarayıcının iptali sayfa hatası sayılmasın */function vtS(e){var v=e.viewTransition;v&&[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch&&p.catch(function(){})})}addEventListener("pagereveal",vtS);addEventListener("pageswap",vtS)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -35,9 +36,9 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="${root}site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="CASE DE LUEVRA">
-${preloadItalic ? '<link rel="preload" href="assets/fonts/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>' : ""}
-<link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+${preloadItalic ? '<link rel="preload" href="assets/fonts/cormorant-garamond-latin-italic.woff2" as="font" type="font/woff2" crossorigin>' : ""}
+<link rel="preload" href="assets/fonts/jost-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 ${!bare && process.env.CDL_KIS_CSS ? `<link rel="stylesheet" href="${process.env.CDL_KIS_CSS}">` : ""}
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>` : ""}

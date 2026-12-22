@@ -107,6 +107,9 @@ const CEK_SRC = `assets/sepet-cek.js?v=${createHash("sha1").update(CEK_JS).diges
 // Lookbook dergisinin sayfa çevirme betiği (assets/lookbook-dergi.js?v=<özet>): yalnızca data-dergi olan sayfaya eklenir.
 const DERGI_JS = minifyJs(await read("scripts/lookbook-dergi.js"));
 const DERGI_SRC = `assets/lookbook-dergi.js?v=${createHash("sha1").update(DERGI_JS).digest("hex").slice(0, 10)}`;
+// 360° görüntüleyici ayrı dosyada (assets/viewer360.js?v=<özet>): yalnızca 360° karesi olan ürün sayfasına eklenir.
+const V360_JS = minifyJs(await read("scripts/viewer360.js"));
+const V360_SRC = `assets/viewer360.js?v=${createHash("sha1").update(V360_JS).digest("hex").slice(0, 10)}`;
 // Cam şerit ve cam menü stili ayrı dosyada (assets/cam.css?v=<özet>): her sayfada aynı, önbellekten gelir, sayfa boyutunu büyütmez.
 const CAM_CSS = minifyCss(await read("styles/cam.css"));
 const CAM_SRC = `assets/cam.css?v=${createHash("sha1").update(CAM_CSS).digest("hex").slice(0, 10)}`;
@@ -118,6 +121,7 @@ const out = async (path, html) => {
   const kok = "../".repeat(path.split("/").filter(Boolean).length);
   if (html.includes("data-kumas=")) html = html.replace("</body>", `<script src="${kok}${KUMAS_SRC}" defer></script>\n</body>`);
   if (/data-sepet[\s>]/.test(html)) html = html.replace("</body>", `<script src="${kok}${CEK_SRC}" defer></script>\n</body>`);
+  if (html.includes("data-spin ")) html = html.replace("</body>", `<script src="${kok}${V360_SRC}" defer></script>\n</body>`);
   if (html.includes("data-cam")) html = html.replace("</head>", `<link rel="stylesheet" href="${kok}${CAM_SRC}">\n</head>`);
   html = html.replace("{{LOOKBOOK_VERI}}", kok + LB_SRC);
   if (html.includes("data-dergi ")) html = html.replace("</body>", `<script src="${kok}${DERGI_SRC}" defer></script>\n</body>`);
@@ -145,6 +149,7 @@ await writeFile(join(DIST, "assets", "sepet-cek.js"), CEK_JS);
 await writeFile(join(DIST, "assets", "lookbook-dergi.js"), DERGI_JS);
 await writeFile(join(DIST, "assets", "lookbook-urunler.json"), LB_JSON);
 await writeFile(join(DIST, "assets", "cam.css"), CAM_CSS);
+await writeFile(join(DIST, "assets", "viewer360.js"), V360_JS);
 // Kumaş sahneleri önizlemesi (/kumas/): önizleme derlemesinde (Workers Builds, main dışı dal) ya da KUMAS=1 ile; canlıya girmez.
 const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
 if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: await css(["tokens", "base", "kumas-gl", "kumas-zemin", "kumas-sahne"]), js: "" }));
@@ -156,7 +161,7 @@ if (SHOWROOM) for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), s
 if (SHOWROOM && SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
 // Deneyim prototipi sahibin ürününe (EXPERIENCE_SLUG) göre kurulu; ürün fotoğraf beklerken üretilmez
 if (DENEYIM && curated.some((p) => p.slug === EXPERIENCE_SLUG)) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
-const productJs = await js(["menu", "gallery", "viewer360", "product-motion", "kargo"]);
+const productJs = await js(["menu", "gallery", "product-motion", "kargo"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
 // Şartlar ve koşullar (/bilgi/): satıcı bilgileri tamamlanana kadar noindex ve site haritası dışında.
@@ -166,7 +171,11 @@ for (const sayfa of YASAL) await out(`bilgi/${sayfa.slug}`, yasalPage({ css: YAS
 if (SATICI_EKSIK.length) problems.push(`Şartlar ve koşullar: satıcı bilgisi eksik (${SATICI_EKSIK.join(", ")}); sayfalar noindex`);
 
 // Cloudflare Pages: 404.html varsa bilinmeyen adresler 404 döner (yoksa ana sayfa 200 ile sunulur).
-await writeFile(join(DIST, "404.html"), notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) }));
+{
+  let h404 = notFoundPage({ css: CATALOG_CSS, js: await js(["menu"]) });
+  if (h404.includes("data-cam")) h404 = h404.replace("</head>", `<link rel="stylesheet" href="/${CAM_SRC}">\n</head>`);
+  await writeFile(join(DIST, "404.html"), h404);
+}
 // Fotoğrafı beklenen (şimdilik gösterilmeyen) ürünlerin eski adresleri 404 yerine katalog sayfasına gider.
 // Geçici (302): ürün yeni fotoğrafıyla döndüğünde adres yeniden kendi sayfasını açar.
 await writeFile(join(DIST, "_redirects"), [...new Set([

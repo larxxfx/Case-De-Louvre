@@ -14,6 +14,20 @@
       cam.toggleAttribute("inert", !acik);
     }).observe(head);
   }
+  // Henüz yüklenmemiş fotoğraflar yüklenince yumuşakça belirir. Showroom ve döner vitrin hariç: orada kartlar sürüklenirken
+  // aynı anda birçok fotoğrafın saydamlık geçişi tableti yavaşlatıyordu. Yüklenemezse görünür kalır.
+  // Döner vitrinli sayfalarda hiç uygulanmaz: vitrin sürüklenirken alttaki ızgaranın fotoğrafları yüklenip aynı anda solarsa
+  // tablette kare kaybı oluyordu.
+  if (!document.querySelector("[data-c3d]")) Array.prototype.forEach.call(document.querySelectorAll('main img[loading="lazy"]'), function (img) {
+    if (img.complete || img.closest(".sr, .c3d, [data-c3d], [data-dergi]")) return;
+    img.classList.add("yuk");
+    function bitti() {
+      img.classList.add("yuk-bitti"); img.classList.remove("yuk");
+      setTimeout(function () { img.classList.remove("yuk-bitti"); }, 700);
+    }
+    img.addEventListener("load", bitti, { once: true });
+    img.addEventListener("error", bitti, { once: true });
+  });
   if (!btns.length || !nav) return;
   function set(open) {
     btns.forEach(function (b) { b.setAttribute("aria-expanded", String(open)); });

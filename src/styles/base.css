@@ -30,9 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .velvet-a,.velvet-b{position:relative;isolation:isolate}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 
-/* Marka yazısı (22 Aralık 2026): Bodoni Moda başlıklar ve büyük harfli etiketler, Jost metin. Optik boyut ekseni yazı
-   boyutuna göre kontrastı ayarlar (font-optical-sizing). Büyük başlıklarda harf aralığı hafifçe daralır, küçük büyük-harf
-   etiketlerde açılır; rakamlar düz (lining) ve fiyatlarda eşit genişlikte. Showroom eski yazılarını korur. */
-.sr{--serif:var(--garamond);--caps:var(--caps-eski)}
+/* Marka yazısı (22 Aralık 2026): başlıklar ve büyük harfli etiketler Cormorant Garamond, metin Jost; ikisi de ince ağırlıkta
+   (ağırlıklar cam.css sonunda). Rakamlar düz (lining) ve fiyatlarda eşit genişlikte. */
 main :is(h1,h2,h3){font-kerning:normal;font-variant-ligatures:common-ligatures}
 :is(.price,.pcard__price,.dergi__fiyat,[class*="fiyat"]){font-variant-numeric:lining-nums tabular-nums}
