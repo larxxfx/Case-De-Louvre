@@ -31,5 +31,14 @@ export function header({ root = "", current = "" } = {}) {
     </a>
   </div>
   ${sepetSeridi()}
+  <div class="cam" data-cam inert>
+    <button class="cam__menu" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="i-open">${icon("menu")}</span><span class="i-close">${icon("close")}</span>
+      <span class="sr-only">Menü</span>
+    </button>
+    <nav class="cam__nav" aria-label="Kısa menü"><ul>${links}</ul></nav>
+    <a class="cam__marka" href="${root}magaza/">${esc(site.brand)}</a>
+    <a class="cam__shop" ${ext(site.shopier.url)}><span class="cam__shop-text">Shopier’de İncele</span>${icon("arrowUpRight")}<span class="sr-only"> (yeni sekmede açılır)</span></a>
+  </div>
 </header>`;
 }

@@ -107,6 +107,9 @@ const CEK_SRC = `assets/sepet-cek.js?v=${createHash("sha1").update(CEK_JS).diges
 // Lookbook dergisinin sayfa çevirme betiği (assets/lookbook-dergi.js?v=<özet>): yalnızca data-dergi olan sayfaya eklenir.
 const DERGI_JS = minifyJs(await read("scripts/lookbook-dergi.js"));
 const DERGI_SRC = `assets/lookbook-dergi.js?v=${createHash("sha1").update(DERGI_JS).digest("hex").slice(0, 10)}`;
+// Cam şerit ve cam menü stili ayrı dosyada (assets/cam.css?v=<özet>): her sayfada aynı, önbellekten gelir, sayfa boyutunu büyütmez.
+const CAM_CSS = minifyCss(await read("styles/cam.css"));
+const CAM_SRC = `assets/cam.css?v=${createHash("sha1").update(CAM_CSS).digest("hex").slice(0, 10)}`;
 // Lookbook dergisinin ürün listesi (assets/lookbook-urunler.json?v=<özet>): sayfaya gömülmez, dergi açılınca okunur.
 const LB_JSON = JSON.stringify(lookbookVeri(products, media));
 const LB_SRC = `assets/lookbook-urunler.json?v=${createHash("sha1").update(LB_JSON).digest("hex").slice(0, 10)}`;
@@ -115,6 +118,7 @@ const out = async (path, html) => {
   const kok = "../".repeat(path.split("/").filter(Boolean).length);
   if (html.includes("data-kumas=")) html = html.replace("</body>", `<script src="${kok}${KUMAS_SRC}" defer></script>\n</body>`);
   if (/data-sepet[\s>]/.test(html)) html = html.replace("</body>", `<script src="${kok}${CEK_SRC}" defer></script>\n</body>`);
+  if (html.includes("data-cam")) html = html.replace("</head>", `<link rel="stylesheet" href="${kok}${CAM_SRC}">\n</head>`);
   html = html.replace("{{LOOKBOOK_VERI}}", kok + LB_SRC);
   if (html.includes("data-dergi ")) html = html.replace("</body>", `<script src="${kok}${DERGI_SRC}" defer></script>\n</body>`);
   html = surumle(html);
@@ -124,7 +128,7 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: "" }));
-await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "carousel", "akis", "isik", "altin-iz", "kargo"]), products, media, butik: BUTIK }));
+await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "carousel", "akis", "derinlik", "isik", "altin-iz", "kargo"]), products, media, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel", "isik", "kargo"]), products, media, butik: BUTIK }));
 if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
@@ -140,6 +144,7 @@ await writeFile(join(DIST, "assets", "kumas-gl.js"), KUMAS_JS);
 await writeFile(join(DIST, "assets", "sepet-cek.js"), CEK_JS);
 await writeFile(join(DIST, "assets", "lookbook-dergi.js"), DERGI_JS);
 await writeFile(join(DIST, "assets", "lookbook-urunler.json"), LB_JSON);
+await writeFile(join(DIST, "assets", "cam.css"), CAM_CSS);
 // Kumaş sahneleri önizlemesi (/kumas/): önizleme derlemesinde (Workers Builds, main dışı dal) ya da KUMAS=1 ile; canlıya girmez.
 const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
 if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: await css(["tokens", "base", "kumas-gl", "kumas-zemin", "kumas-sahne"]), js: "" }));

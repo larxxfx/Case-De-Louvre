@@ -91,6 +91,8 @@
     if (k) k.adet++; else l.push({ slug: v.slug, ad: v.ad, kurus: parseInt(v.kurus, 10), adet: 1, url: guvenli(v.url, "https://www.shopier.com/"), gorsel: guvenli(v.gorsel || "", "https://cdn.shopier.app/") });
     yaz(l); ciz();
     serit.classList.remove("is-zipla"); void serit.offsetWidth; serit.classList.add("is-zipla");
+    // Görsel tepkiyle aynı karede kısa bir titreşim (destekleyen telefonlarda)
+    if (navigator.vibrate && !matchMedia("(prefers-reduced-motion: reduce)").matches) try { navigator.vibrate(8); } catch (e) {}
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-sepet-ekle]");
