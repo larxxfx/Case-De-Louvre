@@ -58,7 +58,7 @@
   function kapat() {
     kok.classList.remove("is-acik"); serit.setAttribute("aria-expanded", "false");
     document.documentElement.classList.remove("sepet-acik");
-    setTimeout(function () { if (!kok.classList.contains("is-acik")) kok.hidden = true; }, 380);
+    setTimeout(function () { if (!kok.classList.contains("is-acik")) kok.hidden = true; }, 520);
     if (onceki && onceki.focus) onceki.focus();
   }
   serit.setAttribute("aria-expanded", "false");

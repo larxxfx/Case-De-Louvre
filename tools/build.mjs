@@ -48,10 +48,10 @@ const withSeason = (names) => (season.aktif && !names.some((n) => n.startsWith("
 const sepetli = (names) => (names.includes("menu") && !names.includes("sepet") ? [...names, "sepet"] : names);
 const js = async (names) => (await Promise.all(withSeason(sepetli(names.filter((n) => n !== "kargo"))).map((n) => read(`scripts/${n}.js`)))).map(minifyJs).join("\n");
 
-const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "sepet", "premium", "butunluk"];
+const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "sepet", "premium", "butunluk", "dokunus"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
-const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "lookbook", "butunluk-ana", "parilti", ...SEASON_CSS]);
+const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "lookbook", "dokunus-ana", "butunluk-ana", "parilti", ...SEASON_CSS]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", "parilti", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
@@ -100,9 +100,14 @@ const pages = [];
 // sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez. Yalnızca data-kumas içeren sayfalara eklenir.
 const KUMAS_JS = minifyJs(await read("scripts/kumas-gl.js"));
 const KUMAS_SRC = `assets/kumas-gl.js?v=${createHash("sha1").update(KUMAS_JS).digest("hex").slice(0, 10)}`;
+// Sepeti parmakla çekip kapatma da ayrı dosyada (assets/sepet-cek.js?v=<özet>); yalnızca sepet paneli olan sayfalara eklenir.
+const CEK_JS = minifyJs(await read("scripts/sepet-cek.js"));
+const CEK_SRC = `assets/sepet-cek.js?v=${createHash("sha1").update(CEK_JS).digest("hex").slice(0, 10)}`;
 const out = async (path, html) => {
   await mkdir(join(DIST, path), { recursive: true });
-  if (html.includes("data-kumas=")) html = html.replace("</body>", `<script src="${"../".repeat(path.split("/").filter(Boolean).length)}${KUMAS_SRC}" defer></script>\n</body>`);
+  const kok = "../".repeat(path.split("/").filter(Boolean).length);
+  if (html.includes("data-kumas=")) html = html.replace("</body>", `<script src="${kok}${KUMAS_SRC}" defer></script>\n</body>`);
+  if (/data-sepet[\s>]/.test(html)) html = html.replace("</body>", `<script src="${kok}${CEK_SRC}" defer></script>\n</body>`);
   html = surumle(html);
   await writeFile(join(DIST, path, "index.html"), html);
   pages.push({ path, kb: Buffer.byteLength(html) / 1024 });
@@ -110,7 +115,7 @@ const out = async (path, html) => {
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
 await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: "" }));
-await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "carousel", "akis", "isik", "altin-iz", "muzik", "kargo"]), products, media, butik: BUTIK }));
+await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "carousel", "akis", "isik", "altin-iz", "kargo"]), products, media, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel", "isik", "kargo"]), products, media, butik: BUTIK }));
 if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
@@ -123,6 +128,7 @@ const SHOWROOM = process.env.SHOWROOM === "1";
 if (SHOWROOM) await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
 await cp(join(SRC, "assets", "kumas"), join(DIST, "assets", "kumas"), { recursive: true });
 await writeFile(join(DIST, "assets", "kumas-gl.js"), KUMAS_JS);
+await writeFile(join(DIST, "assets", "sepet-cek.js"), CEK_JS);
 // Kumaş sahneleri önizlemesi (/kumas/): önizleme derlemesinde (Workers Builds, main dışı dal) ya da KUMAS=1 ile; canlıya girmez.
 const ONIZLEME = process.env.WORKERS_CI === "1" && !!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main";
 if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: await css(["tokens", "base", "kumas-gl", "kumas-zemin", "kumas-sahne"]), js: "" }));
