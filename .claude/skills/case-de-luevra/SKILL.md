@@ -30,6 +30,7 @@ Bu site gerçek ürün satan bir markanın yüzü; bir hata müşteriyi yanlış
 | Tarayıcı doğrulama | webapp-testing | + projenin kendi testleri; `with_server.py --server "exec python3 -m http.server …"` (exec olmadan sunucu sahipsiz kalır, sonraki çalıştırma boş yanıt alır) |
 | Animasyon / 3D | gsap-*, threejs-* | yalnızca gerekçeli, dist ağırlığı ölçülerek |
 | Denetim raporu | design-intelligence | salt okunur |
+| Güvensiz varsayılan taraması | insecure-defaults | Trail of Bits, CC BY-SA 4.0; `references/*.md` ölçütleriyle, bulguyu kullanıldığı yere kadar izle |
 
 Bir beceri çalışmazsa bunu söyle; çalışmış gibi raporlama.
 
