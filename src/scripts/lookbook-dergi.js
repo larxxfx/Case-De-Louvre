@@ -120,14 +120,21 @@
   }
 
   // Ürün listesi ayrı dosyadan gelir; gelene kadar yalnızca kapak vardır
+  // Dergi ekrana yaklaşınca okunur; sayfanın açılışında ve başka bölümler kaydırılırken iş yapılmaz
   var veri = sahne.getAttribute("data-dergi-veri");
-  if (veri && n) {
-    var url = new URL(veri, location.href);
+  function oku() {
+    if (!veri || !n) return;
+    var url = new URL(veri, location.href); veri = null;
     kok = new URL("../", url).href;
     fetch(url.href).then(function (r) { return r.json(); }).then(function (d) {
-      U = d; n = d.length; onYukle(0); yazSayac();
+      U = d; n = d.length; yazSayac();
+      (window.requestIdleCallback || setTimeout)(function () { onYukle(cur); });
     }).catch(function () { n = 0; yazSayac(); });
   }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); oku(); } }, { rootMargin: "0px 0px 120px 0px" });
+    io.observe(sahne);
+  } else oku();
 
   if (ileri) ileri.addEventListener("click", function () { if (U.length) sonraki(0); });
   if (geri) geri.addEventListener("click", function () { onceki(0); });
