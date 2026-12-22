@@ -60,3 +60,5 @@
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .yuk{opacity:1}
 }
+/* Vitrin sürüklenirken cam şeridin bulanıklığı durur (arkasındaki hareket her karede yeniden bulanıklaştırılmasın; iPad akıcı kalsın) */
+html.c3d-hareket .cam{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(30,4,10,.92)}
