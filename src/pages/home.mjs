@@ -1,3 +1,4 @@
+import { lookbookSection } from "../components/lookbook.mjs";
 import { site, products as homeCards } from "../data/site.mjs";
 import { layout } from "../layout.mjs";
 import { heroVitrin } from "../components/hero.mjs";
@@ -8,7 +9,6 @@ const HERO_URUNLER = ["iluma-i-koyu-kahve-gravur-ayicik-kilif-ve-kutu-seti", "i-
 const HERO_ESKI = ["iluma-yilan-desenli-deri-kilif-b-4", "iluma-prime-kilif-a-13", "iluma-one-parlak-kilif-c-51"];
 import { season } from "../data/season.mjs";
 import { seasonCampaignSection } from "../components/season-campaign.mjs";
-import { hediyePaketiSection } from "../components/hediye-paketi.mjs";
 import { presentationSection } from "../components/presentation.mjs";
 import { kupDeko, kupCarousel } from "../components/season-deco.mjs";
 import { collectionsSection } from "../components/collections.mjs";
@@ -59,11 +59,12 @@ ${season.aktif ? kupDeko() : ""}  <div class="container">
   </div>
 </section>
 ${seasonCampaignSection()}
-${hediyePaketiSection()}
+${lookbookSection()}
 ${collectionsSection({ products, media })}
 ${presentationSection()}
 ${orderStepsSection()}
-${shopierBannerSection({ products, media })}`,
+${shopierBannerSection({ products, media })}
+<button class="muzik" type="button" data-muzik aria-pressed="false" aria-label="Piyano müziği">${icon("music")}<span class="muzik__dalga" aria-hidden="true"></span></button>`,
   });
   // Sayfa /magaza/ altında: ürün ve butik bağlantıları köke göre (../urunler/...)
   return html.replace(/href="(urunler\/|butik\/)/g, 'href="../$1');

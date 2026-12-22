@@ -51,7 +51,7 @@ const js = async (names) => (await Promise.all(withSeason(sepetli(names.filter((
 const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "sepet", "premium", "butunluk"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
-const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "butunluk-ana", "parilti", "hediye", ...SEASON_CSS]);
+const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "lookbook", "butunluk-ana", "parilti", ...SEASON_CSS]);
 const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", "parilti", ...SEASON_CSS]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
 const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
@@ -109,8 +109,8 @@ const out = async (path, html) => {
 };
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
-await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: minifyJs(await read("scripts/giris-kapi.js")) }));
-await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "carousel", "akis", "isik", "kargo"]), products, media, butik: BUTIK }));
+await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: "" }));
+await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "carousel", "akis", "isik", "altin-iz", "muzik", "kargo"]), products, media, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel", "isik", "kargo"]), products, media, butik: BUTIK }));
 if (BUTIK) {
   await cp(join(SRC, "assets", "vendor"), join(DIST, "assets", "vendor"), { recursive: true });
