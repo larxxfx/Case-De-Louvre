@@ -24,7 +24,6 @@ export function shopierBannerSection() {
       <div class="promo__vitrin">${gorsel}<span class="promo__isik" aria-hidden="true"></span></div>
       <div class="promo__content">
         ${monogram("promo__mono")}
-        <p class="promo__ust">CASE DE LUEVRA · SHOPIER</p>
         <h2 class="promo__title" id="promo-title"><span>${esc(banner.title)}</span></h2>
         <p class="promo__ayrac" aria-hidden="true"><i></i>${icon("fleur")}<i></i></p>
         <p class="promo__text">${esc(banner.text)}</p>

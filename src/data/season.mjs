@@ -13,7 +13,7 @@ export const season = {
   kampanya: {
     // 21 Aralık 2026: hero ile aynı başlık ve düğme yazısı tekrar etmesin diye üst etiket ve düğme yazısı değişti.
     // 21 Aralık 2026 (Emir'in "Kış Koleksiyonu · Yılbaşı'na Özel" bant örneği): başlık karlı pencere sahnesinin üstünde.
-    eyebrow: "KIŞ KOLEKSİYONU",
+    eyebrow: "Kış koleksiyonu",
     title: "Yılbaşı’na Özel",
     text: "Zamansız detaylar, kışın zarafetiyle buluşuyor.",
     cta: { label: "Koleksiyonu Keşfet", href: "urunler/" },
