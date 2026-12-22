@@ -13,7 +13,7 @@
 .lookbook__baslik{margin:10px 0 14px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1.1;color:#f1e3c8}
 .lookbook__hikaye p{margin:0;font-family:var(--serif);font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:rgba(241,227,200,.86)}
 .lookbook__hikaye p+p{margin-top:4px}
-@media (max-width:700px){.lookbook__foto img{aspect-ratio:4/3;object-position:62% 50%}.lookbook__kare{padding:7px}.lookbook__ust{font-size:10.5px;letter-spacing:.26em}}
+@media (max-width:700px){.lookbook__foto img{aspect-ratio:812/600;object-position:100% 50%}.lookbook__kare{padding:7px}.lookbook__ust{font-size:10.5px;letter-spacing:.26em}}
 
 /* Piyano müziği düğmesi (muzik.js): sepet düğmesinin solunda, kapalı başlar */
 .muzik{position:fixed;z-index:150;right:calc(max(16px,env(safe-area-inset-right)) + 86px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 13px);

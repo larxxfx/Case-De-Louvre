@@ -110,5 +110,6 @@ html.sepet-acik .sepet-yuzen{visibility:hidden}
 @media (max-width:600px){.site-header .duyuru{height:32px;padding:0 14px;gap:7px;font-size:10px;letter-spacing:.14em;justify-content:center}
   .site-header .duyuru::before,.site-header .duyuru::after{width:10px}
   .site-header .duyuru .duyuru__ikon{width:15px;height:15px}}
-@media (max-width:360px){.site-header .duyuru{font-size:9.2px;letter-spacing:.1em;padding:0 10px}.site-header .duyuru::before,.site-header .duyuru::after{display:none}}
+@media (max-width:440px){.site-header .duyuru{font-size:9.4px;letter-spacing:.08em;padding:0 12px;gap:6px}.site-header .duyuru::before,.site-header .duyuru::after{display:none}}
+@media (max-width:350px){.site-header .duyuru{font-size:8.6px;letter-spacing:.04em;padding:0 10px}}
 @media (prefers-reduced-motion:reduce){.duyuru__parilti{display:none}}
