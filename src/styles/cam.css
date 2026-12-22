@@ -1,0 +1,47 @@
+/* Cam katmanlar (22 Aralık 2026, sahibin isteği "tam kapasite Apple Design").
+   Kaydırınca üstte ince, buzlu cam bir şerit belirir: içerik altından akar, alt kenarda çizgi yerine yumuşak bir kenar solması var.
+   Aynı yoldan gelir, aynı yoldan gider; geçiş o anki değerden başladığı için yarıda tersine dönebilir.
+   Telefon menüsü de aynı cam malzemeden: menü düğmesinin olduğu köşeden açılır, bağlantılar sırayla yerine oturur. */
+.cam{position:fixed;inset:0 0 auto 0;z-index:30;height:calc(58px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0;display:grid;grid-template-columns:auto 1fr auto;column-gap:24px;align-items:center;color:var(--cream);background:rgba(30,4,10,.58);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,236,206,.08);transform:translateY(-104%);transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s .5s;visibility:hidden}
+.cam::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;background:linear-gradient(rgba(30,4,10,.32),transparent)}
+.cam.is-acik{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s}
+.cam__nav{grid-column:2;grid-row:1;justify-self:center}
+.cam__nav ul{display:flex;gap:clamp(16px,2.4vw,34px)}
+.cam__nav a{font-size:14px;letter-spacing:.02em;opacity:.86;transition:opacity .2s}
+.cam__nav a:hover,.cam__nav a[aria-current]{opacity:1}
+.cam__marka{grid-column:1;grid-row:1;font-family:var(--caps);font-size:15px;font-weight:500;letter-spacing:.32em;margin-right:-.32em;color:#E9D7B8;white-space:nowrap}
+.cam__shop{grid-column:3;grid-row:1;justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid rgba(216,178,122,.5);border-radius:999px;font-size:13px;color:var(--cream)}
+.cam__menu{display:none}
+.cam :is(a,button):active{opacity:.6;transition-duration:.06s}
+@media (max-width:900px){
+  .cam{height:calc(52px + env(safe-area-inset-top));grid-template-columns:1fr auto 1fr}
+  .cam__marka{grid-column:2;justify-self:center}
+  .cam__nav{display:none}
+  .cam__menu{display:inline-grid;place-items:center;grid-column:1;width:44px;height:44px;margin-left:-10px;font-size:22px;color:var(--cream)}
+  .cam__marka{font-size:13px;letter-spacing:.24em;margin-right:-.24em}
+  .cam__shop{width:40px;min-height:40px;padding:0;justify-content:center}
+  .cam__shop-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .menu-open .cam{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .menu-open .cam::after{opacity:0}
+  .js .site-nav{background:rgba(24,3,8,.7);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);transform-origin:24px 24px;transform:scale(.98);transition:opacity .38s cubic-bezier(.32,.72,0,1),transform .5s cubic-bezier(.32,.72,0,1),visibility 0s .5s}
+  .js.menu-open .site-nav{transform:none;transition:opacity .38s cubic-bezier(.32,.72,0,1),transform .5s cubic-bezier(.32,.72,0,1),visibility 0s}
+  .js .site-nav li{opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .5s cubic-bezier(.32,.72,0,1)}
+  .js.menu-open .site-nav li{opacity:1;transform:none}
+  .js.menu-open .site-nav li:nth-child(2){transition-delay:.04s}
+  .js.menu-open .site-nav li:nth-child(3){transition-delay:.08s}
+  .js.menu-open .site-nav li:nth-child(4){transition-delay:.12s}
+  .js.menu-open .site-nav li:nth-child(5){transition-delay:.16s}
+}
+/* Sepet paneli: kalın, koyu cam; arkasındaki sayfa geri çekilip kararır */
+.sepet__panel{background:radial-gradient(120% 60% at 100% 0,rgba(140,30,48,.3),transparent 60%),rgba(28,4,10,.86);-webkit-backdrop-filter:blur(30px) saturate(150%);backdrop-filter:blur(30px) saturate(150%)}
+@media (prefers-reduced-transparency:reduce){
+  .cam,.sepet__panel{background:#1e040a;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .js .site-nav{background:#1a0307;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){.cam{background:#1e040a;box-shadow:inset 0 -1px 0 #d8b27a}}
+@media (prefers-reduced-motion:reduce){
+  .cam,.cam.is-acik{transform:none;opacity:0;transition:opacity .2s ease,visibility 0s .2s}
+  .cam.is-acik{opacity:1;transition:opacity .2s ease,visibility 0s}
+  .js .site-nav,.js .site-nav li{transform:none!important;transition:opacity .2s ease,visibility 0s .2s}
+  .js.menu-open .site-nav,.js.menu-open .site-nav li{transition:opacity .2s ease,visibility 0s}
+}

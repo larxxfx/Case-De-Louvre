@@ -12,3 +12,8 @@
 .sepet__baslik{letter-spacing:.005em}
 .lookbook__hikaye p,.collections p,.about p,.order p{letter-spacing:.003em}
 
+/* Koleksiyon kartlarında derinlik (derinlik.js): kart imleci izleyerek eğilir, cam bir parıltı imlecin olduğu yere kayar */
+.card__link::after{content:"";display:block;position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(60% 60% at var(--isik-x,50%) var(--isik-y,0%),rgba(255,236,206,.14),transparent 70%);opacity:0;transition:opacity .4s ease}
+.card__link.is-derin::after{opacity:1}
+.card__link.is-derin{box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.card__link.is-yay{transition-property:box-shadow,border-color,background-color}
