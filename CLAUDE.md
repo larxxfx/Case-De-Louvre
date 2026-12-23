@@ -63,3 +63,12 @@ Read AI_TOOLKIT.md before design/frontend tasks. This project's approved brand, 
 - For every motion/3D change, check mobile/iPad fallbacks, reduced motion, accessibility and performance. Use only specialists relevant to the task.
 
 - `cook` ([Leonxlnx/cook](https://github.com/Leonxlnx/cook) `5e321f1`, MIT, `.claude/skills/LICENSE-cook`) runs only when Emir types `/cook` (`disable-model-invocation: true` was added to its front matter; nothing else changed). It is not in the use-without-asking list: it runs for hours and uses limits fast, so never start or suggest it on your own. Approval rules for publishing, merging and deployment still apply while it runs.
+
+## Video tools (added 2026-12-23)
+Sources and licences are in `AI_TOOLKIT.md`. Use them without asking when the work fits, except graphify and caveman, which run only when Emir types them.
+- Superpowers flow: for a new feature or a large change, `brainstorming` → `writing-plans` → `test-driven-development` → `executing-plans` → `requesting-code-review` → `verification-before-completion`; for bugs, `systematic-debugging`. Skip the flow for small edits. Use `subagent-driven-development` only when the work really splits into parallel parts; subagents are not required. Check finished work once with `npm run check`.
+- `ponytail`: before writing code, look for code in the project that already does the job and reuse it; add no unrequested features, options or abstractions. `ponytail-review` finds bloat and duplication.
+- `graphify`: dependency graph of the project files. Runs only on `/graphify`, because it installs the `graphifyy` Python package and takes a while on a large repo. If `graphify-out/` exists, answer "what does X depend on" questions from its `GRAPH_REPORT.md` and `graph.json` first.
+- `caveman`: on only after `/caveman`, off with "stop caveman" or "normal mode". When off, replies stay in full sentences as usual.
+- Working rules (Karpathy): think first, state assumptions, ask when unclear; pick the simplest solution; touch only the lines the task needs; write the success check up front and verify it with a test or check command. Details in the `andrej-karpathy-skills` plugin (`.claude/settings.json`).
+- These tools do not change the approval rules (merge, deploy, publish, payment, deletion).
