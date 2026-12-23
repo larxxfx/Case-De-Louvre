@@ -94,3 +94,13 @@ These are copied unchanged into `.claude/skills/` so every project has the same 
 ## Cook (added 2026-12-22, manual only)
 
 - cook: [Leonxlnx/cook](https://github.com/Leonxlnx/cook) at `5e321f1` (2026-12-19), MIT (`.claude/skills/LICENSE-cook`). Loops build, render, compare against reference images and fix until a numeric bar is met. Only change: `disable-model-invocation: true` in its front matter, so it runs only on `/cook`. Runs for many hours and uses limits fast; `scripts/side-by-side.mjs` only runs local ffmpeg. Same author as Taste Skill. Its own publishing permissions never override this project's approval rules.
+
+## Video tools (added 2026-12-23)
+
+- brainstorming, writing-plans, executing-plans, subagent-driven-development, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review: [obra/superpowers](https://github.com/obra/superpowers) `skills/` at `522986d` (2026-12-22), MIT (`.claude/skills/LICENSE-superpowers`). Copied without the plugin's session-start hook. `superpowers:<name>` references point to the skill of that name here; missing ones are skipped.
+- graphify: [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) `skills/graphify` at `2229fd5` (2026-12-20), Apache-2.0 with older MIT contributions (`.claude/skills/LICENSE-graphify`). Installs the `graphifyy` PyPI package on first run; the code graph is local and free, docs and images use the session model. Output goes to `graphify-out/`. The paid Graphify Cloud offer is not used.
+- caveman: [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) `skills/caveman` at `95227c7` (2026-12-23), Apache-2.0 with older MIT contributions (`.claude/skills/LICENSE-caveman`).
+- ponytail, ponytail-review: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) `skills/` at `c018488` (2026-12-14), MIT (`.claude/skills/LICENSE-ponytail`).
+- andrej-karpathy-skills: enabled as a plugin from [larxxfx/andrej-karpathy-skills](https://github.com/larxxfx/andrej-karpathy-skills) pinned at `2c60614`. The source repo has no licence, so its text is not copied.
+- Only skill files were taken: no hooks, no graphify MCP server, no ponytail task board or webhook. The only edit is `disable-model-invocation: true` in the graphify and caveman front matter, so they run only on `/graphify` and `/caveman`.
+- claude-mem was not installed: it needs hooks on every tool call, a background local server and extra model usage for summaries, and its database is wiped with each cloud session. Waiting for Emir's decision.
