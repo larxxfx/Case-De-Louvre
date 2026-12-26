@@ -19,7 +19,7 @@ export const site = {
   // Marka sahibi 9 Aralık 2026'da doğruladı (paylaşım bağlantısındaki izleme parametresi atıldı).
   instagram: { handle: "casedeluevra", url: "https://www.instagram.com/casedeluevra/" },
   // İletişim e-postası (marka sahibi verdi, 10 Aralık 2026).
-  email: "casedelouvre@gmail.com",
+  email: "casedeluevra@gmail.com",
   shopier: { label: "shopier.com", url: SHOPIER_STORE },
   themeColor: "#190307",
 };

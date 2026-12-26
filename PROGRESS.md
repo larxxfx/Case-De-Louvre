@@ -114,7 +114,7 @@
 - Görseller: ambalaj görselinde (sunum-genis, sunum-kutu) kutu kapağı, iç kapak ve sertifikadaki yazılar CASE DE LUEVRA; iç kapaktaki ve sertifikanın altındaki Louvre piramidi/saray çizimi kaldırıldı. Kış kampanyası "elde" görselindeki filigran CASE DE LUEVRA. Ürün fotoğraflarına dokunulmadı. CL monogramı (favicon, kaide, mühür) aynı kaldı.
 - Yeni logo: `design/brand/` (altın, bordo zeminli, koyu; SVG yazı yol olarak, PNG 2x).
 - `tools/check.mjs` artık derlenmiş sayfalarda eski marka adını arar (gerçek dış adresler hariç).
-- Değişmeyenler (sahibin kararı gerekir): casedelouvre.com alan adı, Instagram @casedelouvre, casedelouvre@gmail.com, Shopier mağaza adresi, Cloudflare Worker adı.
+- Değişmeyenler (sahibin kararı gerekir): casedelouvre.com alan adı, Shopier mağaza adresi, Cloudflare Worker adı.
 - Testler: check, npm test, entrance, showcase, carousel, season, viewer360 perf, boutique, kalite kapısı geçti.
 
 ## 21 Aralık 2026 · Mağaza yenileme: giriş görselleri, üçlü vitrin, kumaş uyumu, kargo çubuğu
@@ -125,3 +125,5 @@
 - Koleksiyonlar: Aksesuarlar kartı eklendi (kart toplamı = ürün sayısı, 91). Yılbaşı bölümünün üst etiketi ve düğmesi hero ile tekrar etmesin diye değişti. Sipariş adım numaraları ekran okuyucuda tekrar okunmuyor; "yeni sekmede açılır" notlarından önce boşluk.
 - Ücretsiz kargo: ürün sayfasında fiyata göre not ("Bu ürüne X TL daha eklerseniz…"), fiyatı doğrulanmış ürünlerde "Seçimlerime ekle" ve alt kısımda eşiğe kalan tutarı gösteren çubuk (`kargo-bar.mjs`, `kargo.js`; localStorage). Fiyatlar henüz yok, bu yüzden şu an yalnızca genel not görünür. Kargo ücretinin gerçekten sıfırlanması Shopier ayarıdır.
 - Açık: shopier.com/casedelouvre "Dükkan sayfası aktif değil" (21 Aralık 2026) — Shopier bağlantıları bu sayfaya gidiyor. Fiyat, teslimat süresi, iade ve ödeme bilgisi sahipten bekleniyor.
+
+- 26 Aralık 2026: sitedeki iletişim e-postası sahibin isteğiyle casedeluevra@gmail.com oldu (altbilgi ve şartlar sayfaları).

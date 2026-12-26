@@ -8,7 +8,7 @@ description: "Project rules for the CASE DE LUEVRA website (repo Case-De-Louvre)
 Bu site gerçek ürün satan bir markanın yüzü; bir hata müşteriyi yanlış ürüne ya da yanlış fiyata götürür, bu yüzden "doğru" her zaman "etkileyici"den önce gelir.
 
 ## Kimlik (değişmez)
-- Ad: **CASE DE LUEVRA**. Depo adı `Case-De-Louvre` tarihsel; sitede eski ad görünmez (`tools/check.mjs` denetler). Alan adı, Instagram, e-posta ve Shopier mağaza adresi sahip değiştirene kadar `casedelouvre` kalır.
+- Ad: **CASE DE LUEVRA**. Depo adı `Case-De-Louvre` tarihsel; sitede eski ad görünmez (`tools/check.mjs` denetler). Alan adı ve Shopier mağaza adresi sahip değiştirene kadar `casedelouvre` kalır. Instagram `casedeluevra` (21 Aralık 2026), iletişim e-postası `casedeluevra@gmail.com` (26 Aralık 2026, sahibin isteği).
 - Görsel dil: derin bordo kadife, mermer, ölçülü şampanya altını, editoryal serif başlık, okunaklı sans gövde. Token'lar: `design/dna/case-de-luevra.design-dna.json`, `src/styles/tokens.css`.
 - Yok: yeni gradient/glow/blur süsü, çizgi film, gereksiz 3D ikon, QR kod, Louvre/müze göndermesi, başka markanın deseni.
 
