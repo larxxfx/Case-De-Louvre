@@ -23,11 +23,12 @@ main>.hv>.kz{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--er
 .yb-bant__sahne{-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 main .ambalaj__gorsel img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 
-/* 3. Model seçici: geniş ekranda dört model ortada, sabit bir sıra (kaydırma ve oklar yalnızca dar ekranda) */
+/* 3. Model seçici: en çok dört model varsa (bugünkü Shopier kataloğu) geniş ekranda hepsi ortada, sabit bir sıra; daha
+   çok modelde ve dar ekranda ortalayan kaydırmalı şerit ve oklar olduğu gibi kalır */
 @media (min-width:900px){
-  main .c3d__models{max-width:none;justify-content:center}
-  main .c3d__tabs{flex:0 1 auto;overflow:visible;padding:10px 0 14px;justify-content:center;scroll-snap-type:none;cursor:default}
-  main .c3d__mbtn{display:none}
+  main .c3d__models:has(.c3d__tabs:not(:has(>:nth-child(5)))){max-width:none;justify-content:center}
+  main .c3d__tabs:not(:has(>:nth-child(5))){flex:0 1 auto;overflow:visible;padding:10px 0 14px;justify-content:center;scroll-snap-type:none;cursor:default}
+  main .c3d__models:has(.c3d__tabs:not(:has(>:nth-child(5)))) .c3d__mbtn{display:none}
 }
 
 /* 4. Lookbook başlığı: etiket ve bölüm seçicisi aynı eksende; seçici kapsül düğmeler yerine ince altın çizgili yazı */
