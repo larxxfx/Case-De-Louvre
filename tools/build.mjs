@@ -52,10 +52,10 @@ const js = async (names) => (await Promise.all(withSeason(sepetli(names.filter((
 const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "sepet", "premium", "butunluk", "dokunus"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
-const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "lookbook", "dokunus-ana", "butunluk-ana", "parilti", ...SEASON_CSS]);
-const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", "parilti", ...SEASON_CSS]);
+const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "lookbook", "dokunus-ana", "butunluk-ana", "parilti", ...SEASON_CSS, "ritim"]);
+const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", "parilti", ...SEASON_CSS, "ritim"]);
 const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
-const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS]);
+const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS, "ritim"]);
 
 // Ürün medyası (fotoğraflar, 360° kareler) klasörlerden okunur.
 // Shopier ürünleri: tek fotoğraf, Shopier'in görsel sunucusundan (remote). Boyut bilinmez; kadrajlar CSS ile kare tutulur.
@@ -172,7 +172,7 @@ const productJs = await js(["menu", "gallery", "product-motion", "kargo"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
 // Şartlar ve koşullar (/bilgi/): satıcı bilgileri tamamlanana kadar noindex ve site haritası dışında.
-const YASAL_CSS = await css([...BASE, "catalog", "yasal"]), YASAL_JS = await js(["menu", "kargo"]);
+const YASAL_CSS = await css([...BASE, "catalog", "yasal", "ritim"]), YASAL_JS = await js(["menu", "kargo"]);
 await out("bilgi", yasalDizinPage({ css: YASAL_CSS, js: YASAL_JS }));
 for (const sayfa of YASAL) await out(`bilgi/${sayfa.slug}`, yasalPage({ css: YASAL_CSS, js: YASAL_JS, sayfa }));
 if (SATICI_EKSIK.length) problems.push(`Şartlar ve koşullar: satıcı bilgisi eksik (${SATICI_EKSIK.join(", ")}); sayfalar noindex`);
