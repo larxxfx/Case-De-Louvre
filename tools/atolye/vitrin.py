@@ -21,7 +21,7 @@ kesim, cikti = sys.argv[1], sys.argv[2]
 BOY = int(sys.argv[3]) if len(sys.argv) > 3 else 600
 ORNEK = int(sys.argv[4]) if len(sys.argv) > 4 else 48
 ELEV, LENS, MESAFE = math.radians(26), 70, 0.62
-HEDEF_G, HEDEF_Y = 0.60, 0.72
+HEDEF_G, HEDEF_Y = 0.78, 0.76
 ZEMIN = sys.argv[5] if len(sys.argv) > 5 else "#BFB2A0"            # ürün kadrajın %64'ü genişlikte, alt ucu yüksekliğin %70'inde
 
 s.temiz_sahne()
@@ -43,8 +43,8 @@ iw, ih = img.size
 a = np.array(img.pixels[:], dtype=np.float32).reshape(ih, iw, 4)[::-1, :, 3]   # üst satır 0
 gx = HEDEF_G * BOY / iw
 kh = ih * gx
-if kh > 0.58 * BOY:
-    gx *= 0.58 * BOY / kh; kh = ih * gx
+if kh > 0.70 * BOY:
+    gx *= 0.70 * BOY / kh; kh = ih * gx
 kw = iw * gx
 x0 = (BOY - kw) / 2
 y1 = HEDEF_Y * BOY + (kh * 0.08)           # kesimin alt kenarı
@@ -154,8 +154,7 @@ def alan(ad, konum, boy, guc, renk_hex, hedef=(0, 0.02, 0.02), en=None):
     d.energy = guc; d.color = s.renk(renk_hex)[:3]
     o = bpy.data.objects.new(ad, d); o.location = konum; sc.collection.objects.link(o); s._bak(o, hedef); return o
 alan("Ana", (-0.22, -0.26, 0.46), .22, 1.3, "#FFF1E0")
-alan("Tepe", (0.02, 0.02, 0.36), .16, 0.6, "#FFF4EA")
-alan("Kenar", (0.34, 0.32, 0.20), .08, 0.7, "#FFCF8A", en=.40)
+alan("Tepe", (0.0, 0.02, 0.22), .07, 1.1, "#FFF4EA")
 sp = bpy.data.lights.new("Havuz", "SPOT"); sp.energy = 34; sp.spot_size = math.radians(30); sp.spot_blend = 1.0
 sp.color = s.renk("#FFD8A8")[:3]; sp.shadow_soft_size = .10
 so = bpy.data.objects.new("Havuz", sp); so.location = (-0.18, -0.20, 0.70); sc.collection.objects.link(so); s._bak(so, (0.02, 0.06, 0.03))

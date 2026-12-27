@@ -10,10 +10,10 @@ fotoğrafından zemini ayrılmış kesim (`design/kesim/<slug>.png`) olduğu gib
 
 ```bash
 python3 -m venv ~/bpy-ortam && ~/bpy-ortam/bin/pip install bpy numpy pillow
-~/bpy-ortam/bin/python -I tools/atolye/vitrin.py design/kesim/<slug>.png /tmp/atolye/<slug> 1080 64
+~/bpy-ortam/bin/python -I tools/atolye/vitrin.py design/kesim/<slug>.png /tmp/atolye/<slug> 1000 48
 python3 -I tools/atolye/birlestir.py design/kesim/<slug>.png /tmp/atolye/<slug> incoming/atolye/<slug>/01.jpg
 python3 tools/prepare_products.py --src incoming/atolye --widths 1000,600 <slug>
 ```
 
 Bir ürünün hazır görseli `src/assets/products/<slug>/photos` altındaysa site onu kullanır (tools/build.mjs: shopierMedia);
-yoksa Shopier'deki fotoğraf gösterilir. Ürün başına yaklaşık 90 saniye sürer (1080 px, 64 örnek).
+yoksa Shopier'deki fotoğraf gösterilir. Ürün başına yaklaşık 90 saniye sürer (1000 px, 48 örnek).
