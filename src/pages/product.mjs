@@ -18,7 +18,7 @@ export function productPage({ css, js, product: p, products, media }) {
   const first = ["iluma-prime", "iluma-one", "iluma"].includes(c.id);
   const facts = [
     ["Koleksiyon", c.label],
-    ["Uyumlu cihaz", p.device || c.device],
+    p.device || c.id !== "aksesuar" ? ["Uyumlu cihaz", p.device || c.device] : null,
     p.source === "iqase" ? ["Uyumluluk", first ? "Tedarikçi ürün adına göre 1. nesil ILUMA içindir; ILUMA i modellerine uyumu doğrulanmadı." : "Tedarikçi ürün adına göre."] : null,
     p.materials ? ["Malzeme", p.materials] : null,
     ["Stok", p.stock === "in" ? "Stokta" : p.stock === "out" ? "Tükendi" : notListed(p) ? "Shopier’e henüz eklenmedi" : "Güncel stok Shopier’de"],
@@ -26,7 +26,7 @@ export function productPage({ css, js, product: p, products, media }) {
   const desc =
     p.description ||
     (p.source === "shopier"
-      ? `${p.name}: ${c.device} için CASE DE LUEVRA kılıfı. Siparişinizi Shopier'deki ürün sayfasından güvenle verebilirsiniz.`
+      ? `${c.id === "aksesuar" ? "CASE DE LUEVRA aksesuar koleksiyonundan." : `${p.device || c.device} ile uyumlu kılıf.`} Sipariş ve ödeme Shopier’deki ürün sayfasında yapılır.`
       : p.source === "iqase"
       ? `${p.name}${c.id === "aksesuar" ? "" : `: ${p.device || c.device} için`}. Fiyat ve renk seçenekleri için bize ulaşın.`
       : `${p.name}, ${c.device} için CASE DE LUEVRA ${c.label} koleksiyonundan bir kılıf.`);
@@ -51,7 +51,7 @@ export function productPage({ css, js, product: p, products, media }) {
       ...(absUrl(`urunler/${p.slug}/`) ? { url: absUrl(`urunler/${p.slug}/`) } : {}),
       ...(gorselUrl ? { image: gorselUrl } : {}),
       brand: { "@type": "Brand", name: "CASE DE LUEVRA" },
-      category: `${c.device} kılıfı`,
+      category: c.id === "aksesuar" ? "IQOS aksesuarı" : `${c.device} kılıfı`,
       ...(p.description ? { description: p.description } : {}),
       ...(p.price != null && p.shopierUrl
         ? { offers: { "@type": "Offer", price: p.price, priceCurrency: "TRY", url: p.shopierUrl, ...(p.stock ? { availability: p.stock === "in" ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" } : {}) } }

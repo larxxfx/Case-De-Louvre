@@ -26,7 +26,7 @@ main .ambalaj__gorsel img{-webkit-mask-image:linear-gradient(180deg,transparent,
 /* 2b. Alt sayfalar (ürünler, ürün sayfası, bilgi sayfaları): menü kumaşının alt kenarı ve sayfa başlığının kumaşıyla kış
    süsleri de düz bir çizgiyle başlamaz, aynı yumuşak geçişle birbirine erir */
 .site-header>.kz{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - var(--eri)),transparent)}
-main :is(.page-hero,.pdp-sahne)>.kz,main .kup-alan>.kup__deko-katman{-webkit-mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent)}
+main .page-hero>.kz,main .pdp-sahne>.kz,main .kup-alan>.kup__deko-katman{-webkit-mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent)}
 
 /* 3. Model seçici: en çok dört model varsa (bugünkü Shopier kataloğu) geniş ekranda hepsi ortada, sabit bir sıra; daha
    çok modelde ve dar ekranda ortalayan kaydırmalı şerit ve oklar olduğu gibi kalır */
