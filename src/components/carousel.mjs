@@ -72,7 +72,7 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
     .join("\n");
   return `<section class="c3d" aria-labelledby="c3d-title" data-c3d-root hidden>
   <h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>
-  <div class="c3d__models">
+  <div class="c3d__models${cols.length + (aksesuarBos ? 1 : 0) <= 4 ? " c3d__models--az" : ""}">
     <button type="button" class="c3d__btn c3d__mbtn" data-c3d-mprev aria-label="Önceki model">${icon("arrowRight")}</button>
     <div class="c3d__tabs" role="tablist" aria-label="Cihaz modeli" data-c3d-tabs>${tabs}${aksTab}</div>
     <button type="button" class="c3d__btn c3d__mbtn" data-c3d-mnext aria-label="Sonraki model">${icon("arrowRight")}</button>
