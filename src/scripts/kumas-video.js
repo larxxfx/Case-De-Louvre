@@ -12,7 +12,9 @@
   if (az.matches || (ag && ag.saveData)) return;
   var SURE = 30; // döngü süresi (s): bütün bölümler ve sayfalar duvar saatine bağlı aynı fazda kıvrılır
   var boy = Math.min(screen.width, screen.height) <= 820 && Math.max(screen.width, screen.height) <= 1000 ? 960 : 1600; // telefon küçük dosya
-  var kaynak = function (uz) { return "assets/kumas/kumas-dongu-" + boy + "." + uz + "?v=__KV__"; };
+  // Adres betiğin kendi yerine göre (assets/kumas-video.js → assets/kumas/): her sayfa derinliğinde doğru dosya
+  var kok = (document.currentScript && document.currentScript.src) || location.href;
+  var kaynak = function (uz) { return new URL("kumas/kumas-dongu-" + boy + "." + uz + "?v=__KV__", kok).href; };
   var faz = function () { return (Date.now() / 1000) % SURE; };
   var hizala = function (v) {
     if (!(v.duration > 0)) return;
