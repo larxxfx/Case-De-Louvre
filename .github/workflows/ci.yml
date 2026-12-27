@@ -22,6 +22,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node tools/build.mjs && node tools/shots.cjs shots
+      - run: node tests/kumas-olcum.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ekran-goruntuleri, path: shots/ }
@@ -43,7 +44,6 @@ jobs:
       # Yayındaki Shopier kataloğu (21 Aralık 2026)
       - run: node tools/build.mjs && node tests/showcase.e2e.cjs && node tests/season.e2e.cjs && node tests/entrance.e2e.cjs
       - run: node tests/viewer360.perf.cjs
-      - run: node tests/kumas-olcum.cjs
       - run: node tools/build.mjs && node tests/quality.audit.cjs
       - run: KUMAS=1 node tools/build.mjs && node tests/kumas.e2e.cjs
       # playwright ile birlikte: tek başına --no-save kurulumu önceki --no-save paketleri (playwright) kaldırır
