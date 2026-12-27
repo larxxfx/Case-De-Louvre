@@ -102,10 +102,12 @@ const BUTIK = process.env.BUTIK === "1" && curated.length > 0;
 const DENEYIM = process.env.DENEYIM === "1";
 
 const pages = [];
-// Yaşayan kumaş motoru tek harici dosyada (assets/kumas-gl.js?v=<özet>): kumaşlı her sayfa ondan yararlanır,
+// Yaşayan kumaş tek harici dosyada (assets/kumas-video.js?v=<özet>): kumaşlı her sayfa ondan yararlanır,
 // sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez. Yalnızca data-kumas içeren sayfalara eklenir.
-const KUMAS_JS = minifyJs(await read("scripts/kumas-gl.js"));
-const KUMAS_SRC = `assets/kumas-gl.js?v=${createHash("sha1").update(KUMAS_JS).digest("hex").slice(0, 10)}`;
+// Videoların sürümü dosyaların özetinden: video değişince tarayıcı eski döngüyü önbellekten göstermez.
+const KUMAS_KV = createHash("sha1").update(await readFile(join(SRC, "assets", "kumas", "kumas-dongu-1600.mp4"))).update(await readFile(join(SRC, "assets", "kumas", "kumas-dongu-960.mp4"))).digest("hex").slice(0, 10);
+const KUMAS_JS = minifyJs(await read("scripts/kumas-video.js")).replace(/__KV__/g, KUMAS_KV);
+const KUMAS_SRC = `assets/kumas-video.js?v=${createHash("sha1").update(KUMAS_JS).digest("hex").slice(0, 10)}`;
 // Sepeti parmakla çekip kapatma da ayrı dosyada (assets/sepet-cek.js?v=<özet>); yalnızca sepet paneli olan sayfalara eklenir.
 const CEK_JS = minifyJs(await read("scripts/sepet-cek.js"));
 const CEK_SRC = `assets/sepet-cek.js?v=${createHash("sha1").update(CEK_JS).digest("hex").slice(0, 10)}`;
@@ -149,7 +151,7 @@ if (BUTIK) {
 const SHOWROOM = process.env.SHOWROOM === "1";
 if (SHOWROOM) await cp(join(SRC, "assets", "showroom"), join(DIST, "assets", "showroom"), { recursive: true });
 await cp(join(SRC, "assets", "kumas"), join(DIST, "assets", "kumas"), { recursive: true });
-await writeFile(join(DIST, "assets", "kumas-gl.js"), KUMAS_JS);
+await writeFile(join(DIST, "assets", "kumas-video.js"), KUMAS_JS);
 await writeFile(join(DIST, "assets", "sepet-cek.js"), CEK_JS);
 await writeFile(join(DIST, "assets", "lookbook-dergi.js"), DERGI_JS);
 await writeFile(join(DIST, "assets", "lookbook-urunler.json"), LB_JSON);

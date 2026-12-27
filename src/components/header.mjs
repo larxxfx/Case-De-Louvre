@@ -10,7 +10,7 @@ export function header({ root = "", current = "" } = {}) {
   const links = nav
     .map((l) => `<li><a href="${root}${l.href}"${l.id && l.id === current ? ' aria-current="page"' : ""}>${esc(l.label)}</a></li>`)
     .join("");
-  // 21 Aralık 2026 (sahibin isteği): menü yüzeyi hareketli kumaş; aynı saat ve ritim (kumas-gl.js "ust").
+  // 21 Aralık 2026 (sahibin isteği): menü yüzeyi hareketli kumaş; aynı saat ve ritim (kumas-video.js "ust").
   return `<header class="site-header" id="anasayfa">
   ${fabricBg("ust", { eager: true })}
   <div class="site-header__inner">

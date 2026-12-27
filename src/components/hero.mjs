@@ -76,7 +76,7 @@ ${season.aktif ? seasonCopy() : `    <p class="eyebrow hero__eyebrow">${esc(hero
 </section>`;
 }
 
-// Vitrin hero (21 Aralık 2026): zemin sahibin bordo kadife fotoğrafı üzerinde yaşayan kumaş (fabric.mjs, kumas-gl.js; bütün
+// Vitrin hero (21 Aralık 2026): zemin sahibin bordo kadife fotoğrafı üzerinde yaşayan kumaş (fabric.mjs, kumas-video.js; bütün
 // sayfalarda aynı saat ve aynı ritim). Sağda (telefon ve dikey tablette metnin altında) tek ürün yerine üç gerçek ürün çekimi:
 // ortadaki önde ve büyük, yandakiler hafif arkada. Her kart ürünün kendi sayfasına gider. Fotoğraflar kırpılmaz, yeniden
 // çizilmez; ince şampanya altını çerçevede, 4:5 kadrajda ürün ortada durur. Kartlar çok yavaş, birbirinden bağımsız süzülür

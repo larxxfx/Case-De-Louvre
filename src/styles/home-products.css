@@ -18,4 +18,3 @@
 .c3d__bos-cta .btn{gap:10px}
 /* Döner vitrin sürüklenirken bu bölümün kumaş tuvali gizlenir (altındaki aynı kumaşın durağan fotoğrafı görünür):
    büyük tuval her karede yeniden birleştirilmez, vitrin akıcı kalır. Bırakınca kumaş kaldığı ritimden sürer. */
-.c3d-hareket .home-products .kumas-gl{visibility:hidden}

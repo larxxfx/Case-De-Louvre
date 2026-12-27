@@ -1,3 +1,7 @@
-/* Yaşayan kumaş tuvali: altındaki fotoğrafla aynı kutuda, ilk kare çizilince yumuşakça belirir (aynı kadraj, fark görünmez). */
-.kumas-gl{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.kumas-hazir .kumas-gl,.kumas-gl.is-hazir{opacity:1}
+/* Yaşayan kumaş videosu (src/scripts/kumas-video.js): altındaki fotoğrafla aynı kutu ve aynı odak noktası; ilk kare
+   gelince yumuşakça belirir (fotoğraftan videoya geçiş görünmez). Video katmanı tıklamayı ve odağı almaz. */
+.kumas-video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--fx,50%) var(--fy,50%);opacity:0;transition:opacity 1.2s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+@media (max-aspect-ratio:1/1){.kumas-video{object-position:var(--fxt,var(--fx,50%)) var(--fyt,var(--fy,50%))}}
+@media (max-aspect-ratio:3/4) and (max-width:600px){.kumas-video{object-position:var(--fxm,var(--fxt,50%)) var(--fym,var(--fyt,50%))}}
+.kumas-hazir .kumas-video{opacity:1}
+@media (prefers-reduced-motion:reduce){.kumas-video{display:none}}

@@ -86,8 +86,8 @@
     }
     function nearest(i) { return pos + wrap(i - pos); } // döngüde en kısa yoldan
 
-    // Sürükleme sürerken (ve bırakıştan sonraki yerleşme boyunca) aynı bölümdeki kumaş kare çizmez
-    // (kumas-gl.js, html.c3d-hareket): vitrin akıcı kalır.
+    // Sürükleme sürerken (ve bırakıştan sonraki yerleşme boyunca) html.c3d-hareket sınıfı durur
+    // (html.c3d-hareket; 27 Aralık 2026 kumaş artık video, sürüklemeyi etkilemez).
     var hareketT = 0;
     function hareket(on) {
       clearTimeout(hareketT);
