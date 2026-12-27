@@ -13,7 +13,7 @@ const SIRA = ["iluma-i-prime", "iluma-i-one", "iluma-i", "aksesuar"];
 
 /** Dergideki ürünler, sayfa sırasıyla: koleksiyonlara göre gruplu, fotoğrafı olanlar. */
 export function lookbookUrunler(products, media) {
-  const foto = (p) => p.gorsel || media?.[p.slug]?.photos?.[0];
+  const foto = (p) => media?.[p.slug]?.photos?.[0] || p.gorsel;
   const sira = (c) => (SIRA.includes(c) ? SIRA.indexOf(c) : SIRA.length);
   return products
     .map((p, i) => ({ p, i }))
@@ -27,7 +27,7 @@ export function lookbookVeri(products, media) {
   return lookbookUrunler(products, media).map((p) => {
     const c = collections.find((x) => x.id === p.collection);
     const ph = media?.[p.slug]?.photos?.[0];
-    const gorsel = p.gorsel || ph?.remote || `${PRODUCTS}/${p.slug}/photos/${ph.name}-${ph.widths[ph.widths.length - 1]}.jpg`;
+    const gorsel = ph && !ph.remote ? `${PRODUCTS}/${p.slug}/photos/${ph.name}-${ph.widths[ph.widths.length - 1]}.jpg` : p.gorsel || ph?.remote;
     const link = p.source === "shopier" && p.shopierUrl ? p.shopierUrl : `urunler/${p.slug}/`;
     return [p.name, c ? c.label : "", p.price ? tl(p.price) : "", link, gorsel];
   });

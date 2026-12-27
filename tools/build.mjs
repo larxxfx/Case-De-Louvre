@@ -59,7 +59,12 @@ const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...
 
 // Ürün medyası (fotoğraflar, 360° kareler) klasörlerden okunur.
 // Shopier ürünleri: tek fotoğraf, Shopier'in görsel sunucusundan (remote). Boyut bilinmez; kadrajlar CSS ile kare tutulur.
-const shopierMedia = (p) => ({ photos: [{ name: "01", remote: p.gorsel, widths: [1000], size: [1000, 1000] }], spin: null, problems: [] });
+// Atölye vitrini (27 Aralık 2026, tools/atolye): ürünün Shopier fotoğrafından kesilip pikselleri değiştirilmeden Blender
+// stüdyo fonuna konmuş hâli src/assets/products/<slug>/photos altındaysa o kullanılır; yoksa Shopier'deki fotoğraf.
+const shopierMedia = (p) => {
+  const yerel = productMedia(PRODUCTS_DIR, p.slug);
+  return yerel.photos.length ? yerel : { photos: [{ name: "01", remote: p.gorsel, widths: [1000], size: [1000, 1000] }], spin: null, problems: [] };
+};
 const media = Object.fromEntries(products.map((p) => [p.slug, p.source === "shopier" ? shopierMedia(p) : productMedia(PRODUCTS_DIR, p.slug)]));
 const problems = Object.values(media).flatMap((m) => m.problems);
 
