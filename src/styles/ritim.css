@@ -18,7 +18,7 @@ main .c3d.c3d{margin:0}
 main .home-products__all{margin-top:var(--ritim-yarim)}
 
 /* 2. Kenarları eriyen katmanlar: kumaş, kış penceresi sahnesi, ambalaj görseli */
-main>section>.kz{-webkit-mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent)}
+main>section>:is(.kz,.kup__sahne,.kup__deko-katman){-webkit-mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent)}
 main>.hv>.kz{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - var(--eri)),transparent)}
 .yb-bant__sahne{-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 main .ambalaj__gorsel img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
