@@ -74,7 +74,7 @@ body .pdp{padding-top:calc(211px + clamp(24px,2.2vw,36px))}
 .brand.brand--emir2 .brand__mono{width:var(--isaret);height:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
 .brand.brand--emir2 .brand__name{margin-top:9px;font-family:var(--caps);font-weight:700;font-size:var(--ad);letter-spacing:.19em;margin-right:-.19em;background:linear-gradient(180deg,#f3e0b4 12%,#cfac78 58%,#9a774a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand.brand--emir2 .brand__alt{display:block;width:calc(var(--ad) * 6.4);height:auto;margin-top:calc(var(--ad) * .3)}
-.brand.brand--emir2 .brand__alt img{display:block;width:100%;height:auto}
+.brand.brand--emir2 .brand__alt img{display:block;width:100%;height:auto;object-fit:contain}
 .cam .cam__marka.cam__marka--yeni{font-family:var(--caps);font-weight:700;letter-spacing:.19em;margin-right:-.19em;font-size:16px}
 @media (max-width:1100px){.brand.brand--emir2{--isaret:70px;--ad:22px}}
 @media (max-width:900px){.brand.brand--emir2{--isaret:56px;--ad:18px}.brand.brand--emir2 .brand__name{margin-top:6px}}
