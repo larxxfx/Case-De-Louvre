@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { season } from "../src/data/season.mjs";
 import { products as homeCards, about, order, banner, hero, site, SHOPIER_STORE } from "../src/data/site.mjs";
 import { products, curated, gizli, collections as allCollections } from "../src/data/catalog.mjs";
+import { logoAltYazi } from "../src/components/monogram.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = process.env.CDL_DIST || join(ROOT, "dist");
@@ -87,7 +88,7 @@ const home = load("magaza");
 common("magaza", home);
 const homeText = textOf(home);
 const required = [
-  site.brand, site.established, hero.note,
+  site.brand, logoAltYazi(), hero.note, // logonun alt satırı sürüme bağlı (EST. 2026 / PARIS)
   // Shopier kataloğunda giriş Koleksiyon Showroom'u (components/showroom-hero.mjs, 21 Aralık 2026); eski katalogda sezon/hero metni
   ...(home.includes(`class="hv sr"`) ? ["Koleksiyon", "Showroom’u", "Tüm kılıfları gör", "Koleksiyonu döndürerek inceleyin"] : season.aktif ? [...season.titleLines, season.sub, season.cta.label] : [site.slogan, ...hero.titleLines, hero.cta.label]),
   about.text,
