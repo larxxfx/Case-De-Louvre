@@ -4,7 +4,7 @@
 // JS yoksa gizli kalır; altındaki katalog listesi tüm ürünleri gösterir.
 import { sepetVerisi } from "./sepet.mjs";
 import { collections } from "../data/catalog.mjs";
-import { productImage, PRODUCTS } from "./catalog.mjs";
+import { productImage, PRODUCTS, tl } from "./catalog.mjs";
 import { esc, urunLink, urunLinkNot } from "./util.mjs";
 import { icon } from "./icons.mjs";
 
@@ -18,12 +18,19 @@ function cardImage(p, photo) {
   return `<img${kare ? "" : ' class="sigdir"'} data-src="${b}-${ws.at(-1)}.jpg" data-srcset="${ws.map((w) => `${b}-${w}.webp ${w}w`).join(", ")}" sizes="(max-width: 600px) 62vw, 340px" width="${photo.size[0]}" height="${photo.size[1]}" alt="${esc(p.name)}" decoding="async">`;
 }
 
+// Fiyat yalnızca katalogda (Shopier'de doğrulanmış) varsa yazılır; yoksa satır hiç çıkmaz, tahmin edilmez.
+function fiyat(p) {
+  if (p.price == null) return "";
+  const eski = p.oldPrice != null ? `<s class="c3d__eski"><span class="sr-only">Eski fiyat: </span>${tl(p.oldPrice)}</s> ` : "";
+  return `<span class="c3d__fiyat">${eski}${tl(p.price)}</span>`;
+}
+
 function card(p, photo, c, base) {
   return `<li class="c3d__card" data-c3d-card${sepetVerisi(p)}>
   <a class="c3d__link" ${urunLink(p, base)} tabindex="-1" draggable="false">
     <span class="c3d__media">${cardImage(p, photo)}</span>
     <span class="c3d__text">
-      <span class="c3d__name">${esc(p.name)}</span>${urunLinkNot(p)}
+      <span class="c3d__name">${esc(p.name)}</span>${fiyat(p)}${urunLinkNot(p)}
     </span><span class="isik" aria-hidden="true"></span>
   </a>
 </li>`;
