@@ -67,7 +67,10 @@ async function audit(ctx, base, url) {
     let brandHit = [];
     if (bn) {
       const rg = document.createRange(); rg.selectNodeContents(bn); const t = rg.getBoundingClientRect();
-      brandHit = [...document.querySelectorAll(".site-header a, .site-header button")].filter((e) => !e.closest(".brand") && shown(e)).filter((e) => {
+      // Yalnızca ekranda gerçekten görünen çakışma sayılır: marka yazısı kaydırılıp ekrandan çıktıysa ya da cam şerit kapalıysa
+      // (kapanırken yarım saniye görünür kalır) üst üste binme göze görünmez.
+      const ekranda = t.bottom > 0 && t.top < innerHeight;
+      brandHit = !ekranda ? [] : [...document.querySelectorAll(".site-header a, .site-header button")].filter((e) => !e.closest(".brand") && !e.closest(".cam:not(.is-acik)") && shown(e)).filter((e) => {
         const q = e.getBoundingClientRect(); return q.width > 0 && q.left < t.right + 4 && q.right > t.left - 4 && q.top < t.bottom && q.bottom > t.top;
       }).map((e) => (e.getAttribute("aria-label") || e.textContent).trim().slice(0, 24));
     }
