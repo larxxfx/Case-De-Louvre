@@ -140,7 +140,7 @@ const out = async (path, html) => {
 // Giriş karı videoları (tools/kar/kar.py): adres ?v=<dört dosyanın özeti> ile sürümlenir, dosya değişince önbellek tazelenir.
 // Betik doğrudan okunur (js() kış betiğini de eklerdi; giriş ekranının kendi karı var).
 const GKV = createHash("sha1");
-for (const ad of ["1600.mp4", "1600.webm", "900.mp4", "900.webm"]) GKV.update(await readFile(join(SRC, "assets", "kumas", `giris-kar-${ad}`)));
+for (const ad of ["kar-1600.mp4", "kar-1600.webm", "kar-900.mp4", "kar-900.webm", "toz-600.mp4", "toz-600.webm"]) GKV.update(await readFile(join(SRC, "assets", "kumas", `giris-${ad}`)));
 const GIRIS_JS = minifyJs(await read("scripts/giris-kar.js")).replace(/__GKV__/g, GKV.digest("hex").slice(0, 10));
 await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: GIRIS_JS }));
 await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "carousel", "derinlik", "isik", "altin-iz", "kargo"]), products, media, butik: BUTIK }));

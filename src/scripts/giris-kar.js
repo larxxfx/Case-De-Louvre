@@ -3,6 +3,8 @@
 // Saydam video kullanılmaz çünkü Safari saydam VP9 oynatmaz. Video ilk karesini oynatınca CSS karı gizlenir; video hiç
 // gelmezse (dosya hatası, otomatik oynatmanın reddi, iPhone düşük güç modu) CSS karı olduğu gibi kalır, sayfa bozulmaz.
 // Azaltılmış harekette ve veri tasarrufunda video hiç indirilmez.
+// 28 Aralık 2026: aynı kurallarla sahnenin canlı ışığı (.isik: fotoğrafın kendi ışığından titreşen katmanlar, entrance.css)
+// ve kapının ışığındaki Blender tozu (tools/giris/toz.py, sahnenin içindeki .cephe__toz kutusuna) da yüklendikten sonra gelir.
 (function () {
   "use strict";
   // iOS Safari :active görünümünü ancak sayfada bir touchstart dinleyicisi varken uygular: düğme dokununca anında yansın
@@ -39,14 +41,32 @@
     bu.addEventListener("error", function (e) { if (bu === v && (e.target === son || e.target === bu)) kaldir(); }, true);
     v = bu; cephe.appendChild(bu); oynat();
   };
-  // Fotoğraf önce gelsin: video, sayfa yüklendikten sonra indirilir
-  var basla = function () { kur(); };
+  // Toz: tek kare video (600×600), iki yönde aynı; kutunun yeri CSS'te yöne göre değişir
+  var tozKutu = cephe.querySelector(".cephe__toz"), toz = null;
+  var tozKur = function () {
+    if (!tozKutu) return;
+    var t = document.createElement("video");
+    t.muted = true; t.defaultMuted = true; t.loop = true; t.playsInline = true; t.preload = "auto";
+    t.setAttribute("muted", ""); t.setAttribute("playsinline", ""); t.setAttribute("tabindex", "-1");
+    t.disablePictureInPicture = true; t.disableRemotePlayback = true;
+    var tson;
+    [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(function (s) {
+      tson = document.createElement("source"); tson.src = "assets/kumas/giris-toz-600." + s[0] + "?v=__GKV__"; tson.type = s[1]; t.appendChild(tson);
+    });
+    t.addEventListener("playing", function () { tozKutu.classList.add("oynuyor"); });
+    t.addEventListener("error", function (e) { if (e.target === tson || e.target === t) { t.remove(); toz = null; } }, true);
+    toz = t; tozKutu.appendChild(t);
+    var p = t.play(); if (p && p.catch) p.catch(function () {});
+  };
+  // Fotoğraf önce gelsin: videolar ve ışık katmanları sayfa yüklendikten sonra indirilir
+  var basla = function () { cephe.classList.add("isik"); kur(); tozKur(); };
   if (document.readyState === "complete") basla(); else addEventListener("load", basla);
   var degisti = function () { if (boy) kur(); };
   yatay.addEventListener ? yatay.addEventListener("change", degisti) : yatay.addListener(degisti);
-  var azaldi = function () { if (az.matches) kaldir(); };
+  var azaldi = function () { if (az.matches) { kaldir(); if (toz) { toz.pause(); toz.remove(); toz = null; } cephe.classList.remove("isik"); } };
   az.addEventListener ? az.addEventListener("change", azaldi) : az.addListener(azaldi);
-  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (v) v.pause(); } else oynat(); });
+  var tozOynat = function () { if (toz && !document.hidden) { var p = toz.play(); if (p && p.catch) p.catch(function () {}); } };
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (v) v.pause(); if (toz) toz.pause(); } else { oynat(); tozOynat(); } });
   // Geri tuşuyla önbellekten dönünce (bfcache) video durmuş olabilir
-  addEventListener("pageshow", function (e) { if (e.persisted) oynat(); });
+  addEventListener("pageshow", function (e) { if (e.persisted) { oynat(); tozOynat(); } });
 })();
