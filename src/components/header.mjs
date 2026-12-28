@@ -2,7 +2,7 @@ import { sepetSeridi } from "./sepet.mjs";
 import { site, nav } from "../data/site.mjs";
 import { esc, ext } from "./util.mjs";
 import { icon } from "./icons.mjs";
-import { monogram, logoAltYazi, LOGO_SURUM } from "./monogram.mjs";
+import { monogramResim, logoAltYazi, LOGO_SURUM } from "./monogram.mjs";
 import { fabricBg } from "./fabric.mjs";
 
 // Üst bölüm: solda menü, ortada CL logo + marka, sağda Shopier bağlantısı.
@@ -11,7 +11,7 @@ export function header({ root = "", current = "" } = {}) {
     .map((l) => `<li><a href="${root}${l.href}"${l.id && l.id === current ? ' aria-current="page"' : ""}>${esc(l.label)}</a></li>`)
     .join("");
   // 21 Aralık 2026 (sahibin isteği): menü yüzeyi hareketli kumaş; aynı saat ve ritim (kumas-video.js "ust").
-  // 28 Aralık 2026: logo sürümü monogram.mjs'deki LOGO_SURUM'dan; "emir"de altta EST. 2026 ve logo yazısı (brand--emir).
+  // 28 Aralık 2026: logo sürümü monogram.mjs'deki LOGO_SURUM'dan; işaret Blender render'ı (<picture>, header.css ölçüleri); "emir"de altta EST. 2026 ve logo yazısı (brand--emir).
   const alt = logoAltYazi();
   const surumSinif = LOGO_SURUM === "emir" ? " brand--emir" : "";
   return `<header class="site-header" id="anasayfa">
@@ -23,7 +23,7 @@ export function header({ root = "", current = "" } = {}) {
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Ana menü"><ul>${links}</ul></nav>
     <a class="brand${surumSinif}" href="${root}magaza/" aria-label="${esc(site.brand)} ${esc(alt)}, mağaza ana sayfası">
-      ${monogram("brand__mono")}
+      ${monogramResim("brand__mono", { sizes: "(max-width: 900px) 64px, (max-width: 1100px) 80px, 94px" })}
       <span class="brand__name">${esc(site.brand)}</span>
       <span class="brand__est"><span>${esc(alt)}</span></span>
       ${icon("fleur", "brand__fleur")}

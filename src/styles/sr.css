@@ -15,7 +15,8 @@
 .sr--surukle .sr__sahne{cursor:grabbing}
 .sr__dunya{position:relative;aspect-ratio:1/.68}
 .sr__kaide{position:absolute;left:7%;width:86%;bottom:0;z-index:0;pointer-events:none}
-.sr__kaide img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
+/* 28 Aralık 2026: temas gölgesi kaide render'ına gömülü (tools/kaide, shadow catcher); ayrıca CSS gölgesi çift gölge yapıyordu */
+.sr__kaide img{display:block;width:100%;height:auto}
 .sr__halka{position:absolute;inset:0;z-index:2;margin:0;padding:0;list-style:none;transition:opacity .34s ease}
 .sr__halka.sr-giris,.sr__halka.sr-cikis{opacity:0}
 .sr__urun{position:absolute;left:50%;bottom:41.5%;width:40%;margin-left:-20%;transform-origin:50% 100%;will-change:transform,opacity}

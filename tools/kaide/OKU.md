@@ -10,7 +10,8 @@ Ana sayfanın ilk bölümündeki (Koleksiyon Showroom'u) kaide görseli bu klas�
 - Mermer prosedüreldir: krem-bej iki ton, gürültünün eş-değer çizgisinden kalın haleli ana damar ve yer yer ince gri damar,
   cila katmanı ve hafif ışık geçirgenliği.
 - Gövdenin üst ve alt kenarında ince, çevre boyunca fırçalanmış şampanya altını bilezik.
-- Önde altın kakma CL monogramı: yollar doğrudan `src/components/monogram.mjs`'ten okunur (logo değişirse kaide de onu izler),
+- Önde altın kakma CL monogramı: yollar `LOGO_SURUM`'a göre okunur ("emir": `src/components/monogram-yollar.mjs`'teki CL_C/CL_L,
+  "eski": `monogram.mjs`'teki MONO_C/MONO_L; logo değişirse kaide de onu izler). C, L'nin 0,18 mm önünde (logodaki gibi),
   SVG olarak içe aktarılır, kalınlık ve pah verilip silindire bükülür; yüzeye ~4 mm gömülü, önü mermerle neredeyse aynı hizada.
   Başka süs (defne, zambak vb.) yok.
 - Işık: sıcak ana, dolgu ve arka ışık, üstte geniş yumuşak alan ışığı. Altın karanlıkta siyah görünmesin diye ortam yalnızca
@@ -40,5 +41,6 @@ python3 tools/kaide/donustur.py /tmp/kaide/son.png
 
 ## Geri almak
 
-Eski (yapay zekâ üretimi) görseller `src/assets/img/_eski/` altında. Geri dönmek için üç dosyayı bir üst klasöre kopyalayın.
+Eski (yapay zekâ üretimi) görseller `src/assets/img/_eski/` altında; eski CL'li Blender kaidesi `_eski/sr-kaide-blender-eski-logo-*`
+(28 Aralık 2026). Temas gölgesi render'a gömülü olduğu için `sr.css`'teki CSS drop-shadow kaldırıldı (çift gölge yapıyordu). Geri dönmek için üç dosyayı bir üst klasöre kopyalayın.
 `_eski/` build'de dist'e kopyalanmaz (`tools/build.mjs`, görsel kopyalama süzgeci).
