@@ -70,3 +70,8 @@ main .toolbar__chips .chip[aria-pressed="true"] .chip__n{color:var(--gold)}
   .site-header .duyuru::after{content:none}
   html.kargo-not-kapali .site-header .duyuru{animation:none;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
 }
+/* Showroom'un üst köşelerindeki çam dalları: görselin üst kenarı düz kesik; kenar zemine erisin (28 Ara) */
+main .sr__kis--sol-ust,main .sr__kis--sag-ust{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
+/* Süs CL işareti (alt bilgi, yer tutucular): saydam render arka plan olarak; Safari'de güvenli, sayfayı şişirmez */
+.mono--zemin{display:inline-block;height:auto;background:url(assets/img/cl-isaret-240.webp) center/contain no-repeat}
+@media (forced-colors:active){.mono--zemin{forced-color-adjust:none}}

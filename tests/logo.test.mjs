@@ -29,7 +29,7 @@ test("CL işareti: <picture> (AVIF, WebP, PNG yedeği), 1x-3x genişlikler, boyu
   for (const w of m.CL_RESIM.genislikler) for (const e of ["avif", "webp"]) assert.ok(varMi(`assets/img/cl-isaret-${w}.${e}`), `${w}.${e}`);
   for (const r of [m.CL_RESIM, m.LOGO_TAM_RESIM, m.LOGO_ALT_RESIM]) assert.ok(varMi(`assets/img/${r.ad}-${r.png}.png`), r.ad);
   // küçük süs yerleri de görsel, dekoratif
-  assert.match(m.monogram("ph__mono"), /^<picture class="mono mono--emir2 mono--resim ph__mono"[\s\S]*alt="" loading="lazy"/);
+  assert.match(m.monogram("ph__mono"), /^<span class="mono mono--emir2 mono--zemin ph__mono"[^>]*aria-hidden="true"><\/span>$/);
 });
 
 test("Safari güvenliği: üst menü, alt bilgi ve girişte logo <picture>/<img>, dış SVG <use> ve EST. 2026 yok", () => {
@@ -38,7 +38,7 @@ test("Safari güvenliği: üst menü, alt bilgi ve girişte logo <picture>/<img>
   assert.match(h, /<picture class="mono mono--emir2 mono--resim brand__mono"[\s\S]*?<img [^>]*alt="CASE DE LUEVRA"/);
   assert.match(h, /<span class="brand__name">CASE DE LUEVRA<\/span>\s*<picture class="logo-alt brand__alt"[\s\S]*?<img src="assets\/img\/logo-alt-600\.png"[^>]*alt=""/);
   const f = footer({ root: "" });
-  assert.match(f, /<picture class="mono mono--emir2 mono--resim site-footer__mono"/);
+  assert.match(f, /<span class="mono mono--emir2 mono--zemin site-footer__mono"/);
   const g = entrancePage({ css: "", js: "" });
   assert.match(g, /<h1 id="cephe-title" class="cephe__logo"><picture class="logo-tam cephe__logo-cizim"[\s\S]*?<img src="assets\/img\/logo-tam-1200\.png" width="1800" height="1063" alt="CASE DE LUEVRA"/);
   for (const [ad, html] of [["üst menü", h], ["alt bilgi", f], ["giriş", g]]) {

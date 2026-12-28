@@ -53,7 +53,9 @@ export function monogramResim(cls = "", { sizes = "94px", alt = "CASE DE LUEVRA"
 export function monogram(cls = "", surum = LOGO_SURUM, sizes = "96px") {
   if (surum === "eski")
     return `<svg class="mono mono--eski ${cls}" viewBox="${MONO_VIEWBOX}" style="aspect-ratio:285/280" aria-hidden="true" focusable="false"><use href="#cl-mono"/></svg>`;
-  return monogramResim(cls, { sizes, alt: "", lazy: true, surum });
+  // Süs yerleri (alt bilgi, "fotoğraf yakında" yer tutucuları): aynı render, CSS arka planı olarak (.mono--zemin,
+  // ritim.css). Bir ürün sayfasında birkaç tane var; <picture> her birinde ~700 bayt tutuyordu, bu ~120 bayt.
+  return `<span class="mono mono--${surum} mono--zemin ${cls}" style="aspect-ratio:${CL_RESIM.boyut[0]}/${CL_RESIM.boyut[1]}" aria-hidden="true"></span>`;
 }
 // Tam logo (CL + CASE DE LUEVRA + çizgi-zambak-çizgi): giriş sayfası ve afişler.
 export function logoTam(cls = "", { sizes = "600px", alt = "CASE DE LUEVRA", lazy = false } = {}) {
