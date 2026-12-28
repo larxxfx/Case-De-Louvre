@@ -65,7 +65,7 @@ main .toolbar__chips .chip[aria-pressed="true"] .chip__n{color:var(--gold)}
 /* Telefon/tablette ücretsiz kargo notu: sağ altta ürün kartının adının ve düğmelerinin üstüne biniyordu.
    Artık üst çubuğun hemen altında, ortada, tam opak bir şerit olarak belirir ve sayfa kaydırılınca hemen kaybolur. */
 @media (max-width:900px){
-  .site-header .duyuru{top:calc(max(env(safe-area-inset-top),0px) + 62px);bottom:auto;left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:min(92vw,340px);
+  .site-header .duyuru{position:absolute;top:100%;margin-top:4px;bottom:auto;left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:min(92vw,340px);
     background:#22050b;text-align:center;justify-content:center;transform-origin:50% 0}
   .site-header .duyuru::after{content:none}
   html.kargo-not-kapali .site-header .duyuru{animation:none;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
@@ -75,3 +75,5 @@ main .sr__kis--sol-ust,main .sr__kis--sag-ust{-webkit-mask-image:linear-gradient
 /* Süs CL işareti (alt bilgi, yer tutucular): saydam render arka plan olarak; Safari'de güvenli, sayfayı şişirmez */
 .mono--zemin{display:inline-block;height:auto;background:url(assets/img/cl-isaret-240.webp) center/contain no-repeat}
 @media (forced-colors:active){.mono--zemin{forced-color-adjust:none}}
+/* Yüzen sepet düğmesi Showroom model kartlarına binmesin: kartların hizasındayken saydamlaşır (menu.js, .is-cekil) */
+.sepet-yuzen.is-cekil{opacity:0;pointer-events:none;transition:opacity .2s ease}
