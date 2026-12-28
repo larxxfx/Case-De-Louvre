@@ -4,7 +4,7 @@
 // JS yoksa gizli kalır; altındaki katalog listesi tüm ürünleri gösterir.
 import { sepetVerisi } from "./sepet.mjs";
 import { collections } from "../data/catalog.mjs";
-import { productImage, PRODUCTS } from "./catalog.mjs";
+import { productImage, PRODUCTS, tl } from "./catalog.mjs";
 import { esc, urunLink, urunLinkNot } from "./util.mjs";
 import { icon } from "./icons.mjs";
 
@@ -18,12 +18,19 @@ function cardImage(p, photo) {
   return `<img${kare ? "" : ' class="sigdir"'} data-src="${b}-${ws.at(-1)}.jpg" data-srcset="${ws.map((w) => `${b}-${w}.webp ${w}w`).join(", ")}" sizes="(max-width: 600px) 62vw, 340px" width="${photo.size[0]}" height="${photo.size[1]}" alt="${esc(p.name)}" decoding="async">`;
 }
 
+// Fiyat yalnızca katalogda (Shopier'de doğrulanmış) varsa yazılır; yoksa satır hiç çıkmaz, tahmin edilmez.
+function fiyat(p) {
+  if (p.price == null) return "";
+  const eski = p.oldPrice != null ? `<s class="c3d__eski"><span class="sr-only">Eski fiyat: </span>${tl(p.oldPrice)}</s> ` : "";
+  return `<span class="c3d__fiyat">${eski}${tl(p.price)}</span>`;
+}
+
 function card(p, photo, c, base) {
   return `<li class="c3d__card" data-c3d-card${sepetVerisi(p)}>
   <a class="c3d__link" ${urunLink(p, base)} tabindex="-1" draggable="false">
     <span class="c3d__media">${cardImage(p, photo)}</span>
     <span class="c3d__text">
-      <span class="c3d__name">${esc(p.name)}</span>${urunLinkNot(p)}
+      <span class="c3d__name">${esc(p.name)}</span>${fiyat(p)}${urunLinkNot(p)}
     </span><span class="isik" aria-hidden="true"></span>
   </a>
 </li>`;
@@ -43,7 +50,11 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
       // Kartın görseli: o modelin ilk ürününün gerçek fotoğrafı (başka modelin görseli kullanılmaz)
       const lead = items.find((p) => media[p.slug]?.photos[0]);
       const thumb = lead ? productImage({ ...lead, name: "" }, { ...media[lead.slug].photos[0], alt: "" }, { sizes: "96px" }) : "";
-      return `<button type="button" class="c3d__tab" role="tab" id="c3d-tab-${c.id}" aria-controls="c3d-${c.id}" aria-selected="${c.id === first}" tabindex="${c.id === first ? 0 : -1}" data-c3d-tab="${c.id}"><span class="c3d__thumb" aria-hidden="true">${thumb}</span><span class="c3d__model"><span lang="en">${esc(c.label)}</span><span class="c3d__count">${n} ürün</span></span><span class="isik" aria-hidden="true"></span></button>`;
+      // Pencere fotoğrafın kendi oranına yakın (3:4 ile 4:3 arası): fotoğraf kartı doldurur ama ürün kesilmez
+      const ph = lead ? media[lead.slug].photos[0] : null;
+      const oran = ph?.size ? Math.min(4 / 3, Math.max(3 / 4, ph.size[0] / ph.size[1])) : 1;
+      const oranStil = ` style="aspect-ratio:${oran.toFixed(3)}"`;
+      return `<button type="button" class="c3d__tab" role="tab" id="c3d-tab-${c.id}" aria-controls="c3d-${c.id}" aria-selected="${c.id === first}" tabindex="${c.id === first ? 0 : -1}" data-c3d-tab="${c.id}"><span class="c3d__thumb" aria-hidden="true"${oranStil}>${thumb}</span><span class="c3d__model"><span lang="en">${esc(c.label)}</span><span class="c3d__count">${n} ürün</span></span><span class="isik" aria-hidden="true"></span></button>`;
     })
     .join("");
   // Aksesuar kutusu (21 Aralık 2026, sahibin isteği): mağazada aksesuar ürünü yokken de model şeridinde durur; paneli
@@ -72,7 +83,7 @@ export function modelCarousel(products, media, { first = "iluma-i-one", base = "
     .join("\n");
   return `<section class="c3d" aria-labelledby="c3d-title" data-c3d-root hidden>
   <h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>
-  <div class="c3d__models">
+  <div class="c3d__models${cols.length + (aksesuarBos ? 1 : 0) <= 4 ? " c3d__models--az" : ""}">
     <button type="button" class="c3d__btn c3d__mbtn" data-c3d-mprev aria-label="Önceki model">${icon("arrowRight")}</button>
     <div class="c3d__tabs" role="tablist" aria-label="Cihaz modeli" data-c3d-tabs>${tabs}${aksTab}</div>
     <button type="button" class="c3d__btn c3d__mbtn" data-c3d-mnext aria-label="Sonraki model">${icon("arrowRight")}</button>

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { season } from "../src/data/season.mjs";
 import { products as homeCards, about, order, banner, hero, site, SHOPIER_STORE } from "../src/data/site.mjs";
 import { products, curated, gizli, collections as allCollections } from "../src/data/catalog.mjs";
+import { logoAltYazi } from "../src/components/monogram.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = process.env.CDL_DIST || join(ROOT, "dist");
@@ -31,6 +32,9 @@ const textOf = (html) =>
 // Her sayfada ortak denetimler: dosya yolları, erişilebilirlik, ödeme yok, SEO, ağırlık.
 let refCount = 0;
 function common(path, html) {
+  // 28 Aralık 2026: logo artık EST. 2026 taşımıyor; dış SVG dosyasından <use> (Safari içindeki degrade/kırpmayı çizmiyordu) yok
+  if (/EST\.?\s*2026/i.test(html)) fail(`${path || "/"}: "EST. 2026" kalmış`);
+  if (/<use\b[^>]*href="[^"#]+\.svg[^"]*#/.test(html)) fail(`${path || "/"}: dış SVG dosyasından <use> var (Safari'de degrade/kırpma çizilmez)`);
   const where = `/${path}`;
   // Doğrulanmamış kampanya iddiaları (sezon metinleri dahil) yazılmaz.
   // Marka: CASE DE LUEVRA. Eski ad görünür metinde, başlıkta, açıklamada, alt metinde ve JSON-LD'de yer almaz.
@@ -81,13 +85,16 @@ function common(path, html) {
 // Giriş ekranı (/): marka, slogan ve mağazaya geçiş
 const giris = load("");
 common("", giris);
-for (const t of ["CASE DE LUEVRA", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"]) if (!textOf(giris).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
+// logo görsel (<picture>): marka adı görselin alt metninde (28 Aralık 2026)
+const altlar = (html) => [...html.matchAll(/<img\b[^>]*\balt="([^"]*)"/g)].map((m) => m[1]).join(" ");
+for (const t of ["CASE DE LUEVRA", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"]) if (!(textOf(giris) + " " + altlar(giris)).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
+if (!/<h1 id="cephe-title" class="cephe__logo"><picture class="logo-tam[^"]*"[^>]*>[\s\S]*?<img [^>]*alt="CASE DE LUEVRA"/.test(giris)) fail("Giriş ekranında logo <picture> ve alt=\"CASE DE LUEVRA\" değil");
 if (!/class="cephe__btn" href="magaza\/"/.test(giris)) fail("Giriş ekranında MAĞAZAYA GİR → magaza/ bağlantısı yok");
 const home = load("magaza");
 common("magaza", home);
 const homeText = textOf(home);
 const required = [
-  site.brand, site.established, hero.note,
+  site.brand, ...(logoAltYazi() ? [logoAltYazi()] : []), hero.note, // logonun yazılı alt satırı yalnızca eski sürümde (PARIS)
   // Shopier kataloğunda giriş Koleksiyon Showroom'u (components/showroom-hero.mjs, 21 Aralık 2026); eski katalogda sezon/hero metni
   ...(home.includes(`class="hv sr"`) ? ["Koleksiyon", "Showroom’u", "Tüm kılıfları gör", "Koleksiyonu döndürerek inceleyin"] : season.aktif ? [...season.titleLines, season.sub, season.cta.label] : [site.slogan, ...hero.titleLines, hero.cta.label]),
   about.text,

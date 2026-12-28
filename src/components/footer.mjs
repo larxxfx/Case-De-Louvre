@@ -2,7 +2,7 @@ import { fabricBg } from "./fabric.mjs";
 import { site } from "../data/site.mjs";
 import { esc, ext } from "./util.mjs";
 import { icon } from "./icons.mjs";
-import { monogram } from "./monogram.mjs";
+import { monogram, LOGO_SURUM } from "./monogram.mjs";
 import { YASAL } from "../data/yasal.mjs";
 
 // Sade alt bilgi: logo, slogan etiketi, Instagram, iletişim e-postası ve Shopier.
@@ -10,8 +10,8 @@ export function footer({ root = "" } = {}) {
   return `<footer class="site-footer" id="iletisim">
   ${fabricBg("iletisim")}
   <div class="container site-footer__inner">
-    <a class="site-footer__brand" href="${root}magaza/#anasayfa" aria-label="${esc(site.brand)} başa dön">
-      ${monogram("site-footer__mono")}<span>${esc(site.brand)}</span>
+    <a class="site-footer__brand${LOGO_SURUM !== "eski" ? " site-footer__brand--yeni" : ""}" href="${root}magaza/#anasayfa" aria-label="${esc(site.brand)} başa dön">
+      ${monogram("site-footer__mono", LOGO_SURUM, "36px")}<span>${esc(site.brand)}</span>
     </a>
     <p class="eyebrow site-footer__tag">${esc(site.tagline)}</p>
     <ul class="site-footer__links">

@@ -30,3 +30,8 @@
 .site-footer__yasal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:13px}
 .site-footer__yasal a{display:inline-block;padding:10px 2px;color:rgba(242,232,216,.72);text-decoration:none}
 .site-footer__yasal a:hover,.site-footer__yasal a:focus-visible{color:#F1E2C8;text-decoration:underline}
+/* Yeni logo (28 Aralık 2026, emir2): işaret render'ı (<picture>), oranı 480/509; yükseklik eskisiyle aynı kalsın diye 36 px genişlik;
+   yazı logodaki gibi Cormorant kalın, logodaki harf aralığı */
+:where(.site-footer__brand--yeni) .site-footer__mono{width:36px;height:auto}
+.site-footer__brand.site-footer__brand--yeni span{font-family:var(--caps);font-weight:700;letter-spacing:.19em;margin-right:-.19em;font-size:14px}
+

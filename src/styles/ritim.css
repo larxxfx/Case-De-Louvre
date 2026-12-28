@@ -1,0 +1,79 @@
+/* Sayfa ritmi ve bölüm geçişleri (27 Aralık 2026, sahibin notu: "site genelinde bölünmeleri adam akıllı ayarla").
+   1) Bütün bölümler aynı dikey ritimde: üst ve alt boşluk tek ölçüden (--ritim) gelir; bölüm aralarında ölü boşluk ya da
+      sıkışık geçiş kalmaz. 2) Kumaş, sahne ve büyük görseller bölüm kenarında düz bir çizgiyle kesilmez: üst ve alt
+      kenarları sayfanın koyu bordo zeminine yumuşakça erir, bölümler tek parça bir sahne gibi akar.
+   Bu dosya sayfa stillerinin en sonunda yüklenir; seçiciler kış teması dosyasını da geçecek kadar özgüldür. */
+:root{--ritim:clamp(56px,6vw,96px);--ritim-yarim:clamp(28px,3vw,48px);--eri:clamp(56px,9vw,140px)}
+
+/* 1. Dikey ritim */
+main>.home-products.home-products{padding:var(--ritim) 0}
+main>.kis-kampanya.kis-kampanya{padding:var(--ritim-yarim) 0 var(--ritim)}
+main>.kis-kampanya .yb-bant{margin-bottom:var(--ritim-yarim)}
+main>.lookbook.lookbook{padding:var(--ritim) 0}
+main>.collections.collections{padding:var(--ritim) 0}
+main>.ambalaj.ambalaj{padding:var(--ritim-yarim) 0}
+main>.order.order{padding:var(--ritim) 0}
+main>.promo-wrap.promo-wrap{padding:var(--ritim-yarim) 0 var(--ritim)}
+main .c3d.c3d{margin:0}
+main .home-products__all{margin-top:var(--ritim-yarim)}
+
+/* 2. Kenarları eriyen katmanlar: kumaş, kış penceresi sahnesi, ambalaj görseli */
+main>section>:is(.kz,.kup__sahne,.kup__deko-katman){-webkit-mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent)}
+main>.hv>.kz{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - var(--eri)),transparent)}
+.yb-bant__sahne{-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+main .ambalaj__gorsel img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+
+/* 2b. Alt sayfalar (ürünler, ürün sayfası, bilgi sayfaları): menü kumaşının alt kenarı ve sayfa başlığının kumaşıyla kış
+   süsleri de düz bir çizgiyle başlamaz, aynı yumuşak geçişle birbirine erir */
+.site-header>.kz{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - var(--eri)),transparent)}
+main .page-hero>.kz,main .pdp-sahne>.kz,main .kup-alan>.kup__deko-katman{-webkit-mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent);mask-image:linear-gradient(180deg,transparent,#000 var(--eri),#000 calc(100% - var(--eri)),transparent)}
+
+/* 3. Model seçici: en çok dört model varsa (bugünkü Shopier kataloğu) geniş ekranda hepsi ortada, sabit bir sıra; daha
+   çok modelde ve dar ekranda ortalayan kaydırmalı şerit ve oklar olduğu gibi kalır */
+@media (min-width:900px){
+  main .c3d__models--az{max-width:none;justify-content:center}
+  main .c3d__models--az .c3d__tabs{flex:0 1 auto;overflow:visible;padding:10px 0 14px;justify-content:center;scroll-snap-type:none;cursor:default}
+  main .c3d__models--az .c3d__mbtn{display:none}
+}
+
+/* 4. Lookbook başlığı: etiket ve bölüm seçicisi aynı eksende; seçici kapsül düğmeler yerine ince altın çizgili yazı */
+main .lookbook__ust{justify-content:center;text-align:center;border-bottom:0;padding-bottom:0}
+main .dergi__bolumler{gap:4px clamp(14px,2.4vw,34px)}
+main .dergi__bolum{min-height:44px;padding:0 2px;border:0;border-radius:0;background:none;color:rgba(241,227,200,.7);font-size:11.5px;letter-spacing:.2em;box-shadow:inset 0 -1px 0 transparent;transition:color .25s,box-shadow .3s}
+main .dergi__bolum:hover{color:#f1e3c8;box-shadow:inset 0 -1px 0 rgba(216,178,122,.55)}
+main .dergi__bolum[aria-pressed="true"]{background:none;color:#e9cf9b;box-shadow:inset 0 -1px 0 #d8b27a}
+main .dergi__adet{opacity:1;color:#c9a36a;font-variant-numeric:lining-nums}
+@media (prefers-reduced-motion:reduce){main .dergi__bolum{transition:none}}
+
+/* 5. Ürün kartları: tek parça kart. Sepet düğmesi kartın alt kenarı olur (ayrı ikinci bir kutu değil); her kartta
+   tekrarlanan çam süsü kalktı, ürün fotoğrafı ve adı öne çıkar. Koleksiyon süzgeci kapsül düğmeler yerine ince altın
+   çizgili yazı (lookbook seçicisiyle aynı dil). */
+main .pgrid>.pcard{gap:0}
+main .pcard .pcard__body::before{content:none}
+main .pgrid>.pcard:has(>.pcard__sepet)>.pcard__link{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent}
+main .pgrid>.pcard>.pcard__sepet{min-height:48px;margin-top:-1px;border:1px solid rgba(210,174,121,.52);border-top-color:rgba(210,174,121,.22);border-radius:0 0 10px 10px;background:#24060c;letter-spacing:.16em;font-size:12px}
+main .pgrid>.pcard>.pcard__sepet:hover{background:#2e0810;color:#f1e3c8}
+main .pgrid>.pcard:has(>.pcard__link:hover)>.pcard__sepet{transform:translateY(-2px);border-color:var(--gold-soft)}
+main .toolbar__chips{gap:4px clamp(14px,2vw,28px)}
+main .toolbar__chips .chip{min-height:44px;padding:0 2px;border:0;border-radius:0;background:none;color:rgba(241,227,200,.7);box-shadow:inset 0 -1px 0 transparent;transition:color .25s,box-shadow .3s}
+main .toolbar__chips .chip:hover{color:#f1e3c8;box-shadow:inset 0 -1px 0 rgba(216,178,122,.55)}
+main .toolbar__chips .chip[aria-pressed="true"]{background:none;color:#e9cf9b;box-shadow:inset 0 -1px 0 #d8b27a}
+@media (prefers-reduced-motion:reduce){main .pgrid>.pcard:has(>.pcard__link:hover)>.pcard__sepet{transform:none}main .toolbar__chips .chip{transition:none}}
+main .toolbar__chips .chip[aria-pressed="true"] .chip__n{color:var(--gold)}
+/* Telefonda fener açıklama satırının başına binmesin: ritim boşluğu bölüm başlığını aşağı aldığı için fener, model kartlarının solundaki boş alana iner */
+@media (max-width:600px){main .home-products .kup__fener{top:calc(var(--ritim) + 210px)}}
+/* Telefon/tablette ücretsiz kargo notu: sağ altta ürün kartının adının ve düğmelerinin üstüne biniyordu.
+   Artık üst çubuğun hemen altında, ortada, tam opak bir şerit olarak belirir ve sayfa kaydırılınca hemen kaybolur. */
+@media (max-width:900px){
+  .site-header .duyuru{position:absolute;top:100%;margin-top:4px;bottom:auto;left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:min(92vw,340px);
+    background:#22050b;text-align:center;justify-content:center;transform-origin:50% 0}
+  .site-header .duyuru::after{content:none}
+  html.kargo-not-kapali .site-header .duyuru{animation:none;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+}
+/* Showroom'un üst köşelerindeki çam dalları: görselin üst kenarı düz kesik; kenar zemine erisin (28 Ara) */
+main .sr__kis--sol-ust,main .sr__kis--sag-ust{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
+/* Süs CL işareti (alt bilgi, yer tutucular): saydam render arka plan olarak; Safari'de güvenli, sayfayı şişirmez */
+.mono--zemin{display:inline-block;height:auto;background:url(assets/img/cl-isaret-240.webp) center/contain no-repeat}
+@media (forced-colors:active){.mono--zemin{forced-color-adjust:none}}
+/* Yüzen sepet düğmesi Showroom model kartlarına binmesin: kartların hizasındayken saydamlaşır (menu.js, .is-cekil) */
+.sepet-yuzen.is-cekil{opacity:0;pointer-events:none;transition:opacity .2s ease}

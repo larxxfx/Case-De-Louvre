@@ -7,12 +7,19 @@
   var cam = document.querySelector("[data-cam]");
   var head = document.querySelector(".site-header__inner");
   // Cam şerit: üst bölüm ekrandan çıkınca belirir, geri gelince kaybolur. Gizliyken odak ve dokunuş almaz.
+  // Büyük logo, başlık satırının altına taşabilir: şerit ancak hem satır hem marka yazısı ekrandan çıkınca belirir,
+  // yoksa ince cam şerit, hâlâ görünen marka yazısının üstüne biner.
   if (cam && head && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) {
-      var acik = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+    var izle = [head], durum = new Map();
+    var marka = document.querySelector(".site-header .brand");
+    if (marka) izle.push(marka);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { durum.set(e.target, !e.isIntersecting && e.boundingClientRect.top < 0); });
+      var acik = izle.every(function (el) { return durum.get(el) === true; });
       cam.classList.toggle("is-acik", acik);
       cam.toggleAttribute("inert", !acik);
-    }).observe(head);
+    });
+    izle.forEach(function (el) { io.observe(el); });
   }
   // Henüz yüklenmemiş fotoğraflar yüklenince yumuşakça belirir. Showroom ve döner vitrin hariç: orada kartlar sürüklenirken
   // aynı anda birçok fotoğrafın saydamlık geçişi tableti yavaşlatıyordu. Yüklenemezse görünür kalır.
@@ -28,6 +35,10 @@
     img.addEventListener("load", bitti, { once: true });
     img.addEventListener("error", bitti, { once: true });
   });
+  // Ücretsiz kargo notu (telefon/tablet): belirdikten sonra ilk kaydırmada kaybolur, okunan içeriğin önünde durmaz.
+  setTimeout(function () {
+    addEventListener("scroll", function () { d.classList.add("kargo-not-kapali"); }, { once: true, passive: true });
+  }, 1600);
   if (!btns.length || !nav) return;
   function set(open) {
     btns.forEach(function (b) { b.setAttribute("aria-expanded", String(open)); });
@@ -52,3 +63,4 @@
   });
   window.matchMedia("(min-width: 901px)").addEventListener("change", function (m) { if (m.matches) set(false); });
 })();
+

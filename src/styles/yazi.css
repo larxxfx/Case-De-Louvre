@@ -1,0 +1,22 @@
+/* Yazı düzeltmesi (28 Aralık 2026, sahibin iPad notu üst menünün altına: "Yazılar, fontları düzelt").
+   Menü ve küçük etiketler ince Jost'ta (300) zayıf ve sıradan duruyordu. Menü artık sitenin marka serifinde
+   (Cormorant Garamond, orta ağırlık, hafif harf aralığı); gövde metni Jost'ta kalır ama bir kademe dolgun, küçük
+   satırlar okunur ağırlıkta. Cormorant'ın alt kümelerinde Türkçe harflerin hepsi var (ı ç ö ü latin, ğ ş İ latin-ext).
+   Alt kümede gerçek small-caps (smcp) olmadığı için tarayıcının sahte small-caps'i kullanılmaz; büyük harf gerekiyorsa
+   gerçek büyük harf ve harf aralığı. cam.css sayfanın en sonunda yüklendiği için seçiciler ondan özgül. */
+
+/* 1. Üst menü (büyük logolu başlık ve kaydırınca beliren cam şerit) */
+/* Serif, Jost'tan geniş durur: menü eski genişliğini aşmasın (logo sütununu itmesin) diye boyut ve aralık birlikte ayarlı */
+html .site-header .site-nav ul{gap:clamp(16px,2.3vw,32px)}
+html .site-header .site-nav a{font-family:var(--serif);font-weight:500;font-size:17.5px;letter-spacing:.025em;line-height:1.2;color:#f1e3c8}
+html .site-header .site-nav a:hover{color:#fff3dc}
+html .site-header .site-nav a[aria-current]{color:#e9cf9b}
+html .cam .cam__nav a{font-family:var(--serif);font-weight:500;font-size:16.5px;letter-spacing:.04em}
+@media (max-width:1100px){html .site-header .site-nav ul{gap:12px}html .site-header .site-nav a{font-size:15px;letter-spacing:.015em}}
+/* telefon ve dar tablet: açılan menüde büyük serif */
+@media (max-width:900px){html.js .site-header .site-nav a{font-size:30px;letter-spacing:.02em;font-weight:500}}
+
+/* 2. Gövde ve küçük metin: Jost 300 yerine bir kademe dolgun; 15 px altı satırlar 400 */
+html body{font-weight:350}
+html .hero__note,html .site-header__shop,html .cam__shop,html .site-footer__legal,html .site-footer__yasal{font-weight:400}
+html .sepete-ekle,html .sepet__not,html .sepet__fiyat,html .toolbar__status,html .pcard__device,html .stock{font-weight:400}

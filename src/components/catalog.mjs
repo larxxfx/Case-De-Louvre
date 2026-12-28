@@ -122,7 +122,7 @@ export function spinSection(p, media) {
   if (!s) {
     return `<section class="spin-section" aria-labelledby="spin-title">
   <h2 class="eyebrow spin-section__title" id="spin-title">360° ÜRÜN İNCELEME</h2>
-  <div class="spin-soon">${monogram("spin-soon__mono")}<p class="spin-soon__head">Yakında</p><p class="spin-soon__text">Bu ürünün 360 derece çekimi hazırlanıyor. O zamana kadar gerçek ürün fotoğraflarını inceleyebilirsiniz.</p></div>
+  <div class="spin-soon">${monogram("spin-soon__mono", undefined, "56px")}<p class="spin-soon__head">Yakında</p><p class="spin-soon__text">Bu ürünün 360 derece çekimi hazırlanıyor. O zamana kadar gerçek ürün fotoğraflarını inceleyebilirsiniz.</p></div>
 </section>`;
   }
   const base = `${PRODUCTS}/${p.slug}/360/`;

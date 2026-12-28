@@ -1,0 +1,56 @@
+/* Model vitrini kartları (28 Aralık 2026, sahibin iPad notları: model kartlarında "düz tasarımı kaldır", döner vitrinde
+   "kartları kaliteli yap"). Ana sayfa Ürünler bölümü ve /urunler/ aynı kartı kullanır; önceki katmanlar (köşe süsleri,
+   kemer, fleur, altın degrade yazı, bej yan şerit) kaldırıldı, görünüm yalnızca burada.
+   Dil: ince çift altın çerçeve (dış kenar + fotoğrafın çevresinde ikinci kıl çizgi), fotoğraf penceresi tam dolu,
+   altta okunur serif ad ve düz rakamlı fiyat. Yalnızca boyalı özellikler: süzgeç, bulanıklık, karışım modu yok ve
+   sürüklerken hiçbir şey layout değiştirmez (iPad'de akıcılık; tests/carousel.e2e.cjs uzun görev ölçer).
+   Seçiciler kış dosyasını (assets/kis.css, sayfada daha sonra yüklenir) özgüllükle geçer. */
+
+/* 1. Döner vitrin kartı */
+main .c3d .c3d__link{padding:7px;border:1px solid rgba(214,180,124,.6);border-radius:16px;background:linear-gradient(180deg,#2b070e 0%,#1b0408 100%);
+  box-shadow:inset 0 1px 0 rgba(255,236,200,.08),0 24px 48px -26px rgba(0,0,0,.95);overflow:hidden}
+main .c3d .c3d__link::after{border-radius:15px}
+main .c3d .c3d__media{position:relative;margin:0;border-radius:10px;overflow:hidden;background:#140305;box-shadow:none}
+/* ikinci çerçeve: fotoğrafın kenarında ince altın kıl çizgi */
+main .c3d .c3d__media::after{content:"";position:absolute;inset:0;z-index:2;border:1px solid rgba(236,206,150,.42);border-radius:inherit;pointer-events:none}
+/* öndeki kartta fotoğrafın üstünden süzülen yumuşak, sabit ışık (canlanmaz; yalnızca kart öne gelince belirir) */
+main .c3d .c3d__media::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(90% 60% at 50% 0%,rgba(255,238,206,.16),rgba(255,238,206,0) 70%);opacity:0;transition:opacity .4s ease;pointer-events:none}
+main .c3d .c3d__card.is-active .c3d__media::before{opacity:1}
+main .c3d .c3d__media img{position:relative;z-index:0}
+main .c3d .c3d__media img:not(.sigdir){object-fit:cover;object-position:50% 50%}
+main .c3d .c3d__text{position:relative;margin:0;padding:15px 10px 9px;gap:5px;border:0;border-radius:0;background:none;box-shadow:none}
+main .c3d .c3d__text::before{content:none}
+main .c3d .c3d__name{max-width:100%;font-family:var(--serif);font-weight:500;font-size:clamp(17px,1.45vw,21px);line-height:1.22;letter-spacing:.01em;
+  color:#f3e5cc;background:none;-webkit-text-fill-color:currentColor;text-wrap:balance;overflow-wrap:anywhere}
+main .c3d .c3d__name::before,main .c3d .c3d__name::after{content:none}
+main .c3d .c3d__fiyat{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:500;font-size:clamp(15px,1.15vw,17px);letter-spacing:.06em;color:#d8b47a;font-variant-numeric:lining-nums tabular-nums}
+main .c3d .c3d__eski{font-size:.86em;color:rgba(232,214,184,.5);letter-spacing:.02em}
+/* öndeki kart: daha parlak altın kenar ve sıcak, yumuşak bir hale */
+main .c3d .c3d__card.is-active .c3d__link{border-color:#e4c48e;box-shadow:inset 0 1px 0 rgba(255,236,200,.14),0 0 0 1px rgba(228,196,142,.22),0 0 44px -12px rgba(228,190,124,.42),0 32px 64px -28px rgba(0,0,0,1)}
+main .c3d .c3d__card.is-active .c3d__media::after{border-color:rgba(240,216,170,.7)}
+@media (hover:hover){main .c3d .c3d__card.is-active .c3d__link:hover{border-color:#f0d5a2}}
+/* yan kartlar: öndekinden biraz koyu (carousel.js uzaklığa göre --shade yazar) */
+main .c3d .c3d__link::after{opacity:calc(var(--shade,0) * 1.15)}
+@media (prefers-reduced-motion:reduce){main .c3d .c3d__media::before{transition:none}}
+
+/* 2. Model kartları (ILUMA i ONE · 57 ürün …): fotoğraf kartın görsel alanını kenardan kenara doldurur, yan şerit yok */
+main .c3d .c3d__tab{border:1px solid rgba(214,180,124,.42);border-radius:14px;background:linear-gradient(180deg,#2a070d,#170306);color:#e6d3b2;
+  box-shadow:0 16px 32px -22px rgba(0,0,0,.95);opacity:.8;padding:6px}
+main .c3d .c3d__thumb{position:relative;aspect-ratio:4/3;margin:0;border-radius:9px;overflow:hidden;background:#140305;isolation:isolate}
+main .c3d .c3d__thumb picture,main .c3d .c3d__thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+main .c3d .c3d__thumb::after{content:"";position:absolute;inset:0;z-index:2;border:1px solid rgba(236,206,150,.38);border-radius:inherit;pointer-events:none}
+main .c3d .c3d__thumb--ikon{display:flex;align-items:center;justify-content:center;color:#d8b47a;background:radial-gradient(70% 70% at 50% 40%,#3a0a12,#170306)}
+main .c3d .c3d__model{gap:4px;padding:12px 6px 8px;border-top:0}
+main .c3d .c3d__model>span:first-child{font-family:var(--serif);font-weight:600;font-size:14.5px;letter-spacing:.14em;color:#f1e3c8}
+main .c3d .c3d__count{font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;letter-spacing:.01em;color:#cfab72}
+main .c3d .c3d__tab:hover{border-color:rgba(228,196,142,.72);opacity:.95;color:#fff3dc}
+main .c3d .c3d__tab[aria-selected="true"]{opacity:1;border-color:#e2c28c;background:linear-gradient(180deg,#4a0c17,#230509);color:#fff3dc;
+  box-shadow:inset 0 1px 0 rgba(255,236,200,.16),0 0 0 1px rgba(226,194,140,.25),0 18px 36px -20px rgba(0,0,0,1)}
+main .c3d .c3d__tab[aria-selected="true"] .c3d__thumb::after{border-color:rgba(240,216,170,.68)}
+/* seçili modelin altında kısa, ince altın çizgi: yazıyı süslemeden hangi modelin açık olduğunu söyler */
+main .c3d .c3d__tab[aria-selected="true"] .c3d__model::after{content:"";display:block;width:28px;height:1px;margin-top:4px;background:#d8b47a}
+@media (max-width:600px){
+  main .c3d .c3d__tab{padding:5px}
+  main .c3d .c3d__model>span:first-child{font-size:13px;letter-spacing:.1em}
+  main .c3d .c3d__count{font-size:14px}
+}
