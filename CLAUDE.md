@@ -72,3 +72,16 @@ Sources and licences are in `AI_TOOLKIT.md`. Use them without asking when the wo
 - `caveman`: on only after `/caveman`, off with "stop caveman" or "normal mode". When off, replies stay in full sentences as usual.
 - Working rules (Karpathy): think first, state assumptions, ask when unclear; pick the simplest solution; touch only the lines the task needs; write the success check up front and verify it with a test or check command. Details in the `andrej-karpathy-skills` plugin (`.claude/settings.json`).
 - These tools do not change the approval rules (merge, deploy, publish, payment, deletion).
+
+## Ortak ajan ve beceri seti (29 Aralık 2026)
+Emir'in isteğiyle bütün projelerdeki ortak set buraya da kuruldu. İş uyuyorsa sormadan kullanılır; kaynak ve lisanslar `.claude/skills/KAYNAKLAR-ortak-set.md` içinde.
+
+| İş | Beceri ya da ajan |
+|---|---|
+| Video ve Instagram | `explainer-video`, `video-editing-skill`, `ig-reel`, `ig-carousel`, `ig-profile` |
+| Müşteri sitesi, Google, satış | `walk-in`, `seo-audit`, `cro`, `sales-enablement` |
+| Altyapı | `supabase`, `supabase-postgres-best-practices` |
+
+- Bu projenin kendi marka kimliği, renkleri ve kuralları becerilerdeki genel önerilerden önce gelir.
+- `ig-reel` puanlayıcısı İngilizce kelimelere bakar, Türkçe metinde ölçü alınmaz. `explainer-video` için Chrome ya da Chromium gerekir.
+- Onay kuralları (birleştirme, canlıya alma, yayın, ödeme, silme) değişmez.
