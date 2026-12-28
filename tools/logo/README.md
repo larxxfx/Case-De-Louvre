@@ -1,3 +1,6 @@
+> 28 Aralık 2026 akşam: bu klasördeki izleme yatık L'li ara logo içindi (betikleri `_eski/`). Geçerli logo (emir2) için
+> `tools/logo2/OKU.md`. `yol.py` (kontur, Bezier uydurma) ve `svg2png.py` (librsvg) ortak araç olarak burada kalır.
+
 # Logo izleme (28 Aralık 2026)
 
 Emir'in seçtiği logo görselinden (`/mnt/project-files/case-de-luevra/logo-yeni/emir-secimi.jpeg`, JPEG, kareli zemin

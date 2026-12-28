@@ -33,7 +33,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
       const ust = document.elementFromPoint(br.left + br.width / 2, br.top + br.height / 2);
       const yatay = img.naturalWidth > img.naturalHeight, G = yatay ? [1505, 1045] : [1024, 1536];
       const sx = ir.width / G[0], sy = ir.height / G[1];
-      // tentedeki marka adı ve EST. 2026 (dikey x 235–790, y 235–440 · yatay x 468–1037, y 185–270) ekranda;
+      // tentedeki marka adı ve çizgi-zambak-çizgi satırı (dikey x 235–790, y 235–440 · yatay x 468–1037, y 185–270) ekranda;
       // 2:1'den geniş ekranda (yatay telefon, 21:9) hepsi sığmaz: o zaman kapının önü (logo, slogan, düğme) korunur
       const cokGenis = innerWidth / innerHeight > 1.98;
       const g = yatay ? [468, 185, 1037, 270] : [235, 235, 790, 440];
@@ -58,7 +58,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(k.yatay === (await p.evaluate(() => innerWidth / innerHeight >= 0.8)), "ekran yönüne uygun görsel seçildi");
     ok(k.oran && k.dolu, "görsel esnemeden ekranı dolduruyor");
     ok(k.tam, "görsel ekranı kenardan kenara dolduruyor: kenarda boşluk yok");
-    ok(k.tente, "tentedeki marka adı ve EST. 2026 ekranda");
+    ok(k.tente, "tentedeki marka adı ve çizgi-zambak-çizgi ekranda");
     ok(k.on && k.sira && k.ortada, "logo, slogan ve düğme kapının önünde, ortada, sırayla ve bütünüyle ekranda");
     ok(k.logo[0] >= 150, `logo okunacak boyutta (${Math.round(k.logo[0])}×${Math.round(k.logo[1])})`);
     ok(["CASE DE LUEVRA", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"].every((t) => k.metin.includes(t)), "metinler HTML'de var");

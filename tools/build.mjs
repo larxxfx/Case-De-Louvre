@@ -23,7 +23,7 @@ import { experiencePage, EXPERIENCE_SLUG } from "../src/pages/experience.mjs";
 import { products, curated, gizli, tasinan } from "../src/data/catalog.mjs";
 import { site, hero } from "../src/data/site.mjs";
 import { productMedia } from "../src/lib/media.mjs";
-import { monogramFavicon, logoSprite, LOGO_SPRITE_DOSYA } from "../src/components/monogram.mjs";
+import { monogramFavicon } from "../src/components/monogram.mjs";
 import { lookbookVeri } from "../src/components/lookbook.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -72,8 +72,9 @@ await cp(join(SRC, "assets", "img"), join(DIST, "assets", "img"), { recursive: t
 if (existsSync(PRODUCTS_DIR)) await cp(PRODUCTS_DIR, join(DIST, "assets", "products"), { recursive: true });
 await cp(join(SRC, "assets", "apple-touch-icon.png"), join(DIST, "assets", "apple-touch-icon.png"));
 await writeFile(join(DIST, "assets", "favicon.svg"), monogramFavicon());
-// Yeni logonun sembol dosyası (sayfalar <use> ile çağırır; monogram.mjs).
-await writeFile(join(DIST, "assets", LOGO_SPRITE_DOSYA), logoSprite());
+// Safari sekme simgesinde SVG kullanmaz: PNG sekme simgesi (tools/metal/simge.py). Logo sembol dosyası (logo-cl.svg) artık yok:
+// logo her yerde render görseli (<picture>), dış SVG <use> Safari'de degradeleri çizmiyordu.
+await cp(join(SRC, "assets", "favicon-32.png"), join(DIST, "assets", "favicon-32.png"));
 await cp(join(SRC, "static"), DIST, { recursive: true });
 // Önbellek: /assets/* 7 gün önbellekte kalır. Görsel aynı adla güncellenince tarayıcı eskisini göstermesin diye
 // her görsel adresine içeriğinin özeti eklenir (?v=...): içerik değişince adres de değişir.

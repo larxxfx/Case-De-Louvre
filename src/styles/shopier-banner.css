@@ -81,7 +81,7 @@
 @media (max-width:560px){.promo--lux .promo__cta{font-size:13px;letter-spacing:.06em;padding:0 20px;min-height:48px}.promo__ust{font-size:11px;letter-spacing:.24em;margin-right:-.24em}}
 html.c3d-hareket .promo__isik{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.promo__isik{display:none}}
-/* Yeni logo (28 Aralık 2026): CL işareti eskisinden geniş (413/369); yükseklik aynı kalsın diye genişlik ~%12 fazla */
-.promo__mono.mono--emir{width:54px}
-.promo--lux .promo__mono.mono--emir{width:65px}
+/* Yeni logo (28 Aralık 2026, emir2): işaret render'ının oranı 480/509 (eskisinden dik); yükseklik eskisine yakın kalsın */
+.promo__mono.mono--emir2{width:46px;height:auto}
+.promo--lux .promo__mono.mono--emir2{width:55px}
 

@@ -242,12 +242,13 @@ def altin(ad, firca=True, puruz=(0.17, 0.27), ton=(0.92, 0.68, 0.38, 1)):
 # ---------------------------------------------------------------- monogram
 def monogram_yollari():
     """Sitenin logosu: src/components/monogram.mjs içindeki C ve L yolları (aynı kaynaktan, uydurma yok)."""
-    # 28 Aralık 2026: LOGO_SURUM "emir" ise yeni CL (monogram-yollar.mjs, yumuşatılmış kontur), "eski" ise eski Cormorant CL
+    # 28 Aralık 2026: LOGO_SURUM "emir2" ise yeni CL (monogram-yollar.mjs, tools/logo2 izlemesi), "eski" ise eski Cormorant CL.
+    # Not: sitedeki kaide şu an canlıdaki görseldir; kakma CL'si tools/kaide/kakma.py ile değiştirilir (bu betik çalıştırılmadı).
     kaynak = open(os.path.join(KOK, "src/components/monogram.mjs"), encoding="utf-8").read()
-    if re.search(r'LOGO_SURUM = "emir"', kaynak):
+    if re.search(r'LOGO_SURUM = "emir2"', kaynak):
         kaynak = open(os.path.join(KOK, "src/components/monogram-yollar.mjs"), encoding="utf-8").read()
-        on = "CL_"
-        vb = re.search(r'CL_VIEWBOX = "([^"]+)"', kaynak).group(1)
+        on = "CL2_"
+        vb = re.search(r'CL2_VIEWBOX = "([^"]+)"', kaynak).group(1)
     else:
         on = "MONO_"
         vb = re.search(r'MONO_VIEWBOX = "([^"]+)"', kaynak).group(1)

@@ -1,4 +1,4 @@
-# tools/metal ortak işlevleri: monogram-yollar.mjs okuma, SVG yolunu maskeye çevirme (librsvg), Bezier işleri.
+# tools/metal ortak işlevleri: SVG yolunu maskeye çevirme (librsvg), Bezier örnekleme.
 import os, re, subprocess, sys, json
 import numpy as np
 from PIL import Image
@@ -7,20 +7,6 @@ KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(KOK, "tools", "logo")
 sys.path.insert(0, LOGO)
 import svg2png  # noqa: E402  (librsvg + cairo, ctypes)
-
-YOLLAR = os.path.join(KOK, "src", "components", "monogram-yollar.mjs")
-# CL ızgarasının (viewBox 0 0 413 368) özgün görseldeki sol üstü: monogram.mjs logoTam ile aynı
-CL_X, CL_Y = 429.75, 263.25
-
-
-def yollar_oku():
-    s = open(YOLLAR).read()
-    out = {k: v for k, v in re.findall(r'export const (\w+) = "([^"]*)";', s)}
-    for k in ("AD_YOLU", "EST_YOLU"):
-        m = re.search(k + r' = \{ d: "([^"]*)", w: ([\d.]+)', s)
-        out[k] = {"d": m.group(1), "w": float(m.group(2))}
-    return out
-
 
 def raster(paths, vb, W, H, extra="", kalin=0):
     """paths: [(d, transform|None)] -> 0..1 kaplama (alfa) dizisi, W x H piksel; vb = (x, y, w, h).

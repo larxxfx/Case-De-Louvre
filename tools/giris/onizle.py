@@ -37,13 +37,12 @@ def screen(a, b, o=1.0):
 
 
 def logo_png(w):
-    sys.path.insert(0, str(ROOT / "tools" / "logo"))
-    import svg2png
-    svg = subprocess.run(["node", "-e", "import('" + str(ROOT / "src/components/monogram.mjs") + "').then(m=>process.stdout.write(m.logoTam()))"],
-                         capture_output=True, text=True, check=True).stdout.encode()
-    h = round(w * 680 / 935)
-    with tempfile.NamedTemporaryFile(suffix=".png") as t:
-        svg2png.render(svg, t.name, w, h); return Image.open(t.name).convert("RGBA")
+    # 28 Aralık 2026 (emir2): sayfadaki logo render görseli (monogram.mjs logoTam(): logo-tam-*, oran 1800/1063)
+    im = Image.open(IMG / "logo-tam-1800.webp").convert("RGBA")
+    return im.convert("RGBa").resize((w, round(w * im.height / im.width)), Image.LANCZOS).convert("RGBA")
+
+
+LOGO_ORAN = 1063 / 1800
 
 
 def harfli(d, x, y, metin, f, ls, renk):
@@ -94,7 +93,7 @@ def main():
         can.alpha_composite(golge, (lx, ly + round(P(s * 3)))); can.alpha_composite(isik, (lx, ly)); can.alpha_composite(lg, (lx, ly))
         # slogan
         fs = max(15, s * G["yazi"]); f = font("cormorant-garamond-latin-italic.woff2", P(fs), 500)
-        y = top + s * G["ust"] + s * G["logo"] * 680 / 935 + s * 6
+        y = top + s * G["ust"] + s * G["logo"] * LOGO_ORAN + s * 6
         kat = Image.new("RGBA", can.size, (0, 0, 0, 0)); d = ImageDraw.Draw(kat)
         metin = "Lüks Aksesuarların Yeni Adresi"; ls = .015 * P(fs)
         tw = sum(f.getlength(c) + ls for c in metin) - ls

@@ -9,19 +9,18 @@ from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 import re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ortak import raster, yollar_oku, bez_ornek, CL_X, CL_Y
-import zambak
+from ortak import raster, bez_ornek
 
 DUZEN = sys.argv[1]; OUT = sys.argv[2]
 S = float(sys.argv[3]) if len(sys.argv) > 3 else 4.0
-KON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kontur.json")))
-Y = yollar_oku()
-EGIM, BOMBE, DUDAK = (float(os.environ.get(k, v)) for k, v in (("EGIM", .62), ("BOMBE", .55), ("DUDAK", .9)))   # yüz eğimi (tan), yüz bombesi, kenar dudağı genişliği (birim)
+# 28 Aralık 2026 (emir2): geometri tools/logo2/geometri.json'dan (özgün görselin pikseli, mutlak koordinat)
+GEO = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "logo2", "geometri.json")))
+# yüz eğimi (tan), yüz bombesi, kenar dudağı genişliği (birim), sırtın yumuşaklığı (0: keskin kesme, 1: tümüyle yuvarlak)
+# KENAR: kenar pahının dibindeki eğim. Özgünde geniş gövdeler neredeyse düz mat yüz, pah yalnızca kenarda dar bir şerit;
+# ince kollarda iki pah buluşur ve kol kesme gibi görünür.
+EGIM, BOMBE, DUDAK, SIRT, KENAR = (float(os.environ.get(k, v)) for k, v in (("EGIM", .55), ("BOMBE", .05), ("DUDAK", .7), ("SIRT", .12), ("KENAR", .45)))
 
-if DUZEN == "isaret":
-    VB = (0, 0, 413, 368); cl = None
-else:
-    VB = (160, 250, 935, 680); cl = f"translate({CL_X} {CL_Y})"
+VB = tuple(GEO["CL_VIEWBOX"] if DUZEN == "isaret" else GEO["TAM_VIEWBOX"]); cl = None
 W, H = round(VB[2] * S), round(VB[3] * S)
 SS = int(os.environ.get("SS", 2))   # yükseklik alanı iki kat çözünürlükte hesaplanır, sonra küçültülür (kenar basamağı normale geçmesin)
 
@@ -60,7 +59,13 @@ def kontur_noktalari(paths, ara=.05):
 def profil(alpha_ss, paths, kalin=0):
     m = alpha_ss > .5
     # Kenar uzaklığı doğrudan vektör konturdan (raster EDT eğik kenarda merdiven bırakır, normalde şerit olur)
-    agac = cKDTree(kontur_noktalari(paths))
+    pts = kontur_noktalari(paths)
+    # üst üste binen konturlar (yazı tipinde E'nin orta kolu gövdeye ayrı yol olarak biner): birleşik şeklin içinde kalan
+    # kontur parçası kenar sayılmasın, yoksa bağlantı yerinde düğüm oluşur. Yalnızca birleşik maskenin kenarındaki noktalar kalır.
+    ic = ndi.binary_erosion(m, iterations=3)
+    pi = np.clip(((pts[:, 0] - VB[0]) * S * SS).astype(int), 0, m.shape[1] - 1); pj = np.clip(((pts[:, 1] - VB[1]) * S * SS).astype(int), 0, m.shape[0] - 1)
+    pts = pts[~ic[pj, pi]]
+    agac = cKDTree(pts)
     jj, ii = np.nonzero(m)
     q = np.c_[VB[0] + (ii + .5) / (S * SS), VB[1] + (jj + .5) / (S * SS)]
     d, _ = agac.query(q, workers=-1)
@@ -73,9 +78,14 @@ def profil(alpha_ss, paths, kalin=0):
     R = np.maximum(R, D) + 1e-6
     t = np.clip(D / R, 0, 1)
     g = t + BOMBE * t * (1 - t) * .5
-    h = EGIM * R * g
-    # kenar dudağı: kenardan DUDAK birim içeri kadar daha dik (yüzün bittiği ince pah)
-    h += EGIM * .8 * DUDAK * (1 - np.exp(-D / (DUDAK * .5)))
+    # yumuşak pah: iki yüzün buluştuğu sırt yuvarlanır (eğim sırtta sıfıra iner); özgündeki mat metalde sırt çizgi değil geçiş
+    w = max(SIRT, 1e-3); g = g - np.maximum(0, t - (1 - w)) ** 2 / (2 * w)
+    # geniş gövdede sırt daha yatık (özgündeki L gövdesi neredeyse tek ton), ince kol ve kama seriflerde dik: kesme yüzler okunur
+    RREF = float(os.environ.get("RREF", 5.0))
+    egim = EGIM * np.clip((RREF / R) ** .6, .45, 1)
+    h = egim * R * g
+    # kenar pahı: kenardan ~DUDAK birim içeri kadar dik, sonra düz yüze yumuşak geçer
+    h += KENAR * DUDAK * (1 - np.exp(-D / DUDAK))
     return h * m, t * m
 
 
@@ -98,17 +108,13 @@ def katman(paths, kalin=0, ek=None):
 
 katmanlar = {}
 TS = {}
-katmanlar["L"] = katman([(KON["L"], cl)]); TS["L"] = SON_T
-katmanlar["C"] = katman([(KON["C"], cl)]); TS["C"] = SON_T
+katmanlar["L"] = katman([(GEO["L"], cl)]); TS["L"] = SON_T
+katmanlar["C"] = katman([(GEO["C"], cl)]); TS["C"] = SON_T
 if DUZEN == "tam":
-    CX = 627.5
-    ad = (Y["AD_YOLU"]["d"], f"translate({CX - Y['AD_YOLU']['w'] / 2} 732.5)")
-    est = (Y["EST_YOLU"]["d"], f"translate({CX - Y['EST_YOLU']['w'] / 2} 800.5)")
-    cizgi = lambda x1, x2: (f"M{x1} 784.6Q{(x1 + x2) / 2} 778.2 {x2} 784.6Q{(x1 + x2) / 2} 791.0 {x1} 784.6Z", None)
-    # Cormorant'ın en kalın ağırlığı özgündeki yazıdan ince: 1,6 birim kalınlaştırılır (monogram.mjs logoTam ile aynı)
-    a_y, n_y, h_y = katman([ad, est], kalin=1.6)
-    a_c, n_c, h_c = katman([cizgi(325, 452), cizgi(803, 930)])
-    a_z, n_z, h_z = katman([(zambak.GOVDE, zambak.OZGUN)], ek=[(zambak.BANT, zambak.OZGUN)])
+    # Cormorant 700 özgündeki yazıdan biraz ince (alan oranı ~1,05): 1,2 birim kalınlaştırılır (dışa 0,6)
+    a_y, n_y, h_y = katman([(GEO["AD"], None)], kalin=float(os.environ.get("YAZI_KALIN", 1.2)))
+    a_c, n_c, h_c = katman([(GEO["CIZGI_SOL"], None), (GEO["CIZGI_SAG"], None)])
+    a_z, n_z, h_z = katman([(GEO["ZAMBAK"], None)], ek=[(GEO["BANT"], None)])
     # üçü üst üste binmez: tek katmanda birleşir
     a = np.maximum.reduce([a_y, a_c, a_z])
     sel = np.argmax(np.stack([a_y, a_c, a_z]), 0)[..., None]

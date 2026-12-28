@@ -2,7 +2,8 @@
 """Giriş görselleri (/) için yazı temizliği, 28 Aralık 2026. Yapay zekâyla görsel üretilmez: her piksel fotoğrafın
 kendisinden gelir (çevreden örnekleyerek doldurma, klonlama), yeni yazı ise depodaki Cormorant Garamond ile çizilir.
 
-Neden: sahip yeni logoyu seçti (altında PARIS yerine EST. 2026). Tentedeki PARIS yerine EST. 2026 yazılır; kapının önündeki
+Neden: sahip yeni logoyu seçti; son hâli (emir2, logo-yeni/emir-secimi-2.png) CASE DE LUEVRA ve altında iki ince çizginin
+ortasında zambak (PARIS ve EST. 2026 yok). Tentedeki PARIS satırı aynı düzene çevrilir; kapının önündeki
 büyük marka adı, slogan ve gömülü düğme görselden silinir, onların yerini HTML'deki logo, slogan ve gerçek düğme alır.
 
 Yöntem
@@ -11,12 +12,14 @@ Yöntem
   yatay, kapı kasasında ve ıslak taşta dikey süreklilik. İnce çizgilerde bu yeterli; geniş düğme bölgesinde ise rehber
   alan (gradyan) aynı sıradaki basamaklardan ya da hemen üstteki taştan klonlanır, Poisson ışığı sınırla eşler (dikiş yok).
 - Tanecik: düz doldurma pürüzsüz kalır; çevredeki halkadan ölçülen tanecik genliğinde ince gürültü eklenir.
-- EST. 2026: PARIS harflerinin ölçüsü, rengi (üstte açık, altta koyu altın) ve alttaki ince gölgesiyle; iki yandaki çizgiler
-  fotoğraftaki çizginin kendisidir, yalnızca içe doğru kısaltılır (EST. 2026, PARIS'ten uzun).
+- Çizgi-zambak-çizgi: zambak logonun kendi geometrisinden (tools/logo2/geometri.json) taranır, PARIS harflerinin rengi
+  (üstte açık, altta koyu altın) ve alttaki ince gölgesiyle çizilir; boyu ve çizgilerin iç uçları tentedeki yazı genişliğine
+  logodaki oranla (zambak genişliği %6,4, iç uç merkezden %6,3). İki yandaki çizgiler fotoğraftaki çizginin kendisidir:
+  dış uç sabit, içe doğru uzatılır. (28 Aralık'taki ara sürümde burada EST. 2026 vardı: paris_to_est() geri dönüş için duruyor.)
 
 Girdi (değişmez yedek): design/reference/referans-13-giris-son-dikey.png, referans-14-giris-son-yatay.png
 Çıktı: design/giris/temiz-dikey.png, temiz-yatay.png (sayfa), temiz-yatay-est.png (paylaşım görseli: alt yazı kalır,
-PARIS'ler EST. 2026 olur). Boyutlandırma: tools/prepare_giris_gorsel.py
+PARIS'ler çizgi-zambak-çizgi olur; dosya adı tarihsel). Boyutlandırma: tools/prepare_giris_gorsel.py
 Kullanım: python3 tools/giris/temizle.py
 """
 from pathlib import Path
@@ -180,7 +183,8 @@ def cizgi_kisalt(orj, temiz, kutu, dis_uc, yeni_boy):
     return out
 
 
-def paris_to_est(a, rng, harf_kutu, sol, sag, boy_px, renk_ust, renk_alt, agirlik, aralik, kisalt, tane=1.0, esik=28):
+def paris_to_est(  # 28 Aralık ara sürümü (EST. 2026); kullanılmıyor, geri dönüş için duruyor
+        a, rng, harf_kutu, sol, sag, boy_px, renk_ust, renk_alt, agirlik, aralik, kisalt, tane=1.0, esik=28):
     """PARIS ve iki yandaki çizgiyi sil; EST. 2026 yaz; çizgileri içe doğru kısaltıp geri koy.
     harf_kutu: PARIS (x0,y0,x1,y1); sol/sag: çizgi kutuları (x0,y0,x1,y1)."""
     orj = a.copy()
@@ -200,6 +204,58 @@ def paris_to_est(a, rng, harf_kutu, sol, sag, boy_px, renk_ust, renk_alt, agirli
     return t, alfa.shape
 
 
+# ---- çizgi - zambak - çizgi (emir2) ----
+GEO = ROOT / "tools" / "logo2" / "geometri.json"
+
+
+def zambak_katmani(gen_px, ss=4):
+    """Logonun zambağı (gövde + bağ bandı) gen_px genişlikte saydamlık katmanı olarak (librsvg ile ss kat çözünürlükte)."""
+    import json, sys
+    sys.path.insert(0, str(ROOT / "tools" / "logo")); import svg2png
+    g = json.load(open(GEO))
+    vb = (594.5, 819.5, 64, 65)   # zambağın özgün görseldeki kutusu (küçük kenar payıyla)
+    W = round(gen_px * ss); H = round(W * vb[3] / vb[2])
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(map(str, vb))}" width="{W}" height="{H}">'
+           f'<path d="{g["ZAMBAK"]}"/><path d="{g["BANT"]}"/></svg>')
+    svg2png.render(svg.encode(), "/tmp/_tente_zambak.png", W, H)
+    im = Image.open("/tmp/_tente_zambak.png").getchannel("A")
+    im = im.crop(im.getbbox())
+    im = im.resize((max(1, round(im.width / ss)), max(1, round(im.height / ss))), Image.LANCZOS)
+    return np.asarray(im).astype(float) / 255
+
+
+def ic_uc_y(orj, temiz, kutu, uc):
+    """Çizginin iç ucundaki satır (çizgi pikseli farkıyla ağırlıklı): tentenin kavisinde çizgiler hafif eğik."""
+    x0, y0, x1, y1 = kutu
+    f = np.clip(lum(orj[y0:y1, x0:x1]) - lum(temiz[y0:y1, x0:x1]), 0, None)
+    f = f[:, -10:] if uc == "sag" else f[:, :10]
+    ys = np.arange(y0, y1)[:, None]
+    return float((f * ys).sum() / (f.sum() + 1e-6))
+
+
+def paris_to_zambak(a, rng, harf_kutu, sol, sag, yazi_gen, renk_ust, renk_alt, tane=1.0, esik=28):
+    """PARIS ve iki yandaki çizgiyi sil; ortaya zambak çiz; çizgileri dış uçları sabit, logodaki oranla içe uzatıp geri koy.
+    harf_kutu: PARIS (x0,y0,x1,y1); sol/sag: çizgi kutuları; yazi_gen: üstteki CASE DE LUEVRA'nın genişliği (px)."""
+    orj = a.copy()
+    px0, py0, px1, py1 = harf_kutu
+    kap = (min(sol[0], px0) - 6, min(sol[1], py0) - 6, max(sag[2], px1) + 6, max(sag[3], py1) + 6)
+    M = yazi_maskesi(a, kap, esik=esik, genis=3)
+    t = temizle(a, M, rng, wx=1.0, wy=0.6, tane=tane)
+    cx = (sol[0] + sag[2]) / 2
+    zgen = .064 * yazi_gen                       # logoda zambak 59 px, yazı 918 px
+    ic = .0626 * yazi_gen                         # logoda çizginin iç ucu merkezden 57,5 px
+    pay = 4
+    sk = (sol[0] - pay, sol[1] - pay, sol[2] + pay, sol[3] + pay); gk = (sag[0] - pay, sag[1] - pay, sag[2] + pay, sag[3] + pay)
+    ys = (ic_uc_y(orj, t, sk, "sag"), ic_uc_y(orj, t, gk, "sol"))
+    t = cizgi_kisalt(orj, t, sk, "sol", round(cx - ic - sk[0]))
+    t = cizgi_kisalt(orj, t, gk, "sag", round(gk[2] - (cx + ic)))
+    alfa = zambak_katmani(zgen)
+    ym = sum(ys) / 2                              # logoda zambak çizgi eksenine ortalı
+    t = altin_yaz(t, alfa, cx, ym - alfa.shape[0] / 2, renk_ust, renk_alt)
+    print("zambak", alfa.shape, "merkez", round(cx, 1), round(ym, 1), "çizgi iç uçları", round(cx - ic), round(cx + ic))
+    return t, alfa.shape
+
+
 def kaydet(a, yol):
     Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8)).save(yol)
 
@@ -208,11 +264,13 @@ def yatay():
     rng = np.random.default_rng(14)
     a = np.asarray(Image.open(REF / "referans-14-giris-son-yatay.png").convert("RGB")).astype(float)
     # Tente: PARIS (704–805 × 243–260), çizgiler 601–673 ve 837–912 (y 250–257)
-    a, _ = paris_to_est(a, rng, (704, 243, 806, 261), (601, 250, 674, 258), (837, 250, 913, 258), 17,
-                        (246, 218, 166), (176, 128, 78), 560, 0.2, 17)
+    # (tente yazısı CASE DE LUEVRA x 511-999)
+    a, _ = paris_to_zambak(a, rng, (704, 243, 806, 261), (601, 250, 674, 258), (837, 250, 913, 258), 488,
+                           (246, 218, 166), (176, 128, 78))
     tente = a.copy()
-    # Paylaşım görseli için: alttaki PARIS de EST. 2026 (krem, alt yazının rengi)
-    est = paris_to_est(a.copy(), rng, *alt_paris_yatay(a), tane=0.6)[0]
+    # Paylaşım görseli için: alttaki PARIS de çizgi-zambak-çizgi (krem, alt yazının rengi)
+    hk, sl, sg, _, ru, ra, _, _, _ = alt_paris_yatay(a)
+    est = paris_to_zambak(a.copy(), rng, hk, sl, sg, alt_yazi_gen(a), ru, ra, tane=0.6)[0]
     # Sayfa için: harflerin çevresinde koyu bir gölge halkası var; maske onu da kapsasın (6 px)
     bant = yazi_maskesi(a, (430, 655, 1080, 778), esik=22, genis=6)
     slogan = yazi_maskesi(a, (495, 785, 1005, 840), esik=22, genis=5)
@@ -252,6 +310,15 @@ def alt_paris_yatay(a):
     return harf_k, sol, sag, harf_k[3] - harf_k[1], tuple(ust), tuple(alt), 420, 0.2, 12
 
 
+def alt_yazi_gen(a):
+    """Kapının önündeki büyük CASE DE LUEVRA'nın genişliği (paylaşım görselinde alt satırın oranı için)."""
+    x0, y0, x1, y1 = 430, 672, 1080, 720   # yalnızca yazı satırı (saksı ve fener ışığı dışarıda)
+    L = lum(a[y0:y1, x0:x1]); m = (L - ndi.median_filter(L, size=31)) > 28
+    xs = np.nonzero(m.sum(0) > 2)[0]
+    print("alt yazı genişliği", x0 + xs.min(), x0 + xs.max())
+    return float(xs.max() - xs.min())
+
+
 def dugme_maskesi(a, kutu, genis=7):
     """Gömülü düğme: açık hap + içindeki koyu yazı + çevresindeki gölge. Delikler doldurulup genişletilir."""
     x0, y0, x1, y1 = kutu
@@ -274,8 +341,9 @@ def dikey():
     rng = np.random.default_rng(13)
     a = np.asarray(Image.open(REF / "referans-13-giris-son-dikey.png").convert("RGB")).astype(float)
     # Tente: PARIS (452–571 × 410–430), çizgiler 335–433 ve 589–689 (y 419–429)
-    a, _ = paris_to_est(a, rng, (452, 410, 572, 431), (335, 419, 434, 430), (589, 419, 690, 430), 20,
-                        (250, 226, 172), (182, 132, 80), 560, 0.2, 32)
+    # (tente yazısı CASE DE LUEVRA x 278-748)
+    a, _ = paris_to_zambak(a, rng, (452, 410, 572, 431), (335, 419, 434, 430), (589, 419, 690, 430), 470,
+                           (250, 226, 172), (182, 132, 80))
     tente = a.copy()
     # Islak taş: yansımalar dikey çizgiler. Doku aynı sütundan, yazısız bir satırdan alınır (dikey kaydırma).
     U = np.zeros(a.shape[:2], bool)

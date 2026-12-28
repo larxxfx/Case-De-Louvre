@@ -67,7 +67,7 @@ html,body{height:100%;background:#1a0507;overflow:hidden}
    taşa ve kapıya yumuşak bir gölge. Yalnızca durağan gölge (canlanan filtre yok). */
 .cephe__logo{margin:0;width:calc(var(--s) * var(--logo));line-height:0}
 .cephe__logo-cizim{display:block}
-.cephe__logo-cizim svg{display:block;width:100%;height:auto;aspect-ratio:935/680;overflow:visible;
+.cephe__logo-cizim img{display:block;width:100%;height:auto;
   filter:drop-shadow(0 calc(var(--s) * 3) calc(var(--s) * 4) rgba(12,2,3,.78)) drop-shadow(0 0 calc(var(--s) * 1.2) rgba(255,214,152,.34))}
 .cephe__slogan{margin:calc(var(--s) * 6) 0 0;font-family:var(--serif);font-style:italic;font-weight:500;
   font-size:max(15px,calc(var(--s) * var(--yazi)));line-height:1.2;letter-spacing:.015em;color:#eedcb8;

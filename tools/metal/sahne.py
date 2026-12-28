@@ -12,7 +12,8 @@ NPZ, OUT = sys.argv[1], sys.argv[2]
 ORNEK = int(sys.argv[3]) if len(sys.argv) > 3 else 128
 YUZDE = int(sys.argv[4]) if len(sys.argv) > 4 else 100
 # Varsayılanlar 28 Aralık 2026 turunda özgünle yan yana karşılaştırılarak seçildi (Standard görünüm, şampanya altın)
-ORT = {"ana": 1.8, "kenar": .65, "ust": .85, "alt": 1.1, "arka": .2, "taban": .02, "ana_pg": 9, "gorunum": 1, "pozlama": 0.0, "g": .70, "b": .34}
+# 28 Aralık 2026 (emir2): özgün mat şampanya altını; pürüz yüksek (yansıma yayvan), renk soluk sarı, ışık az sıcak
+ORT = {"ana": 2.2, "kenar": .3, "ust": .5, "alt": .35, "arka": .05, "taban": .04, "ana_pg": 9, "gorunum": 1, "pozlama": .4, "g": .66, "b": .36, "puruz": .32, "sicak": .5, "on": .45}
 for a in sys.argv[5:]:
     k, v = a.split("=")
     if k != "yalniz": ORT[k] = float(v)
@@ -81,7 +82,7 @@ def levha(ad, a, n):
     mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.0, 1.0, 1.0)
     tc = N.new("ShaderNodeTexCoord")
     Lk.new(tc.outputs["Object"], mp.inputs["Vector"]); Lk.new(mp.outputs["Vector"], nz.inputs["Vector"])
-    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = .13; mr.inputs["To Max"].default_value = .17
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = ORT["puruz"] - .03; mr.inputs["To Max"].default_value = ORT["puruz"] + .03
     Lk.new(nz.outputs["Fac"], mr.inputs["Value"]); Lk.new(mr.outputs["Result"], bs.inputs["Roughness"])
     ob.data.materials.append(m)
     return ob
@@ -101,7 +102,9 @@ fi = (uu - .5) * 2 * np.pi; te = (vv - .5) * np.pi        # Blender equirect: u 
 dx = -np.cos(te) * np.cos(fi); dy = np.cos(te) * np.sin(fi); dz = np.sin(te)
 # Blender dünya ekseni: z yukarı. Bizim sahnede kamera +z'de; ortam yönünü (x, y, z) olduğu gibi kullanıyoruz.
 polar = np.degrees(np.arccos(np.clip(dz, -1, 1)))         # kamera ekseninden açı
-az = np.degrees(np.arctan2(dy, dx))                        # 0 sağ, 90 yukarı, 180 sol
+# 28 Aralık 2026: yatay eksen ters çıkıyordu (yalnızca ana ışıkla deneme: "sol üst" ışık sağa bakan yüzleri aydınlattı);
+# görüntüde sağ = -dx. Böylece az 0 görüntüde sağ, 180 sol.
+az = np.degrees(np.arctan2(dy, -dx))                       # 0 sağ, 90 yukarı, 180 sol
 
 def bolge(az0, az_gen, p0, p_gen, guc):
     da = (az - az0 + 180) % 360 - 180
@@ -109,12 +112,15 @@ def bolge(az0, az_gen, p0, p_gen, guc):
 
 env = (ORT["taban"] + .05 * np.clip(dy, 0, 1)) * np.ones_like(dz)            # koyu sıcak taban, yukarısı biraz açık
 env = env + bolge(0, 180, 0, 26, ORT["arka"])                                   # kameranın arkası: sırt üstü orta altın
+# düz yüzlerin yansıttığı bölge (kamera eksenine 0-35°): orta parlak, sol üste doğru açılır, sağ alta doğru kararır;
+# mat geniş yüzler tek tonda kalmaz ama ikiye de bölünmez (özgündeki L gövdesi)
+env = env + ORT.get("on", .55) * (1 + ORT.get("on_yon", .45) * np.cos(np.radians(az - 140)) * np.clip(polar / 25, 0, 1)) * np.exp(-.5 * (polar / ORT.get("on_p", 24)) ** 4)
 env = env + bolge(ORT.get("ana_az", 140), ORT.get("ana_gen", 40), ORT.get("ana_p", 60), ORT.get("ana_pg", 10), ORT["ana"])                          # sol üst ana softbox
 env = env + bolge(8, 10, ORT.get("kenar_p", 62), ORT.get("kenar_pg", 12), ORT["kenar"])                          # sağ dar kenar ışığı
 env = env + bolge(88, 22, 70, 9, ORT["ust"])                            # üst ince şerit
 env = env + bolge(-60, 30, 55, 14, ORT["alt"])                          # sağ alt yumuşak geri dönüş
 env = env * (dz > -.2)                                                  # levhanın arkası karanlık
-renk = np.dstack([env * 1.0, env * .93, env * .82, np.ones_like(env)])  # hafif sıcak ışık
+renk = np.dstack([env * 1.0, env * (1 - .07 * ORT["sicak"] / .5), env * (1 - .18 * ORT["sicak"] / .5), np.ones_like(env)])  # hafif sıcak ışık
 eimg = bpy.data.images.new("ortam", EW, EH, alpha=True, float_buffer=True)
 eimg.pixels.foreach_set(renk.astype(np.float32).ravel())  # satır 0 = v 0 (Blender alttan başlar)
 wd = bpy.data.worlds.new("ortam"); sc.world = wd

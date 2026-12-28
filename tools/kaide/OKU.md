@@ -44,3 +44,12 @@ python3 tools/kaide/donustur.py /tmp/kaide/son.png
 Eski (yapay zekâ üretimi) görseller `src/assets/img/_eski/` altında; eski CL'li Blender kaidesi `_eski/sr-kaide-blender-eski-logo-*`
 (28 Aralık 2026). Temas gölgesi render'a gömülü olduğu için `sr.css`'teki CSS drop-shadow kaldırıldı (çift gölge yapıyordu). Geri dönmek için üç dosyayı bir üst klasöre kopyalayın.
 `_eski/` build'de dist'e kopyalanmaz (`tools/build.mjs`, görsel kopyalama süzgeci).
+
+## 28 Aralık 2026 akşam: canlıdaki kaide, yeni kakma CL
+
+Sahibin notuyla ("eskisi olsun") sitedeki kaide canlıdaki mermer görsele döndü; bu klasördeki Blender kaidesi kullanılmıyor.
+O görseldeki kakma CL `kakma.py` ile yeni logoya çevrilir: yalnızca CL bölgesi değişir (defne, zambak, mermer, ışık, kadraj
+aynı). Eski kakma doygunlukla maskelenir (altın ~0,70, mermer ~0,40-0,45; parlak vurgular ve oyuk gölgesi de), mermer
+çevresinden doldurulur, dokusu yakın bölgeden taşınır (defne ve zambak kaynak olmaz); yeni CL render'ı eski kakmanın renk
+dağılımına uyarlanır, çevresine ince oyuk gölgesi düşer. Her dosya kendi çözünürlüğünde işlenir; eskiler
+`src/assets/img/_eski/sr-kaide-*-eski-cl.*`.

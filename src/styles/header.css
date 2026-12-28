@@ -65,19 +65,21 @@ body .pdp{padding-top:calc(211px + clamp(24px,2.2vw,36px))}
 .site-header{isolation:isolate}
 .kz--ust{--fx:50%;--fy:42%;--fxt:40%;--fyt:40%;--fxm:34%;--fym:40%;--ortu:.5}
 
-/* Yeni logo (28 Aralık 2026, sahibin seçimi; monogram.mjs LOGO_SURUM = "emir"). Marka yazısı logodaki gibi Cormorant Garamond
-   kalın, logodaki harf aralığı (.16em) ve altın degrade; altında EST. 2026. Logo yazısı olduğu için degradeli metin burada
-   bilinçli; başka yerde kullanılmaz. İşaret eskisinden geniş (413/369): genişlik artar, yükseklik eski düzende kalır
-   (masaüstü menü 211 px). Boyutlar :where() ile düşük özgüllükte, sezon dosyası (season-kis.css) kendi küçültmesini yapabilsin. */
-:where(.brand--emir) .brand__mono{width:94px}
-:where(.brand--emir) .brand__name{font-size:26px}
-.brand.brand--emir .brand__name{font-family:var(--caps);font-weight:700;letter-spacing:.16em;margin-right:-.16em;background:linear-gradient(180deg,#f6dfa6 12%,#d3a55a 58%,#a06f31 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand.brand--emir .brand__est{font-weight:700;letter-spacing:.23em;font-variant-numeric:lining-nums}
-.brand.brand--emir .brand__est span{margin-right:-.23em}
-.cam .cam__marka.cam__marka--emir{font-family:var(--caps);font-weight:700;letter-spacing:.16em;margin-right:-.16em;font-size:16px}
-@media (max-width:1100px){:where(.brand--emir) .brand__mono{width:80px}:where(.brand--emir) .brand__name{font-size:22px}}
-@media (max-width:900px){:where(.brand--emir) .brand__mono{width:64px}:where(.brand--emir) .brand__name{font-size:18px}}
-/* dar telefon: yazı sağdaki yuvarlak Shopier düğmesine değmesin (eski ölçülerin genişliğini aşmaz) */
-@media (max-width:360px){:where(.brand--emir) .brand__name{font-size:15.5px;white-space:nowrap}}
-@media (max-width:340px){:where(.brand--emir) .brand__name{font-size:14px}}
-@media (forced-colors:active){.brand.brand--emir .brand__name{background:none;color:CanvasText}}
+/* Yeni logo (28 Aralık 2026, sahibin son seçimi; monogram.mjs LOGO_SURUM = "emir2"). İşaret ve alt satır (çizgi-zambak-çizgi)
+   saydam render (<picture>); marka adı logodaki gibi Cormorant Garamond kalın, logodaki harf aralığı (.19em; görselde ~.17em
+   ve harfler biraz geniş) ve altın degrade. Logo yazısı olduğu için degradeli metin burada bilinçli; başka yerde kullanılmaz.
+   Ölçüler tek yerde: --isaret işaretin genişliği, --ad marka adının boyu; alt satır adın genişliğine oranlı (logoda %59).
+   Seçiciler sezon dosyasının (season-kis.css) telefon küçültmesinden güçlü: alt satır adla birlikte küçülsün. */
+.brand.brand--emir2{--isaret:82px;--ad:26px}
+.brand.brand--emir2 .brand__mono{width:var(--isaret);height:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.brand.brand--emir2 .brand__name{margin-top:9px;font-family:var(--caps);font-weight:700;font-size:var(--ad);letter-spacing:.19em;margin-right:-.19em;background:linear-gradient(180deg,#f3e0b4 12%,#cfac78 58%,#9a774a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand.brand--emir2 .brand__alt{display:block;width:calc(var(--ad) * 6.4);height:auto;margin-top:calc(var(--ad) * .3)}
+.brand.brand--emir2 .brand__alt img{display:block;width:100%;height:auto}
+.cam .cam__marka.cam__marka--yeni{font-family:var(--caps);font-weight:700;letter-spacing:.19em;margin-right:-.19em;font-size:16px}
+@media (max-width:1100px){.brand.brand--emir2{--isaret:70px;--ad:22px}}
+@media (max-width:900px){.brand.brand--emir2{--isaret:56px;--ad:18px}.brand.brand--emir2 .brand__name{margin-top:6px}}
+@media (max-width:600px){.brand.brand--emir2{--isaret:46px;--ad:15px}}
+/* dar telefon: yazı sağdaki yuvarlak Shopier düğmesine değmesin */
+@media (max-width:360px){.brand.brand--emir2{--ad:14px}.brand.brand--emir2 .brand__name{white-space:nowrap;letter-spacing:.16em;margin-right:-.16em}}
+@media (max-width:340px){.brand.brand--emir2{--ad:13px}}
+@media (forced-colors:active){.brand.brand--emir2 .brand__name{background:none;color:CanvasText}}

@@ -4,8 +4,9 @@ design/reference/referans-13-giris-son-dikey.png (1024x1536, telefon ve dikey ta
 design/reference/referans-14-giris-son-yatay.png (1505x1045, yatay tablet ve masaüstü).
 Görseller yeniden çizilmez; yalnızca boyutlandırılır ve sıkıştırılır.
 28 Aralık 2026: kaynak, yazıları temizlenmiş ana görsellerdir (tools/giris/temizle.py → design/giris/temiz-*.png):
-tentede PARIS yerine EST. 2026 (sahibin seçtiği yeni logo), kapının önündeki marka adı, slogan ve düğme görselden
-silindi, onları sayfa HTML'de çizer. Paylaşım görselinde (HTML yok) alt yazı kalır, PARIS'ler EST. 2026 olur.
+tentede PARIS yerine yeni logonun alt satırı (çizgi-zambak-çizgi; sahibin son logosu emir2), kapının önündeki marka adı,
+slogan ve düğme görselden silindi, onları sayfa HTML'de çizer. Paylaşım görselinde (HTML yok) alt yazı kalır, PARIS'ler
+çizgi-zambak-çizgi olur.
 Özgün dosyalar: design/reference/referans-13/14 (değişmedi) ve design/yedek/giris-son-ozgun/ (önceki yayın).
 Kullanım: python3 tools/giris/temizle.py && python3 tools/prepare_giris_gorsel.py"""
 from pathlib import Path
