@@ -42,7 +42,7 @@ main .dergi__bolumler{gap:4px clamp(14px,2.4vw,34px)}
 main .dergi__bolum{min-height:44px;padding:0 2px;border:0;border-radius:0;background:none;color:rgba(241,227,200,.7);font-size:11.5px;letter-spacing:.2em;box-shadow:inset 0 -1px 0 transparent;transition:color .25s,box-shadow .3s}
 main .dergi__bolum:hover{color:#f1e3c8;box-shadow:inset 0 -1px 0 rgba(216,178,122,.55)}
 main .dergi__bolum[aria-pressed="true"]{background:none;color:#e9cf9b;box-shadow:inset 0 -1px 0 #d8b27a}
-main .dergi__adet{opacity:.6;font-variant-numeric:lining-nums}
+main .dergi__adet{opacity:1;color:#c9a36a;font-variant-numeric:lining-nums}
 @media (prefers-reduced-motion:reduce){main .dergi__bolum{transition:none}}
 
 /* 5. Ürün kartları: tek parça kart. Sepet düğmesi kartın alt kenarı olur (ayrı ikinci bir kutu değil); her kartta
