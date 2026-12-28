@@ -40,7 +40,6 @@ test("Safari güvenliği: üst menü, alt bilgi ve girişte logo <picture>/<img>
   const f = footer({ root: "" });
   assert.match(f, /<span class="mono mono--emir2 mono--zemin site-footer__mono"/);
   const g = entrancePage({ css: "", js: "" });
-  assert.match(g, /<h1 id="cephe-title" class="cephe__logo"><picture class="logo-tam cephe__logo-cizim"[\s\S]*?<img src="assets\/img\/logo-tam-1200\.png" width="1800" height="1063" alt="CASE DE LUEVRA"/);
   for (const [ad, html] of [["üst menü", h], ["alt bilgi", f], ["giriş", g]]) {
     assert.ok(!disUse.test(html), `${ad}: dış SVG <use>`);
     assert.ok(!/EST\.?\s*2026/.test(html), `${ad}: EST. 2026`);

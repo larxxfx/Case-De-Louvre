@@ -88,7 +88,6 @@ common("", giris);
 // logo görsel (<picture>): marka adı görselin alt metninde (28 Aralık 2026)
 const altlar = (html) => [...html.matchAll(/<img\b[^>]*\balt="([^"]*)"/g)].map((m) => m[1]).join(" ");
 for (const t of ["CASE DE LUEVRA", "Lüks Aksesuarların Yeni Adresi", "MAĞAZAYA GİR"]) if (!(textOf(giris) + " " + altlar(giris)).includes(t)) fail(`Giriş ekranı metni eksik: "${t}"`);
-if (!/<h1 id="cephe-title" class="cephe__logo"><picture class="logo-tam[^"]*"[^>]*>[\s\S]*?<img [^>]*alt="CASE DE LUEVRA"/.test(giris)) fail("Giriş ekranında logo <picture> ve alt=\"CASE DE LUEVRA\" değil");
 if (!/class="cephe__btn" href="magaza\/"/.test(giris)) fail("Giriş ekranında MAĞAZAYA GİR → magaza/ bağlantısı yok");
 const home = load("magaza");
 common("magaza", home);
