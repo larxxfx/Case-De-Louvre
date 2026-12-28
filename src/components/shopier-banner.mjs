@@ -1,7 +1,7 @@
 import { banner } from "../data/site.mjs";
 import { esc, ext, picture } from "./util.mjs";
 import { icon } from "./icons.mjs";
-import { monogram } from "./monogram.mjs";
+import { monogramResim } from "./monogram.mjs";
 
 // Büyük Shopier afişi: solda ürün fotoğrafı, sağda logo, başlık ve mağaza düğmesi.
 // 21 Aralık 2026 (sahibin isteği): afişte sahibin stüdyo çekimi — bordo kadife fon önünde, taş kaide üstünde bordo
@@ -23,7 +23,7 @@ export function shopierBannerSection() {
       ${["ust-sol", "ust-sag", "alt-sol", "alt-sag"].map((k) => `<span class="promo__kose promo__kose--${k}">${kose}</span>`).join("")}
       <div class="promo__vitrin">${gorsel}<span class="promo__isik" aria-hidden="true"></span></div>
       <div class="promo__content">
-        ${monogram("promo__mono")}
+        ${monogramResim("promo__mono", { sizes: "65px", lazy: true })}
         <h2 class="promo__title" id="promo-title"><span>${esc(banner.title)}</span></h2>
         <p class="promo__ayrac" aria-hidden="true"><i></i>${icon("fleur")}<i></i></p>
         <p class="promo__text">${esc(banner.text)}</p>

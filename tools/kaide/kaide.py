@@ -242,10 +242,17 @@ def altin(ad, firca=True, puruz=(0.17, 0.27), ton=(0.92, 0.68, 0.38, 1)):
 # ---------------------------------------------------------------- monogram
 def monogram_yollari():
     """Sitenin logosu: src/components/monogram.mjs içindeki C ve L yolları (aynı kaynaktan, uydurma yok)."""
+    # 28 Aralık 2026: LOGO_SURUM "emir" ise yeni CL (monogram-yollar.mjs, yumuşatılmış kontur), "eski" ise eski Cormorant CL
     kaynak = open(os.path.join(KOK, "src/components/monogram.mjs"), encoding="utf-8").read()
-    vb = re.search(r'MONO_VIEWBOX = "([^"]+)"', kaynak).group(1)
-    c = re.search(r'MONO_C = "([^"]+)"', kaynak).group(1)
-    l = re.search(r'MONO_L = "([^"]+)"', kaynak).group(1)
+    if re.search(r'LOGO_SURUM = "emir"', kaynak):
+        kaynak = open(os.path.join(KOK, "src/components/monogram-yollar.mjs"), encoding="utf-8").read()
+        on = "CL_"
+        vb = re.search(r'CL_VIEWBOX = "([^"]+)"', kaynak).group(1)
+    else:
+        on = "MONO_"
+        vb = re.search(r'MONO_VIEWBOX = "([^"]+)"', kaynak).group(1)
+    c = re.search(on + r'C = "([^"]+)"', kaynak).group(1)
+    l = re.search(on + r'L = "([^"]+)"', kaynak).group(1)
     return vb, c, l
 
 
@@ -257,7 +264,8 @@ def monogram(yukseklik, z_merkez, malz):
     for ad, d in (("C", c), ("L", l)):
         yol = os.path.join(klasor, f"{ad}.svg")
         with open(yol, "w") as f:
-            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="285" height="280"><path d="{d}" fill="#000"/></svg>')
+            _, _, vw, vh = vb.split()
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{vw}" height="{vh}"><path d="{d}" fill="#000"/></svg>')
         once = set(bpy.data.objects)
         bpy.ops.import_curve.svg(filepath=yol)
         yeni = [o for o in bpy.data.objects if o not in once and o.type == "CURVE"]
@@ -303,7 +311,8 @@ def monogram(yukseklik, z_merkez, malz):
             bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(x, 0, 0), plane_no=(1, 0, 0))
             x += 0.002
         zmin = min(v.co.z for v in bm.verts); zmax = max(v.co.z for v in bm.verts)
-        on = 0.0007 + i * 0.00012   # L, C'nin önünde: üst üste binen yüzler titreşmesin
+        # C, L'nin önünde (logodaki gibi C'nin alt kolu L gövdesinin önünden geçer); fark üst üste binen yüzler titreşmesin diye
+        on = 0.0007 + (0.00018 if o["harf"] == "C" else 0.0)
         arka = -0.004
         for v in bm.verts:
             u, w, z = v.co.x, v.co.y, v.co.z

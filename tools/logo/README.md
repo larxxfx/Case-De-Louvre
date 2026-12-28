@@ -16,3 +16,6 @@ Boş bir çalışma klasöründe, bu betiklerin kopyasıyla, sırayla:
 5. `python3 -I yaz_modul.py ../../src/components/monogram-yollar.mjs` (yol depoya göre).
 
 Logo sürümü `src/components/monogram.mjs` içindeki `LOGO_SURUM` ile seçilir ("emir" | "eski").
+
+28 Aralık 2026 (metal turu): CL_C/CL_L bu izlemenin yumuşatılmış hâlidir ve ton katmanları Blender render'ından gelir;
+yeniden üretmek için `tools/metal/OKU.md` (bu klasördeki `yaz_modul.py` artık son adım değildir).
