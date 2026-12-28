@@ -138,7 +138,12 @@ const out = async (path, html) => {
 };
 
 // Vitrin ürünü katalogda değildir; kareleri aynı ürün klasör düzeninden okunur.
-await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: "" }));
+// Giriş karı videoları (tools/kar/kar.py): adres ?v=<dört dosyanın özeti> ile sürümlenir, dosya değişince önbellek tazelenir.
+// Betik doğrudan okunur (js() kış betiğini de eklerdi; giriş ekranının kendi karı var).
+const GKV = createHash("sha1");
+for (const ad of ["1600.mp4", "1600.webm", "900.mp4", "900.webm"]) GKV.update(await readFile(join(SRC, "assets", "kumas", `giris-kar-${ad}`)));
+const GIRIS_JS = minifyJs(await read("scripts/giris-kar.js")).replace(/__GKV__/g, GKV.digest("hex").slice(0, 10));
+await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: GIRIS_JS }));
 await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "carousel", "derinlik", "isik", "altin-iz", "kargo"]), products, media, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel", "isik", "kargo"]), products, media, butik: BUTIK }));
 if (BUTIK) {

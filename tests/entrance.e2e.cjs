@@ -4,7 +4,7 @@
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium, devices } = require("playwright");
 const DIST = path.join(__dirname, "..", "dist");
-const T = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".png": "image/png" };
+const T = { ".mp4": "video/mp4", ".webm": "video/webm", ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".png": "image/png" };
 const server = http.createServer((q, r) => {
   let u = decodeURIComponent(q.url.split("?")[0]); if (u.endsWith("/")) u += "index.html";
   const f = path.join(DIST, u);
@@ -59,6 +59,21 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     ok(!k.overflow, "yatay taşma yok");
     ok(!k.menu, "menü, arama, sepet gibi ek kontrol yok");
     ok(k.kar, "yağan kar üç katmanda canlanıyor ve tıklamayı engellemiyor");
+    if (name === "masaustu" || name === "iphone-15") {
+      // Blender karı: video oynar, fotoğrafın üstüne screen ile biner, tıklamayı engellemez; CSS karı yedek olarak gizlenir
+      await p.waitForFunction(() => document.querySelector(".cephe.kar-video"), null, { timeout: 8000 }).catch(() => {});
+      const kv = await p.evaluate(() => {
+        const v = document.querySelector(".cephe__kar-video"), c = v && getComputedStyle(v);
+        return v && { oynuyor: !v.paused && v.readyState >= 2, karisim: c.mixBlendMode, olay: c.pointerEvents, gizli: v.getAttribute("aria-hidden"),
+          boy: /giris-kar-(\d+)/.exec(v.currentSrc || "")?.[1], sinif: document.querySelector(".cephe").classList.contains("kar-video"),
+          yedek: getComputedStyle(document.querySelector(".cephe__kar")).visibility };
+      });
+      ok(kv && kv.oynuyor && kv.sinif, `kar videosu oynuyor (${kv && kv.boy})`);
+      ok(kv && kv.karisim === "screen" && kv.olay === "none" && kv.gizli === "true", "kar videosu screen ile biniyor, tıklamayı engellemiyor, ekran okuyucudan gizli");
+      ok(kv && kv.boy === (name === "masaustu" ? "1600" : "900"), "ekran yönüne uygun kar videosu seçildi");
+      await p.waitForTimeout(1400);
+      ok(await p.evaluate(() => getComputedStyle(document.querySelector(".cephe__kar")).visibility === "hidden"), "video gelince CSS karı gizlendi");
+    }
     if (name === "iphone-15") {
       await p.click(".cephe__btn");
       await p.waitForURL(/\/magaza\/$/);
@@ -66,6 +81,23 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
       await p.goBack(); await p.waitForURL(base);
       ok(await p.locator(".cephe__btn").count() === 1, "geri tuşu giriş ekranına döner");
     }
+    await p.close();
+  }
+  console.log("hareketi-azalt");
+  {
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    const istek = []; p.on("request", (r) => /giris-kar-/.test(r.url()) && istek.push(r.url()));
+    await p.goto(base, { waitUntil: "networkidle" }); await p.waitForTimeout(500);
+    ok(istek.length === 0 && await p.locator(".cephe__kar-video").count() === 0, "hareket azaltılınca kar videosu hiç indirilmiyor");
+    await p.close();
+  }
+  {
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    await p.route(/giris-kar-/, (r) => r.abort());
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.goto(base, { waitUntil: "load" }); await p.waitForTimeout(1500);
+    const d = await p.evaluate(() => ({ video: !!document.querySelector(".cephe__kar-video"), yedek: getComputedStyle(document.querySelector(".cephe__kar")).visibility, sinif: document.querySelector(".cephe").classList.contains("kar-video") }));
+    ok(!d.video && !d.sinif && d.yedek === "visible", "video yüklenemezse sayfa bozulmuyor, CSS karı kalıyor");
     await p.close();
   }
   console.log("baglantilar");
