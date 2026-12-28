@@ -41,7 +41,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
       const kar = [...document.querySelectorAll(".cephe__kar")].map((e) => getComputedStyle(e));
       const bc = getComputedStyle(btn);
       return {
-        img: img.complete && img.naturalWidth > 0, metin: document.body.innerText.replace(/\s+/g, " "),
+        img: img.complete && img.naturalWidth > 0, metin: (document.body.innerText + " " + [...document.images].map((i) => i.alt).join(" ")).replace(/\s+/g, " "), // logo artık görsel: adı alt metninde,
         yatay, oran: Math.abs(ir.width / ir.height - G[0] / G[1]) < 0.01, // esneme yok
         dolu: (ir.top <= 0.5 && ir.bottom >= innerHeight - 0.5) || (ir.left <= 0.5 && ir.right >= innerWidth - 0.5), // en az bir yönde tam
         tam: ir.left <= 0.5 && ir.top <= 0.5 && ir.right >= innerWidth - 0.5 && ir.bottom >= innerHeight - 0.5, // tam kapak: kenarda boşluk yok
@@ -74,7 +74,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
       await p.waitForFunction(() => document.querySelector(".cephe.kar-video"), null, { timeout: 8000 }).catch(() => {});
       const kv = await p.evaluate(() => {
         const v = document.querySelector(".cephe__kar-video"), c = v && getComputedStyle(v);
-        return v && { oynuyor: !v.paused && v.readyState >= 2, karisim: getComputedStyle(v.parentNode).mixBlendMode, olay: c.pointerEvents, gizli: v.getAttribute("aria-hidden"),
+        return v && { oynuyor: !v.paused && v.readyState >= 2, karisim: c.mixBlendMode === "screen" ? "screen" : getComputedStyle(v.parentNode).mixBlendMode, olay: c.pointerEvents, gizli: v.getAttribute("aria-hidden"),
           boy: /giris-kar-(\d+)/.exec(v.currentSrc || "")?.[1], sinif: document.querySelector(".cephe").classList.contains("kar-video"),
           yedek: getComputedStyle(document.querySelector(".cephe__kar")).visibility };
       });
@@ -85,7 +85,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
       ok(await p.evaluate(() => getComputedStyle(document.querySelector(".cephe__kar")).visibility === "hidden"), "video gelince CSS karı gizlendi");
       await p.waitForFunction(() => document.querySelector(".cephe__toz.oynuyor"), null, { timeout: 8000 }).catch(() => {});
       const tz = await p.evaluate(() => { const v = document.querySelector(".cephe__toz video"), c = v && getComputedStyle(v);
-        return v && { oynuyor: !v.paused && v.readyState >= 2, karisim: getComputedStyle(v.parentNode).mixBlendMode, olay: getComputedStyle(v.parentNode).pointerEvents,
+        return v && { oynuyor: !v.paused && v.readyState >= 2, karisim: c.mixBlendMode === "screen" ? "screen" : getComputedStyle(v.parentNode).mixBlendMode, olay: getComputedStyle(v.parentNode).pointerEvents,
           arkada: +getComputedStyle(v.parentNode).zIndex < +getComputedStyle(document.querySelector(".cephe__metin")).zIndex }; });
       ok(tz && tz.oynuyor && tz.karisim === "screen" && tz.olay === "none" && tz.arkada, "Blender tozu oynuyor, screen ile biniyor, logonun arkasında, tıklamayı engellemiyor");
       // Basınca anında tepki (pointer-down, bırakmadan): geçiş yok, düğme küçülür
