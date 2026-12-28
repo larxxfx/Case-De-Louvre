@@ -29,7 +29,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     await p.waitForTimeout(1800); // açılış belirmesi bitsin
     const k = await p.evaluate(async () => {
       const img = document.querySelector(".cephe__foto img"), ir = img.getBoundingClientRect(), btn = document.querySelector(".cephe__btn"), br = btn.getBoundingClientRect();
-      const lr = document.querySelector(".cephe__logo svg").getBoundingClientRect(), sr = document.querySelector(".cephe__slogan").getBoundingClientRect();
+      const lr = document.querySelector(".cephe__logo img").getBoundingClientRect(), sr = document.querySelector(".cephe__slogan").getBoundingClientRect();
       const ust = document.elementFromPoint(br.left + br.width / 2, br.top + br.height / 2);
       const yatay = img.naturalWidth > img.naturalHeight, G = yatay ? [1505, 1045] : [1024, 1536];
       const sx = ir.width / G[0], sy = ir.height / G[1];
@@ -110,7 +110,7 @@ const ok = (c, m) => { console.log(`  ${c ? "✓" : "✗"} ${m}`); if (!c) fails
     const istek = []; p.on("request", (r) => /giris-(kar|toz|isik)-/.test(r.url()) && istek.push(r.url()));
     await p.goto(base, { waitUntil: "networkidle" }); await p.waitForTimeout(500);
     ok(istek.length === 0 && await p.locator(".cephe__kar-video, .cephe__toz video").count() === 0, "hareket azaltılınca kar, toz videosu ve ışık katmanları hiç indirilmiyor");
-    const dur = await p.evaluate(() => ({ btn: getComputedStyle(document.querySelector(".cephe__btn")).display !== "none", logo: document.querySelector(".cephe__logo svg").getBoundingClientRect().width > 150 }));
+    const dur = await p.evaluate(() => ({ btn: getComputedStyle(document.querySelector(".cephe__btn")).display !== "none", logo: document.querySelector(".cephe__logo img").getBoundingClientRect().width > 150 }));
     ok(dur.btn && dur.logo, "hareket azaltılınca sahne durağan: logo ve düğme yerinde");
     await p.close();
   }
