@@ -62,3 +62,11 @@ main .toolbar__chips .chip[aria-pressed="true"]{background:none;color:#e9cf9b;bo
 main .toolbar__chips .chip[aria-pressed="true"] .chip__n{color:var(--gold)}
 /* Telefonda fener açıklama satırının başına binmesin: ritim boşluğu bölüm başlığını aşağı aldığı için fener, model kartlarının solundaki boş alana iner */
 @media (max-width:600px){main .home-products .kup__fener{top:calc(var(--ritim) + 210px)}}
+/* Telefon/tablette ücretsiz kargo notu: sağ altta ürün kartının adının ve düğmelerinin üstüne biniyordu.
+   Artık üst çubuğun hemen altında, ortada, tam opak bir şerit olarak belirir ve sayfa kaydırılınca hemen kaybolur. */
+@media (max-width:900px){
+  .site-header .duyuru{top:calc(max(env(safe-area-inset-top),0px) + 62px);bottom:auto;left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:min(92vw,340px);
+    background:#22050b;text-align:center;justify-content:center;transform-origin:50% 0}
+  .site-header .duyuru::after{content:none}
+  html.kargo-not-kapali .site-header .duyuru{animation:none;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+}

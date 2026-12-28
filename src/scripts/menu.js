@@ -35,6 +35,10 @@
     img.addEventListener("load", bitti, { once: true });
     img.addEventListener("error", bitti, { once: true });
   });
+  // Ücretsiz kargo notu (telefon/tablet): belirdikten sonra ilk kaydırmada kaybolur, okunan içeriğin önünde durmaz.
+  setTimeout(function () {
+    addEventListener("scroll", function () { d.classList.add("kargo-not-kapali"); }, { once: true, passive: true });
+  }, 1600);
   if (!btns.length || !nav) return;
   function set(open) {
     btns.forEach(function (b) { b.setAttribute("aria-expanded", String(open)); });
