@@ -53,7 +53,7 @@ export function homePage({ css, js, products, media, butik = false }) {
   <div class="kup__sahne" aria-hidden="true"><i class="kup__huzme kup__huzme--1"></i><i class="kup__huzme kup__huzme--2"></i><i class="kup__huzme kup__huzme--3"></i><i class="kup__toz"></i><i class="kup__toz kup__toz--2"></i><i class="kup__zemin-isik"></i></div>
 ${season.aktif ? kupDeko() : ""}  <div class="container">
     ${season.aktif ? `<span class="kup__fleur" aria-hidden="true">${icon("fleur")}</span>` : ""}<h2 class="section-rule" id="home-products-title"><span>Ürünler</span></h2>
-    <p class="home-products__sub">${products.length} parça. Cihazınızı seçin, vitrini parmağınızla çevirin; öne gelen parçaya dokunduğunuzda Shopier sayfası açılır.</p>
+    <p class="home-products__sub">${products.length} ürün. Cihazınızı seçin, vitrini çevirin; öne gelen ürünü seçtiğinizde Shopier sayfası açılır.</p>
     ${kupCarousel(modelCarousel(products, media, { base: "urunler/", boutiqueHref: butik ? "butik/" : "", aksesuarMagaza: site.shopier.url }).replace('<h2 class="section-rule c3d__title" id="c3d-title"><span>Modeline Göre Keşfet</span></h2>', "").replace('aria-labelledby="c3d-title"', 'aria-labelledby="home-products-title"'))}
     <p class="home-products__all"><a class="btn btn--outline" href="urunler/">Tüm koleksiyonu gör</a></p>
   </div>
