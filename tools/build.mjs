@@ -52,19 +52,16 @@ const js = async (names) => (await Promise.all(withSeason(sepetli(names.filter((
 const BASE = ["tokens", "base", "header", "footer", "kumas-gl", "kumas-zemin", "sepet", "premium", "butunluk", "dokunus"];
 // Kış teması stilleri tek harici dosyada (assets/kis.css?v=<özet>): sayfalar arasında önbellekten gelir, sayfa boyutunu büyütmez.
 const SEASON_CSS = [];
-const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "lookbook", "dokunus-ana", "butunluk-ana", "parilti", ...SEASON_CSS, "ritim"]);
-const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", "parilti", ...SEASON_CSS, "ritim"]);
-const BOUTIQUE_CSS = await css([...BASE, "boutique"]);
-const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS, "ritim"]);
+const HOME_CSS = await css([...BASE, "hero", "hero-vitrin", "sr", "akis", "collections", "catalog", "carousel", "home-products", "presentation", "order-steps", "shopier-banner", "lookbook", "dokunus-ana", "butunluk-ana", "parilti", ...SEASON_CSS, "ritim", "kart", "yazi"]);
+const CATALOG_CSS = await css([...BASE, "collections", "catalog", "carousel", "parilti", ...SEASON_CSS, "ritim", "kart", "yazi"]);
+const BOUTIQUE_CSS = await css([...BASE, "boutique", "yazi"]);
+const PRODUCT_CSS = await css([...BASE, "collections", "catalog", "product", ...SEASON_CSS, "ritim", "yazi"]);
 
 // Ürün medyası (fotoğraflar, 360° kareler) klasörlerden okunur.
 // Shopier ürünleri: tek fotoğraf, Shopier'in görsel sunucusundan (remote). Boyut bilinmez; kadrajlar CSS ile kare tutulur.
-// Atölye vitrini (27 Aralık 2026, tools/atolye): ürünün Shopier fotoğrafından kesilip pikselleri değiştirilmeden Blender
-// stüdyo fonuna konmuş hâli src/assets/products/<slug>/photos altındaysa o kullanılır; yoksa Shopier'deki fotoğraf.
-const shopierMedia = (p) => {
-  const yerel = productMedia(PRODUCTS_DIR, p.slug);
-  return yerel.photos.length ? yerel : { photos: [{ name: "01", remote: p.gorsel, widths: [1000], size: [1000, 1000] }], spin: null, problems: [] };
-};
+// Atölye vitrini (27 Aralık 2026) geri alındı (28 Aralık 2026, sahibin isteği: "düz tasarımı kaldır"): kartlarda yeniden
+// Shopier'deki orijinal fotoğraf. Stüdyo fonlu görseller design/atolye-vitrin/<slug>/photos altında yedekte, yayına girmez.
+const shopierMedia = (p) => ({ photos: [{ name: "01", remote: p.gorsel, widths: [1000], size: [1000, 1000] }], spin: null, problems: [] });
 const media = Object.fromEntries(products.map((p) => [p.slug, p.source === "shopier" ? shopierMedia(p) : productMedia(PRODUCTS_DIR, p.slug)]));
 const problems = Object.values(media).flatMap((m) => m.problems);
 
@@ -168,16 +165,16 @@ if (process.env.KUMAS === "1" || ONIZLEME) await out("kumas", kumasPage({ css: a
 // Showroom: bütün katalog; "Tümü" ve her koleksiyon için ayrı sayfa. Yeni ürün katalogda olduğu anda girer.
 const SR = showroomData(products, media);
 const SR_PAGES = showroomPages(SR.items);
-const SR_CSS = await css([...BASE, "showroom"]), SR_JS = await js(["showroom"]);
+const SR_CSS = await css([...BASE, "showroom", "yazi"]), SR_JS = await js(["showroom"]);
 if (SHOWROOM) for (const pg of SR_PAGES) await out(pg.path.replace(/\/$/, ""), showroomPage({ css: SR_CSS, js: SR_JS, page: pg, pages: SR_PAGES }));
 if (SHOWROOM && SR.rapor.yok.length) problems.push(`Showroom: ${SR.rapor.yok.length} ürünün fotoğrafı yok (yer tutucu): ${SR.rapor.yok.join(", ")}`);
 // Deneyim prototipi sahibin ürününe (EXPERIENCE_SLUG) göre kurulu; ürün fotoğraf beklerken üretilmez
-if (DENEYIM && curated.some((p) => p.slug === EXPERIENCE_SLUG)) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim"]), js: await js(["menu", "deneyim"]), products: curated, media }));
+if (DENEYIM && curated.some((p) => p.slug === EXPERIENCE_SLUG)) await out("deneyim", experiencePage({ css: await css([...BASE, "collections", "catalog", "deneyim", "yazi"]), js: await js(["menu", "deneyim"]), products: curated, media }));
 const productJs = await js(["menu", "gallery", "product-motion", "kargo"]);
 for (const p of products) await out(`urunler/${p.slug}`, productPage({ css: PRODUCT_CSS, js: productJs, product: p, products, media }));
 
 // Şartlar ve koşullar (/bilgi/): satıcı bilgileri tamamlanana kadar noindex ve site haritası dışında.
-const YASAL_CSS = await css([...BASE, "catalog", "yasal", "ritim"]), YASAL_JS = await js(["menu", "kargo"]);
+const YASAL_CSS = await css([...BASE, "catalog", "yasal", "ritim", "yazi"]), YASAL_JS = await js(["menu", "kargo"]);
 await out("bilgi", yasalDizinPage({ css: YASAL_CSS, js: YASAL_JS }));
 for (const sayfa of YASAL) await out(`bilgi/${sayfa.slug}`, yasalPage({ css: YASAL_CSS, js: YASAL_JS, sayfa }));
 if (SATICI_EKSIK.length) problems.push(`Şartlar ve koşullar: satıcı bilgisi eksik (${SATICI_EKSIK.join(", ")}); sayfalar noindex`);

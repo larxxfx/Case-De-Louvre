@@ -36,6 +36,13 @@ const gorsel = (slug, sizes, lazy) => {
   return `<picture><source type="image/webp" srcset="${b}-420.webp 420w, ${b}-640.webp 640w" sizes="${sizes}"><img src="${b}-420.png" width="${w}" height="${h}" alt="" decoding="async"${lazy ? ' loading="lazy"' : ""} draggable="false"></picture>`;
 };
 
+// Model adı iki kırılmaz parça: "ILUMA" ve "i PRIME". Kart genişse tek satır; dar kalırsa yalnızca bu bilinçli yerden
+// ikiye ayrılır ("ILUMA i / ONE" gibi yarım bir kırılma olmaz). Tek kelimelik ad (AKSESUAR) olduğu gibi.
+const modelAdi = (label) => {
+  const [ilk, ...kalan] = label.split(" ");
+  return kalan.length ? `<span>${esc(ilk)}</span> <span>${esc(kalan.join(" "))}</span>` : esc(label);
+};
+
 /** Showroom'da gösterilebilecek modeller: ürünleri katalogda olan ve kesim görseli bulunanlar. */
 export function showroomModelleri(products) {
   return MODELLER.map((m) => ({ ...m, urunler: m.urunler.map((s) => products.find((p) => p.slug === s)).filter((p) => p && HAVADA[p.slug]) })).filter((m) => m.urunler.length >= 3);
@@ -53,7 +60,7 @@ export function showroomHero({ products }) {
   const secici = modeller
     .map((m) => `<button type="button" class="sr__model" data-sr-model="${m.id}" data-sr-label="${esc(m.label)}" aria-pressed="${m === aktif}">
           <span class="sr__model-foto" aria-hidden="true">${gorsel(m.urunler[0].slug, "64px", true)}</span>
-          <span class="sr__model-ad" lang="en">${esc(m.label)}</span><span class="isik" aria-hidden="true"></span>
+          <span class="sr__model-ad" lang="en">${modelAdi(m.label)}</span><span class="isik" aria-hidden="true"></span>
         </button>`)
     .join("\n        ");
   return `<section class="hv sr" aria-labelledby="hero-title" data-sr>

@@ -15,5 +15,7 @@ python3 -I tools/atolye/birlestir.py design/kesim/<slug>.png /tmp/atolye/<slug> 
 python3 tools/prepare_products.py --src incoming/atolye --widths 1000,600 <slug>
 ```
 
-Bir ürünün hazır görseli `src/assets/products/<slug>/photos` altındaysa site onu kullanır (tools/build.mjs: shopierMedia);
-yoksa Shopier'deki fotoğraf gösterilir. Ürün başına yaklaşık 90 saniye sürer (1000 px, 48 örnek).
+28 Aralık 2026: sahip düz stüdyo fonunu istemedi; site yeniden Shopier'deki orijinal fotoğrafları kullanır
+(tools/build.mjs: shopierMedia). Hazırlanan 20 görsel `design/atolye-vitrin/<slug>/photos` altında yedekte durur ve
+yayına girmez. Geri açmak için klasörleri `src/assets/products/` altına taşıyıp shopierMedia'yı yerel görseli tercih
+edecek hâle getirmek gerekir (git: 66dd189). Ürün başına yaklaşık 90 saniye sürer (1000 px, 48 örnek).
