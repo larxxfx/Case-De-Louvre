@@ -12,12 +12,19 @@
 @media (max-width:700px){.lookbook__ust{font-size:10.5px;letter-spacing:.26em}}
 
 
-/* Lookbook dergisi (22 Aralık 2026): masada açık duran katalog. Kitap hafif eğik durur (rotateX); yapraklar sırttan
-   (orta çizgi) rotateY ile çevrilir. Açı JS'ten gelir (--a), gölge ve ışık açıya göre değişir (--g). */
-.dergi__sahne{position:relative;margin:clamp(8px,2vw,24px) auto 0;max-width:min(940px,calc((100svh - 150px) * 1.5));perspective:2400px;perspective-origin:50% 0;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.dergi__sahne:focus-visible{outline:2px solid #f4dfb4;outline-offset:8px;border-radius:6px}
-.dergi__kitap{position:relative;aspect-ratio:3/2;transform:rotateX(16deg);transform-origin:50% 100%;transform-style:preserve-3d;cursor:grab}
+/* Lookbook dergisi (22 Aralık 2026; 28 Aralık 2026 sahibin notu: "Dergi tarzı yap tasarımı"). Masada açık duran bir moda
+   dergisi. Kitap hafif eğik durur (rotateX); yapraklar sırttan (orta çizgi) rotateY ile çevrilir. Açı JS'ten gelir (--a),
+   gölge ve ışık açıya göre değişir (--g). Bütün ölçüler sayfa genişliğine (--p) bağlıdır: iPad'de de masaüstündeki
+   oranlar korunur. Sahne bir kapsayıcıdır (container), --p iki sayfalı düzende yarım, telefonda tam genişliktir. */
+.dergi__sahne{position:relative;margin:clamp(8px,2vw,24px) auto 0;max-width:min(1040px,calc((100svh - 190px) * 1.5));container-type:inline-size;perspective:2400px;perspective-origin:50% 0;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dergi__sahne:focus-visible{outline:2px solid #f4dfb4;outline-offset:8px;border-radius:2px}
+.dergi__kitap{--p:50cqw;--m:calc(var(--p) * .085);position:relative;aspect-ratio:3/2;transform:rotateX(12deg);transform-origin:50% 100%;transform-style:preserve-3d;cursor:grab}
 .dergi__kitap:active{cursor:grabbing}
+/* Kitabın kendi düzlemi (z=0) geri itilmiş sayfaların (z=-1) önünde kalır ve tıklamayı yutar: isabet yalnızca sayfalarda
+   ve yaprakta aranır. Sürükleme olayları sayfalardan kitaba kabarcıkla ulaşır. */
+.dergi__kitap{pointer-events:none}
+.dergi__sayfa,.dergi__yaprak{pointer-events:auto}
+.dergi__solma .dergi__sayfa{pointer-events:none}
 .dergi__kitap::after{content:"";position:absolute;left:4%;right:4%;bottom:-5%;height:12%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.65),transparent 72%);filter:blur(8px);transform:translateZ(-2px);pointer-events:none}
 .dergi__sayfa,.dergi__yaprak{position:absolute;top:0;bottom:0;width:50%}
 .dergi__sayfa--sol{left:0}.dergi__sayfa--sag,.dergi__yaprak{left:50%}
@@ -26,52 +33,126 @@
 .dergi__yaprak[hidden]{display:none}
 .dergi__yuz{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .dergi__yuz--arka{transform:rotateY(180deg)}
-.dergi__sayfa,.dergi__yuz{background:#f4ece0}
-.dergi__sayfa--sol,.dergi__yuz--arka{box-shadow:inset -18px 0 26px -16px rgba(40,10,10,.55)}
-.dergi__sayfa--sag,.dergi__yuz--on{box-shadow:inset 18px 0 26px -16px rgba(40,10,10,.5)}
-.dergi__sayfa::before,.dergi__yuz::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-.dergi__sayfa--sol::before,.dergi__yuz--arka::before{background:linear-gradient(270deg,rgba(30,6,10,.5),rgba(30,6,10,.12) 5%,transparent 14%)}
-.dergi__sayfa--sag::before,.dergi__yuz--on::before{background:linear-gradient(90deg,rgba(30,6,10,.42),rgba(30,6,10,.1) 5%,transparent 14%)}
-.dergi__yuz::after{z-index:2;content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--g,0);background:linear-gradient(90deg,rgba(20,4,8,.55),rgba(20,4,8,.1) 60%,rgba(255,240,220,.15))}
-.dergi__foto,.dergi__foto img{display:block;width:100%;height:100%}
-.dergi__foto img{object-fit:cover}
-.dergi__yazi{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(14px,4.4%,48px) clamp(14px,7%,72px);color:#2a0910;
-  background:radial-gradient(120% 90% at 80% 10%,#fbf6ee,#efe4d3)}
-.dergi__no{margin:0 0 clamp(6px,1.4vw,18px);font:500 clamp(8px,.9vw,11px)/1 var(--sans,inherit);letter-spacing:.3em;color:#8a5a32}
-.dergi__fleur{width:clamp(12px,1.4vw,18px);height:clamp(12px,1.4vw,18px);color:#a8783e}
-.dergi__baslik{margin:clamp(6px,1.2vw,14px) 0 clamp(6px,1.2vw,14px);font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(18px,3.6vw,46px);line-height:1.04;letter-spacing:-.012em;color:#3a0a14}
-.dergi__metin{margin:0;max-width:26ch;font-family:var(--serif);font-size:clamp(11px,1.45vw,19px);line-height:1.45;color:#4a2a22}
-.dergi__marka{position:absolute;left:clamp(14px,7%,72px);bottom:clamp(10px,4%,34px);margin:0;font:500 clamp(7px,.75vw,10px)/1 var(--sans,inherit);letter-spacing:.34em;color:#a8783e}
-.dergi__cta{display:inline-flex;align-items:center;gap:.5em;margin-top:clamp(10px,1.8vw,24px);padding:.7em 1.1em;border:1px solid #a8783e;border-radius:999px;color:#3a0a14;font:500 clamp(10px,1.1vw,14px)/1 var(--sans,inherit);letter-spacing:.06em;text-decoration:none;background:rgba(255,255,255,.4)}
-.dergi__cta .icon{width:1.1em;height:1.1em}
-.dergi__cta:hover{background:#3a0a14;color:#f4dfb4}
+.dergi__sayfa{overflow:hidden}
+/* Kâğıt: krem zemin, çok hafif lif dokusu (SVG gürültü, 2 KB'den küçük, ağ isteği yok) ve üstten düşen yumuşak ışık */
+.dergi__sayfa,.dergi__yuz{background-color:#f5eee3;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23k)'/%3E%3C/svg%3E"),radial-gradient(140% 90% at 50% 0%,rgba(255,252,246,.75),rgba(255,252,246,0) 62%),linear-gradient(180deg,#f7f1e7,#efe5d6);
+  background-size:220px 220px,100% 100%,100% 100%}
+/* Cilt: ortada kâğıdın kıvrıldığı yerde derin, dışa doğru hızla açılan gölge; dış kenarda ince bir kâğıt kalınlığı */
+.dergi__sayfa--sol,.dergi__yuz--arka{box-shadow:inset -18px 0 26px -16px rgba(40,10,10,.5),inset 1px 0 0 rgba(120,90,60,.25)}
+.dergi__sayfa--sag,.dergi__yuz--on{box-shadow:inset 18px 0 26px -16px rgba(40,10,10,.45),inset -1px 0 0 rgba(120,90,60,.25)}
+.dergi__sayfa::before,.dergi__yuz::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none}
+.dergi__sayfa--sol::before,.dergi__yuz--arka::before{background:linear-gradient(270deg,rgba(30,6,10,.46),rgba(30,6,10,.16) 2.5%,rgba(30,6,10,.05) 8%,transparent 15%)}
+.dergi__sayfa--sag::before,.dergi__yuz--on::before{background:linear-gradient(90deg,rgba(30,6,10,.4),rgba(30,6,10,.14) 2.5%,rgba(30,6,10,.04) 8%,transparent 15%)}
+.dergi__yuz::after{z-index:5;content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--g,0);background:linear-gradient(90deg,rgba(20,4,8,.55),rgba(20,4,8,.1) 60%,rgba(255,240,220,.15))}
+.dergi__sayfa::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
+.dergi__sayfa--sag::after{opacity:calc(var(--gs,0) * .85);background:linear-gradient(90deg,rgba(24,4,8,.55),rgba(24,4,8,.12) 45%,transparent 80%)}
+.dergi__sayfa--sol::after{opacity:calc(var(--gl,0) * .85);background:linear-gradient(270deg,rgba(24,4,8,.55),rgba(24,4,8,.12) 45%,transparent 80%)}
+.dergi__yuz--on::after{background:linear-gradient(90deg,rgba(20,4,8,.5),rgba(20,4,8,.08) 55%,rgba(255,244,226,.28) 92%,rgba(255,244,226,0))}
+.dergi__yuz--arka::after{background:linear-gradient(270deg,rgba(20,4,8,.5),rgba(20,4,8,.08) 55%,rgba(255,244,226,.28) 92%,rgba(255,244,226,0))}
+/* Çapraz solma katmanı: eski yayının kopyası, yenisinin üstünde kaybolur */
+.dergi__solma{position:absolute;inset:0;pointer-events:none;transform:translateZ(3px);transform-style:preserve-3d}
+
+/* Ortak yazı dili: küçük etiket (Jost, geniş aralık), büyük italik başlık (Cormorant), ince rakamlı fiyat (Jost 200) */
+.dergi__etiket{margin:0;font:500 clamp(9.5px,calc(var(--p) * .024),12px)/1.2 var(--sans);letter-spacing:.26em;color:#76491f}
+.dergi__baslik{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(22px,calc(var(--p) * .094),56px);line-height:1.02;letter-spacing:-.015em;color:#3a0a14;text-wrap:balance}
+.dergi__fiyat{margin:calc(var(--p) * .05) 0 0;font:200 clamp(18px,calc(var(--p) * .052),30px)/1 var(--sans);letter-spacing:.04em;color:#3a0a14}
+.dergi__fiyat::before{content:"";display:block;width:calc(var(--p) * .1);height:1px;margin-bottom:calc(var(--p) * .04);background:#a8783e}
+.dergi__bag{display:inline-flex;align-items:center;gap:.55em;min-height:44px;margin-top:calc(var(--p) * .03);color:#3a0a14;font:500 clamp(11px,calc(var(--p) * .027),13.5px)/1 var(--sans);letter-spacing:.14em;text-decoration:none}
+.dergi__bag>span:first-child{padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
+.dergi__bag .icon{width:1.15em;height:1.15em;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.dergi__bag:hover{color:#7a1424}
+.dergi__bag:hover .icon{transform:translateX(3px)}
+.dergi__bag:focus-visible{outline:2px solid #7a1424;outline-offset:4px}
+/* Alt künye: ince çizgi, iç kenarda koşu başlığı, dış köşede sayfa numarası ya da marka. Sol sayfada dış köşe soldadır. */
+.dergi__alt{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin-top:auto;padding-top:calc(var(--p) * .022);border-top:1px solid rgba(58,10,20,.2);
+  font:500 clamp(9.5px,calc(var(--p) * .02),10.5px)/1.2 var(--sans);letter-spacing:.28em;color:#76491f}
+.dergi__sayfa--sol .dergi__alt,.dergi__yuz--arka .dergi__alt{flex-direction:row-reverse}
+.dergi__kosu{font:italic 400 clamp(12px,calc(var(--p) * .028),14px)/1 var(--serif);letter-spacing:.02em;color:#5c3d30}
+.dergi__folyo{font-variant-numeric:lining-nums tabular-nums;letter-spacing:.16em}
+
+/* Fotoğraf sayfası: kare fotoğraf üst, iç ve dış kenara taşar (ürünün kendi çekimi, kırpılmaz); altında altyazı ve künye */
+.dergi__fs,.dergi__ys,.dergi__icerik,.dergi__tek{position:absolute;inset:0;display:flex;flex-direction:column;color:#2a0910}
+.dergi__fs{padding:0 var(--m) calc(var(--m) * .62)}
+.dergi__kare{flex:none;margin:0 calc(var(--m) * -1);aspect-ratio:1;background:#ebe1d2}
+.dergi__kare img{display:block;width:100%;height:100%;object-fit:cover}
+.dergi__altyazi{margin:calc(var(--p) * .032) 0 0;font:italic 400 clamp(12px,calc(var(--p) * .03),15px)/1.3 var(--serif);color:#5c3d30}
+/* Yazı sayfası: aynı kenar payları; başlık bloğu ya üstte (etiketin altında) ya altta (künyenin üstünde) durur */
+.dergi__ys{padding:var(--m) var(--m) calc(var(--m) * .62)}
+.dergi__ys .dergi__etiket{padding-bottom:calc(var(--p) * .022);border-bottom:1px solid rgba(58,10,20,.2)}
+.dergi__ys--ust .dergi__govde{margin-top:calc(var(--p) * .16)}
+.dergi__ys--alt .dergi__govde{margin-top:auto;margin-bottom:calc(var(--p) * .09)}
+.dergi__ys--alt .dergi__alt{margin-top:0}
+.dergi__govde{max-width:92%}
+
+/* Kapak: tam sayfa fotoğraf; üstte marka başlığı ve künye, altta fotoğrafın üstüne binen başlık. Yazının okunması için
+   yalnızca üst ve alt kenarda ölçülü bir koyulaşma vardır. */
+.dergi__kapak{position:absolute;inset:0;overflow:hidden;background:#2a0910;color:#f6ecda}
+.dergi__kapak-foto,.dergi__kapak-foto img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.dergi__kapak-foto img{object-fit:cover}
+.dergi__kapak::before,.dergi__kapak::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.dergi__kapak::before{top:0;height:34%;background:linear-gradient(180deg,rgba(22,3,8,.62),rgba(22,3,8,.28) 50%,rgba(22,3,8,0))}
+.dergi__kapak::after{bottom:0;height:56%;background:linear-gradient(0deg,rgba(22,3,8,.86),rgba(22,3,8,.5) 42%,rgba(22,3,8,0))}
+.dergi__mast{position:absolute;z-index:2;top:calc(var(--m) * .72);left:calc(var(--m) * .62);right:calc(var(--m) * .62);text-align:center}
+.dergi__masthead{margin:0;font:500 calc(var(--p) * .07)/1 var(--logo);letter-spacing:.2em;margin-right:-.2em;white-space:nowrap;color:#f8efdf}
+.dergi__kunye{display:flex;justify-content:center;flex-wrap:wrap;gap:0 .2em;margin:calc(var(--p) * .024) 0 0;padding:.6em 0 .55em;border-top:1px solid rgba(246,236,218,.5);border-bottom:1px solid rgba(246,236,218,.5);
+  font:500 clamp(8.5px,calc(var(--p) * .019),10.5px)/1 var(--sans);letter-spacing:.32em;color:rgba(248,239,223,.92)}
+.dergi__kapak-alt{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:calc(var(--m) * .9)}
+.dergi__kapak-baslik{margin:0;max-width:7.5em;font-family:var(--serif);font-style:italic;font-weight:400;font-size:calc(var(--p) * .135);line-height:.92;letter-spacing:-.022em;color:#fbf3e6}
+.dergi__kapak-metin{margin:calc(var(--p) * .03) 0 0;max-width:30ch;font:400 clamp(13px,calc(var(--p) * .034),19px)/1.4 var(--serif);color:rgba(248,239,223,.9)}
+.dergi__bag--kapak{display:none;color:#f6ecda}
+.dergi__bag--kapak:hover{color:#fff}
+
+/* İçindekiler (ilk yayının sol sayfası): koleksiyonlar ve başladıkları sayfa; satıra basınca o sayfaya gidilir */
+.dergi__icerik{padding:var(--m) var(--m) calc(var(--m) * .62)}
+.dergi__icerik>.dergi__etiket{padding-bottom:calc(var(--p) * .022);border-bottom:1px solid rgba(58,10,20,.2)}
+.dergi__giris{margin:calc(var(--p) * .12) 0 0;max-width:14em;font:italic 400 clamp(19px,calc(var(--p) * .06),34px)/1.12 var(--serif);letter-spacing:-.01em;color:#3a0a14}
+.dergi__liste{list-style:none;margin:calc(var(--p) * .07) 0 0;padding:0;border-top:1px solid rgba(58,10,20,.2)}
+.dergi__satir{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:0 1.1em;width:100%;min-height:44px;padding:calc(var(--p) * .02) 0;border:0;border-bottom:1px solid rgba(58,10,20,.14);
+  background:none;color:#3a0a14;text-align:left;cursor:pointer}
+.dergi__satir-ad{font:400 clamp(15px,calc(var(--p) * .04),21px)/1.15 var(--serif);letter-spacing:.02em;transition:color .25s}
+.dergi__satir-adet{font:400 clamp(10px,calc(var(--p) * .022),12px)/1 var(--sans);letter-spacing:.1em;color:#6a4a3a}
+.dergi__satir-no{min-width:2em;text-align:right;font:300 clamp(14px,calc(var(--p) * .036),19px)/1 var(--sans);font-variant-numeric:lining-nums tabular-nums;color:#76491f}
+.dergi__satir:hover .dergi__satir-ad{color:#7a1424}
+.dergi__satir:focus-visible{outline:2px solid #7a1424;outline-offset:2px}
+.dergi__icerik .dergi__bag{align-self:flex-start;margin-top:calc(var(--p) * .05)}
+
+/* Sayfa altı denetimleri */
 .dergi__kontrol{display:flex;align-items:center;justify-content:center;gap:18px;margin:clamp(22px,3vw,36px) 0 0}
 .dergi__ok{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(216,178,122,.55);background:rgba(34,5,11,.6);color:#f1e3c8;cursor:pointer;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .2s}
 .dergi__ok .icon{width:20px;height:20px}
 .dergi__ok:active{transform:scale(.92);transition-duration:.08s}
 .dergi__ok[disabled]{opacity:.35;cursor:default}
-.dergi__sayac{min-width:56px;text-align:center;font:500 13px/1 var(--sans,inherit);letter-spacing:.2em;color:rgba(241,227,200,.8)}
-@media (max-width:700px){.dergi__kitap{transform:rotateX(8deg)}.dergi__marka{display:none}}
-@media (prefers-reduced-motion:reduce){.dergi__kitap{transform:none}.dergi__yaprak{will-change:auto}}
-
-/* Bütün ürünler (22 Aralık 2026): ürün yayını. Solda çerçeveli kare fotoğraf (Shopier'deki kendi çekimi, kırpılmaz),
-   sağda ad, fiyat ve Shopier bağlantısı. Çevrilen yaprak kalkarken alttaki sayfaya yumuşak bir gölge düşer (--gs/--gl). */
-.dergi__vitrin{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(8px,1.6vw,20px);padding:clamp(12px,6%,56px);
-  background:radial-gradient(120% 90% at 20% 10%,#fbf6ee,#efe4d3)}
-.dergi__vitrin .dergi__no{margin:0;align-self:flex-start}
-.dergi__cerceve{margin:0;width:100%;aspect-ratio:1;padding:clamp(4px,.7vw,9px);background:#fffaf2;border:1px solid rgba(168,120,62,.55);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 28px -18px rgba(58,10,20,.45)}
-.dergi__cerceve img{display:block;width:100%;height:100%;object-fit:cover;background:#f1e7d8}
-.dergi__fiyat{margin:clamp(4px,1vw,12px) 0 0;font-family:var(--serif);font-size:clamp(15px,2vw,26px);color:#7a4a22;letter-spacing:.01em}
-.dergi__ipucu{margin:clamp(6px,1.2vw,14px) 0 0;max-width:30ch;font:400 clamp(9px,1vw,13px)/1.45 var(--sans,inherit);letter-spacing:.04em;color:#7a5a44}
-.dergi__sayfa::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
-.dergi__sayfa--sag::after{opacity:calc(var(--gs,0) * .85);background:linear-gradient(90deg,rgba(24,4,8,.55),rgba(24,4,8,.12) 45%,transparent 80%)}
-.dergi__sayfa--sol::after{opacity:calc(var(--gl,0) * .85);background:linear-gradient(270deg,rgba(24,4,8,.55),rgba(24,4,8,.12) 45%,transparent 80%)}
-.dergi__yuz--on::after{background:linear-gradient(90deg,rgba(20,4,8,.5),rgba(20,4,8,.08) 55%,rgba(255,244,226,.28) 92%,rgba(255,244,226,0))}
-.dergi__yuz--arka::after{background:linear-gradient(270deg,rgba(20,4,8,.5),rgba(20,4,8,.08) 55%,rgba(255,244,226,.28) 92%,rgba(255,244,226,0))}
+.dergi__sayac{min-width:72px;text-align:center;font:400 13px/1 var(--sans,inherit);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.2em;color:rgba(241,227,200,.8)}
 .dergi__bolumler{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:0 0 clamp(12px,2vw,22px)}
 .dergi__bolum{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(216,178,122,.45);border-radius:999px;background:rgba(34,5,11,.55);
   color:#f1e3c8;font:500 12px/1 var(--sans,inherit);letter-spacing:.14em;cursor:pointer;transition:background .25s,border-color .25s,transform .32s cubic-bezier(.22,1,.36,1)}
 .dergi__bolum:active{transform:scale(.96);transition-duration:.08s}
 .dergi__bolum[aria-pressed="true"]{background:linear-gradient(180deg,#e9cf9b,#c79d5e);border-color:#e9cf9b;color:#2a0910}
 .dergi__adet{font-size:11px;letter-spacing:.06em;opacity:.7}
-@media (max-width:700px){.dergi__bolum{min-height:36px;padding:0 12px;font-size:10.5px;letter-spacing:.1em}.dergi__ipucu{display:none}}
+
+/* Telefon (≤600 px): tek sayfa. Sol sayfa ve yaprağın arka yüzü yoktur; yaprak sol kenardan (sırttan) çevrilir.
+   Ürün sayfasında fotoğraf üstte kenara kadar, ad, model, fiyat ve bağlantı altında; kapakta "Koleksiyonu Keşfet" görünür. */
+@media (max-width:600px){
+  .dergi__sahne{max-width:min(440px,calc((100svh - 140px) * .625))}
+  .dergi__kitap{--p:100cqw;--m:calc(var(--p) * .06);aspect-ratio:5/8;transform:rotateX(6deg)}
+  .dergi__sayfa--sol,.dergi__yuz--arka{display:none}
+  .dergi__sayfa--sag,.dergi__yaprak{left:0;width:100%}
+  .dergi__sayfa--sag::before,.dergi__yuz--on::before{background:linear-gradient(90deg,rgba(30,6,10,.3),rgba(30,6,10,.08) 2%,transparent 7%)}
+  .dergi__sayfa--sag,.dergi__yuz--on{box-shadow:inset 10px 0 16px -12px rgba(40,10,10,.4),inset -1px 0 0 rgba(120,90,60,.25)}
+  .dergi__tek{padding:0 var(--m) calc(var(--m) * .7)}
+  .dergi__tek-yazi{display:flex;flex-direction:column;gap:calc(var(--p) * .022);padding-top:calc(var(--p) * .045)}
+  .dergi__baslik{font-size:clamp(22px,calc(var(--p) * .074),30px);line-height:1.04}
+  .dergi__tek-satir{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .dergi__tek .dergi__fiyat{margin:0;font-size:clamp(18px,calc(var(--p) * .056),22px)}
+  .dergi__tek .dergi__fiyat::before{display:none}
+  .dergi__tek .dergi__bag{margin:0}
+  .dergi__alt{font-size:10px}
+  .dergi__masthead{font-size:calc(var(--p) * .068)}
+  .dergi__kunye{font-size:8.5px;letter-spacing:.18em}
+  .dergi__kapak-baslik{font-size:calc(var(--p) * .13)}
+  .dergi__kapak-metin{font-size:15px}
+  .dergi__bag--kapak{display:inline-flex;margin-top:6px;font-size:12px}
+  .dergi__bolum{min-height:36px;padding:0 12px;font-size:10.5px;letter-spacing:.1em}
+}
+@media (prefers-reduced-motion:reduce){.dergi__kitap{transform:none}.dergi__yaprak{will-change:auto}.dergi__bag .icon,.dergi__bag>span:first-child{transition:none}}
