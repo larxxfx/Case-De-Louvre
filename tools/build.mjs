@@ -143,7 +143,8 @@ const out = async (path, html) => {
 const GKV = createHash("sha1");
 for (const ad of ["kar-1600.mp4", "kar-1600.webm", "kar-900.mp4", "kar-900.webm", "toz-600.mp4", "toz-600.webm"]) GKV.update(await readFile(join(SRC, "assets", "kumas", `giris-${ad}`)));
 const GIRIS_JS = minifyJs(await read("scripts/giris-kar.js")).replace(/__GKV__/g, GKV.digest("hex").slice(0, 10));
-await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: GIRIS_JS }));
+// Giriş ekranı 28 Aralık 2026 sahibin isteğiyle ("Eski giriş dönsün") f075f51 hâline döndü: görseldeki yazılar, kendi CSS karı, betik yok.
+await out("", entrancePage({ css: await css(["tokens", "base", "entrance"]), js: "" }));
 await out("magaza", homePage({ css: HOME_CSS, js: await js(["menu", "sr-sahne", "sepet-cekil", "carousel", "derinlik", "isik", "altin-iz", "kargo"]), products, media, butik: BUTIK }));
 await out("urunler", catalogPage({ css: CATALOG_CSS, js: await js(["menu", "catalog", "carousel", "isik", "kargo"]), products, media, butik: BUTIK }));
 if (BUTIK) {

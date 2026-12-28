@@ -2,10 +2,9 @@
    Dikey ekran (en/boy < 4/5: telefon, dikey tablet): dikey görsel 1024×1536. Daha geniş ekran (yatay tablet, dizüstü,
    masaüstü, kareye yakın ekranlar): yatay görsel 1505×1045 (entrance.mjs <picture media>).
    Görsel ekranı kenardan kenara doldurur ("cover", boşluk yok): ölçek s = max(ekranG / G, ekranY / Y). Yatayda taşan kısım
-   iki yandan eşit, dikeyde güvenli alanın üstü ve altına orantılı kırpılır (--fy). Güvenli alan: tentedeki marka adı, kapının
-   önündeki logo, slogan ve MAĞAZAYA GİR düğmesi. 2:1'den geniş ekranlarda (yatay telefon, 21:9) hepsi sığmaz; o zaman logo ve
-   düğme korunur (--alt: düğmenin alt kenarı ekranın içinde kalır), tentenin üstü kırpılır. Görsel hiçbir ekranda esnemez.
-   28 Aralık 2026: logo, slogan ve düğme artık görselde değil HTML'de; sahnenin içinde görsel pikseliyle (--s) yerleşir. */
+   iki yandan eşit, dikeyde güvenli alanın üstü ve altına orantılı kırpılır (--fy). Güvenli alan: tentedeki marka adı, alttaki
+   marka adı, slogan ve MAĞAZAYA GİR düğmesi. 2:1'den geniş ekranlarda (yatay telefon, 21:9) hepsi sığmaz; o zaman düğme ve alttaki
+   marka adı korunur (--alt: düğmenin alt kenarı ekranın içinde kalır), tentenin üstü kırpılır. Görsel hiçbir ekranda esnemez. */
 html,body{height:100%;background:#1a0507;overflow:hidden}
 .cephe{--vh:100vh;--W:1024;--H:1536;--fy:.81;--alt:.965;--zemin:url(assets/img/giris-son-dikey-zemin.jpg);
   position:relative;height:100vh;overflow:hidden;background:#1a0507}
@@ -16,15 +15,19 @@ html,body{height:100%;background:#1a0507;overflow:hidden}
   position:absolute;left:calc((100vw - var(--s) * var(--W)) / 2);
   top:min(calc((var(--vh) - var(--s) * var(--H)) * var(--fy)),calc(var(--vh) - var(--s) * var(--H) * var(--alt)));
   width:calc(var(--s) * var(--W));height:calc(var(--s) * var(--H));
-  background:#2a0c0e;transform-origin:50% 46%;
-  animation:cephe-acilis 2s cubic-bezier(.16,.84,.3,1) both}
-/* Açılış: görsel kapının hizasından %3 yakın başlar ve iki saniyede yerine oturur; opaklık ilk yarıda tamamlanır.
-   Son hâl bugünkü düzenle birebir aynıdır (düğme yerinde). */
-@keyframes cephe-acilis{from{opacity:0;transform:scale(1.03)}50%{opacity:1}to{opacity:1;transform:none}}
+  background:#2a0c0e;transform-origin:50% 40%;
+  animation:cephe-acilis 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cephe-acilis{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cephe__sahne{animation:none}}
 .cephe__foto,.cephe__foto img{display:block;width:100%;height:100%}
 .cephe__foto img{object-fit:fill}
-/* Yedek kar (Blender videosu gelmezse; giris-kar.js gelince gizler): üç derinlikte, döşenmiş kar tanesi katmanı. Yalnızca transform canlanır (ekran kartında, ana iş parçacığı boş),
+/* Görseldeki "MAĞAZAYA GİR" düğmesinin tam üstünde gerçek bağlantı (görsel oranına göre) */
+.cephe__btn{position:absolute;z-index:2;left:26.46%;top:90.56%;width:46.78%;height:5.4%;min-height:44px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease,background-color .25s ease}
+@media (min-aspect-ratio:4/5){.cephe__btn{left:37.21%;top:81.82%;width:25.38%;height:7.18%}}
+.cephe__btn:hover{background:rgba(255,236,200,.1);box-shadow:0 0 0 1px rgba(201,160,102,.8),0 0 26px rgba(244,223,180,.35)}
+.cephe__btn:focus-visible{outline:2px solid #f4dfb4;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cephe__btn{transition:none}}
+/* Yağan kar: üç derinlikte, döşenmiş kar tanesi katmanı. Yalnızca transform canlanır (ekran kartında, ana iş parçacığı boş),
    JavaScript yok. Her katman bir döşeme boyu (--t) aşağı kayar ve başa döner; yarıda hafifçe yana salınır. Tıklamaları engellemez. */
 .cephe__kar{position:absolute;left:-40px;right:-40px;top:calc(-1 * var(--t));height:calc(100% + var(--t));pointer-events:none;
   background-repeat:repeat;will-change:transform;backface-visibility:hidden;animation:kar-dus var(--sure) linear infinite;opacity:0;
@@ -40,95 +43,30 @@ html,body{height:100%;background:#1a0507;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.cephe__kar{display:none}}
 
 
-/* Sinematik kenar: üstte ve altta ince karartma, kar dahil her şeyin üstünde (mercek kenarı gibi). Alttaki düğmeye
-   değmeyecek kadar ince; tıklamayı engellemez. */
-.cephe::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(12,3,4,.46),rgba(12,3,4,.16) 6%,rgba(12,3,4,0) 13%,rgba(12,3,4,0) 95%,rgba(12,3,4,.3))}
-
-/* Blender karı (giris-kar.js, tools/kar/kar.py): siyah zemin üzerinde beyaz taneler, fotoğrafın üstüne "screen" ile biner.
-   Video oynamaya başlayınca yumuşakça belirir; CSS karı 1,2 sn daha görünür kalıp gizlenir (yedek olarak sayfada durur). */
-.cephe__kar-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:screen;
-  opacity:0;transition:opacity 1.4s ease;transform:translateZ(0)}
-.cephe.kar-video .cephe__kar-video{opacity:1}
-.cephe.kar-video .cephe__kar{visibility:hidden;animation-play-state:paused;transition:visibility 0s 1.2s}
-@media (prefers-reduced-motion:reduce){.cephe__kar-video{display:none}}
+/* Canlı giriş (22 Aralık 2026, sahibin isteği: kapı açılışı kalktı, "canlı hareketli bir şeyler"): görsel yerinde kalır, yakınlaşma yok.
+   Kapı camlarının ardındaki ılık ışık nefes alır, iki fener hafifçe titrer, sahnenin üstünden ara sıra yumuşak bir ışık süzülür,
+   MAĞAZAYA GİR düğmesinin üstünden altın bir parıltı geçer. Yalnızca opacity ve transform canlanır; JavaScript yok. */
+.cephe__canli{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.cephe__canli i{position:absolute;display:block;border-radius:50%;will-change:opacity}
+.cephe__kapi-isik{left:36%;top:30%;width:28%;height:30%;background:radial-gradient(closest-side,rgba(255,214,150,.42),rgba(255,190,110,.16) 55%,transparent);animation:cephe-nefes 5.5s ease-in-out infinite}
+.cephe__fener{width:9%;height:9%;margin:-4.5% 0 0 -4.5%;background:radial-gradient(closest-side,rgba(255,206,130,.75),rgba(255,170,80,.22) 55%,transparent);animation:cephe-titre 3.1s ease-in-out infinite}
+.cephe__fener--sol{left:20.2%;top:37.4%}
+.cephe__fener--sag{left:79.8%;top:37.4%;animation-duration:3.7s;animation-delay:-1.3s}
+@media not all and (min-aspect-ratio:4/5){
+  .cephe__kapi-isik{left:28%;top:31%;width:44%;height:28%}
+  .cephe__fener{width:14%;height:9.5%;margin:-4.75% 0 0 -7%}
+  .cephe__fener--sol{left:10.4%;top:41%}
+  .cephe__fener--sag{left:89.3%;top:41%}
+}
+.cephe__suzme{inset:-20% auto -20% 0;width:38%;border-radius:0;background:linear-gradient(100deg,transparent,rgba(255,236,204,.10) 45%,rgba(255,244,222,.16) 50%,rgba(255,236,204,.10) 55%,transparent);transform:translate3d(-120%,0,0) skewX(-12deg);will-change:transform;animation:cephe-suzme 11s ease-in-out 1.8s infinite}
+@keyframes cephe-nefes{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes cephe-titre{0%,100%{opacity:.8}18%{opacity:.62}34%{opacity:.95}52%{opacity:.7}70%{opacity:1}86%{opacity:.74}}
+@keyframes cephe-suzme{0%{transform:translate3d(-120%,0,0) skewX(-12deg)}42%,100%{transform:translate3d(380%,0,0) skewX(-12deg)}}
+.cephe__btn{overflow:hidden}
+.cephe__btn-parilti{position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,250,236,.55) 50%,transparent);transform:translate3d(-130%,0,0) skewX(-18deg);will-change:transform;animation:cephe-parilti 4.6s ease-in-out 2.4s infinite}
+@keyframes cephe-parilti{0%{transform:translate3d(-130%,0,0) skewX(-18deg)}30%,100%{transform:translate3d(330%,0,0) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.cephe__canli i,.cephe__btn-parilti{animation:none}.cephe__suzme,.cephe__btn-parilti{display:none}}
+.cephe__btn:active{background:rgba(255,236,200,.14);box-shadow:0 0 0 1px rgba(201,160,102,.9),0 0 30px rgba(244,223,180,.4);transition-duration:.06s}
 /* Sayfalar arası geçişe giriş sayfası da katılır (cam.css ile aynı): mağazaya geçiş yumuşak bir solmayla olur */
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-
-/* ---- Kapının önü: logo, slogan, düğme (28 Aralık 2026) ----
-   Sahnenin içinde, görselin piksel ölçüsüyle (--s: bir görsel pikselinin ekrandaki boyu) üst üste dizilir; her ekranda
-   kapının önünde aynı yerde durur. Yatay: logo kapının alt kanadında (koyu bant), slogan ve düğme basamaklarda.
-   Dikey: logo eşikte ve ıslak taşta, slogan ve düğme taşta. */
-.cephe__metin{--ust:1010;--logo:460;--yazi:34;--dugme-g:330;--dugme-y:62;
-  position:absolute;z-index:2;left:0;right:0;top:calc(var(--s) * var(--ust));display:flex;flex-direction:column;align-items:center;pointer-events:none}
-@media (min-aspect-ratio:4/5){.cephe__metin{--ust:516;--logo:390;--yazi:27;--dugme-g:276;--dugme-y:60}}
-/* Logo sahnenin ışığını alır: kapı arkadan ışıttığı için kenarında ince sıcak bir ışık, önüne düşen sokak ışığıyla
-   taşa ve kapıya yumuşak bir gölge. Yalnızca durağan gölge (canlanan filtre yok). */
-.cephe__logo{margin:0;width:calc(var(--s) * var(--logo));line-height:0}
-.cephe__logo-cizim{display:block}
-.cephe__logo-cizim img{display:block;width:100%;height:auto;
-  filter:drop-shadow(0 calc(var(--s) * 3) calc(var(--s) * 4) rgba(12,2,3,.78)) drop-shadow(0 0 calc(var(--s) * 1.2) rgba(255,214,152,.34))}
-.cephe__slogan{margin:calc(var(--s) * 6) 0 0;font-family:var(--serif);font-style:italic;font-weight:500;
-  font-size:max(15px,calc(var(--s) * var(--yazi)));line-height:1.2;letter-spacing:.015em;color:#eedcb8;
-  text-shadow:0 1px 2px rgba(12,2,3,.85),0 0 calc(var(--s) * 10) rgba(12,2,3,.55)}
-/* Düğme: ince altın çerçeve, koyu kadife içi (bulanıklık yok), krem yazı. Basınca (pointer-down) hemen yanıt verir:
-   geçiş yok, 0,97'ye iner ve içi aydınlanır; bırakınca yaylı bir geçişle döner (Apple: dokunuş anında yanıt). */
-.cephe__btn{pointer-events:auto;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--s) * 14);
-  margin-top:calc(var(--s) * 18);width:calc(var(--s) * var(--dugme-g));min-width:176px;height:calc(var(--s) * var(--dugme-y));min-height:44px;
-  padding:0 1em;box-sizing:border-box;border:1px solid rgba(214,177,112,.88);border-radius:999px;
-  background:rgba(24,5,7,.46);color:#f5e7c9;text-decoration:none;
-  font:500 max(12px,calc(var(--s) * 17))/1 var(--sans);letter-spacing:.22em;text-indent:.22em;white-space:nowrap;
-  box-shadow:inset 0 0 0 1px rgba(255,236,200,.08),0 calc(var(--s) * 6) calc(var(--s) * 16) rgba(10,2,3,.5);
-  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;
-  transition:transform .45s cubic-bezier(.2,1.4,.35,1),background-color .3s ease,border-color .3s ease}
-.cephe__ok{width:max(18px,calc(var(--s) * 24));height:auto;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;
-  transition:transform .45s cubic-bezier(.2,1.4,.35,1)}
-@media (hover:hover){.cephe__btn:hover{background:rgba(52,14,14,.58);border-color:#e7c98c}.cephe__btn:hover .cephe__ok{transform:translateX(3px)}}
-.cephe__btn:active{transform:scale(.97);background:rgba(92,34,24,.62);border-color:#f0d9a4;transition:none}
-.cephe__btn:focus-visible{outline:2px solid #f4dfb4;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.cephe__btn,.cephe__ok{transition:none}.cephe__btn:active{transform:none}}
-
-/* ---- Sahnenin canlı ışığı (tools/giris/isik.py) ----
-   Fotoğrafın kendisinin, yalnızca ışık alan pikselleri sıcakça parlatılmış kırpıntıları; fotoğrafın tam üstüne oturur,
-   kenarlarında fotoğrafla birebir aynıdır. Yalnızca opaklık canlanır (karışım modu yok, Safari'de aynı). Her ışık asal
-   sürelerde, eşit aralıklı olmayan duraklarla kıpırdar: düzenli bir nefes gibi değil, mum gibi. Görseller sayfa yüklendikten
-   sonra gelir (giris-kar.js .isik sınıfını ekler); gelene kadar ve hareket azaltılmışsa sahne fotoğrafın kendisidir. */
-.cephe__canli{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.cephe__isik{position:absolute;display:block;background:no-repeat 0 0/100% 100%;opacity:0;will-change:opacity}
-.cephe__isik--kapi{left:30.233%;top:27.751%;width:39.535%;height:36.555%}
-.cephe__isik--fener-sol{left:11.96%;top:25.837%;width:17.276%;height:35.407%}
-.cephe__isik--fener-sag{left:70.764%;top:25.837%;width:17.276%;height:35.407%}
-.cephe__isik--tas{left:0;top:88.517%;width:100%;height:11.483%}
-@media not all and (min-aspect-ratio:4/5){
-  .cephe__isik--kapi{left:20.996%;top:31.25%;width:58.105%;height:36.198%}
-  .cephe__isik--fener-sol{left:0;top:32.552%;width:24.414%;height:23.438%}
-  .cephe__isik--fener-sag{left:75.586%;top:32.552%;width:24.414%;height:23.438%}
-  .cephe__isik--tas{left:0;top:74.089%;width:100%;height:25.911%}
-}
-.cephe.isik .cephe__isik--kapi{background-image:url(assets/img/giris-isik-yatay-kapi.webp);animation:isik-kapi 7.1s ease-in-out infinite}
-.cephe.isik .cephe__isik--fener-sol{background-image:url(assets/img/giris-isik-yatay-fener-sol.webp);animation:isik-fener 2.3s linear infinite}
-.cephe.isik .cephe__isik--fener-sag{background-image:url(assets/img/giris-isik-yatay-fener-sag.webp);animation:isik-fener 3.1s linear -1.3s infinite}
-.cephe.isik .cephe__isik--tas{background-image:url(assets/img/giris-isik-yatay-tas.webp);animation:isik-tas 4.3s ease-in-out -.7s infinite}
-@media not all and (min-aspect-ratio:4/5){
-  .cephe.isik .cephe__isik--kapi{background-image:url(assets/img/giris-isik-dikey-kapi.webp)}
-  .cephe.isik .cephe__isik--fener-sol{background-image:url(assets/img/giris-isik-dikey-fener-sol.webp)}
-  .cephe.isik .cephe__isik--fener-sag{background-image:url(assets/img/giris-isik-dikey-fener-sag.webp)}
-  .cephe.isik .cephe__isik--tas{background-image:url(assets/img/giris-isik-dikey-tas.webp)}
-}
-/* Fener: mum alevi gibi sık ve düzensiz; kapı: içerideki avizeler, yavaş ve sığ; taş: yansıma, fenerlerle kapının arası */
-@keyframes isik-fener{0%{opacity:.55}9%{opacity:.42}17%{opacity:.66}29%{opacity:.5}41%{opacity:.74}52%{opacity:.46}63%{opacity:.6}77%{opacity:.38}88%{opacity:.62}100%{opacity:.55}}
-@keyframes isik-kapi{0%,100%{opacity:.35}23%{opacity:.52}47%{opacity:.3}68%{opacity:.58}84%{opacity:.4}}
-@keyframes isik-tas{0%,100%{opacity:.4}19%{opacity:.62}38%{opacity:.34}57%{opacity:.56}79%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){.cephe__isik{display:none}}
-
-/* ---- Kapının ışığında asılı duran toz (Blender, tools/giris/toz.py) ----
-   Siyah zemin üzerinde sıcak benekler; sahnenin içinde kapının önüne oturur ve fotoğrafa "screen" ile biner (siyah hiçbir
-   şey eklemez). Logonun arkasında kalır: derinlik. Videonun kenarı kodlarken sıfıra indirildiği için kare sınırı görünmez. */
-/* Karışım kutunun kendisinde: kutu z-index'le kendi yığın bağlamını kurduğu için videoya verilen screen yalnızca boş kutuyla
-   karışırdı (siyah kare). Kutu sahnenin bağlamında fotoğrafla karışır. */
-.cephe__toz{position:absolute;z-index:1;pointer-events:none;left:28.04%;top:31.58%;width:43.85%;height:63.16%;mix-blend-mode:screen}
-@media not all and (min-aspect-ratio:4/5){.cephe__toz{left:20.7%;top:36.46%;width:58.6%;height:39.06%}}
-.cephe__toz video{display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity 1.6s ease}
-.cephe__toz.oynuyor video{opacity:.9}
-@media (prefers-reduced-motion:reduce){.cephe__toz{display:none}}
