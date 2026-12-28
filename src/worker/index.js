@@ -1,6 +1,7 @@
 // Kumaş videoları için parça parça indirme (27 Aralık 2026). Cloudflare'in statik dosya sunucusu "Range" isteğini
 // karşılamıyor; iPhone ve iPad'deki Safari ise videoyu yalnızca parça parça (206) alabildiğinde oynatıyor. Bu küçük
-// Worker yalnızca /assets/kumas/kumas-dongu-* adresleri için çalışır (wrangler.jsonc run_worker_first); öbür bütün
+// Worker yalnızca /assets/kumas/ altındaki .mp4 ve .webm dosyaları (kumaş döngüsü, 28 Aralık'tan beri giriş karı da) için
+// çalışır (wrangler.jsonc run_worker_first); öbür bütün
 // dosyalar eskisi gibi doğrudan statik sunucudan gelir. Dosyalar küçük (1 MB altı): tamamı okunur, istenen parça verilir.
 const TIP = { mp4: "video/mp4", webm: "video/webm" };
 

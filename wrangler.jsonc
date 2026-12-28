@@ -1,6 +1,6 @@
 // Cloudflare Workers (statik varlıklar): `npm run build` dist/ klasörünü üretir, `npx wrangler deploy` yükler.
 // Sayfalar ve görseller doğrudan dist/ içinden sunulur; _headers dosyası güvenlik başlıklarını uygular.
-// Tek istisna kumaş videoları: Safari'nin istediği parça parça indirmeyi (Range, 206) src/worker/index.js karşılar.
+// Tek istisna kumaş ve giriş karı videoları (/assets/kumas/*.mp4, *.webm): Safari'nin istediği parça parça indirmeyi (Range, 206) src/worker/index.js karşılar.
 // Ad, Cloudflare panelindeki Worker adıyla aynı olmalı (Workers Builds bu adı karşılaştırır).
 {
   "name": "case-de-louvre1",
@@ -12,6 +12,6 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/assets/kumas/kumas-dongu-*"]
+    "run_worker_first": ["/assets/kumas/*.mp4", "/assets/kumas/*.webm"]
   }
 }
